@@ -43,8 +43,10 @@ def is_abbreviation(token: TreeWord) -> bool:
         A word with an ending of ABBREVIATION_ENDINGS - a period or a period and
         a raised letter (Sr., D.ª, n.º, the initial J.) -, or a word that esMorph
         marks Abbr=Yes right before the period that ends its sentence, which the
-        segmenter splits off (compró pan, leche, etc.); a word in capitals - the
-        name of a character of a play, an acronym - and a punctuation mark are none
+        segmenter splits off (compró pan, leche, etc.); there a word in capitals -
+        the name of a character of a play, an acronym - counts only with a period
+        inside or after another abbreviation (EE.UU, the UU of EE. UU.). A
+        punctuation mark is none
 
     Arguments:
         token (TreeWord): Word of the tree
@@ -59,14 +61,21 @@ def is_abbreviation(token: TreeWord) -> bool:
         >>> tree = get_tree(parse_document("El Sr. Pérez compró pan, leche, etc. PURA. ¡Ay!"))
         >>> [word.form for word in tree.words if is_abbreviation(word)]
         ['Sr.', 'etc']
+        >>> tree = get_tree(parse_document("Viajó a EE. UU."))
+        >>> [word.form for word in tree.words if is_abbreviation(word)]
+        ['EE.', 'UU']
     """
     if not has_words(token.form):
         return False
     if token.form.endswith(ABBREVIATION_ENDINGS):
         return True
-    if token.feats.get("Abbr") != "Yes" or token.form.isupper():
+    if token.feats.get("Abbr") != "Yes":
         return False
     words = token.tree.words
+    if token.form.isupper() and "." not in token.form:
+        previous = words[token.index - 1].form if token.index else ""
+        if not (has_words(previous) and previous.endswith(ABBREVIATION_ENDINGS)):
+            return False
     following = words[token.index + 1] if token.index + 1 < len(words) else None
     return (
         following is not None
@@ -142,7 +151,7 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         lexical_density (float): Share of content words
         p_proper_nouns (float): Share of proper nouns
         p_abbreviations (float): Share of abbreviations (is_abbreviation): Sr., D.ª, n.º,
-            the initials, etc. at the end of a sentence
+            the initials and, at the end of a sentence, etc
 
     Methods:
         band_coverage: Shares of the words or of the lemmas by frequency bands
