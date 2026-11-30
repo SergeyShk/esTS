@@ -111,7 +111,7 @@ Un rasgo con varios valores conserva la forma de CoNLL-U: `usted` tiene `case` i
 `get_markers()` · `print_markers()`
 { .metric-meta }
 
-Las proporciones de las formas que marcan el registro de un texto español, cada una sobre su propia base (`MORPHOLOGY_MARKERS_DESC`), de modo que los marcadores de textos de distinta longitud pueden compararse directamente; un marcador cuya base está vacía - un texto sin verbos, sin cópula, sin adverbios - es `nan`. El subjuntivo marca la hipótesis y la subordinación, `estar` un estado frente a la propiedad de `ser`, y los adverbios en `-mente` un registro formal y escrito.
+Las proporciones de las formas que marcan el registro de un texto español, cada una sobre su propia base (`MORPHOLOGY_MARKERS_DESC`), de modo que los marcadores de textos de distinta longitud pueden compararse directamente; un marcador cuya base está vacía - un texto sin verbos, sin cópula, sin adverbios - es `nan`. El subjuntivo marca la hipótesis y la subordinación, `estar` un estado frente a la propiedad de `ser`, los adverbios en `-mente` un registro formal y escrito, y los diminutivos el registro hablado y afectivo.
 
 | Marcador | Proporción | Base |
 | :------- | :--------- | :--- |
@@ -120,12 +120,15 @@ Las proporciones de las formas que marcan el registro de un texto español, cada
 | `p_enclitics`, `p_proclitics` | de las formas con pronombres enclíticos y de las que siguen a proclíticos | formas verbales |
 | `p_ser` | de `ser` | cópulas `ser` y `estar` |
 | `p_mente_adverbs` | de los adverbios en `-mente` | adverbios |
+| `p_diminutives` | de los diminutivos | sustantivos, adjetivos y adverbios |
 
 Los cuatro primeros marcadores comparten la base de las formas personales y suman uno salvo que la anotación deje alguna forma personal sin modo o le dé varios (`Mood=Ind,Sub`, que cuenta en la proporción de cada uno; esMorph no los da). Los tres siguientes comparten la base de todas las formas verbales de verbos y auxiliares: un participio que la anotación etiqueta como adjetivo (`la casa pintada`) queda fuera de la base, los de los tiempos compuestos y la pasiva (`he leído`, `fue escrito`) quedan dentro.
 
 Los pronombres clíticos (`ENCLITICS`) van tras el infinitivo, el gerundio y el imperativo (`dámelo`, `escribirle`, `diciéndole`) y ante las otras formas (`se lo dijo`, `me ha visto`), y la lengua literaria antigua los pone también tras una forma personal (`pasábanse`, `díjole`), así que `p_enclitics` mide ese registro y las órdenes de un diálogo. Una forma tiene enclíticos cuando el segmentador anySeg divide su token en el verbo y sus pronombres (`dale` - `da` + `le`) o el primer análisis de esMorph como verbo tiene pronombres detrás (`pasábanse`) (`ests.morph_stats.has_enclitics`); el imperfecto de subjuntivo en `-se` (`hablase`) es una sola palabra. Una forma sigue a proclíticos cuando la palabra anterior es un pronombre clítico que es un token propio (`ests.morph_stats.has_proclitics`), así que en un tiempo compuesto los pronombres cuentan para el auxiliar (`se ha ido`). En el corpus de literatura (caracteres 2000 a 22 000 de cada obra) las medianas de `p_enclitics` son el 8,8 % de las formas verbales en prosa, el 8,2 % en teatro, el 7,7 % en periodismo y el 3,9 % en verso, las de `p_proclitics` el 18 %, 19 %, 13 % y 12 %.
 
 La base de `p_ser` son solo los usos copulativos, leídos de la morfología: `ser` ante un participio y `estar` ante un gerundio, con adverbios y pronombres entre ellos, son los auxiliares de la pasiva y de la perífrasis progresiva (`fue escrito`, `es financiado`, `está cantando`) y quedan fuera, mientras que `es alta`, `está cansada` y `lo importante es que vengas` cuentan. La regla no necesita análisis sintáctico, así que un texto y un `Document` sin análisis sintáctico también tienen el marcador; un participio que el etiquetador lee como adjetivo (`fue muy bien recibido`) deja su `ser` como cópula.
+
+Un diminutivo es un sustantivo, un adjetivo o un adverbio cuyo análisis de esMorph con su categoría gramatical y su lema es el diminutivo de otra palabra (`gatito` - `gato`, `poquito` - `poco`, `ahorita` - `ahora`; `ests.morph_stats.is_diminutive`), una marca que esMorph toma de Wikcionario. Una forma que el diccionario da como palabra propia no lo es (`bolsillo`, `cigarrillo`, `tomillo`, `granito`), ni tampoco un diminutivo que le falta (`pajarito`); de 100 diminutivos del corpus de literatura acierta en unos 96, y los errores son formas con significado propio (`patillas`, `trompetilla`, `en puntillos`). El marcador es raro: según la mediana, el 0,34 % de los sustantivos, adjetivos y adverbios en prosa y el 0,11 % en verso, ninguno en teatro y periodismo (300 fragmentos de `SpanishLiterature`).
 
 === "Código"
 
@@ -146,7 +149,8 @@ La base de `p_ser` son solo los usos copulativos, leídos de la morfología: `se
      'p_enclitics': 0.0,
      'p_proclitics': 0.3333333333333333,
      'p_ser': nan,
-     'p_mente_adverbs': 0.0}
+     'p_mente_adverbs': 0.0,
+     'p_diminutives': 0.0}
     ```
 
 </div>

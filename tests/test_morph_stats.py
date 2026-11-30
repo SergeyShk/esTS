@@ -7,7 +7,7 @@ from anyts.document import get_tree
 from ests import MorphStats
 from ests.constants import MORPHOLOGY_FEATURES, MORPHOLOGY_MARKERS_DESC, MORPHOLOGY_STATS_DESC
 from ests.exceptions import SourceError, SourceTypeError, UnknownStatError
-from ests.morph_stats import is_auxiliary
+from ests.morph_stats import is_auxiliary, is_diminutive
 from ests.utils import _annotate_text, get_document, parse_document
 
 TEXT = (
@@ -311,6 +311,21 @@ def test_source_without_lemmas():
         MorphStats(document)
 
 
+@pytest.mark.parametrize("source", [str, parse_document])
+def test_markers_diminutives(source):
+    """The diminutives among the nouns, adjectives and adverbs; a form of its own in the
+    dictionary is none"""
+    text = "El gatito durmió un poquito en el bolsillo de la abuelita. Ahorita viene."
+    # gatito, poquito, abuelita, ahorita of gatito, poquito, bolsillo, abuelita, ahorita
+    assert MorphStats(source(text)).get_markers()["p_diminutives"] == pytest.approx(4 / 5)
+    assert isnan(MorphStats("Ella viene.").get_markers()["p_diminutives"])
+
+
+def test_is_diminutive():
+    tree = get_tree(_annotate_text("La casita del cigarrillo y el tomillo, un granito de arena."))
+    assert [word.form for word in tree.words if is_diminutive(word)] == ["casita"]
+
+
 def test_markers_copulas():
     assert MorphStats("Ella es alta pero hoy está cansada").get_markers()["p_ser"] == 0.5
 
@@ -372,9 +387,10 @@ def test_print_markers(short, capsys):
     short.print_markers()
     out = capsys.readouterr().out.splitlines()
     assert [part.strip() for part in out[0].split("|")] == ["Marker", "Value"]
-    assert out[2] == "Indicative among the finite forms           |   1.00   "
-    assert out[-1] == "Adverbs in -mente among the adverbs         |   1.00   "
-    assert out[-2] == "ser among the copulas ser and estar         |   nan    "
+    assert out[2] == "Indicative among the finite forms                   |   1.00   "
+    assert out[-1] == "Diminutives among the nouns, adjectives and adverbs |   0.00   "
+    assert out[-2] == "Adverbs in -mente among the adverbs                 |   1.00   "
+    assert out[-3] == "ser among the copulas ser and estar                 |   nan    "
 
 
 def test_multiple_values_of_a_feature():

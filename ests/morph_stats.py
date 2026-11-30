@@ -35,6 +35,8 @@ FINITE_MOODS = {
 VERB_FORMS = {"p_infinitive": "Inf", "p_gerund": "Ger", "p_participle": "Part"}
 # Parts of speech of the verb forms: participles tagged ADJ (cansada) stay out
 VERBAL_POS = ("VERB", "AUX")
+# The parts of speech that take a diminutive suffix (gatito, poquito, ahorita)
+DIMINUTIVE_POS = ("NOUN", "ADJ", "ADV")
 # Parts of speech between an auxiliary and its verb form (fue ayer aprobada, está siempre
 # cantando)
 AUXILIARY_GAP_POS = ("ADV", "PRON", "PART")
@@ -123,6 +125,47 @@ def _verb_with_pronouns(text: str) -> bool:
         return True
     analyses = get_morph_analyzer().analyze(text)
     return next((len(a.words) > 1 for a in analyses if a.pos in VERBAL_POS), False)
+
+
+@_takes_word
+def is_diminutive(token: TreeWord) -> bool:
+    """
+    Checking whether a word of the tree is a diminutive
+
+    Description:
+        A noun, an adjective or an adverb whose analysis by esMorph with its part
+        of speech and its lemma is the diminutive of another word (gatito - gato,
+        poquito - poco, ahorita - ahora); a form the dictionary gives as a word of
+        its own is none (bolsillo, cigarrillo, tomillo, granito)
+
+    Arguments:
+        token (TreeWord): Word of the tree
+
+    Returns:
+        bool: Result of the check
+
+    Example:
+        >>> from anyts.document import get_tree
+        >>> from ests.morph_stats import is_diminutive
+        >>> from ests.utils import get_document, get_morph_analyzer
+        >>> document = get_morph_analyzer().annotate(get_document("El gatito durmió un poquito en el bolsillo."))
+        >>> [word.form for word in get_tree(document).words if is_diminutive(word)]
+        ['gatito', 'poquito']
+    """
+    if token.upos not in DIMINUTIVE_POS:
+        return False
+    return _diminutive_of(token.form.lower(), token.upos, (token.lemma or "").lower()) is not None
+
+
+@lru_cache(maxsize=65536)
+def _diminutive_of(form: str, pos: str, lemma: str) -> str | None:
+    """The word a form is the diminutive of by its analysis of esMorph with the part of speech,
+    that with the lemma first"""
+    analyses = [a for a in get_morph_analyzer().analyze(form) if a.pos == pos]
+    chosen = next(
+        (a for a in analyses if a.lemma.lower() == lemma), analyses[0] if analyses else None
+    )
+    return chosen.diminutive_of if chosen else None
 
 
 @_takes_word
@@ -246,7 +289,9 @@ class MorphStats(anyts.morph_stats.MorphStats):
     def __init__(self, source: str | Document):
         super().__init__(source)
         # analyze can be called again on the object; the markers read the words of the source
-        self.lemmas, self._auxiliary, self._enclitics, self._proclitics = self._found
+        self.lemmas, self._auxiliary, self._enclitics, self._proclitics, self._diminutives = (
+            self._found
+        )
 
     def parse(self, source: str | Document) -> Document:
         """
@@ -300,6 +345,7 @@ class MorphStats(anyts.morph_stats.MorphStats):
             tuple(_is_auxiliary(word) for word in found),
             tuple(_has_enclitics(word) for word in found),
             tuple(_has_proclitics(word) for word in found),
+            tuple(_is_diminutive(word) for word in found),
         )
         return words
 
@@ -314,8 +360,9 @@ class MorphStats(anyts.morph_stats.MorphStats):
             forms (VERB and AUX, so participles tagged ADJ stay out), ser among
             the copular
             uses of ser and estar (the auxiliaries of the passive and of the
-            progressive left out, see is_auxiliary) and the adverbs in -mente
-            among the adverbs
+            progressive left out, see is_auxiliary), the adverbs in -mente
+            among the adverbs and the diminutives (is_diminutive) among the
+            nouns, adjectives and adverbs
             A marker whose base is empty is nan; a feature of several values
             (Mood=Ind,Sub) counts in the share of each
 
@@ -356,6 +403,10 @@ class MorphStats(anyts.morph_stats.MorphStats):
         markers["p_mente_adverbs"] = safe_divide(
             sum(1 for adverb in adverbs if adverb.lower().endswith("mente")), len(adverbs), nan
         )
+        base = [i for i, pos in enumerate(self.pos) if pos in DIMINUTIVE_POS]
+        markers["p_diminutives"] = safe_divide(
+            sum(self._diminutives[i] for i in base), len(base), nan
+        )
         return {marker: markers[marker] for marker in MORPHOLOGY_MARKERS_DESC}
 
 
@@ -368,3 +419,4 @@ def _values(value: str | None) -> list[str]:
 _is_auxiliary = unchecked(is_auxiliary)
 _has_enclitics = unchecked(has_enclitics)
 _has_proclitics = unchecked(has_proclitics)
+_is_diminutive = unchecked(is_diminutive)
