@@ -37,6 +37,10 @@
 
 The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the morphology comes from the [esMorph](https://github.com/SergeyShk/esMorph) analyzer, the dependency tree from the [esSyntax](https://github.com/SergeyShk/esSyntax) parser. Try it without installing in the [demo on Hugging Face Spaces](https://huggingface.co/spaces/SergeyShk/esTS): paste a text and get its readability, the metrics, the plots and the highlighting of its fragments. The [notebooks](https://sergeyshk.github.io/esTS/examples/) show the library on its datasets - a short story through every tool, prose authors, sonnets and corpus measures; the first one opens in [Colab](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb).
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SergeyShk/esTS/master/docs/img/pipeline.svg" alt="How esTS computes the statistics" width="760">
+</p>
+
 * **[Object extraction](https://sergeyshk.github.io/esTS/extractors/sentences/)** - configurable sentence, word and character N-gram tokenizers that know the inverted marks, the dialogue dash and the abbreviations of Spanish, and the paragraphs of a text
 * **[Syllables and stress](https://sergeyshk.github.io/esTS/syllables/)** - rule-based syllabification and the stressed syllable derived from the spelling, with no dictionary
 * **[Basic statistics](https://sergeyshk.github.io/esTS/stats/basic_stats/)** - counts of sentences, words, letters, syllables and punctuation marks by type, with distributions, normalized shares and the entropies of word lengths
@@ -738,7 +742,7 @@ Bug reports, ideas and pull requests are welcome in the [issues](https://github.
     *   utils.py - helper tools
     *   visualizers - plots: Zipf's law, fingerprinting, word tree, corpus and stylometric plots, vocabulary growth, sentence lengths, rhythm of the lines, text highlighting
 *   **examples** - notebooks with examples
-*   **scripts** - scripts that build the archives of the datasets, fetch the anyTS pages of the documentation, check the outputs of the notebooks and check the scansion on sonnets annotated by hand
+*   **scripts** - scripts that build the archives of the datasets, fetch the anyTS pages of the documentation, check the outputs of the notebooks, check the scansion on sonnets annotated by hand and draw the pipeline figure
 *   **tests** - tests mirroring the package structure
 
 </details>

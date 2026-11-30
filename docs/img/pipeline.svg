@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 818" width="900" height="818" font-family="PT Sans, Source Sans Pro, Arial, sans-serif" role="img">
+<rect width="900" height="818" rx="12" fill="white"/>
+<text x="20.0" y="30.0" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">1. Text - a string or an anySeg document</text>
+<text x="20.0" y="58.0" font-size="19" fill="#263238" text-anchor="start">La gata dormía en el porche. La lluvia despertó a la gata.</text>
+<text x="20.0" y="96.0" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">2. anySeg splits the text into sentences and tokens</text>
+<rect x="23.9" y="106.0" width="33.0" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="40.4" y="126.0" font-size="17" fill="#263238" text-anchor="middle">La</text>
+<rect x="66.9" y="106.0" width="52.1" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="92.9" y="126.0" font-size="17" fill="#263238" text-anchor="middle">gata</text>
+<rect x="125.0" y="106.0" width="71.1" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="160.5" y="126.0" font-size="17" fill="#263238" text-anchor="middle">dormía</text>
+<rect x="209.4" y="106.0" width="33.0" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="225.9" y="126.0" font-size="17" fill="#263238" text-anchor="middle">en</text>
+<rect x="259.6" y="106.0" width="33.0" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="276.1" y="126.0" font-size="17" fill="#263238" text-anchor="middle">el</text>
+<rect x="302.6" y="106.0" width="71.1" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="338.1" y="126.0" font-size="17" fill="#263238" text-anchor="middle">porche</text>
+<rect x="395.1" y="106.0" width="23.5" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="406.8" y="126.0" font-size="17" fill="#263238" text-anchor="middle">.</text>
+<rect x="443.9" y="106.0" width="33.0" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="460.4" y="126.0" font-size="17" fill="#263238" text-anchor="middle">La</text>
+<rect x="486.9" y="106.0" width="71.1" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="522.4" y="126.0" font-size="17" fill="#263238" text-anchor="middle">lluvia</text>
+<rect x="564.0" y="106.0" width="90.2" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="609.1" y="126.0" font-size="17" fill="#263238" text-anchor="middle">despertó</text>
+<rect x="672.2" y="106.0" width="23.5" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="684.0" y="126.0" font-size="17" fill="#263238" text-anchor="middle">a</text>
+<rect x="717.7" y="106.0" width="33.0" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="734.2" y="126.0" font-size="17" fill="#263238" text-anchor="middle">la</text>
+<rect x="760.6" y="106.0" width="52.1" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="786.7" y="126.0" font-size="17" fill="#263238" text-anchor="middle">gata</text>
+<rect x="834.1" y="106.0" width="23.5" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
+<text x="845.9" y="126.0" font-size="17" fill="#263238" text-anchor="middle">.</text>
+<path d="M16.4 142L16.4 148L422.8 148L422.8 142" fill="none" stroke="#78909c" stroke-width="1.5"/>
+<text x="219.6" y="164.0" font-size="12" fill="#78909c" text-anchor="middle">sentence 1</text>
+<path d="M436.4 142L436.4 148L861.9 148L861.9 142" fill="none" stroke="#78909c" stroke-width="1.5"/>
+<text x="649.2" y="164.0" font-size="12" fill="#78909c" text-anchor="middle">sentence 2</text>
+<text x="20.0" y="198.0" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">3. esMorph gives the lemma, part of speech and features in the context of the sentence</text>
+<text x="40.4" y="224.0" font-size="17" fill="#263238" text-anchor="middle">La</text>
+<text x="40.4" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">el</text>
+<text x="40.4" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">det.</text>
+<text x="92.9" y="224.0" font-size="17" fill="#263238" text-anchor="middle">gata</text>
+<text x="92.9" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">gata</text>
+<text x="92.9" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">noun</text>
+<text x="160.5" y="224.0" font-size="17" fill="#263238" text-anchor="middle">dormía</text>
+<text x="160.5" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">dormir</text>
+<text x="160.5" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">verb</text>
+<text x="225.9" y="224.0" font-size="17" fill="#263238" text-anchor="middle">en</text>
+<text x="225.9" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">en</text>
+<text x="225.9" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">prep.</text>
+<text x="276.1" y="224.0" font-size="17" fill="#263238" text-anchor="middle">el</text>
+<text x="276.1" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">el</text>
+<text x="276.1" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">det.</text>
+<text x="338.1" y="224.0" font-size="17" fill="#263238" text-anchor="middle">porche</text>
+<text x="338.1" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">porche</text>
+<text x="338.1" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">noun</text>
+<text x="406.8" y="224.0" font-size="17" fill="#263238" text-anchor="middle">.</text>
+<text x="406.8" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">.</text>
+<text x="406.8" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">punct.</text>
+<text x="460.4" y="224.0" font-size="17" fill="#263238" text-anchor="middle">La</text>
+<text x="460.4" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">el</text>
+<text x="460.4" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">det.</text>
+<text x="522.4" y="224.0" font-size="17" fill="#263238" text-anchor="middle">lluvia</text>
+<text x="522.4" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">lluvia</text>
+<text x="522.4" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">noun</text>
+<text x="609.1" y="224.0" font-size="17" fill="#263238" text-anchor="middle">despertó</text>
+<text x="609.1" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">despertar</text>
+<text x="609.1" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">verb</text>
+<text x="684.0" y="224.0" font-size="17" fill="#263238" text-anchor="middle">a</text>
+<text x="684.0" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">a</text>
+<text x="684.0" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">prep.</text>
+<text x="734.2" y="224.0" font-size="17" fill="#263238" text-anchor="middle">la</text>
+<text x="734.2" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">el</text>
+<text x="734.2" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">det.</text>
+<text x="786.7" y="224.0" font-size="17" fill="#263238" text-anchor="middle">gata</text>
+<text x="786.7" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">gata</text>
+<text x="786.7" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">noun</text>
+<text x="845.9" y="224.0" font-size="17" fill="#263238" text-anchor="middle">.</text>
+<text x="845.9" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">.</text>
+<text x="845.9" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">punct.</text>
+<text x="20.0" y="292.0" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">4. esSyntax builds the dependency tree - for the syntax, the cohesion and their highlighting layers</text>
+<path fill="none" stroke="#ef5350" stroke-width="2" d="M82.9 484C82.9 436.0 40.4 436.0 40.4 476"/>
+<path d="M34.4 474.4L46.4 474.4L40.4 484.0Z" fill="#ef5350"/>
+<path fill="none" stroke="#ef5350" stroke-width="2" d="M150.5 484C150.5 436.0 92.9 436.0 92.9 476"/>
+<path d="M86.9 474.4L98.9 474.4L92.9 484.0Z" fill="#ef5350"/>
+<path d="M160.5 334.0L160.5 474" stroke="#c62828" stroke-width="2"/>
+<path d="M154.5 474.4L166.5 474.4L160.5 484.0Z" fill="#c62828"/>
+<path fill="none" stroke="#ef5350" stroke-width="2" d="M328.1 484C328.1 406.0 225.9 406.0 225.9 476"/>
+<path d="M219.9 474.4L231.9 474.4L225.9 484.0Z" fill="#ef5350"/>
+<path fill="none" stroke="#ef5350" stroke-width="2" d="M328.1 484C328.1 436.0 276.1 436.0 276.1 476"/>
+<path d="M270.1 474.4L282.1 474.4L276.1 484.0Z" fill="#ef5350"/>
+<path fill="none" stroke="#ef5350" stroke-width="2" d="M170.5 484C170.5 376.0 338.1 376.0 338.1 476"/>
+<path d="M332.1 474.4L344.1 474.4L338.1 484.0Z" fill="#ef5350"/>
+<path fill="none" stroke="#ef5350" stroke-width="2" d="M170.5 484C170.5 346.0 406.8 346.0 406.8 476"/>
+<path d="M400.8 474.4L412.8 474.4L406.8 484.0Z" fill="#ef5350"/>
+<path fill="none" stroke="#ef5350" stroke-width="2" d="M512.4 484C512.4 436.0 460.4 436.0 460.4 476"/>
+<path d="M454.4 474.4L466.4 474.4L460.4 484.0Z" fill="#ef5350"/>
+<path fill="none" stroke="#ef5350" stroke-width="2" d="M599.1 484C599.1 436.0 522.4 436.0 522.4 476"/>
+<path d="M516.4 474.4L528.4 474.4L522.4 484.0Z" fill="#ef5350"/>
+<path d="M609.1 334.0L609.1 474" stroke="#c62828" stroke-width="2"/>
+<path d="M603.1 474.4L615.1 474.4L609.1 484.0Z" fill="#c62828"/>
+<path fill="none" stroke="#ef5350" stroke-width="2" d="M776.7 484C776.7 406.0 684.0 406.0 684.0 476"/>
+<path d="M678.0 474.4L690.0 474.4L684.0 484.0Z" fill="#ef5350"/>
+<path fill="none" stroke="#ef5350" stroke-width="2" d="M776.7 484C776.7 436.0 734.2 436.0 734.2 476"/>
+<path d="M728.2 474.4L740.2 474.4L734.2 484.0Z" fill="#ef5350"/>
+<path fill="none" stroke="#ef5350" stroke-width="2" d="M619.1 484C619.1 376.0 786.7 376.0 786.7 476"/>
+<path d="M780.7 474.4L792.7 474.4L786.7 484.0Z" fill="#ef5350"/>
+<path fill="none" stroke="#ef5350" stroke-width="2" d="M619.1 484C619.1 346.0 845.9 346.0 845.9 476"/>
+<path d="M839.9 474.4L851.9 474.4L845.9 484.0Z" fill="#ef5350"/>
+<rect x="27.9" y="440.0" width="67.6" height="16" rx="4" fill="white"/>
+<text x="61.7" y="452.0" font-size="11" fill="#c62828" text-anchor="middle">determiner</text>
+<rect x="97.2" y="440.0" width="49.1" height="16" rx="4" fill="white"/>
+<text x="121.7" y="452.0" font-size="11" fill="#c62828" text-anchor="middle">subject</text>
+<text x="160.5" y="328.0" font-size="12" fill="#c62828" font-weight="bold" text-anchor="middle">root</text>
+<rect x="240.1" y="417.5" width="73.8" height="16" rx="4" fill="white"/>
+<text x="277.0" y="429.5" font-size="11" fill="#c62828" text-anchor="middle">preposition</text>
+<rect x="268.3" y="440.0" width="67.6" height="16" rx="4" fill="white"/>
+<text x="302.1" y="452.0" font-size="11" fill="#c62828" text-anchor="middle">determiner</text>
+<rect x="223.6" y="395.0" width="61.4" height="16" rx="4" fill="white"/>
+<text x="254.3" y="407.0" font-size="11" fill="#c62828" text-anchor="middle">adverbial</text>
+<rect x="267.2" y="372.5" width="43.0" height="16" rx="4" fill="white"/>
+<text x="288.7" y="384.5" font-size="11" fill="#c62828" text-anchor="middle">punct.</text>
+<rect x="452.6" y="440.0" width="67.6" height="16" rx="4" fill="white"/>
+<text x="486.4" y="452.0" font-size="11" fill="#c62828" text-anchor="middle">determiner</text>
+<rect x="536.2" y="440.0" width="49.1" height="16" rx="4" fill="white"/>
+<text x="560.8" y="452.0" font-size="11" fill="#c62828" text-anchor="middle">subject</text>
+<text x="609.1" y="328.0" font-size="12" fill="#c62828" font-weight="bold" text-anchor="middle">root</text>
+<rect x="693.4" y="417.5" width="73.8" height="16" rx="4" fill="white"/>
+<text x="730.3" y="429.5" font-size="11" fill="#c62828" text-anchor="middle">preposition</text>
+<rect x="721.6" y="440.0" width="67.6" height="16" rx="4" fill="white"/>
+<text x="755.4" y="452.0" font-size="11" fill="#c62828" text-anchor="middle">determiner</text>
+<rect x="681.4" y="395.0" width="43.0" height="16" rx="4" fill="white"/>
+<text x="702.9" y="407.0" font-size="11" fill="#c62828" text-anchor="middle">object</text>
+<rect x="711.0" y="372.5" width="43.0" height="16" rx="4" fill="white"/>
+<text x="732.5" y="384.5" font-size="11" fill="#c62828" text-anchor="middle">punct.</text>
+<text x="40.4" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">La</text>
+<text x="92.9" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">gata</text>
+<text x="160.5" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">dormía</text>
+<text x="225.9" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">en</text>
+<text x="276.1" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">el</text>
+<text x="338.1" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">porche</text>
+<text x="406.8" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">.</text>
+<text x="460.4" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">La</text>
+<text x="522.4" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">lluvia</text>
+<text x="609.1" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">despertó</text>
+<text x="684.0" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">a</text>
+<text x="734.2" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">la</text>
+<text x="786.7" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">gata</text>
+<text x="845.9" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">.</text>
+<text x="20.0" y="542.0" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">5. Statistics classes on the anyTS core with the Spanish layer: syllables and stress, dictionaries, rules</text>
+<rect x="20.0" y="556.0" width="280.0" height="46.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="32.0" y="576.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">BasicStats</text>
+<text x="32.0" y="594.0" font-size="13" fill="#263238" text-anchor="start">words: 12</text>
+<rect x="310.0" y="556.0" width="280.0" height="46.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="322.0" y="576.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">ReadabilityStats</text>
+<text x="322.0" y="594.0" font-size="13" fill="#263238" text-anchor="start">reading ease: 97</text>
+<rect x="600.0" y="556.0" width="280.0" height="46.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="612.0" y="576.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">DiversityStats</text>
+<text x="612.0" y="594.0" font-size="13" fill="#263238" text-anchor="start">TTR: 0.75</text>
+<rect x="20.0" y="612.0" width="280.0" height="46.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="32.0" y="632.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">MorphStats</text>
+<text x="32.0" y="650.0" font-size="13" fill="#263238" text-anchor="start">nouns: 4</text>
+<rect x="310.0" y="612.0" width="280.0" height="46.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="322.0" y="632.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">SyntaxStats</text>
+<text x="322.0" y="650.0" font-size="13" fill="#263238" text-anchor="start">tree depth: 2</text>
+<rect x="600.0" y="612.0" width="280.0" height="46.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="612.0" y="632.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">CohesionStats</text>
+<text x="612.0" y="650.0" font-size="13" fill="#263238" text-anchor="start">noun overlap: 1</text>
+<rect x="20.0" y="668.0" width="280.0" height="46.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="32.0" y="688.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">LexicalStats</text>
+<text x="32.0" y="706.0" font-size="13" fill="#263238" text-anchor="start">in top 1000: 0.5</text>
+<rect x="310.0" y="668.0" width="280.0" height="46.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="322.0" y="688.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">StyleStats</text>
+<text x="322.0" y="706.0" font-size="13" fill="#263238" text-anchor="start">water content, %: 50</text>
+<rect x="600.0" y="668.0" width="280.0" height="46.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="612.0" y="688.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">PhonStats</text>
+<text x="612.0" y="706.0" font-size="13" fill="#263238" text-anchor="start">vowel share: 0.49</text>
+<text x="20.0" y="754.0" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">6. Result</text>
+<rect x="20.0" y="768.0" width="207.5" height="36.0" rx="8" fill="white" stroke="#c62828" stroke-width="1.5"/>
+<text x="123.8" y="791.0" font-size="12.5" fill="#263238" text-anchor="middle">get_stats(), describe()</text>
+<rect x="237.5" y="768.0" width="207.5" height="36.0" rx="8" fill="white" stroke="#c62828" stroke-width="1.5"/>
+<text x="341.2" y="791.0" font-size="12.5" fill="#263238" text-anchor="middle">by_parts(): per part of the text</text>
+<rect x="455.0" y="768.0" width="207.5" height="36.0" rx="8" fill="white" stroke="#c62828" stroke-width="1.5"/>
+<text x="558.8" y="791.0" font-size="12.5" fill="#263238" text-anchor="middle">ests stats and ests report</text>
+<rect x="672.5" y="768.0" width="207.5" height="36.0" rx="8" fill="white" stroke="#c62828" stroke-width="1.5"/>
+<text x="776.2" y="791.0" font-size="12.5" fill="#263238" text-anchor="middle">highlighting and plots</text>
+</svg>
