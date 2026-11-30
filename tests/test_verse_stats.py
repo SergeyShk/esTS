@@ -649,6 +649,20 @@ def test_split_stanzas():
     ]
 
 
+@pytest.mark.parametrize(
+    ("line", "pattern"),
+    [
+        # hu-id, not qui-e-ro
+        ("huid lejos de mí, que sólo quiero", "-++--+-+-+-"),
+        ("Mas en tanta ruina nueva gloria", "--+--+-+-+-"),
+    ],
+)
+def test_dieresis_of_two_weak_vowels_first(line, pattern):
+    """A line one syllable short splits a diphthong of two weak vowels before another one"""
+    text = "\n".join([line, *GARCILASO.splitlines()[:4]])
+    assert VerseStats(text).patterns[0] == pattern
+
+
 def test_detect_meter():
     assert detect_meter(GARCILASO) == "endecasílabo"
     assert detect_meter(SONATINA) == "alejandrino"
