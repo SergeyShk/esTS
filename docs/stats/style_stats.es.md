@@ -347,7 +347,7 @@ Excepciones:
 calc_phrase_density(text, phrases)
 ```
 
-Las apariciones de las expresiones de una lista por cada 100 palabras, con las contracciones y las formas de los verbos de `expand_phrases`. En cada posición se toma la expresión más larga, y las expresiones encontradas no se solapan. `StyleStats` cuenta así, sobre las formas (`forms`), las locuciones prepositivas de `COMPOUND_PREPOSITIONS` (`en el marco de`, `a efectos de`, `en virtud de`) y los clichés de `OFFICIALESE_CLICHES` (`dar cumplimiento`, `proceder a`, `a la mayor brevedad`) o del parámetro `cliches`.
+Las apariciones de las expresiones de una lista por cada 100 palabras, con las contracciones y las formas de los verbos de `expand_phrases`. En cada posición se toma la expresión más larga, y las expresiones encontradas no se solapan. `StyleStats` cuenta así, sobre las formas (`forms`), las locuciones prepositivas de `COMPOUND_PREPOSITIONS` (`en el marco de`, `a efectos de`, `en virtud de`) y los clichés de `OFFICIALESE_CLICHES` (`dar cumplimiento`, `proceder a`, `a la mayor brevedad`) o del parámetro `cliches`. Un cliché de `CLICHES_BEFORE_INFINITIVE` - `sírvase`, `sírvanse` - solo cuenta ante un infinitivo entre las tres palabras que lo siguen en su oración (`sírvase usted indicarme el camino`, pero no el `sírvase usted` de la mesa), según `ests.style_stats.is_cliche_in_context(text, phrase, start, end, sentences=None)`.
 
 $$
 100 \cdot \frac{\textrm{Número de expresiones encontradas}}{\textrm{Número de palabras}}

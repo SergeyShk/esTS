@@ -271,7 +271,7 @@ Raises:
 calc_phrase_density(text, phrases)
 ```
 
-The occurrences of the phrases of a list per 100 words, with the contractions and the forms of the verbs of `expand_phrases`. At every position the longest phrase is taken, and the phrases found do not overlap. `StyleStats` counts this way, over the word forms (`forms`), the compound prepositions of `COMPOUND_PREPOSITIONS` (`en el marco de`, `a efectos de`, `en virtud de`) and the clichés of `OFFICIALESE_CLICHES` (`dar cumplimiento`, `proceder a`, `a la mayor brevedad`) or of the parameter `cliches`.
+The occurrences of the phrases of a list per 100 words, with the contractions and the forms of the verbs of `expand_phrases`. At every position the longest phrase is taken, and the phrases found do not overlap. `StyleStats` counts this way, over the word forms (`forms`), the compound prepositions of `COMPOUND_PREPOSITIONS` (`en el marco de`, `a efectos de`, `en virtud de`) and the clichés of `OFFICIALESE_CLICHES` (`dar cumplimiento`, `proceder a`, `a la mayor brevedad`) or of the parameter `cliches`. A cliché of `CLICHES_BEFORE_INFINITIVE` - `sírvase`, `sírvanse` - counts only before an infinitive among the three words after it in its sentence (`sírvase usted indicarme el camino`, but `sírvase usted` at table), by `ests.style_stats.is_cliche_in_context(text, phrase, start, end, sentences=None)`.
 
 $$
 100 \cdot \frac{\textrm{Number of phrases found}}{\textrm{Number of words}}
