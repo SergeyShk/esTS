@@ -2783,7 +2783,7 @@ Officialese clichés (per 100 words)       |   8.93
 <p class="metric-meta"><code>compound_prepositions</code> · <code>cliches</code></p>
 <div class="signature highlight"><pre><span></span><code><span class="n">calc_phrase_density</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">phrases</span><span class="p">)</span>
 </code></pre></div>
-<p>The occurrences of the phrases of a list per 100 words, with the contractions and the forms of the verbs of <code>expand_phrases</code>. At every position the longest phrase is taken, and the phrases found do not overlap. <code>StyleStats</code> counts this way, over the word forms (<code>forms</code>), the compound prepositions of <code>COMPOUND_PREPOSITIONS</code> (<code>en el marco de</code>, <code>a efectos de</code>, <code>en virtud de</code>) and the clichés of <code>OFFICIALESE_CLICHES</code> (<code>dar cumplimiento</code>, <code>proceder a</code>, <code>a la mayor brevedad</code>) or of the parameter <code>cliches</code>.</p>
+<p>The occurrences of the phrases of a list per 100 words, with the contractions and the forms of the verbs of <code>expand_phrases</code>. At every position the longest phrase is taken, and the phrases found do not overlap. <code>StyleStats</code> counts this way, over the word forms (<code>forms</code>), the compound prepositions of <code>COMPOUND_PREPOSITIONS</code> (<code>en el marco de</code>, <code>a efectos de</code>, <code>en virtud de</code>) and the clichés of <code>OFFICIALESE_CLICHES</code> (<code>dar cumplimiento</code>, <code>proceder a</code>, <code>a la mayor brevedad</code>) or of the parameter <code>cliches</code>. A cliché counts in its context, by <code>is_cliche_in_context</code> below.</p>
 <div class="arithmatex">\[
 100 \cdot \frac{\textrm{Number of phrases found}}{\textrm{Number of words}}
 \]</div>
@@ -2815,6 +2815,51 @@ Officialese clichés (per 100 words)       |   8.93
 <ul>
 <li><code>SourceTypeError</code> - words that are not a list of strings, phrases that are not a list or a set of strings.</li>
 </ul>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_cliche_in_context</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">phrase</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">sentences</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>Whether an occurrence of a cliché counts in its context. A cliché of <code>CLICHES_BEFORE_INFINITIVE</code> - <code>sírvase</code>, <code>sírvanse</code> - counts only before an infinitive among the <code>CLICHE_INFINITIVE_WINDOW</code> (three) words after it in its sentence (<code>sírvase usted indicarme el camino</code>, but not <code>sírvase usted</code> at table); the other phrases count always. <code>StyleStats</code>, <code>calc_phrase_density</code> and the layer <code>cliches</code> of the <a href="../../visualizers/highlight/#phrases">highlighting</a> check the clichés by it.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;"><code>list[str]</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Words of the text</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>phrase</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Phrase of the list the occurrence matches</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>start</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Index of the first word of the occurrence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>end</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Index after its last word</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sentences</code></td>
+<td style="text-align: left;"><code>list[int]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Number of the sentence of every word; without it the text is one sentence</td>
+</tr>
+</tbody>
+</table>
 <div class="signature highlight"><pre><span></span><code><span class="n">expand_phrases</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">phrases</span><span class="p">)</span>
 </code></pre></div>
 <p>The phrases spelled out in the forms of a text, each with the phrase of the list it spells out. A phrase ending in <code>a</code> or <code>de</code> also takes the contraction with the article (<code>a efectos del</code>, <code>conforme al</code>), and a phrase whose first word is an infinitive takes the forms of the text with that lemma (<code>proceder a</code> - <code>procedió a</code>, <code>ser de aplicación</code> - <code>es de aplicación</code>). The lemma is any lemma of the form as a verb or an auxiliary in esMorph (<code>ha dado</code> - <code>dar</code>, <code>ha hecho</code> - <code>hacer</code>, <code>fue de aplicación</code> - <code>ser</code>), and a pronominal lemma counts for its verb (<code>llévese</code> - <code>llevar</code>, <code>dese</code> - <code>dar</code>). The words after the verb rule out the readings as a noun (<code>el hecho</code>, <code>el puesto</code>). When two phrases spell out the same words, a phrase written so wins over the forms of another (<code>a efectos del</code> stays itself next to <code>a efectos de</code>), and then the first phrase of a list, or of a set in sorted order.</p>

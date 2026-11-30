@@ -2790,7 +2790,7 @@ Officialese clichés (per 100 words)       |   8.93
 <p class="metric-meta"><code>compound_prepositions</code> · <code>cliches</code></p>
 <div class="signature highlight"><pre><span></span><code><span class="n">calc_phrase_density</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">phrases</span><span class="p">)</span>
 </code></pre></div>
-<p>Las apariciones de las expresiones de una lista por cada 100 palabras, con las contracciones y las formas de los verbos de <code>expand_phrases</code>. En cada posición se toma la expresión más larga, y las expresiones encontradas no se solapan. <code>StyleStats</code> cuenta así, sobre las formas (<code>forms</code>), las locuciones prepositivas de <code>COMPOUND_PREPOSITIONS</code> (<code>en el marco de</code>, <code>a efectos de</code>, <code>en virtud de</code>) y los clichés de <code>OFFICIALESE_CLICHES</code> (<code>dar cumplimiento</code>, <code>proceder a</code>, <code>a la mayor brevedad</code>) o del parámetro <code>cliches</code>.</p>
+<p>Las apariciones de las expresiones de una lista por cada 100 palabras, con las contracciones y las formas de los verbos de <code>expand_phrases</code>. En cada posición se toma la expresión más larga, y las expresiones encontradas no se solapan. <code>StyleStats</code> cuenta así, sobre las formas (<code>forms</code>), las locuciones prepositivas de <code>COMPOUND_PREPOSITIONS</code> (<code>en el marco de</code>, <code>a efectos de</code>, <code>en virtud de</code>) y los clichés de <code>OFFICIALESE_CLICHES</code> (<code>dar cumplimiento</code>, <code>proceder a</code>, <code>a la mayor brevedad</code>) o del parámetro <code>cliches</code>. Un cliché cuenta en su contexto, según <code>is_cliche_in_context</code> de abajo.</p>
 <div class="arithmatex">\[
 100 \cdot \frac{\textrm{Número de expresiones encontradas}}{\textrm{Número de palabras}}
 \]</div>
@@ -2822,6 +2822,51 @@ Officialese clichés (per 100 words)       |   8.93
 <ul>
 <li><code>SourceTypeError</code> - unas palabras que no son una lista de cadenas, unas expresiones que no son una lista o un conjunto de cadenas.</li>
 </ul>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_cliche_in_context</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">phrase</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">sentences</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>Si una aparición de un cliché cuenta en su contexto. Un cliché de <code>CLICHES_BEFORE_INFINITIVE</code> - <code>sírvase</code>, <code>sírvanse</code> - solo cuenta ante un infinitivo entre las <code>CLICHE_INFINITIVE_WINDOW</code> (tres) palabras que lo siguen en su oración (<code>sírvase usted indicarme el camino</code>, pero no el <code>sírvase usted</code> de la mesa); las demás expresiones cuentan siempre. <code>StyleStats</code>, <code>calc_phrase_density</code> y la capa <code>cliches</code> del <a href="../../visualizers/highlight/#phrases">resaltado</a> comprueban los clichés con ella.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Por defecto</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;"><code>list[str]</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Palabras del texto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>phrase</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Expresión de la lista con la que coincide la aparición</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>start</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Índice de la primera palabra de la aparición</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>end</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Índice tras su última palabra</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sentences</code></td>
+<td style="text-align: left;"><code>list[int]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Número de la oración de cada palabra; sin él el texto es una sola oración</td>
+</tr>
+</tbody>
+</table>
 <div class="signature highlight"><pre><span></span><code><span class="n">expand_phrases</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">phrases</span><span class="p">)</span>
 </code></pre></div>
 <p>Las expresiones escritas en las formas de un texto, cada una con la expresión de la lista que escribe. Una expresión que termina en <code>a</code> o <code>de</code> también recibe la contracción con el artículo (<code>a efectos del</code>, <code>conforme al</code>), y una expresión cuya primera palabra es un infinitivo recibe las formas del texto con ese lema (<code>proceder a</code> - <code>procedió a</code>, <code>ser de aplicación</code> - <code>es de aplicación</code>). El lema es cualquier lema de la forma como verbo o auxiliar en esMorph (<code>ha dado</code> - <code>dar</code>, <code>ha hecho</code> - <code>hacer</code>, <code>fue de aplicación</code> - <code>ser</code>), y un lema pronominal vale por su verbo (<code>llévese</code> - <code>llevar</code>, <code>dese</code> - <code>dar</code>). Las palabras que siguen al verbo descartan la lectura como sustantivo (<code>el hecho</code>, <code>el puesto</code>). Cuando dos expresiones dan las mismas palabras, una expresión escrita así gana a las formas de otra (<code>a efectos del</code> sigue siendo ella misma junto a <code>a efectos de</code>), y después la primera expresión de una lista, o de un conjunto en orden alfabético.</p>

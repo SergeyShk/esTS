@@ -2810,15 +2810,15 @@
 </div>
 </div>
 <h3 id="phrases">Phrases<a class="headerlink" href="#phrases" title="Permanent link">&para;</a></h3>
-<div class="signature highlight"><pre><span></span><code><span class="n">find_phrase_highlights</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">phrases</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">find_phrase_highlights</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">phrases</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">is_match</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>The fragments of the phrases of a list, matched with their contractions and the forms of their verbs (<a href="../../stats/style_stats/#phrase_density"><code>expand_phrases</code></a>); the note gives the label and the phrase of the list (<code>cliché: «proceder a»</code>).</p>
+<p>The fragments of the phrases of a list, matched with their contractions and the forms of their verbs (<a href="../../stats/style_stats/#phrase_density"><code>expand_phrases</code></a>); an occurrence counts when <code>is_match</code> accepts it, and the note gives the label and the phrase of the list (<code>cliché: «proceder a»</code>).</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_compound_prepositions</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 </code></pre></div>
 <p>The layer <code>compound_prepositions</code>: the phrases of <code>COMPOUND_PREPOSITIONS</code>.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">find_cliches</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">cliches</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">find_cliches</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">cliches</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sents</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>The layer <code>cliches</code>: the phrases of <code>cliches</code>, of <code>OFFICIALESE_CLICHES</code> if not given.</p>
+<p>The layer <code>cliches</code>: the phrases of <code>cliches</code>, of <code>OFFICIALESE_CLICHES</code> if not given, in their context as in <code>StyleStats</code> (<a href="../../stats/style_stats/#phrase_density"><code>is_cliche_in_context</code></a>): <code>sírvase</code> only before an infinitive of its sentence.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_parentheticals</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 </code></pre></div>
 <p>The layer <code>parentheticals</code>: the phrases of <code>PARENTHETICALS</code>.</p>
@@ -2857,10 +2857,22 @@
 <td style="text-align: left;">Label of the fragment in the note</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>is_match</code></td>
+<td style="text-align: left;"><code>Callable</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Whether an occurrence counts in its context, given the words of the text, the phrase of the list and the bounds of the occurrence; every one if not given</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>cliches</code></td>
 <td style="text-align: left;"><code>list[str]</code> / <code>set[str]</code></td>
 <td style="text-align: left;"><code>None</code></td>
 <td style="text-align: left;">List or set of clichés</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sents</code></td>
+<td style="text-align: left;"><code>list[Sent]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Sentences with their positions; without them the text is one sentence</td>
 </tr>
 </tbody>
 </table>

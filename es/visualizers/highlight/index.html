@@ -2819,15 +2819,15 @@
 </div>
 </div>
 <h3 id="phrases">Expresiones<a class="headerlink" href="#phrases" title="Permanent link">&para;</a></h3>
-<div class="signature highlight"><pre><span></span><code><span class="n">find_phrase_highlights</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">phrases</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">find_phrase_highlights</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">phrases</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">is_match</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>Los fragmentos de las expresiones de una lista, buscadas con sus contracciones y las formas de sus verbos (<a href="../../stats/style_stats/#phrase_density"><code>expand_phrases</code></a>); la nota da la etiqueta y la expresión de la lista (<code>cliché: «proceder a»</code>).</p>
+<p>Los fragmentos de las expresiones de una lista, buscadas con sus contracciones y las formas de sus verbos (<a href="../../stats/style_stats/#phrase_density"><code>expand_phrases</code></a>); una aparición cuenta si <code>is_match</code> la acepta, y la nota da la etiqueta y la expresión de la lista (<code>cliché: «proceder a»</code>).</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_compound_prepositions</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 </code></pre></div>
 <p>La capa <code>compound_prepositions</code>: las expresiones de <code>COMPOUND_PREPOSITIONS</code>.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">find_cliches</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">cliches</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">find_cliches</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">cliches</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sents</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>La capa <code>cliches</code>: las expresiones de <code>cliches</code>, de <code>OFFICIALESE_CLICHES</code> si no se da.</p>
+<p>La capa <code>cliches</code>: las expresiones de <code>cliches</code>, de <code>OFFICIALESE_CLICHES</code> si no se da, en su contexto como en <code>StyleStats</code> (<a href="../../stats/style_stats/#phrase_density"><code>is_cliche_in_context</code></a>): <code>sírvase</code> solo ante un infinitivo de su oración.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_parentheticals</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 </code></pre></div>
 <p>La capa <code>parentheticals</code>: las expresiones de <code>PARENTHETICALS</code>.</p>
@@ -2866,10 +2866,22 @@
 <td style="text-align: left;">Etiqueta del fragmento en la nota</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>is_match</code></td>
+<td style="text-align: left;"><code>Callable</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Si una aparición cuenta en su contexto, dadas las palabras del texto, la expresión de la lista y los límites de la aparición; todas si no se da</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>cliches</code></td>
 <td style="text-align: left;"><code>list[str]</code> / <code>set[str]</code></td>
 <td style="text-align: left;"><code>None</code></td>
 <td style="text-align: left;">Lista o conjunto de clichés</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sents</code></td>
+<td style="text-align: left;"><code>list[Sent]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Oraciones con sus posiciones; sin ellas el texto es una sola oración</td>
 </tr>
 </tbody>
 </table>
