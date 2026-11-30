@@ -2,7 +2,6 @@ import pickle
 from math import isnan
 
 import pytest
-import spacy
 from anyts.document import get_tree
 
 from ests import CohesionStats, SentsExtractor
@@ -22,17 +21,12 @@ from ests.constants import (
     CONNECTOR_TYPES,
 )
 from ests.exceptions import ParameterError, SourceError, SourceTypeError
-from ests.utils import get_document, get_nlp
+from ests.utils import get_document, parse_document
 
 TEXT = (
     "El gato estaba en la ventana. Miraba a los pájaros. "
     "Sin embargo, los pájaros se fueron y el gato se durmió."
 )
-
-
-@pytest.fixture(scope="module")
-def nlp():
-    return get_nlp()
 
 
 @pytest.fixture(scope="module")
@@ -187,19 +181,13 @@ def test_rules_do_not_read_across_a_comma():
     assert [(c.text, c.start) for c in cs.connector_spans] == [("y", 6), ("y", 10)]
 
 
-def test_pipeline_is_not_pickled(nlp):
-    cs = CohesionStats(TEXT, nlp=nlp)
+def test_pickle(cs):
     restored = pickle.loads(pickle.dumps(cs))
-    assert "_nlp" not in vars(restored)
     assert repr(restored.get_stats()) == repr(cs.get_stats())
 
 
-def test_doc_source(cs, nlp):
-    assert CohesionStats(nlp(TEXT)).get_stats() == cs.get_stats()
-
-
-def test_nlp_parameter(cs, nlp):
-    assert CohesionStats(TEXT, nlp=nlp).get_stats() == cs.get_stats()
+def test_document_source(cs):
+    assert CohesionStats(parse_document(TEXT)).get_stats() == cs.get_stats()
 
 
 def test_sents_extractor_of_a_string():
@@ -208,28 +196,13 @@ def test_sents_extractor_of_a_string():
     assert CohesionStats(text, sents_extractor=SentsExtractor(min_len=16)).n_sents == 1
 
 
-def test_sents_extractor_of_a_parsed_doc(nlp):
-    doc = nlp("El gato duerme. Los niños juegan.")
-    assert CohesionStats(doc).n_sents == 2
-    assert CohesionStats(doc, sents_extractor=SentsExtractor(min_len=16)).n_sents == 1
+def test_sents_extractor_of_a_parsed_document():
+    document = parse_document("El gato duerme. Los niños juegan.")
+    assert CohesionStats(document).n_sents == 2
+    assert CohesionStats(document, sents_extractor=SentsExtractor(min_len=16)).n_sents == 1
 
 
-def test_doc_without_sentence_boundaries():
-    tagged = spacy.load("es_core_news_sm", exclude=["parser"])
-    doc = tagged("El gato duerme. Los niños juegan mucho.")
-    assert not doc.has_annotation("SENT_START")
-    cs = CohesionStats(doc)
-    assert cs.words == (("El", "gato", "duerme"), ("Los", "niños", "juegan", "mucho"))
-
-
-def test_doc_without_sentence_boundaries_and_extractor():
-    tagged = spacy.load("es_core_news_sm", exclude=["parser"])
-    doc = tagged("El gato duerme. Los niños juegan mucho.")
-    cs = CohesionStats(doc, sents_extractor=SentsExtractor(min_len=16))
-    assert cs.n_sents == 1
-
-
-@pytest.mark.parametrize("source", [1, ["El", "gato"], None, spacy.blank("es")])
+@pytest.mark.parametrize("source", [1, ["El", "gato"], None])
 def test_source_type_error(source):
     with pytest.raises(SourceTypeError):
         CohesionStats(source)
@@ -242,13 +215,10 @@ def test_source_without_words(source):
 
 
 def test_source_without_annotation():
-    with pytest.raises(SourceError, match="parts of speech: parse the text with a model"):
-        CohesionStats(spacy.blank("es")("El gato duerme"))
-
-
-def test_source_too_long(nlp):
-    with pytest.raises(SourceError, match="longer than the limit"):
-        CohesionStats("hola " * (nlp.max_length // 4), nlp=nlp)
+    with pytest.raises(
+        SourceError, match="no parts of speech: give a document with the column upos"
+    ):
+        CohesionStats(get_document("El gato duerme"))
 
 
 def test_single_sentence():
@@ -432,16 +402,16 @@ def tree(source):
     return get_tree(get_document(source)).words
 
 
-def test_token_info(nlp):
-    tokens = {word.form: word for word in tree(nlp("Este libro me gusta mucho"))}
+def test_token_info():
+    tokens = {word.form: word for word in tree(parse_document("Este libro me gusta mucho"))}
     assert token_info(tokens["libro"]).noun
     assert token_info(tokens["Este"]).demonstrative
     assert token_info(tokens["me"]).pronoun
     assert token_info(tokens["gusta"]).tense == "Pres"
     assert token_info(tokens["gusta"]).mood == "Ind"
     assert not token_info(tokens["Este"]).content
-    assert token_info(tree(nlp("Mi libro"))[0]).pronoun
-    assert not token_info(tree(nlp("El libro"))[0]).pronoun
+    assert token_info(tree(parse_document("Mi libro"))[0]).pronoun
+    assert not token_info(tree(parse_document("El libro"))[0]).pronoun
 
 
 PARAGRAPHS = (
@@ -450,17 +420,17 @@ PARAGRAPHS = (
 )
 
 
-def test_paragraphs(nlp):
-    """A paragraph is a line, of a string and of a Doc; with blank_lines, a part between
+def test_paragraphs():
+    """A paragraph is a line, of a string and of a Document; with blank_lines, a part between
     blank lines, so the wrapped lines of a paragraph make one"""
     lines = PARAGRAPHS.replace("\n\n", "\n")
-    for source in (PARAGRAPHS, nlp(PARAGRAPHS), lines, nlp(lines)):
+    for source in (PARAGRAPHS, parse_document(PARAGRAPHS), lines, parse_document(lines)):
         cs = CohesionStats(source)
         assert cs.n_paragraphs == 3
         # gato, casa, perro, calle | perro, casa | gato (salta): 2 of 4 and 0 of 2 come again
         assert cs.noun_overlap_para == pytest.approx(1 / 3)
     assert CohesionStats(PARAGRAPHS, blank_lines=True).n_paragraphs == 3
-    for source in (lines, nlp(lines)):
+    for source in (lines, parse_document(lines)):
         cs = CohesionStats(source, blank_lines=True)
         assert (cs.blank_lines, cs.n_paragraphs) == (True, 1)
         assert isnan(cs.noun_overlap_para)
@@ -494,6 +464,8 @@ def test_overlaps_with_the_next_two_sentences():
         ("Se hará constar si el interesado comparece.", []),
         ("Indique si desea recibir notificaciones.", []),
         ("Indíquenos si acepta la propuesta.", []),
+        ("Indíquenos si tiene dudas.", []),
+        ("Señálenos si hay errores.", []),
         ("—Indique si desea factura.", []),
         ("Confírmenos si desea recibir la información.", []),
         ("Indícanos si desea recibir la información.", []),
@@ -525,22 +497,19 @@ def test_si_without_a_condition(text, expected):
 
 
 def test_si_with_an_object_after_it():
-    """An object the model attaches to the verb after si is no complement before it"""
-    from spacy.tokens import Doc
-
-    doc = Doc(
-        spacy.blank("es").vocab,
-        words=["no", "sé", "si", "tema", "o", "espere"],
-        heads=[1, 1, 3, 1, 5, 3],
-        deps=["advmod", "ROOT", "mark", "obj", "cc", "conj"],
-        pos=["ADV", "VERB", "SCONJ", "VERB", "CCONJ", "VERB"],
-        lemmas=["no", "saber", "si", "temer", "o", "esperar"],
+    """An object the parser attaches to the verb after si is no complement before it"""
+    document = get_document("no sé si tema o espere")
+    document.set_columns(
+        head=[2, 0, 4, 2, 6, 4],
+        deprel=["advmod", "root", "mark", "obj", "cc", "conj"],
+        upos=["ADV", "VERB", "SCONJ", "VERB", "CCONJ", "VERB"],
+        lemma=["no", "saber", "si", "temer", "o", "esperar"],
     )
-    assert is_connector_blocked(tree(doc)[2])
+    assert is_connector_blocked(tree(document)[2])
 
 
-def test_is_connector_blocked(nlp):
-    words = tree(nlp("No sé si vendrá. Si llueve, me quedo. ¡Si ya te lo dije!"))
+def test_is_connector_blocked():
+    words = tree(parse_document("No sé si vendrá. Si llueve, me quedo. ¡Si ya te lo dije!"))
     assert [is_connector_blocked(word) for word in words if word.form.lower() == "si"] == [
         True,
         False,
@@ -555,9 +524,9 @@ def test_is_connector_blocked(nlp):
     ]
 
 
-def test_find_connectors_blocked(nlp):
+def test_find_connectors_blocked():
     """The positions of is_connector_blocked drop the si that CohesionStats drops"""
-    words = [word for word in tree(nlp("No sé si vendrá.")) if word.upos != "PUNCT"]
+    words = [word for word in tree(parse_document("No sé si vendrá.")) if word.upos != "PUNCT"]
     texts, pos = [word.form for word in words], [word.upos for word in words]
     assert [c.text for c in find_connectors(texts, pos=pos)] == ["si"]
     blocked = {i for i, word in enumerate(words) if is_connector_blocked(word)}
@@ -567,10 +536,10 @@ def test_find_connectors_blocked(nlp):
         find_connectors(texts, blocked={4})
 
 
-def test_paragraphs_of_a_doc_of_load_pipeline():
+def test_paragraphs_of_a_parsed_document():
     """A blank line ends the sentence of a paragraph without a final mark, as the string has
-    it, in the Doc of load_pipeline and of the model alone"""
+    it, in the Document of parse_document"""
     text = "El gato duerme en la casa\n\nEl perro mira la casa"
-    for source in (text, get_nlp()(text), spacy.load("es_core_news_sm")(text)):
+    for source in (text, parse_document(text)):
         cs = CohesionStats(source)
         assert (cs.n_sents, cs.n_paragraphs, cs.noun_overlap_adjacent) == (2, 2, 1.0)

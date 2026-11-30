@@ -4,7 +4,7 @@ import re
 from collections.abc import Collection, Iterable, Sequence
 from math import nan
 from statistics import fmean
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 import anyts.syntax_stats
 from anyts.constants import AUXILIARY_DEPS
@@ -46,23 +46,19 @@ from .constants import (
     SYNTAX_STATS_DESC,
 )
 from .utils import (
-    _check_nlp,
-    _parse_text,
     _takes_word,
     _takes_words,
-    get_document,
     is_verbal_noun,
     lemmatize,
+    parse_document,
 )
 
 if TYPE_CHECKING:
     from anyseg import Document
-    from spacy.language import Language
-    from spacy.tokens import Doc
 
 # Dependencies of the nominal part of a split predicate, in the order of preference
 SPLIT_PREDICATE_DEPS = ("compound", "obj", "nsubj", "iobj", "nmod", "obl")
-# Relations by which the models attach the gerund of a periphrasis to its verb
+# Relations by which a parser attaches the gerund of a periphrasis to its verb
 PERIPHRASIS_DEPS = ("xcomp", "advcl")
 # The endings of the infinitive and the gerund, enclitics after them
 NONFINITE_ENDINGS = (
@@ -74,8 +70,6 @@ LINKING_DEPS = ("mark", "case", "cc")
 LINKING_WORDS = frozenset(
     word for words in INFINITIVE_PERIPHRASES.values() for word in words if word
 )
-# Components the statistics never read
-UNUSED_COMPONENTS = ["ner"]
 
 # The functions of the core without the check of the word, for the words of the trees
 _base_dep = unchecked(base_dep)
@@ -103,9 +97,9 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
         Spanish administrative style: the clauses (is_clause_head) with the
         subordinating conjunctions of SUBORDINATING_MARKS, the passive
         with ser and with se, the gerund clauses, the chains of de, the words
-        of negation of NEGATION_WORDS and the split predicates. A string is
-        parsed by the spaCy model; a Doc must carry the dependencies, the parts
-        of speech and the lemmas
+        of negation of NEGATION_WORDS and the split predicates. A string and a
+        Document without a dependency parse are parsed by esMorph and esSyntax
+        (parse_document), a Document with a parse is read as it is
 
     References:
         https://universaldependencies.org/u/dep/
@@ -119,14 +113,12 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
         >>> ss.n_sents, ss.n_words
         (2, 20)
         >>> round(ss.mean_dependency_distance, 2)
-        2.33
-        >>> ss.c_deps["nsubj"]
-        2
+        2.39
+        >>> ss.c_deps["obl:agent"]
+        1
 
     Arguments:
-        source (str|Doc|Document): Data source (a string, a Doc or a Document)
-        nlp (Language): Pipeline of spaCy that parses a string; without it
-            the model of SPACY_MODEL is loaded
+        source (str|Document): Data source (a string or a Document)
 
     Attributes:
         sents (tuple[tuple[TreeWord]]): Words of every sentence with words
@@ -221,11 +213,9 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
         print_stats: Printing the computed syntactic statistics with descriptions
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc nor a Document, or the
-            pipeline is not a spaCy Language
-        SourceError: If the source has no words, no parse, no parts of speech or no
-            lemmas, or is a string longer than the max_length of the pipeline
-        DatasetNotFoundError: If a string is passed and the model is not installed
+        SourceTypeError: If the source is neither a string nor a Document
+        SourceError: If the source has no words, or a Document with a dependency parse
+            has no parts of speech or no lemmas
     """
 
     requires_lemmas = True
@@ -233,9 +223,7 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
     subordinating_marks = SUBORDINATING_MARKS
     stats_desc = SYNTAX_STATS_DESC
 
-    def __init__(self, source: str | Doc | Document, nlp: Language | None = None):
-        _check_nlp(nlp)
-        self._nlp = nlp
+    def __init__(self, source: str | Document):
         super().__init__(source)
         words = [token for sent in self.sents for token in sent]
         de_chains = [length for sent in self.sents for length in _calc_de_chains(sent)]
@@ -251,44 +239,9 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
         self.se_passives_per_sent = self.n_se_passives / self.n_sents
         self.impersonal_se_per_sent = self.n_impersonal_se / self.n_sents
 
-    def parse(self, source: str | Doc | Document) -> Document:
-        """
-        Getting the document of a source
-
-        Description:
-            A string is parsed by nlp or get_nlp() without the named entities; a
-            Doc or a Document goes to get_document
-
-        Arguments:
-            source (str|Doc|Document): Data source
-
-        Returns:
-            Document: Document of anySeg with a dependency parse
-
-        Raises:
-            SourceTypeError: If the source is neither a string, a Doc nor a Document
-            SourceError: If a string is longer than the max_length of the pipeline
-            DatasetNotFoundError: If a string is passed and the model is not installed
-        """
-        if isinstance(source, str):
-            return _parse_text(source, getattr(self, "_nlp", None), UNUSED_COMPONENTS)
-        return get_document(source)
-
-    @classmethod
-    def parts_document(
-        cls, source: str | Doc | Document, nlp: Language | None = None, **params: Any
-    ) -> Document:
-        """The document of parse, a string parsed by the pipeline nlp of the parameters"""
-        _check_nlp(nlp)
-        stats = cls.__new__(cls)
-        stats._nlp = nlp
-        return stats.parse(source)
-
-    def __getstate__(self) -> dict[str, Any]:
-        """State for pickle and copy without the pipeline, which is no part of the statistics"""
-        state = self.__dict__.copy()
-        state.pop("_nlp", None)
-        return state
+    def parse(self, source: str | Document) -> Document:
+        """The document of anySeg with the parse of esMorph and esSyntax (parse_document)"""
+        return parse_document(source)
 
     def is_infinitive_periphrasis(self, token: TreeWord) -> bool:
         """Infinitive of one predicate with its verb by the Spanish rules (is_infinitive_periphrasis)"""
@@ -321,7 +274,7 @@ def is_participle(token: TreeWord) -> bool:
     Checking whether a token is a participle
 
     Description:
-        A word with VerbForm=Part, whatever its part of speech: the models tag
+        A word with VerbForm=Part, whatever its part of speech: a tagger may tag
         a participle that modifies a noun (la casa pintada) as an adjective
 
     Arguments:
@@ -376,15 +329,15 @@ def is_clause_head(token: TreeWord) -> bool:
         The is_clause_head of the core with the Spanish rules of
         is_infinitive_periphrasis and predicate_form: the head of the sentence
         or a word with the relation ccomp, advcl, acl, csubj or parataxis, and
-        under xcomp a finite predicate, which the models give to some finite
+        under xcomp a finite predicate, which a parser gives to some finite
         complements, or an infinitive clause (is_infinitive_clause: quiere
         salir). The form of a predicate (predicate_form) decides: a participle
         or a gerund is counted apart (llegando tarde, habiendo llegado tarde),
         an infinitive under acl is no clause (el deseo de irse), and había
         llegado and estaba cantando are finite. A parataxis or a conj of the
         head of a clause counts only as a predicate (is_predicate), so that
-        parentheticals such as por ejemplo are no clauses, and an infinitive the
-        models attach as conj or csubj to the verb of its periphrasis (hay que
+        parentheticals such as por ejemplo are no clauses, and an infinitive a
+        parser attaches as conj or csubj to the verb of its periphrasis (hay que
         salir, llega a convertirse) is none
 
     Arguments:
@@ -512,7 +465,10 @@ def is_infinitive_periphrasis(token: TreeWord) -> bool:
 
     Description:
         An infinitive under xcomp of a verb of RAISING_VERBS (parece dormir),
-        or the head is a verb of INFINITIVE_PERIPHRASES and the infinitive is
+        or under csubj right after it when the verb has no xcomp of its own
+        (parece dormir read as a subject, but desnudar parecía tolerable,
+        parecía fácil fabricar bombas and me parece bien ir have their
+        predicate), or the head is a verb of INFINITIVE_PERIPHRASES and the infinitive is
         linked to it by one of the words of that verb: a mark, case or cc
         before the infinitive or the word right before it, the old spelling á
         read as a; the verbs taking no word (puede salir) need none
@@ -523,7 +479,7 @@ def is_infinitive_periphrasis(token: TreeWord) -> bool:
     Returns:
         bool: Result of the check
     """
-    if _base_dep(token) == "xcomp" and _head_verb(token, RAISING_VERBS) in RAISING_VERBS:
+    if _head_verb(token, RAISING_VERBS) in RAISING_VERBS and _is_raised(token):
         return True
     allowed = INFINITIVE_PERIPHRASES.get(_head_verb(token, INFINITIVE_PERIPHRASES))
     if allowed is None:
@@ -533,12 +489,28 @@ def is_infinitive_periphrasis(token: TreeWord) -> bool:
         for child in token.children
         if child.index < token.index and _base_dep(child) in LINKING_DEPS
     }
-    # The models parse the old spelling á as a dependent of the head; the head of a root is itself
+    # A parser reads the old spelling á as a dependent of the head; the head of a root is itself
     if token.index - 1 > (token.head or token).index:
         previous = _linking_word(token.tree.words[token.index - 1])
         if previous in LINKING_WORDS:
             links.add(previous)
     return bool(allowed & (links or {None}))
+
+
+def _is_raised(token: TreeWord) -> bool:
+    """An infinitive that takes the place of the predicate of its raising verb: under xcomp, or
+    under csubj right after the verb with no xcomp (parece dormir; me parece bien ir has its
+    predicate bien)"""
+    if _base_dep(token) == "xcomp":
+        return True
+    head = token.head or token
+    children = _get_children(head)
+    return (
+        _base_dep(token) == "csubj"
+        and head.index < token.index
+        and not any(_base_dep(child) == "xcomp" for child in children)
+        and not any(head.index < child.index < token.index for child in children)
+    )
 
 
 def _head_verb(token: TreeWord, verbs: Collection[str]) -> str:
@@ -677,7 +649,7 @@ def predicate_form(token: TreeWord) -> str:
         auxiliary the tagger leaves without a form, as an infinitive read as a
         noun (puede ser, va a poder), is read by its ending when it is a verb of
         AUXILIARY_VERBS and skipped otherwise (the old spelling á). A participle auxiliary counts as finite: sido and estado
-        follow a form of haber, which the models may attach to another word
+        follow a form of haber, which a parser may attach to another word
         (hubieras sido albañil). The predicate_form of the core with the
         Spanish reading of an auxiliary without a form
 
@@ -767,8 +739,8 @@ def is_agent(token: TreeWord) -> bool:
     Checking whether a token is the agent of a passive
 
     Description:
-        A complement whose preposition is por, whatever its relation: the
-        models have no obl:agent
+        A complement whose preposition is por, whatever its relation: a parser
+        may give obl in place of obl:agent
 
     Arguments:
         token (TreeWord): TreeWord

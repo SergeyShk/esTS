@@ -15,7 +15,7 @@ ests report texto.txt -t "Mi texto" -o informe.html
 
 --8<-- "cli.md:Command"
 
-In esTS anySeg splits the text and esMorph analyzes it in the context of its sentences once for all the classes, without spaCy, and the classes of `-s` are:
+In esTS anySeg splits the text and esMorph analyzes it in the context of its sentences once for all the classes; with `syntax` or `cohesion` among them esSyntax parses it too ([`parse_document`](stats/syntax_stats.md#parse_document)), the longest step of the count, which `-s` without both leaves out. The classes of `-s` are:
 
 | Name | Class |
 | :--- | :---- |
@@ -28,9 +28,10 @@ In esTS anySeg splits the text and esMorph analyzes it in the context of its sen
 | `style` | [`StyleStats`](stats/style_stats.md) |
 | `phon` | [`PhonStats`](stats/phon_stats.md) |
 | `cohesion` | [`CohesionStats`](stats/cohesion_stats.md) |
+| `syntax` | [`SyntaxStats`](stats/syntax_stats.md) |
 | `verse` | [`VerseStats`](stats/verse_stats.md), only by its name in `-s` |
 
-The command has no syntactic statistics, as it parses no dependencies, and `cohesion` reads the analyses of esMorph without a parse: the [`si` that opens no condition](stats/cohesion_stats.md#is_connector_blocked) is known after an opening `¡` and after a verb that takes an indirect question, with a clitic joined to the verb (`indíquelo si es necesario`) as the only complement it sees. Its words are those of anySeg and esMorph, with the contractions and the clitics split (`del` as `de el`), where `CohesionStats(text)` in Python reads the words of a spaCy `Doc`: on 30 fragments of the [corpus of literature](datasets/spanishliterature.md) the argument overlap of the command is 10-19% higher, the share of the pronouns and their ratio to the nouns 7-9% higher, and the connectors per 1000 words and the share of the demonstratives 3% lower, while the overlap of the content words and of the nouns is the same. `ests download` downloads the [frequency dictionary](datasets/freqdict.md) `freq_dict` for `lexical`; without it the class is not counted, and its error names this command.
+The command parses a text as `SyntaxStats(text)` and `CohesionStats(text)` do in Python, so its statistics are theirs. `ests download` downloads the [frequency dictionary](datasets/freqdict.md) `freq_dict` for `lexical`; without it the class is not counted, and its error names this command.
 
 ## Report { #Report }
 

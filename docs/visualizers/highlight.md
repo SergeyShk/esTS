@@ -31,22 +31,20 @@ The function `highlight` returns a `HighlightedText` object of esTS with the lay
 | | `connectors` | Discourse markers, the class and the kind in the note | [CohesionStats](../stats/cohesion_stats.md) |
 | Phonics | `alliteration` | Repetitions of a consonant sound in neighbouring words, unlikely by the frequencies of the Spanish sounds; the note gives the sound and the letters that write it | [PhonStats](../stats/phon_stats.md) |
 
-The groups are defined in `ests.constants.HIGHLIGHT_LAYER_GROUPS`. The layers of the group "Syntax" need a `Doc` with a dependency parse and the lemmas (the models `es_core_news_sm`, `es_core_news_md`, `es_core_news_lg`), as [SyntaxStats](../stats/syntax_stats.md) does; `verbal_nouns` needs the parts of speech and the lemmas, which a string gets from [esMorph](https://github.com/SergeyShk/esMorph) in the context of its sentences, and `anaphoric_mismo` a `Doc` with the dependency parse, the parts of speech and the lemmas. The layers of `HIGHLIGHT_DEFAULT_LAYERS` the source allows are on by default - long sentences, complex words, passive, chains of `de`, split predicates, clichés; `layers="all"` turns on every layer allowed. The layers overlap (a compound preposition is made of stopwords), so pick the ones you need.
+The groups are defined in `ests.constants.HIGHLIGHT_LAYER_GROUPS`. For the layers of the group "Syntax", `anaphoric_mismo` and `connectors` a string and a `Document` without a dependency parse are parsed by [`parse_document`](../stats/syntax_stats.md#parse_document), as for [SyntaxStats](../stats/syntax_stats.md), and only for them: the other layers read the analyses of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentences of a string. A `Document` with a parse is read as it is and needs the lemmas for the syntactic layers, the parts of speech too for `anaphoric_mismo`; `verbal_nouns` needs the parts of speech and the lemmas. The layers of `HIGHLIGHT_DEFAULT_LAYERS` are on by default - long sentences, complex words, passive, chains of `de`, split predicates, clichés; `layers="all"` turns on every layer. The layers overlap (a compound preposition is made of stopwords), so pick the ones you need.
 
 A sentence is long from 30 words, the bound of the Spanish-language guides to plain language (the [Comunidad de Madrid](https://www.comunidad.madrid/transparencia/sites/default/files/ckeditor/guia_tramites_claros-comunidad_madrid-noviembre_2021.pdf) and the [Gobierno de la Ciudad de Buenos Aires](https://gcba.github.io/programadelenguajeclaro/Manual%20de%20lenguaje%20claro%202024%20(Final).pdf)), and a word is complex from four syllables; `complex_syl_factor=3`, the bound of `BasicStats`, shows the words of `n_complex_words`.
 
 !!! note "Alliteration"
     An alliteration is looked for inside a sentence as a run of two neighbouring words or more with the same consonant sound in their stems. The sounds are the ones of the [transcription](../stats/phon_stats.md#transcribe), so `casa` and `queso` repeat k; the stem is the common start of the transcriptions of the word form and of its lemma (`cantaban` - k a n t a), which leaves out the endings that repeat by agreement (`las casas blancas`). The probability of a run under an independent spread of the sounds is the product over its words of the probability to meet the consonant among the sounds of the stem, $1 - (1 - f)^n$, where $f$ is the frequency of the sound in the [corpus of literature](../datasets/spanishliterature.md) and $n$ the number of the sounds of the stem; a run is highlighted when the probability is below `alliteration_threshold`. A repetition of a rare sound shows in two or three words (`deje la abeja`), while the `s` of `los suspiros se escapan` is too frequent to count in two words. Words shorter than three letters (`de`, `la`, `el`), stopwords (`que`, `los`, `con`) and words without vowels neither break nor continue a run. The alliteration index of [PhonStats](../stats/phon_stats.md) measures how the repetitions cluster over the whole text; the highlighting shows where they are.
 
-The class extends the `HighlightedText` of the [anyTS](https://sergeyshk.github.io/anyTS/visualizers/highlight/) core with the hooks of Spanish from `ests.constants`: the layers with their names in the legend are `HIGHLIGHT_LAYERS_DESC`, the layers on by default `HIGHLIGHT_DEFAULT_LAYERS`, the annotations of a `Doc` a layer needs `HIGHLIGHT_LAYER_ANNOTATIONS` and the styles of the layers `HIGHLIGHT_LAYER_STYLES`; the prefix of the CSS classes is `ests`. The words of a string are those of [`WordsExtractor`](../extractors/words.md), without the punctuation, and its sentences those of [`SentsExtractor`](../extractors/sentences.md); a `Doc` without the sentence boundaries (a blank pipeline, a pipeline without the parser) is split into sentences by the rules of `SentsExtractor` too. The fragments of every layer are found by the [finders of esTS](#finders).
+The class extends the `HighlightedText` of the [anyTS](https://sergeyshk.github.io/anyTS/visualizers/highlight/) core with the hooks of Spanish from `ests.constants`: the layers with their names in the legend are `HIGHLIGHT_LAYERS_DESC`, the layers on by default `HIGHLIGHT_DEFAULT_LAYERS`, the annotations of a `Document` a layer needs `HIGHLIGHT_LAYER_ANNOTATIONS` and the styles of the layers `HIGHLIGHT_LAYER_STYLES`; the prefix of the CSS classes is `ests`. The words of a string are those of [`WordsExtractor`](../extractors/words.md), without the punctuation, and its sentences those of [`SentsExtractor`](../extractors/sentences.md). The fragments of every layer are found by the [finders of esTS](#finders).
 
 === "Code"
 
     ``` python
-    import ests
     from ests.visualizers import highlight
 
-    nlp = ests.load_pipeline()
     text = (
         "El proyecto, elaborado durante el verano, fue aprobado por el consejo sin debate. "
         "El aumento de la eficiencia del uso de los recursos públicos se analizó, siguiendo "
@@ -58,10 +56,10 @@ The class extends the `HighlightedText` of the [anyTS](https://sergeyshk.github.
         "En el marco de la reunión se procedió a la votación, y la decisión quedó aplazada "
         "hasta la próxima sesión."
     )
-    ht = highlight(nlp(text))
+    ht = highlight(text)
     ht.counts
     ht.highlights[:2]
-    highlight(nlp(text), layers="all").counts
+    highlight(text, layers="all").counts
     ```
 
 === "Result"
@@ -69,7 +67,7 @@ The class extends the `HighlightedText` of the [anyTS](https://sergeyshk.github.
     ```
     {'long_sents': 1,
      'complex_words': 16,
-     'passive': 2,
+     'passive': 1,
      'de_chains': 3,
      'split_predicates': 2,
      'cliches': 1}
@@ -78,8 +76,8 @@ The class extends the `HighlightedText` of the [anyTS](https://sergeyshk.github.
     {'long_sents': 1,
      'complex_words': 16,
      'rare_words': 1,
-     'passive': 2,
-     'participle_clauses': 3,
+     'passive': 1,
+     'participle_clauses': 2,
      'gerund_clauses': 1,
      'de_chains': 3,
      'split_predicates': 2,
@@ -100,7 +98,7 @@ In Jupyter the object `ht` displays like this (hover over a fragment to see its 
 .ests-highlight-legend .ests-hl { padding: 0 0.3em; }
 .ests-highlight-count { opacity: 0.6; margin-left: 0.3em; }
 .ests-highlight-text { white-space: pre-wrap; }
-.ests-highlight .ests-hl.ests-hl-long_sents, .ests-highlight .ests-hl.ests-hl-stopwords, .ests-highlight .ests-hl.ests-hl-complex_words, .ests-highlight .ests-hl.ests-hl-rare_words, .ests-highlight .ests-hl.ests-hl-passive, .ests-highlight .ests-hl.ests-hl-verbal_nouns, .ests-highlight .ests-hl.ests-hl-compound_prepositions, .ests-highlight .ests-hl.ests-hl-cliches, .ests-highlight .ests-hl.ests-hl-parentheticals { color: #1f2328; border-radius: 2px; }
+.ests-highlight .ests-hl.ests-hl-long_sents, .ests-highlight .ests-hl.ests-hl-stopwords, .ests-highlight .ests-hl.ests-hl-complex_words, .ests-highlight .ests-hl.ests-hl-rare_words, .ests-highlight .ests-hl.ests-hl-passive, .ests-highlight .ests-hl.ests-hl-verbal_nouns, .ests-highlight .ests-hl.ests-hl-compound_prepositions, .ests-highlight .ests-hl.ests-hl-cliches, .ests-highlight .ests-hl.ests-hl-anaphoric_mismo, .ests-highlight .ests-hl.ests-hl-parentheticals { color: #1f2328; border-radius: 2px; }
 .ests-hl-long_sents { background: #fef9c3; }
 .ests-hl-stopwords { background: #bae6fd; }
 .ests-hl-complex_words { background: #fed7aa; }
@@ -109,6 +107,7 @@ In Jupyter the object `ht` displays like this (hover over a fragment to see its 
 .ests-hl-verbal_nouns { background: #e9d5ff; }
 .ests-hl-compound_prepositions { background: #a7f3d0; }
 .ests-hl-cliches { background: #fbcfe8; }
+.ests-hl-anaphoric_mismo { background: #fde68a; }
 .ests-hl-parentheticals { background: #d9f99d; }
 .ests-hl-participle_clauses { border-bottom: 2px solid #7c3aed; }
 .ests-hl-gerund_clauses { border-bottom: 2px solid #0d9488; }
@@ -116,9 +115,9 @@ In Jupyter the object `ht` displays like this (hover over a fragment to see its 
 .ests-hl-split_predicates { border-bottom: 2px solid #dc2626; }
 .ests-hl-connectors { border-bottom: 2px dashed #2563eb; }
 .ests-hl-alliteration { text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: #db2777; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-</style><div class="ests-highlight-legend"><span><span class="ests-hl ests-hl-long_sents">Long sentences</span><span class="ests-highlight-count">1</span></span><span><span class="ests-hl ests-hl-complex_words">Complex words</span><span class="ests-highlight-count">16</span></span><span><span class="ests-hl ests-hl-passive">Passive</span><span class="ests-highlight-count">2</span></span><span><span class="ests-hl ests-hl-de_chains">Chains of de</span><span class="ests-highlight-count">3</span></span><span><span class="ests-hl ests-hl-split_predicates">Split predicates</span><span class="ests-highlight-count">2</span></span><span><span class="ests-hl ests-hl-cliches">Clichés</span><span class="ests-highlight-count">1</span></span></div><div class="ests-highlight-text">El proyecto, <span class="ests-hl ests-hl-complex_words" title="complex word, 5 syllables">elaborado</span> durante el verano, <span class="ests-hl ests-hl-passive" title="passive with ser">fue </span><span class="ests-hl ests-hl-complex_words ests-hl-passive" title="complex word, 4 syllables; passive with ser">aprobado</span> por el consejo sin debate. El <span class="ests-hl ests-hl-de_chains" title="chain of 3 complements with de">aumento de la </span><span class="ests-hl ests-hl-complex_words ests-hl-de_chains" title="complex word, 4 syllables; chain of 3 complements with de">eficiencia</span><span class="ests-hl ests-hl-de_chains" title="chain of 3 complements with de"> del uso de los recursos</span> públicos <span class="ests-hl ests-hl-passive" title="passive with se">se </span><span class="ests-hl ests-hl-complex_words ests-hl-passive" title="complex word, 4 syllables; passive with se">analizó</span>, siguiendo las normas del <span class="ests-hl ests-hl-complex_words" title="complex word, 4 syllables">reglamento</span>. <span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words">Los </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 5 syllables">representantes</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> de los </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 4 syllables">ministerios</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 4 syllables">regionales</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> no </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 4 syllables">consiguieron</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> </span><span class="ests-hl ests-hl-long_sents ests-hl-split_predicates" title="long sentence, 40 words; split predicate: hacer revisión">hacer una </span><span class="ests-hl ests-hl-long_sents ests-hl-de_chains ests-hl-split_predicates" title="long sentence, 40 words; chain of 2 complements with de; split predicate: hacer revisión">revisión</span><span class="ests-hl ests-hl-long_sents ests-hl-de_chains" title="long sentence, 40 words; chain of 2 complements with de"> conjunta de las cuestiones de </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words ests-hl-de_chains" title="long sentence, 40 words; complex word, 4 syllables; chain of 2 complements with de">financiación</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> y de reparto de </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 7 syllables">responsabilidades</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> entre los </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 4 syllables">organismos</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words">, puesto que cada uno de ellos </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 4 syllables">defendía</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> su propia </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words ests-hl-de_chains" title="long sentence, 40 words; complex word, 5 syllables; chain of 2 complements with de">interpretación</span><span class="ests-hl ests-hl-long_sents ests-hl-de_chains" title="long sentence, 40 words; chain of 2 complements with de"> de las </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words ests-hl-de_chains" title="long sentence, 40 words; complex word, 5 syllables; chain of 2 complements with de">disposiciones</span><span class="ests-hl ests-hl-long_sents ests-hl-de_chains" title="long sentence, 40 words; chain of 2 complements with de"> del acuerdo</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words">.</span> En el marco de la reunión se <span class="ests-hl ests-hl-split_predicates ests-hl-cliches" title="split predicate: proceder votación; cliché: «proceder a»">procedió a</span><span class="ests-hl ests-hl-split_predicates" title="split predicate: proceder votación"> la votación</span>, y la decisión quedó <span class="ests-hl ests-hl-complex_words" title="complex word, 4 syllables">aplazada</span> hasta la próxima sesión.</div></div>
+</style><div class="ests-highlight-legend"><span><span class="ests-hl ests-hl-long_sents">Long sentences</span><span class="ests-highlight-count">1</span></span><span><span class="ests-hl ests-hl-complex_words">Complex words</span><span class="ests-highlight-count">16</span></span><span><span class="ests-hl ests-hl-passive">Passive</span><span class="ests-highlight-count">1</span></span><span><span class="ests-hl ests-hl-de_chains">Chains of de</span><span class="ests-highlight-count">3</span></span><span><span class="ests-hl ests-hl-split_predicates">Split predicates</span><span class="ests-highlight-count">2</span></span><span><span class="ests-hl ests-hl-cliches">Clichés</span><span class="ests-highlight-count">1</span></span></div><div class="ests-highlight-text">El proyecto, <span class="ests-hl ests-hl-complex_words" title="complex word, 5 syllables">elaborado</span> durante el verano, <span class="ests-hl ests-hl-passive" title="passive with ser">fue </span><span class="ests-hl ests-hl-complex_words ests-hl-passive" title="complex word, 4 syllables; passive with ser">aprobado</span> por el consejo sin debate. El <span class="ests-hl ests-hl-de_chains" title="chain of 3 complements with de">aumento de la </span><span class="ests-hl ests-hl-complex_words ests-hl-de_chains" title="complex word, 4 syllables; chain of 3 complements with de">eficiencia</span><span class="ests-hl ests-hl-de_chains" title="chain of 3 complements with de"> del uso de los recursos</span> públicos se <span class="ests-hl ests-hl-complex_words" title="complex word, 4 syllables">analizó</span>, siguiendo las normas del <span class="ests-hl ests-hl-complex_words" title="complex word, 4 syllables">reglamento</span>. <span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words">Los </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 5 syllables">representantes</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> de los </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 4 syllables">ministerios</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 4 syllables">regionales</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> no </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 4 syllables">consiguieron</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> </span><span class="ests-hl ests-hl-long_sents ests-hl-split_predicates" title="long sentence, 40 words; split predicate: hacer revisión">hacer una </span><span class="ests-hl ests-hl-long_sents ests-hl-de_chains ests-hl-split_predicates" title="long sentence, 40 words; chain of 2 complements with de; split predicate: hacer revisión">revisión</span><span class="ests-hl ests-hl-long_sents ests-hl-de_chains" title="long sentence, 40 words; chain of 2 complements with de"> conjunta de las cuestiones de </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words ests-hl-de_chains" title="long sentence, 40 words; complex word, 4 syllables; chain of 2 complements with de">financiación</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> y de reparto de </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 7 syllables">responsabilidades</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> entre los </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 4 syllables">organismos</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words">, puesto que cada uno de ellos </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words" title="long sentence, 40 words; complex word, 4 syllables">defendía</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words"> su propia </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words ests-hl-de_chains" title="long sentence, 40 words; complex word, 5 syllables; chain of 2 complements with de">interpretación</span><span class="ests-hl ests-hl-long_sents ests-hl-de_chains" title="long sentence, 40 words; chain of 2 complements with de"> de las </span><span class="ests-hl ests-hl-long_sents ests-hl-complex_words ests-hl-de_chains" title="long sentence, 40 words; complex word, 5 syllables; chain of 2 complements with de">disposiciones</span><span class="ests-hl ests-hl-long_sents ests-hl-de_chains" title="long sentence, 40 words; chain of 2 complements with de"> del acuerdo</span><span class="ests-hl ests-hl-long_sents" title="long sentence, 40 words">.</span> En el marco de la reunión se <span class="ests-hl ests-hl-split_predicates ests-hl-cliches" title="split predicate: proceder votación; cliché: «proceder a»">procedió a</span><span class="ests-hl ests-hl-split_predicates" title="split predicate: proceder votación"> la votación</span>, y la decisión quedó <span class="ests-hl ests-hl-complex_words" title="complex word, 4 syllables">aplazada</span> hasta la próxima sesión.</div></div>
 
-A string, which has the analyses of esMorph but no parse, allows every layer but the syntactic ones and `anaphoric_mismo`: long sentences, complex words and clichés by default, and the verbal nouns and the alliteration on request.
+Layers of the words alone leave a string unparsed, so they come quicker:
 
 === "Code"
 
@@ -198,7 +197,7 @@ The words and the sentences the finders of the layers take; the helpers are in `
 
 ## Finders of the layers { #finders }
 
-The fragments of every layer are found by a function of `ests.visualizers.highlight` that returns a list of `Highlight`: from the words and the sentences of the text, or from the `Doc` for the syntactic layers (`SYNTAX_FINDERS` gives them by layer). All but the passive, the participial and gerund clauses, the chains of `de` and the anaphoric `el mismo` are the [finders of the core](https://sergeyshk.github.io/anyTS/visualizers/highlight/#finders) with the hooks of Spanish.
+The fragments of every layer are found by a function of `ests.visualizers.highlight` that returns a list of `Highlight`: from the words and the sentences of the text, or from the parsed document for the syntactic layers (`SYNTAX_FINDERS` gives them by layer). All but the passive, the participial and gerund clauses, the chains of `de` and the anaphoric `el mismo` are the [finders of the core](https://sergeyshk.github.io/anyTS/visualizers/highlight/#finders) with the hooks of Spanish.
 
 ### Long sentences and complex words { #long-sents }
 
@@ -359,7 +358,7 @@ Raises:
 find_connector_highlights(words, sents, text=None, doc=None)
 ```
 
-The layer `connectors`: the connectors of [`CohesionStats`](../stats/cohesion_stats.md#connectors) inside every sentence, found by its matcher [`SpanishConnectorMatcher`](../stats/cohesion_stats.md#ConnectorMatcher), a one-word connector checked by its part of speech when the words have it; the note gives the connector, its class and its kind. With the text, the rules of the matcher read no word across a punctuation mark between two words, so `así, que` is no connector; with the document, no connector starts at a `si` that opens no condition, as in `CohesionStats` ([`is_connector_blocked`](../stats/cohesion_stats.md#is_connector_blocked): `no sé si vendrá`). `HighlightedText` passes the text of its source and its document; in a string, which has the parts of speech of esMorph but no parse, the `si` after a verb of a question is dropped unless a clitic on the verb fills the question (`indíquelo si es necesario`), as are the `si` after `¡` and those the rules of the matcher drop (`¡Si ya te lo dije!`, `como si fuera`).
+The layer `connectors`: the connectors of [`CohesionStats`](../stats/cohesion_stats.md#connectors) inside every sentence, found by its matcher [`SpanishConnectorMatcher`](../stats/cohesion_stats.md#ConnectorMatcher), a one-word connector checked by its part of speech when the words have it; the note gives the connector, its class and its kind. With the text, the rules of the matcher read no word across a punctuation mark between two words, so `así, que` is no connector; with the document, no connector starts at a `si` that opens no condition, as in `CohesionStats` ([`is_connector_blocked`](../stats/cohesion_stats.md#is_connector_blocked): `no sé si vendrá`). `HighlightedText` passes the text of its source and its document, parsed for this layer; the `si` after `¡` and those the rules of the matcher drop are none either (`¡Si ya te lo dije!`, `como si fuera`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -479,7 +478,7 @@ The layer `split_predicates`: the pairs of a light verb and a noun of [`find_spl
 === "Code"
 
     ``` python
-    from ests.utils import get_document, get_nlp
+    from ests import parse_document
     from ests.visualizers.highlight import (
         find_de_chains,
         find_gerund_clauses,
@@ -488,11 +487,9 @@ The layer `split_predicates`: the pairs of a light verb and a noun of [`find_spl
         find_split_predicate_highlights,
     )
 
-    doc = get_document(
-        get_nlp()(
-            "El informe, redactado por el comité, fue aprobado tras hacer una revisión, "
-            "siguiendo las normas del uso de los recursos."
-        )
+    doc = parse_document(
+        "El informe, redactado por el comité, fue aprobado tras hacer una revisión, "
+        "siguiendo las normas del uso de los recursos."
     )
     find_passive(doc)
     find_participle_clauses(doc)
@@ -506,7 +503,7 @@ The layer `split_predicates`: the pairs of a light verb and a noun of [`find_spl
     ```
     [Highlight(start=37, end=49, layer='passive', note='passive with ser, no agent')]
     [Highlight(start=12, end=35, layer='participle_clauses', note='participial clause, 4 words')]
-    [Highlight(start=75, end=119, layer='gerund_clauses', note='gerund clause, 8 words')]
+    [Highlight(start=75, end=119, layer='gerund_clauses', note='gerund clause, 9 words')]
     [Highlight(start=89, end=119, layer='de_chains', note='chain of 2 complements with de')]
     [Highlight(start=55, end=73, layer='split_predicates', note='split predicate: hacer revisión')]
     ```
@@ -517,13 +514,13 @@ The layer `split_predicates`: the pairs of a light verb and a noun of [`find_spl
 is_anaphoric_mismo(token)
 ```
 
-Checks whether a word is an anaphoric `el mismo`: a form of `mismo` that heads a noun phrase of its own with its article (`el`, `la`, `los`, `las`, `del`, `al`) and no other dependent but a clause after a comma, as an argument of a verb or a noun (`se archivó el mismo`, `la duración del mismo`, `contra la misma, que pone fin a la vía administrativa, cabe recurso`). The [Diccionario panhispánico de dudas](https://www.rae.es/dpd/mismo) takes this use of the administrative and the journalistic style for unnecessary and suggests a demonstrative, a possessive or a personal pronoun instead (`su duración`, `dentro de ella`). The identity is no anaphora: `el mismo día`, `es el mismo`, `lo mismo`, `él mismo`, a form after `ser`, `estar`, `parecer`, `permanecer` or `resultar`, by the lemma of the pipeline or of `ests.utils.lemmatize` (`no parecía la misma`, `siempre serás el mismo`), right before `que` (`el mismo que el año pasado`, while `del mismo, que...` is anaphoric) and before a conjunction and an adjective or a determiner other than an article or a possessive, which share its noun (`de la misma o superior categoría`, `a la misma u otra sede`). The models attach some anaphoric forms to their article (`en la misma hay oficinas`): such a form counts when no noun, adjective, numeral or pronoun follows it in its sentence; an adjective whose noun after it disagrees with the form in gender or number is a verb the model misread (`contra la misma cabe recurso`, `cabe` tagged as an adjective of `recurso`), while `la misma angosta calle` stays a noun phrase. A token of a `Doc` without a parse is none. Whitespace and punctuation are no dependents of the form, so a line break after it changes nothing.
+Checks whether a word is an anaphoric `el mismo`: a form of `mismo` that heads a noun phrase of its own with its article (`el`, `la`, `los`, `las`, `del`, `al`) and no other dependent but a conjunct and a clause after a comma, as an argument of a verb or a noun (`se archivó el mismo`, `la duración del mismo y el precio`, `contra la misma, que pone fin a la vía administrativa, cabe recurso`). The [Diccionario panhispánico de dudas](https://www.rae.es/dpd/mismo) takes this use of the administrative and the journalistic style for unnecessary and suggests a demonstrative, a possessive or a personal pronoun instead (`su duración`, `dentro de ella`). The identity is no anaphora: `el mismo día`, `es el mismo`, `lo mismo`, `él mismo`, a form after `ser`, `estar`, `parecer`, `permanecer` or `resultar`, by its lemma or that of `ests.utils.lemmatize` (`no parecía la misma`, `siempre serás el mismo`), right before `que` (`el mismo que el año pasado`, while `del mismo, que...` is anaphoric) and before a conjunction and an adjective or a determiner other than an article or a possessive, which share its noun (`de la misma o superior categoría`, `a la misma u otra sede`). A parser may attach some anaphoric forms to their article (`en la misma hay oficinas`): such a form counts when no noun, adjective, numeral or pronoun follows it in its sentence; an adjective whose noun after it disagrees with the form in gender or number is a verb the tagger misread (`contra la misma cabe recurso`, `cabe` tagged as an adjective of `recurso`), while `la misma angosta calle` stays a noun phrase. A word of a `Document` without a parse is none. Whitespace and punctuation are no dependents of the form, so a line break after it changes nothing.
 
 ``` {.python .signature}
 find_anaphoric_mismo(doc)
 ```
 
-The layer `anaphoric_mismo`: every form of `is_anaphoric_mismo` with its article (`la misma`, `del mismo`), the two words in the note.
+The layer `anaphoric_mismo`: every form of `is_anaphoric_mismo` with its article (`la misma`, `del mismo`), the fragment in the note.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -534,11 +531,11 @@ The layer `anaphoric_mismo`: every form of `is_anaphoric_mismo` with its article
 
     ``` python
     from anyts.document import get_tree
-    from ests.utils import get_document, get_nlp
+    from ests import parse_document
     from ests.visualizers.highlight import find_anaphoric_mismo, is_anaphoric_mismo
 
     text = "Se recibió la solicitud el mismo día, y se procedió al estudio de la misma."
-    doc = get_document(get_nlp()(text))
+    doc = parse_document(text)
     [word.form for word in get_tree(doc).words if is_anaphoric_mismo(word)]
     find_anaphoric_mismo(doc)
     ```

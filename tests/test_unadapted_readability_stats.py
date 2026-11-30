@@ -2,7 +2,6 @@ from math import isnan
 
 import anyts.basic_stats
 import pytest
-import spacy
 from anyts.constants import UNADAPTED_READABILITY_STATS_DESC
 
 from ests import BasicStats, ReadabilityStats, UnadaptedReadabilityStats
@@ -13,6 +12,7 @@ from ests.unadapted_readability_stats import (
     calc_strain_index,
     calc_wheeler_smith,
 )
+from ests.utils import get_document
 
 text = (
     "Pies no tengo, ando; boca no tengo, hablo: cuándo dormir, cuándo levantarse,"
@@ -38,11 +38,11 @@ def test_spanish_syllables(urs):
 
 
 def test_sources(urs):
-    """A string, a Doc and ready basic statistics give the same formulas"""
+    """A string, a Document and ready basic statistics give the same formulas"""
     stats = urs.get_stats()
     assert list(stats) == list(UNADAPTED_READABILITY_STATS_DESC)
     assert UnadaptedReadabilityStats(BasicStats(text)).get_stats() == stats
-    assert UnadaptedReadabilityStats(spacy.blank("es")(text)).get_stats() == stats
+    assert UnadaptedReadabilityStats(get_document(text)).get_stats() == stats
 
 
 def test_no_scales_and_no_grade(urs):

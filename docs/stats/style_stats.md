@@ -8,7 +8,7 @@ StyleStats(source, words_extractor=None, stopwords=None, top_n=10, cliches=None,
 
 The class extends the `StyleStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/style_stats/) core with the hooks of Spanish, given in the cards of the metrics: the stopwords, the compound prepositions, parenthetical expressions and clichés that the Spanish-language guides to plain language warn about, found with their contractions and the forms of their verbs, and the nouns derived from a verb among the nouns. The words of a string are extracted by the Spanish [`WordsExtractor`](../extractors/words.md) and are not lemmatized, so the forms of one word count as different words, as in Advego; to compute by lemmas, pass a `WordsExtractor` with `use_lexemes=True` and `lowercase=True`. The `print_stats` table takes the descriptions of `ests.constants.STYLE_STATS_DESC`.
 
-The verbal nouns need the parts of speech and the lemmas: a `Doc` gives its own annotation, also when an extractor takes its text, and a string gets those of [esMorph](https://github.com/SergeyShk/esMorph) in the context of its sentences the first time `verbal_nouns` or [`markers()`](#methods) is read - the other metrics of a string need no analysis. Besides the errors above, reading `verbal_nouns` or `markers()` raises `SourceError` for a `Doc` without the parts of speech or the lemmas.
+The verbal nouns need the parts of speech and the lemmas: a `Document` gives its own annotation, also when an extractor takes its text, and a string gets those of [esMorph](https://github.com/SergeyShk/esMorph) in the context of its sentences the first time `verbal_nouns` or [`markers()`](#methods) is read - the other metrics of a string need no analysis. Besides the errors above, reading `verbal_nouns` or `markers()` raises `SourceError` for a `Document` without the parts of speech or the lemmas.
 
 The examples of this page take a notice written in the administrative style:
 
@@ -47,8 +47,8 @@ The examples of this page take a notice written in the administrative style:
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Data source |
-| `words_extractor` | `WordsExtractor` | `None` | Word extraction tool; for a `Doc` it is applied to its text |
+| `source` | `str` / `Document` | - | Data source |
+| `words_extractor` | `WordsExtractor` | `None` | Word extraction tool; for a `Document` it is applied to its text |
 | `stopwords` | `list[str]` / `set[str]` | `None` | Words of water; `is_stopword` if not given |
 | `top_n` | `int` | `10` | Number of the most frequent words of the academic nausea and the naturalness by Zipf's law (`NAUSEA_TOP_N`) |
 | `cliches` | `list[str]` / `set[str]` | `None` | Clichés; `OFFICIALESE_CLICHES` if not given |
@@ -229,25 +229,25 @@ Raises:
 noun_lemmas(doc)
 ```
 
-The lemmas of the words of a `Doc` or a `Document` tagged `NOUN`. `StyleStats` takes the nouns of a `Doc` the same way, and those of a string from the analyses of esMorph in the context of its sentences.
+The lemmas of the words of a `Document` tagged `NOUN`. `StyleStats` takes the nouns of a `Document` the same way, and those of a string from the analyses of esMorph in the context of its sentences.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `doc` | `Doc` / `Document` | - | Doc object or Document |
+| `doc` | `Document` | - | Document |
 
 Raises:
 
-- `SourceTypeError` - a source that is neither a `Doc` nor a `Document`;
+- `SourceTypeError` - a source that is not a `Document`;
 - `SourceError` - a source without the parts of speech or the lemmas.
 
 === "Code"
 
     ``` python
+    from ests import parse_document
     from ests.style_stats import calc_verbal_nouns, noun_lemmas
-    from ests.utils import get_nlp
 
     calc_verbal_nouns(["revisión", "proyecto", "nombramiento", "casa"])
-    lemmas = noun_lemmas(get_nlp()("Se procedió a la revisión de los proyectos"))
+    lemmas = noun_lemmas(parse_document("Se procedió a la revisión de los proyectos"))
     lemmas, calc_verbal_nouns(lemmas)
     ```
 
@@ -446,7 +446,7 @@ The functions of the core cards check their words too: words and keywords that a
 
 --8<-- "stats/style_stats.md:StyleStats-markers"
 
-A phrase is found with its contractions and the forms of its verb ([`expand_phrases`](#phrase_density)). The verbal nouns need the parts of speech and the lemmas, as their metric does, so a string gets those of esMorph and a `Doc` without them raises `SourceError`.
+A phrase is found with its contractions and the forms of its verb ([`expand_phrases`](#phrase_density)). The verbal nouns need the parts of speech and the lemmas, as their metric does, so a string gets those of esMorph and a `Document` without them raises `SourceError`.
 
 === "Code"
 

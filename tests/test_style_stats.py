@@ -6,7 +6,6 @@ from math import isnan
 import numpy as np
 import pandas as pd
 import pytest
-import spacy
 
 from ests import StyleStats, WordsExtractor
 from ests.constants import (
@@ -34,7 +33,7 @@ from ests.style_stats import (
     is_stopword,
     noun_lemmas,
 )
-from ests.utils import get_nlp
+from ests.utils import get_document, parse_document
 
 text = (
     "La revisión de los expedientes se hizo durante el mes de marzo. Sin embargo, el "
@@ -54,11 +53,6 @@ officialese = (
     "No obstante, conforme al reglamento, la comisión dio cumplimiento a la resolución "
     "a la mayor brevedad."
 )
-
-
-@pytest.fixture(scope="module")
-def nlp():
-    return get_nlp()
 
 
 @pytest.fixture(scope="module")
@@ -87,11 +81,10 @@ def test_init_lists_as_a_string():
         StyleStats(text, cliches="a la mayor brevedad")
 
 
-def test_init_doc(nlp):
+def test_init_document():
     assert StyleStats(riddle_text).words == riddle
-    doc = spacy.blank("es")(riddle_text)
-    assert StyleStats(doc).words == riddle
-    stats = StyleStats(nlp(text)).get_stats()
+    assert StyleStats(get_document(riddle_text)).words == riddle
+    stats = StyleStats(parse_document(text)).get_stats()
     assert stats == StyleStats(text).get_stats()
 
 
@@ -101,12 +94,12 @@ def test_init_lexemes():
     assert ss.spam > StyleStats(text).spam
 
 
-def test_doc_with_an_extractor(nlp):
-    # The extractor takes the text of the Doc; the nouns still come from its parse
+def test_document_with_an_extractor():
+    # The extractor takes the text of the Document; the nouns still come from its parse
     lemmas = WordsExtractor(use_lexemes=True, lowercase=True)
-    doc = nlp("Se procedió a la revisión de los proyectos.")
-    ss = StyleStats(doc, words_extractor=lemmas)
-    assert ss.words == lemmas.extract(doc.text)
+    document = parse_document("Se procedió a la revisión de los proyectos.")
+    ss = StyleStats(document, words_extractor=lemmas)
+    assert ss.words == lemmas.extract(document.text)
     assert ss.markers()["verbal_nouns"] == ("revisión",)
 
 
@@ -225,41 +218,33 @@ def test_keyword_density():
     assert StyleStats(riddle_text).keyword_density("trigo") == {"trigo": pytest.approx(100 / 12)}
 
 
-def test_verbal_nouns(ss, nlp):
+def test_verbal_nouns(ss):
     assert calc_verbal_nouns(["revisión", "proyecto", "nombramiento", "casa"]) == 50.0
-    assert calc_verbal_nouns(noun_lemmas(nlp(text))) == ss.verbal_nouns
+    assert calc_verbal_nouns(noun_lemmas(parse_document(text))) == ss.verbal_nouns
     with pytest.raises(SourceTypeError):
         noun_lemmas(text)
     assert calc_verbal_nouns(["uso", "viaje", "Aprendizaje"]) == 100.0
     assert isnan(calc_verbal_nouns([]))
-    # revisión x2, nombramiento, comisión, votación, uso among the 13 nouns
+    # revisión x2, nombramiento, comisión, votación, uso among the 14 nouns, decir of es decir
+    # among them
     assert [noun for noun, _ in ss.nouns()].count("revisión") == 2
-    assert len(ss.nouns()) == 13
-    assert ss.verbal_nouns == pytest.approx(100 * 6 / 13)
-    assert StyleStats(nlp(text)).verbal_nouns == ss.verbal_nouns
+    assert len(ss.nouns()) == 14
+    assert ss.verbal_nouns == pytest.approx(100 * 6 / 14)
+    assert StyleStats(parse_document(text)).verbal_nouns == ss.verbal_nouns
 
 
-def test_verbal_nouns_without_the_annotation(nlp):
-    ss = StyleStats(spacy.blank("es")(text))
+def test_verbal_nouns_without_the_annotation():
+    ss = StyleStats(get_document(text))
     assert ss.water == StyleStats(text).water
     with pytest.raises(SourceError, match="parts of speech"):
         _ = ss.verbal_nouns
     # the parts of speech without the lemmas give every noun an empty lemma
-    doc = nlp(text)
-    for token in doc:
-        token.lemma_ = ""
-    ss = StyleStats(doc)
+    document = parse_document(text)
+    document.set_columns(lemma=[None] * len(document.words))
+    ss = StyleStats(document)
     assert ss.spam == StyleStats(text).spam
     with pytest.raises(SourceError, match="no lemmas"):
         _ = ss.verbal_nouns
-
-
-def test_doc_with_a_line_break_and_no_morphologizer():
-    """A line break tagged SPACE by the attribute ruler gives no parts of speech to the words"""
-    doc = get_nlp()("La revisión del expediente.\nLa decisión fue tomada.", disable=["esmorph"])
-    assert doc.has_annotation("POS")
-    with pytest.raises(SourceError, match="no parts of speech"):
-        _ = StyleStats(doc).verbal_nouns
 
 
 def test_parentheticals(ss):
@@ -376,7 +361,7 @@ def test_custom_cliches():
     assert ss.markers()["cliches"] == ("tres tristes", "trigal en", "tres tristes")
 
 
-def test_markers(nlp):
+def test_markers():
     ss = StyleStats(officialese)
     markers = ss.markers()
     assert markers == {
@@ -388,7 +373,7 @@ def test_markers(nlp):
     # The markers are the ones the metrics count
     for name in ("compound_prepositions", "parentheticals", "cliches"):
         assert getattr(ss, name) == pytest.approx(100 * len(markers[name]) / len(ss.forms))
-    assert StyleStats(nlp(officialese)).markers() == markers
+    assert StyleStats(parse_document(officialese)).markers() == markers
     # revisión twice, in the order of the text
     assert StyleStats(text).markers()["verbal_nouns"] == (
         "revisión",
@@ -401,7 +386,7 @@ def test_markers(nlp):
 
 
 def test_markers_without_the_annotation():
-    ss = StyleStats(spacy.blank("es")(officialese))
+    ss = StyleStats(get_document(officialese))
     with pytest.raises(SourceError, match="parts of speech"):
         ss.markers()
 

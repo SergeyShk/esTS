@@ -1,12 +1,12 @@
 # Ejemplos
 
-Cuadernos de Jupyter en el directorio [examples/](https://github.com/SergeyShk/esTS/tree/master/examples) del repositorio, con la biblioteca en funcionamiento sobre sus conjuntos de datos. Cada uno se abre en Google Colab con un botón e instala la biblioteca - esTS 0.11 o posterior - y, si el cuaderno lo necesita, el modelo de spaCy; las salidas de todas las celdas se guardan en los archivos, así que los cuadernos se leen sin ejecutarlos. Los cuadernos están en inglés.
+Cuadernos de Jupyter en el directorio [examples/](https://github.com/SergeyShk/esTS/tree/master/examples) del repositorio, con la biblioteca en funcionamiento sobre sus conjuntos de datos. Cada uno se abre en Google Colab con un botón e instala la biblioteca - esTS 0.12 o posterior; las salidas de todas las celdas se guardan en los archivos, así que los cuadernos se leen sin ejecutarlos. Los cuadernos están en inglés.
 
 ## Un texto con todas las herramientas
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb)
 
-[01_text_walkthrough.ipynb](https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb) - un cuento de Horacio Quiroga, *El almohadón de pluma*, analizado con todas las herramientas de la biblioteca - extracción, sílabas, las estadísticas de cada clase, el resaltado, los gráficos y las medidas de corpus - y los componentes de spaCy sobre los 18 cuentos del libro en una tabla.
+[01_text_walkthrough.ipynb](https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb) - un cuento de Horacio Quiroga, *El almohadón de pluma*, analizado con todas las herramientas de la biblioteca - extracción, sílabas, las estadísticas de cada clase, el resaltado, los gráficos y las medidas de corpus - y las mismas clases sobre los 18 cuentos del libro en una tabla.
 
 ## Prosistas
 

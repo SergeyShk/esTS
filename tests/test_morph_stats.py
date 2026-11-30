@@ -2,14 +2,13 @@ from math import isnan
 from typing import ClassVar
 
 import pytest
-import spacy
 from anyts.document import get_tree
 
 from ests import MorphStats
 from ests.constants import MORPHOLOGY_FEATURES, MORPHOLOGY_MARKERS_DESC, MORPHOLOGY_STATS_DESC
 from ests.exceptions import SourceError, SourceTypeError, UnknownStatError
 from ests.morph_stats import is_auxiliary
-from ests.utils import _annotate_text, get_nlp
+from ests.utils import _annotate_text, get_document, parse_document
 
 TEXT = (
     "El gato duerme en la ventana mientras los niños juegan. "
@@ -97,23 +96,19 @@ def test_punctuations_and_symbols_dropped():
     assert ms.words == ("El", "50", "de", "los", "libros", "vaya")
 
 
-def test_doc_source(ms):
-    """A Doc of load_pipeline has the analyses of esMorph, as a string"""
-    assert MorphStats(get_nlp()(TEXT)).tags == ms.tags
-    doc = spacy.load("es_core_news_sm")("No sé qué quieres")
-    assert MorphStats(doc).pron_type == (None, None, "Int,Rel", None)
+def test_document_source(ms):
+    """A Document of parse_document has the analyses of esMorph, as a string"""
+    assert MorphStats(parse_document(TEXT)).tags == ms.tags
     assert MorphStats("No sé qué quieres").pron_type == (None, None, "Int", None)
 
 
-@pytest.mark.parametrize("source", [1, ["El", "gato"], None, spacy.blank("es")])
+@pytest.mark.parametrize("source", [1, ["El", "gato"], None])
 def test_source_type_error(source):
     with pytest.raises(SourceTypeError):
         MorphStats(source)
 
 
-@pytest.mark.parametrize(
-    "source", ["", "   ", "¡¿...!", spacy.blank("es")("¡¿...!"), spacy.blank("es")("")]
-)
+@pytest.mark.parametrize("source", ["", "   ", "¡¿...!", get_document("¡¿...!"), get_document("")])
 def test_source_without_words(source):
     with pytest.raises(SourceError, match="no words"):
         MorphStats(source)
@@ -121,7 +116,7 @@ def test_source_without_words(source):
 
 def test_source_without_annotation():
     with pytest.raises(SourceError, match="parts of speech"):
-        MorphStats(spacy.blank("es")("Los niños juegan"))
+        MorphStats(get_document("Los niños juegan"))
 
 
 def test_get_stats_all(ms):
@@ -161,7 +156,7 @@ def test_messages_of_a_subclass():
         messages: ClassVar = {**MorphStats.messages, "no_pos": "Sin categorías"}
 
     with pytest.raises(SourceError, match=r"^Sin categorías$"):
-        Translated(spacy.blank("es")("Los niños juegan"))
+        Translated(get_document("Los niños juegan"))
 
 
 def test_get_stats_unknown():
@@ -210,9 +205,9 @@ def test_markers_moods_sum_to_one(ms):
     ) == pytest.approx(1)
 
 
-@pytest.mark.parametrize("source", [str, get_nlp()])
+@pytest.mark.parametrize("source", [str, parse_document])
 def test_markers_clitics(source):
-    """A verb with enclitics and one after proclitics, in a string and in a Doc alike"""
+    """A verb with enclitics and one after proclitics, in a string and in a Document alike"""
     text = "Dámelo ya, que no se lo dije y quiero leerlo hallándose escrito."
     markers = MorphStats(source(text)).get_markers()
     # da, dije, quiero, leer, hallando (escrito is an adjective): three with enclitics, one
@@ -221,7 +216,7 @@ def test_markers_clitics(source):
     assert markers["p_proclitics"] == pytest.approx(1 / 5)
 
 
-@pytest.mark.parametrize("source", [str, get_nlp()])
+@pytest.mark.parametrize("source", [str, parse_document])
 def test_markers_enclitics_split_by_the_segmenter(source):
     """Imperatives and infinitives that anySeg splits and esMorph alone would not"""
     text = "Dale el libro. Date prisa. ¡Cállate! Dinos la verdad. Fue a buscarla."
@@ -300,15 +295,31 @@ def test_auxiliary_within_its_sentence(text):
     assert not any(is_auxiliary(word) for word in tree.words)
 
 
+def test_auxiliary_before_an_adverb():
+    """Adverbs may stand between the copula and the verb form it makes a passive or a
+    progressive with"""
+    tree = get_tree(
+        _annotate_text("El proyecto fue ayer aprobado y el niño está siempre cantando.")
+    )
+    assert [word.form for word in tree.words if is_auxiliary(word)] == ["fue", "está"]
+
+
+def test_source_without_lemmas():
+    document = _annotate_text("Los niños juegan")
+    document.set_columns(lemma=[None] * len(document.words))
+    with pytest.raises(SourceError, match="no lemmas"):
+        MorphStats(document)
+
+
 def test_markers_copulas():
     assert MorphStats("Ella es alta pero hoy está cansada").get_markers()["p_ser"] == 0.5
 
 
 def test_markers_ser_without_parse():
-    """The auxiliaries are found by the morphology, so a Doc without a parse has p_ser"""
-    doc = get_nlp()("Ella es alta pero hoy está cansada", disable=["parser"])
-    assert not doc.has_annotation("DEP")
-    assert MorphStats(doc).get_markers()["p_ser"] == 0.5
+    """The auxiliaries are found by the morphology, so a Document without a parse has p_ser"""
+    document = _annotate_text("Ella es alta pero hoy está cansada")
+    assert not any(document.column("head"))
+    assert MorphStats(document).get_markers()["p_ser"] == 0.5
 
 
 def test_print_stats(short, capsys):
@@ -368,16 +379,13 @@ def test_print_markers(short, capsys):
 
 def test_multiple_values_of_a_feature():
     """A feature of several values of the annotation is kept whole, as in the core"""
-    from spacy.tokens import Doc
-
-    doc = Doc(
-        spacy.blank("es").vocab,
-        words=["usted", "ve"],
-        pos=["PRON", "VERB"],
-        lemmas=["usted", "ver"],
-        morphs=["Case=Acc,Nom|Number=Sing|Person=3|PronType=Prs", "Mood=Ind|VerbForm=Fin"],
+    document = get_document("usted ve")
+    document.set_columns(
+        upos=["PRON", "VERB"],
+        lemma=["usted", "ver"],
+        feats=["Case=Acc,Nom|Number=Sing|Person=3|PronType=Prs", "Mood=Ind|VerbForm=Fin"],
     )
-    ms = MorphStats(doc)
+    ms = MorphStats(document)
     assert ms.case == ("Acc,Nom", None)
     assert ms.tags[0] == "Case=Acc,Nom|Number=Sing|Person=3|PronType=Prs"
     assert ms.lemmas == ("usted", "ver")
@@ -385,16 +393,13 @@ def test_multiple_values_of_a_feature():
 
 def test_markers_of_a_feature_of_several_values():
     """A mood or a form of several values counts in the share of each, over the words"""
-    from spacy.tokens import Doc
-
-    doc = Doc(
-        spacy.blank("es").vocab,
-        words=["sea", "ve", "salir"],
-        pos=["AUX", "VERB", "VERB"],
-        lemmas=["ser", "ver", "salir"],
-        morphs=["Mood=Ind,Sub|VerbForm=Fin", "Mood=Ind|VerbForm=Fin", "VerbForm=Fin,Inf"],
+    document = get_document("sea ve salir")
+    document.set_columns(
+        upos=["AUX", "VERB", "VERB"],
+        lemma=["ser", "ver", "salir"],
+        feats=["Mood=Ind,Sub|VerbForm=Fin", "Mood=Ind|VerbForm=Fin", "VerbForm=Fin,Inf"],
     )
-    markers = MorphStats(doc).get_markers()
+    markers = MorphStats(document).get_markers()
     assert markers["p_indicative"] == 2 / 3
     assert markers["p_subjunctive"] == 1 / 3
     assert markers["p_infinitive"] == 1 / 3

@@ -1,12 +1,11 @@
 from math import isnan, log2
 
 import pytest
-import spacy
 from anyts.constants import BASIC_STATS_DESC, PUNCTUATION_TYPES
 
 from ests import BasicStats
 from ests.basic_stats import count_punctuations, punctuation_profile
-from ests.utils import get_nlp
+from ests.utils import get_document, parse_document
 
 TEXT = (
     "Los tesauros son una clase especial de recursos lexicográficos que se caracterizan por"
@@ -25,19 +24,13 @@ def bs():
     return BasicStats(TEXT, normalize=True)
 
 
-@pytest.fixture(scope="module")
-def nlp():
-    return spacy.load("es_core_news_sm")
-
-
 @pytest.mark.parametrize("source", ["Hola. ¿? Adiós.", "Hola.\n...\nAdiós."])
 def test_sentences_without_words_are_not_counted(source):
     assert BasicStats(source).n_sents == 2
 
 
-def test_sentences_without_words_are_not_counted_in_a_doc():
-    doc = get_nlp()("Hola. ¿? Adiós.")
-    assert BasicStats(doc).n_sents == 2
+def test_sentences_without_words_are_not_counted_in_a_document():
+    assert BasicStats(get_document("Hola. ¿? Adiós.")).n_sents == 2
 
 
 def test_init_value_error():
@@ -376,28 +369,22 @@ def test_custom_extractors():
     assert bs.n_words == 4
 
 
-def test_doc_without_sentence_boundaries(bs):
-    doc = spacy.blank("es")(TEXT)
-    assert not doc.has_annotation("SENT_START")
-    doc_stats = BasicStats(doc, normalize=True)
-    assert doc_stats.get_stats() == bs.get_stats()
+@pytest.mark.parametrize("parse", [get_document, parse_document])
+def test_document(bs, parse):
+    document_stats = BasicStats(parse(TEXT), normalize=True)
+    assert document_stats.n_sents == 2
+    assert document_stats.get_stats() == bs.get_stats()
 
 
-def test_doc_with_sentence_boundaries(bs, nlp):
-    doc_stats = BasicStats(nlp(TEXT), normalize=True)
-    assert doc_stats.n_sents == 2
-    assert doc_stats.get_stats() == bs.get_stats()
-
-
-def test_doc_words(nlp):
-    doc = nlp("El 3.º costó 1.500,50 €; EE. UU. teórico-práctico 10%.")
-    doc_stats = BasicStats(doc)
-    assert doc_stats.n_words == 7
-    # the ordinal indicator of 3.º is a letter for str.isalpha, EE. UU. has four
-    assert doc_stats.c_letters == {0: 2, 1: 1, 2: 1, 4: 1, 5: 1, 15: 1}
+def test_document_words():
+    text = "El 3.º costó 1.500,50 €; EE. UU. teórico-práctico 10%."
+    document_stats = BasicStats(parse_document(text))
+    assert document_stats.n_words == BasicStats(text).n_words == 8
+    # the ordinal indicator of 3.º is a letter for str.isalpha, EE. and UU. have two each
+    assert document_stats.c_letters == {0: 2, 1: 1, 2: 3, 5: 1, 15: 1}
     # marks are counted in the text, so the periods of 3.º, 1.500,50 and EE. UU. count
-    assert doc_stats.n_punctuations == 10
-    assert {kind: count for kind, count in doc_stats.c_punctuations.items() if count} == {
+    assert document_stats.n_punctuations == 10
+    assert {kind: count for kind, count in document_stats.c_punctuations.items() if count} == {
         "comma": 1,
         "period": 5,
         "semicolon": 1,
@@ -406,22 +393,22 @@ def test_doc_words(nlp):
     }
 
 
-def test_doc_with_extractors(nlp):
-    """An extractor passed explicitly is used for a Doc too, on its text"""
+def test_document_with_extractors():
+    """An extractor passed explicitly is used for a Document too, on its text"""
     from ests import SentsExtractor, WordsExtractor
 
-    doc = nlp("Los tesauros son una clase. Los TESAUROS son una clase.")
+    document = get_document("Los tesauros son una clase. Los TESAUROS son una clase.")
     words_extractor = WordsExtractor(stopwords=["los", "una"], lowercase=True)
-    stats = BasicStats(doc, words_extractor=words_extractor)
-    assert stats.n_words == BasicStats(doc.text, words_extractor=words_extractor).n_words == 6
+    stats = BasicStats(document, words_extractor=words_extractor)
+    assert stats.n_words == BasicStats(document.text, words_extractor=words_extractor).n_words == 6
     sents_extractor = SentsExtractor(min_len=1000)
-    assert BasicStats(doc, words_extractor=words_extractor, sents_extractor=sents_extractor)
-    assert BasicStats(doc, sents_extractor=SentsExtractor()).n_sents == 2
+    assert BasicStats(document, words_extractor=words_extractor, sents_extractor=sents_extractor)
+    assert BasicStats(document, sents_extractor=SentsExtractor()).n_sents == 2
 
 
-def test_doc_without_words():
+def test_document_without_words():
     with pytest.raises(ValueError):
-        BasicStats(spacy.blank("es")("... !"))
+        BasicStats(get_document("... !"))
 
 
 def test_get_stats(bs):
@@ -456,8 +443,8 @@ def test_word_length_entropy():
     # Letters: 2, 4, 6, 2, 4; syllables: 1, 2, 2, 1, 2
     assert bs.letters_entropy == pytest.approx(-(2 * 0.4 * log2(0.4) + 0.2 * log2(0.2)))
     assert bs.syllables_entropy == pytest.approx(-(0.4 * log2(0.4) + 0.6 * log2(0.6)))
-    doc = BasicStats(get_nlp()("El gato duerme en casa."))
-    assert (doc.letters_entropy, doc.syllables_entropy) == (
+    document = BasicStats(parse_document("El gato duerme en casa."))
+    assert (document.letters_entropy, document.syllables_entropy) == (
         bs.letters_entropy,
         bs.syllables_entropy,
     )

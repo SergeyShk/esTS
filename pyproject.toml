@@ -1,6 +1,6 @@
 [project]
 name = "pyests"
-version = "0.11.0"
+version = "0.12.0.dev1"
 description = "Spanish Texts Statistics"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -40,15 +40,15 @@ classifiers = [
     "Natural Language :: Spanish",
 ]
 dependencies = [
-    "anyseg>=0.4,<0.5",
-    "anyts>=0.6.5,<0.7",
-    "esmorph>=0.4,<0.5",
+    "anyseg>=0.5,<0.6",
+    "anyts>=0.7.3,<0.8",
+    "esmorph>=0.7,<0.8",
+    "essyntax>=0.2,<0.3",
     "graphviz>=0.20.3",
     "matplotlib>=3.8",
     "numpy>=1.26",
     "pandas>=2.1",
     "scipy>=1.11",
-    "spacy>=3.8.17,<4",
 ]
 
 [project.urls]
@@ -64,19 +64,6 @@ build-backend = "hatchling.build"
 [project.scripts]
 ests = "ests.cli:main"
 
-[project.entry-points.spacy_factories]
-ests_basic = "ests.components:BasicStatsComponent"
-ests_readability = "ests.components:ReadabilityStatsComponent"
-ests_unadapted_readability = "ests.components:UnadaptedReadabilityStatsComponent"
-ests_diversity = "ests.components:DiversityStatsComponent"
-ests_morph = "ests.components:MorphStatsComponent"
-ests_syntax = "ests.components:SyntaxStatsComponent"
-ests_cohesion = "ests.components:CohesionStatsComponent"
-ests_lexical = "ests.components:LexicalStatsComponent"
-ests_style = "ests.components:StyleStatsComponent"
-ests_phon = "ests.components:PhonStatsComponent"
-ests_verse = "ests.components:VerseStatsComponent"
-
 [tool.hatch.build.targets.wheel]
 packages = ["ests"]
 exclude = ["ests/datasets/data"]
@@ -91,14 +78,10 @@ url = "https://test.pypi.org/simple/"
 publish-url = "https://test.pypi.org/legacy/"
 explicit = true
 
-[tool.uv.sources]
-es-core-news-sm = { url = "https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl" }
-
 [dependency-groups]
 test = [
     "pytest>=8.3",
     "pytest-cov>=6.0",
-    "es-core-news-sm",
 ]
 lint = ["mypy>=1.14", "pre-commit>=4.0", "ruff>=0.9"]
 docs = [

@@ -20,7 +20,6 @@ nav:
       - Character N-gram extraction: extractors/char_ngrams.md
     - Syllables and stress: syllables.md
     - Command line: cli.md
-    - spaCy components: components.md
     - Statistics:
       - Basic statistics: stats/basic_stats.md
       - Readability metrics: stats/readability_stats.md
@@ -118,7 +117,6 @@ plugins:
             Character N-gram extraction: Extracción de N-gramas de caracteres
             Syllables and stress: Sílabas y acento
             Command line: Línea de comandos
-            spaCy components: Componentes de spaCy
             Statistics: Estadísticas
             Basic statistics: Estadísticas básicas
             Readability metrics: Métricas de legibilidad

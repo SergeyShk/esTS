@@ -1,9 +1,9 @@
 import re
 
 import pytest
-from spacy.lang.es.stop_words import STOP_WORDS
 
 from ests import CharNgramsExtractor, SentsExtractor, WordsExtractor
+from ests.constants import STOPWORDS
 from ests.exceptions import ParameterError, SourceTypeError
 
 
@@ -148,7 +148,7 @@ class TestWordsExtractor:
 
     def test_extract_stopwords_case_insensitive(self):
         text = "Los tesauros. La diferencia entre los tesauros."
-        assert WordsExtractor(stopwords=STOP_WORDS).extract(text) == (
+        assert WordsExtractor(stopwords=STOPWORDS).extract(text) == (
             "tesauros",
             "diferencia",
             "tesauros",
@@ -261,7 +261,7 @@ class TestWordsExtractor:
     @pytest.mark.parametrize(
         "stopwords, expected",
         [
-            (STOP_WORDS, 38),
+            (STOPWORDS, 41),
             (["de", "la", "los", "y"], 68),
         ],
     )

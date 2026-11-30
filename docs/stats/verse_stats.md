@@ -4,13 +4,13 @@
 VerseStats(source, seseo=False)
 ```
 
-The verse statistics of a text: the scansion of the lines, the meter and the number of metrical syllables, the rhythmic stresses and the stress profile, the types of the endecasílabo, the endings of the lines, the rhyme, its scheme and the strophes. The data source is a text with its line breaks or a `Doc` object of the [spaCy](https://github.com/explosion/spaCy) library; the statistics are computed when the object is created, and no trained model and no dictionary are needed.
+The verse statistics of a text: the scansion of the lines, the meter and the number of metrical syllables, the rhythmic stresses and the stress profile, the types of the endecasílabo, the endings of the lines, the rhyme, its scheme and the strophes. The data source is a text with its line breaks or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg); the statistics are computed when the object is created, and no trained model and no dictionary are needed.
 
 The meter of Spanish verse is syllabic: a line is measured by its metrical syllables, and the stresses shape its rhythm. The text is split into lines and stanzas (by blank lines), the words are split into syllables and stressed by [`syllabify`](../syllables.md) and [`word_stresses`](../syllables.md#word_stresses), and the syllables of a line are counted with the synalephas and the law of the final stress; a compound verse, the alejandrino above all, is read as two hemistichs ([algorithm](#algorithm)). A text with letters but without Spanish syllables (another alphabet) gives empty statistics - `n_lines` 0, meter `None`, shares `nan`.
 
 Raises:
 
-- `SourceTypeError` - a source that is neither a string, a `Doc` nor a `Document`;
+- `SourceTypeError` - a source that is neither a string nor a `Document`;
 - `SourceError` - a source without letters (empty, digits and punctuation only);
 - `ParameterError` - a `seseo` that is not a `bool`.
 
@@ -50,7 +50,7 @@ Raises:
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Data source |
+| `source` | `str` / `Document` | - | Data source |
 | `seseo` | `bool` | `False` | Pronounce `c` and `z` before `e` and `i` as `s` in the rhyme, as in Andalusia and in America: `voz` - `dos` |
 
 ## Attributes

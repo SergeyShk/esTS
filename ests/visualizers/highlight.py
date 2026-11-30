@@ -56,17 +56,23 @@ from ..syntax_stats import (
     is_participle_clause,
     is_passive,
 )
-from ..utils import _annotate_text, _takes_word, get_document, is_verbal_noun, lemmatize
+from ..utils import (
+    _annotate_text,
+    _takes_word,
+    get_document,
+    is_verbal_noun,
+    lemmatize,
+    parse_document,
+)
 
 if TYPE_CHECKING:
     from anyseg import Document
-    from spacy.tokens import Doc
 
 SPANISH_WORD = re.compile(r"[a-záéíóúüñ]{2,}", re.IGNORECASE)
 # Frequencies of the consonant sounds for the alliteration
 ALLITERATION_FREQUENCIES = {sound: SOUND_FREQUENCIES[sound] for sound in CONSONANT_SOUNDS}
 # Relations of an anaphoric el mismo to its head, of the words of its noun phrase, and the parts of
-# speech that go on a noun phrase after a mismo the models attach to its article
+# speech that go on a noun phrase after a mismo a parser attaches to its article
 ARGUMENT_DEPS = frozenset({"nsubj", "obj", "iobj", "obl", "nmod", "conj"})
 NP_DEPS = frozenset({"det", "case", "cc"})
 NOMINAL_POS = frozenset({"NOUN", "PROPN", "ADJ", "NUM", "PRON"})
@@ -115,14 +121,14 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
             alliteration - repetitions of a consonant sound in neighbouring words,
                 unlikely by the frequencies of the Spanish sounds (PhonStats)
         HIGHLIGHT_LAYER_GROUPS groups the layers. A string gets the parts of
-        speech and the lemmas of esMorph in the context of its sentences; the
-        syntactic layers need a Doc with a dependency parse and the lemmas,
-        verbal_nouns the parts of speech and the lemmas, anaphoric_mismo all
-        three; a Doc without the sentence boundaries is split by the rules of
-        SentsExtractor.
-        By default the layers of HIGHLIGHT_DEFAULT_LAYERS the source allows are on
-        (long sentences, complex words, passive, chains of de, split predicates,
-        clichés)
+        speech and the lemmas of esMorph in the context of its sentences, and for
+        the syntactic layers (passive to split_predicates and anaphoric_mismo) and
+        the connectors, whose rule of si reads the tree, a string and a Document
+        without a dependency parse are parsed by esMorph and esSyntax
+        (parse_document); a Document must carry the parts of speech and the lemmas
+        for verbal_nouns.
+        By default the layers of HIGHLIGHT_DEFAULT_LAYERS are on (long sentences,
+        complex words, passive, chains of de, split predicates, clichés)
         A word is complex from 4 syllables here; complex_syl_factor=3 shows the
         words of n_complex_words
         The result shows in Jupyter as HTML with a legend (to_html); fragments of
@@ -136,7 +142,7 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
         ... )
         >>> ht = highlight(text)
         >>> ht.counts
-        {'long_sents': 0, 'complex_words': 1, 'cliches': 2}
+        {'long_sents': 0, 'complex_words': 1, 'passive': 0, 'de_chains': 0, 'split_predicates': 1, 'cliches': 2}
         >>> ht = highlight(text, layers=["cliches", "compound_prepositions"])
         >>> ht.highlights[0]
         Highlight(start=3, end=13, layer='cliches', note='cliché: «proceder a»')
@@ -144,10 +150,9 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
         '<div class="ests-highlight"><div class="ests-highlight-text">Se procedió ... <span class="ests-hl ests-hl-parentheticals" title="parenthetical expression: «sin embargo»">Sin embargo</span>, el gato duerme.</div></div>'
 
     Arguments:
-        source (str|Doc|Document): Data source (a string, a Doc or a Document)
+        source (str|Document): Data source (a string or a Document)
         layers (list[str]|str): Layers of the highlighting; the layers of
-            HIGHLIGHT_DEFAULT_LAYERS the source allows if not set; "all" - every
-            layer the source allows
+            HIGHLIGHT_DEFAULT_LAYERS if not set; "all" - every layer
         long_sent_word_factor (int): Minimum number of words of a long sentence
         complex_syl_factor (int): Minimum number of syllables of a complex word
         stopwords (list[str]|set[str]): Stopwords; STOPWORDS and the one-word parenthetical
@@ -168,11 +173,12 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
         css: Getting the styles of the layers
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc nor a Document
+        SourceTypeError: If the source is neither a string nor a Document
         SourceError: If the source has no words
         SourceTypeError: If the stopwords or the clichés are not a list or a set of strings
-        ParameterError: If a layer is unknown or not allowed by the source, or a
-            threshold of a layer is out of its range
+        ParameterError: If a layer is unknown or not allowed by a Document that lacks
+            its annotation (HIGHLIGHT_LAYER_ANNOTATIONS), or a threshold of a layer is
+            out of its range
     """
 
     layers_desc = HIGHLIGHT_LAYERS_DESC
@@ -183,8 +189,8 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
 
     def __init__(
         self,
-        source: str | Doc | Document,
-        layers: Sequence[str] | str | None = None,
+        source: str | Document,
+        layers: Iterable[str] | str | None = None,
         long_sent_word_factor: int = LONG_SENT_WORD_FACTOR,
         complex_syl_factor: int = HIGHLIGHT_COMPLEX_SYL_FACTOR,
         stopwords: Collection[str] | None = None,
@@ -208,14 +214,22 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
         self._stopwords = stopwords
         self._cliches = cliches
         self._alliteration_threshold = alliteration_threshold
-        super().__init__(source, layers)
+        # A generator or a set of layers is read twice: here and in the core
+        chosen = (
+            tuple(layers)
+            if isinstance(layers, Iterable) and not isinstance(layers, str | Sequence)
+            else layers
+        )
+        self._tree = _needs_tree(self.default_layers if chosen is None else chosen)
+        super().__init__(source, chosen)
 
-    def parse(self, source: str | Doc | Document) -> Document:
-        """The document of anySeg (ests.utils.get_document); a string with the analyses of
-        esMorph in the context of its sentences"""
-        if isinstance(source, str):
-            return _annotate_text(source)
-        return get_document(source)
+    def parse(self, source: str | Document) -> Document:
+        """The document of anySeg (ests.utils.get_document), a string with the analyses of
+        esMorph in the context of its sentences; for the layers that read the tree its parse by
+        esMorph and esSyntax (ests.utils.parse_document)"""
+        if self._tree:
+            return parse_document(source)
+        return _annotate_text(source) if isinstance(source, str) else get_document(source)
 
     def find(
         self, layer: str, words: Sequence[Word], sents: Sequence[Sent], doc: Document
@@ -249,9 +263,19 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
         return finders[layer]()
 
 
+def _needs_tree(layers: object) -> bool:
+    """Whether the layers read the dependency tree: the syntactic layers and the connectors; the
+    core checks wrong layers"""
+    if isinstance(layers, str):
+        return layers == "all" or layers in TREE_LAYERS
+    return isinstance(layers, Sequence) and any(
+        isinstance(layer, str) and layer in TREE_LAYERS for layer in layers
+    )
+
+
 def highlight(
-    source: str | Doc | Document,
-    layers: Sequence[str] | str | None = None,
+    source: str | Document,
+    layers: Iterable[str] | str | None = None,
     long_sent_word_factor: int = LONG_SENT_WORD_FACTOR,
     complex_syl_factor: int = HIGHLIGHT_COMPLEX_SYL_FACTOR,
     stopwords: Collection[str] | None = None,
@@ -262,14 +286,13 @@ def highlight(
     Highlighting a text by layers, in the manner of the style checkers
 
     Description:
-        The layers and the annotations of the Doc they need are described in
+        The layers and the annotations of a Document they need are described in
         HighlightedText
 
     Arguments:
-        source (str|Doc|Document): Data source (a string, a Doc or a Document)
+        source (str|Document): Data source (a string or a Document)
         layers (list[str]|str): Layers of the highlighting; the layers of
-            HIGHLIGHT_DEFAULT_LAYERS the source allows if not set; "all" - every
-            layer the source allows
+            HIGHLIGHT_DEFAULT_LAYERS if not set; "all" - every layer
         long_sent_word_factor (int): Minimum number of words of a long sentence
         complex_syl_factor (int): Minimum number of syllables of a complex word
         stopwords (list[str]|set[str]): Stopwords; STOPWORDS and the one-word parenthetical
@@ -283,11 +306,12 @@ def highlight(
         HighlightedText: Highlighted text with an HTML view for Jupyter
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc nor a Document
+        SourceTypeError: If the source is neither a string nor a Document
         SourceError: If the source has no words
         SourceTypeError: If the stopwords or the clichés are not a list or a set of strings
-        ParameterError: If a layer is unknown or not allowed by the source, or a
-            threshold of a layer is out of its range
+        ParameterError: If a layer is unknown or not allowed by a Document that lacks
+            its annotation (HIGHLIGHT_LAYER_ANNOTATIONS), or a threshold of a layer is
+            out of its range
     """
     return HighlightedText(
         source,
@@ -529,7 +553,7 @@ def find_connector_highlights(
         The connectors are looked for inside every sentence by the matcher of
         CohesionStats (SpanishConnectorMatcher), a one-word one checked by its
         part of speech when the words have it; with the text, the rules read
-        no word across a punctuation mark between the words, and with the Doc
+        no word across a punctuation mark between the words, and with the document
         no connector starts at a si that opens no condition, as in
         CohesionStats (is_connector_blocked). The note gives the class and the
         kind of the connector. The find_connector_highlights of the core
@@ -808,14 +832,14 @@ def is_anaphoric_mismo(token: TreeWord) -> bool:
 
     Description:
         A form of MISMO_FORMS that heads a noun phrase of its own with an
-        article of MISMO_ARTICLES and no other dependent but a clause after a
-        comma, as an argument (se archivó el mismo, la duración del mismo,
-        contra la misma, que pone fin...), but not as the subject or the
-        object after a verb of PREDICATIVE_VERBS by the lemma of the pipeline or
-        of lemmatize, where it means the same one (no parecía la misma,
+        article of MISMO_ARTICLES and no other dependent but a conjunct and a
+        clause after a comma, as an argument (se archivó el mismo, la duración
+        del mismo y el precio, contra la misma, que pone fin...), but not as the subject or the
+        object after a verb of PREDICATIVE_VERBS by its lemma or that of
+        lemmatize, where it means the same one (no parecía la misma,
         serás el mismo), right before que (el mismo que el año pasado) or
         before a conjunction and an adjective or a determiner that shares its
-        noun (de la misma o distinta categoría). The models attach some of
+        noun (de la misma o distinta categoría). A parser may attach some of
         them to their article (en la misma hay oficinas): such a form counts
         when no noun, adjective, numeral or pronoun follows it in its
         sentence, an adjective whose noun disagrees with the form being a verb
@@ -845,11 +869,12 @@ def is_anaphoric_mismo(token: TreeWord) -> bool:
         # A clause after a comma explains the noun phrase (contra la misma, que pone fin a...)
         explained = bool(after) and after[0].form == ","
         if _base_dep(token) not in ARGUMENT_DEPS or any(
-            _base_dep(child) not in NP_DEPS and not (explained and _base_dep(child) == "acl")
+            _base_dep(child) not in NP_DEPS | {"conj"}
+            and not (explained and _base_dep(child) == "acl")
             for child in children
         ):
             return False
-        # The head of a root is itself, as in spaCy
+        # The head of a root is itself
         head = token.head or token
         return not (
             _base_dep(token) in ("nsubj", "obj")
@@ -901,7 +926,7 @@ def find_anaphoric_mismo(doc: Document) -> list[Highlight]:
 
     Description:
         Every form of is_anaphoric_mismo with its article (la misma, del
-        mismo); the note gives the two words
+        mismo); the note gives the fragment
 
     Arguments:
         doc (Document): Document with a dependency parse, the parts of speech and the
@@ -919,7 +944,7 @@ def find_anaphoric_mismo(doc: Document) -> list[Highlight]:
             token.head or token,
         )
         start, end = tokens_span([article, token])
-        note = f"anaphoric {article.form.lower()} {token.form.lower()}"
+        note = "anaphoric " + " ".join(doc.text[start:end].lower().split())
         highlights.append(Highlight(start, end, "anaphoric_mismo", note))
     return highlights
 
@@ -966,7 +991,7 @@ def find_de_chains(doc: Document) -> list[Highlight]:
     return highlights
 
 
-# Finders of the layers read from the dependency tree of a Doc
+# Finders of the layers read from the dependency tree of a document
 SYNTAX_FINDERS: dict[str, Callable[[Document], list[Highlight]]] = {
     "passive": find_passive,
     "participle_clauses": find_participle_clauses,
@@ -975,6 +1000,8 @@ SYNTAX_FINDERS: dict[str, Callable[[Document], list[Highlight]]] = {
     "split_predicates": find_split_predicate_highlights,
     "anaphoric_mismo": find_anaphoric_mismo,
 }
+# Layers that read the dependency tree: the syntactic ones and the connectors (is_connector_blocked)
+TREE_LAYERS = frozenset({*SYNTAX_FINDERS, "connectors"})
 
 
 # The functions of the module without the check of the word, for the words of its trees

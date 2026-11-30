@@ -150,9 +150,6 @@ READING_SPEED_NORMS: dict[str, tuple[int, int]] = {
     "adult": (191, 278),
 }
 
-# Model of spaCy that the statistics on Universal Dependencies fall back to
-SPACY_MODEL = "es_core_news_sm"
-
 # Default directory of the datasets: ESTS_DATA_DIR or ests_data next to the package
 DEFAULT_DATA_DIR = (
     Path(os.environ["ESTS_DATA_DIR"]).expanduser()
@@ -277,7 +274,7 @@ COPULAS = ("ser", "estar")
 # The verb form after a copula that makes it an auxiliary: ser of the passive (fue
 # escrito), estar of the progressive (está cantando)
 COPULA_AUXILIARY_FORMS = {"ser": "Part", "estar": "Ger"}
-# Verbs the models attach as auxiliaries or copulas, by lemma
+# Verbs a parser attaches as auxiliaries or copulas, by lemma
 AUXILIARY_VERBS = frozenset(
     {"haber", "ser", "estar", "ir", "poder", "deber", "querer", "soler", "tener", "saber"}
 )
@@ -312,7 +309,7 @@ NEGATION_WORDS = frozenset(
     }
 )
 # Subordinating conjunctions that make a clause under conj or parataxis a subordinate one:
-# the models attach a clause after y or pero to the main one (y como dormía, no quiso
+# a parser attaches a clause after y or pero to the main one (y como dormía, no quiso
 # despertarle); para que, sin que and hasta que are parsed with a mark que of their own.
 # Prepositions are left out: a and de before an infinitive are periphrases (iba a preparar)
 SUBORDINATING_MARKS = frozenset(
@@ -606,7 +603,7 @@ CONNECTOR_QUESTION_VERBS = frozenset(
     }
 )
 # The complement of a verb of CONNECTOR_QUESTION_VERBS before si makes si a condition: an object
-# clitic (indíquelo si es necesario) or a direct object other than the datives the models tag as
+# clitic (indíquelo si es necesario) or a direct object other than the datives a parser tags as
 # one (le preguntaré si viene); the pronominal se of these verbs is tagged as that of a passive
 CONNECTOR_OBJECT_CLITICS = ("lo", "la", "los", "las")
 CONNECTOR_DATIVE_CLITICS = frozenset({"le", "les"})
@@ -1189,8 +1186,8 @@ HIGHLIGHT_DEFAULT_LAYERS = (
     "split_predicates",
     "cliches",
 )
-# Annotations of a Doc a layer needs: the syntactic layers read the dependency tree, the
-# verbal nouns the parts of speech; the other layers are available for a string too
+# Annotations of a Document a layer needs: the syntactic layers read the dependency tree, the
+# verbal nouns the parts of speech; a string gets them all
 HIGHLIGHT_LAYER_ANNOTATIONS = {
     "passive": ("deprel", "lemma"),
     "participle_clauses": ("deprel", "lemma"),

@@ -9,11 +9,11 @@ Las principales métricas de [diversidad léxica](https://en.wikipedia.org/wiki/
 
 Excepciones:
 
-- `SourceTypeError` - una fuente que no es ni una cadena, ni un `Doc` ni un `Document`, un extractor de otro tipo;
+- `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`, un extractor de otro tipo;
 - `SourceError` - una fuente sin palabras;
 - `ParameterError` - un parámetro que `check_params` rechaza.
 
-La clase extiende el `DiversityStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/diversity_stats/): en lugar de una lista de palabras recibe un texto o un objeto `Doc` de la biblioteca [spaCy](https://github.com/explosion/spaCy). Las palabras de un texto las extrae el [`WordsExtractor`](../extractors/words.md) español o uno indicado, que para un `Doc` se aplica a su texto; sin extractor, las palabras de un `Doc` salen de sus tokens. Las palabras siempre se pasan a minúsculas, porque todas las métricas cuentan lexemas. La tabla de `print_stats` lleva las descripciones inglesas de las métricas del núcleo, `anyts.constants.DIVERSITY_STATS_DESC`.
+La clase extiende el `DiversityStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/diversity_stats/): en lugar de una lista de palabras recibe un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg). Las palabras de un texto las extrae el [`WordsExtractor`](../extractors/words.md) español o uno indicado, que para un `Document` se aplica a su texto; sin extractor, las palabras de un `Document` salen de sus tokens. Las palabras siempre se pasan a minúsculas, porque todas las métricas cuentan lexemas. La tabla de `print_stats` lleva las descripciones inglesas de las métricas del núcleo, `anyts.constants.DIVERSITY_STATS_DESC`.
 
 === "Código"
 
@@ -70,8 +70,8 @@ La clase extiende el `DiversityStats` del núcleo [anyTS](https://sergeyshk.gith
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Fuente de datos |
-| `words_extractor` | `WordsExtractor` | `None` | Herramienta de extracción de palabras; para un `Doc` se aplica a su texto |
+| `source` | `str` / `Document` | - | Fuente de datos |
+| `words_extractor` | `WordsExtractor` | `None` | Herramienta de extracción de palabras; para un `Document` se aplica a su texto |
 | `window_len` | `int` | `50` | Tamaño de la ventana para MATTR y del segmento para MSTTR (`MATTR_WINDOW_LEN`) |
 | `mtld_threshold` | `float` | `0.72` | Umbral de TTR para MTLD, MA-MTLD y MTLD-W (`MTLD_TTR_THRESHOLD`) |
 | `mtld_min_len` | `int` | `10` | Longitud mínima del factor para MTLD, MA-MTLD y MTLD-W (`MTLD_MIN_LEN`) |
@@ -1115,8 +1115,8 @@ Un `func` que no es invocable lanza `SourceTypeError`; un `window_len` o un `ste
 
 </div>
 
-<!-- core: stats/diversity_stats.md:diversity-checks 518d85e -->
-Cada función comprueba sus palabras con `check_words`: un `text` que es una cadena, un `Doc`, un iterador, un conjunto o una tabla, o cuyas palabras no son cadenas, lanza `SourceTypeError`; `fit_zipf_mandelbrot` admite también un contador.
+<!-- core: stats/diversity_stats.md:diversity-checks 7b4fd23 -->
+Cada función comprueba sus palabras con `check_words`: un `text` que es una cadena, un iterador, un conjunto o una tabla, o cuyas palabras no son cadenas, lanza `SourceTypeError`; `fit_zipf_mandelbrot` admite también un contador.
 
 ## Métodos
 

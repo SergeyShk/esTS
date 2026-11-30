@@ -2,7 +2,6 @@ from math import isnan
 
 import numpy as np
 import pytest
-import spacy
 
 from ests import CohesionStats, SyntaxStats
 from ests.constants import MORPHOLOGY_MARKERS_DESC, MORPHOLOGY_STATS_DESC, SYNTAX_STATS_DESC
@@ -16,7 +15,7 @@ from ests.corpus import (
 from ests.corpus.compare import COMPARISON_COLUMNS
 from ests.exceptions import ParameterError, SourceError, SourceTypeError
 from ests.morph_stats import FINITE_MOODS
-from ests.utils import get_nlp, iter_text_sents
+from ests.utils import iter_text_sents, parse_document
 
 text = (
     "El gato estaba en la ventana. Miraba los pájaros, pero los pájaros se fueron. "
@@ -119,7 +118,7 @@ def test_split_windows():
 
 
 def test_text_features():
-    features = text_features(text)
+    features = text_features(text, syntax=False)
     prefixes = {key.split("_", 1)[0] for key in features}
     assert prefixes == {"basic", "readability", "diversity", "morph", "sents", "punct", "cohesion"}
     assert len(features) == 164
@@ -160,32 +159,29 @@ def test_text_features_morphology():
     assert isnan(text_features("Juan duerme.")["morph_pron_type_Int"])
 
 
-def test_text_features_parser():
-    """A pipeline with a parser adds the syntax of its parse, the rest stays"""
+def test_text_features_syntax():
+    """The syntax adds the statistics of the parse of esSyntax, the rest stays"""
     features = text_features(text)
-    parsed = text_features(text, nlp=get_nlp())
-    syntax = {key for key in parsed if key.startswith("syntax_")}
+    plain = text_features(text, syntax=False)
+    syntax = {key for key in features if key.startswith("syntax_")}
     assert syntax == {f"syntax_{key}" for key in SYNTAX_STATS_DESC}
-    assert set(parsed) - set(features) == syntax
-    assert {key: parsed[key] for key in features} == pytest.approx(features, nan_ok=True)
-    assert text_features("El gato es negro y está en casa.", nlp=get_nlp())["morph_p_ser"] == 0.5
-    with pytest.raises(SourceError, match="longer than the limit"):
-        text_features("El gato duerme. " * 70000)
+    assert set(features) - set(plain) == syntax
+    assert len(features) == 209
+    assert {key: features[key] for key in plain} == pytest.approx(plain, nan_ok=True)
+    assert text_features("El gato es negro y está en casa.")["morph_p_ser"] == 0.5
 
 
 def test_text_features_sentences_of_the_parse():
     """The cohesion and the syntax take the sentences of the rhythm, which keep the dialogue tag
-    with its turn, while the parser alone cuts the turn at the tag"""
+    with its turn"""
     dialogue = (
         "—¿Viniste a casa? —preguntó la madre.\n—Vine a casa ayer por la tarde.\n—Pues bien."
     )
     assert len(list(iter_text_sents(dialogue))) == 3
-    assert SyntaxStats(spacy.load("es_core_news_sm")(dialogue)).n_sents == 4
-    nlp = get_nlp()
-    doc = nlp(dialogue, disable=["ner"])
-    syntax, cohesion = SyntaxStats(doc), CohesionStats(doc)
+    document = parse_document(dialogue)
+    syntax, cohesion = SyntaxStats(document), CohesionStats(document)
     assert syntax.n_sents == cohesion.n_sents == 3
-    features = text_features(dialogue, nlp=nlp)
+    features = text_features(dialogue)
     assert features["syntax_clauses_per_sent"] == syntax.clauses_per_sent
     # casa of the first turn comes again in the second: one of the two adjacent pairs
     assert features["cohesion_noun_overlap_adjacent"] == cohesion.noun_overlap_adjacent == 0.5

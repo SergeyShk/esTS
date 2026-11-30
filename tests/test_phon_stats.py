@@ -3,7 +3,6 @@ from collections import Counter
 from math import comb, isnan, log2, nan
 
 import pytest
-import spacy
 from anyts.constants import PHON_STATS_DESC
 
 from ests import PhonStats
@@ -19,6 +18,7 @@ from ests.phon_stats import (
     is_open_syllable,
     transcribe,
 )
+from ests.utils import get_document
 
 text = "Tres tristes tigres tragaban trigo en un trigal"
 
@@ -48,10 +48,10 @@ def test_init_extractor(ps):
     assert extracted.words == tuple(word for word in ps.words if len(word) >= 4)
 
 
-def test_init_doc(ps):
-    doc = spacy.blank("es")(text)
-    assert PhonStats(doc).words == ps.words
-    assert PhonStats(doc).get_stats() == ps.get_stats()
+def test_init_document(ps):
+    document = get_document(text)
+    assert PhonStats(document).words == ps.words
+    assert PhonStats(document).get_stats() == ps.get_stats()
 
 
 @pytest.mark.parametrize(

@@ -22,7 +22,6 @@ from .utils import get_document
 
 if TYPE_CHECKING:
     from anyseg import Document
-    from spacy.tokens import Doc
 
 CONSONANT_SOUNDS = SONORANT_SOUNDS | VOICED_SOUNDS | VOICELESS_SOUNDS
 CACHE_SIZE = 1 << 16
@@ -92,8 +91,8 @@ class PhonStats(anyts.phon_stats.PhonStats):
         (('t', 'r', 'e', 's'), ('tri', 'gal'))
 
     Arguments:
-        source (str|Doc|Document): Data source (a string, a Doc or a Document)
-        words_extractor (WordsExtractor): Word extraction tool; for a Doc it is applied
+        source (str|Document): Data source (a string or a Document)
+        words_extractor (WordsExtractor): Word extraction tool; for a Document it is applied
             to its text
         window_len (int): Window in words for the alliteration and the assonance
 
@@ -136,7 +135,7 @@ class PhonStats(anyts.phon_stats.PhonStats):
         print_stats: Printing the computed phonostatistics with descriptions
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc nor a Document, or the
+        SourceTypeError: If the source is neither a string nor a Document, or the
             extractor is not a WordsExtractor
         SourceError: If the source has no words
         ParameterError: If the window is not an integer or is below 2
@@ -147,7 +146,7 @@ class PhonStats(anyts.phon_stats.PhonStats):
     voiced = VOICED_SOUNDS
     voiceless = VOICELESS_SOUNDS
 
-    def parse(self, source: str | Doc | Document) -> Document:
+    def parse(self, source: str | Document) -> Document:
         """The document of anySeg (ests.utils.get_document)"""
         return get_document(source)
 

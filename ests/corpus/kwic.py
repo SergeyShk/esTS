@@ -14,11 +14,10 @@ from ..utils import _annotate_text, get_morph_analyzer, iter_text_sents, iter_te
 
 if TYPE_CHECKING:
     from anyseg import Document, Word
-    from spacy.tokens import Doc
 
 
 def kwic(
-    source: str | Doc | Document,
+    source: str | Document,
     keyword: str,
     window: int = 5,
     by_lemma: bool = False,
@@ -35,9 +34,8 @@ def kwic(
         the period of an abbreviation, which the end of a sentence splits off
         (Sr. and Sr in "Vino el Sr." are one word). By lemma, a word matches
         by the lemma of lemmatize with its part of speech - of esMorph in the
-        context of its sentence for a string, of the pipeline for a Doc -, a word
-        of a Doc or a Document without the parts of speech by its first
-        analysis, and a word of the keyword, which has no context, by the
+        context of its sentence for a string, of its tags for a Document -, a word
+        of a Document without the parts of speech by its first analysis, and a word of the keyword, which has no context, by the
         lemmas of all its analyses (vino finds vino and venir).
         A phrase does not run across the end of a paragraph or of a sentence -
         a sentence of the document of the text (get_document) - unless the
@@ -48,7 +46,7 @@ def kwic(
         sólo are two forms
 
     Arguments:
-        source (str|Doc|Document): Text, Doc object or Document
+        source (str|Document): Text or Document
         keyword (str): Word or phrase
         window (int): Number of words of context on each side
         by_lemma (bool): Compare lemmas instead of word forms
@@ -58,7 +56,7 @@ def kwic(
         list[Concordance]: Occurrences in the order of the text
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc nor a Document or the keyword
+        SourceTypeError: If the source is neither a string nor a Document or the keyword
             is not a string
         ParameterError: If the keyword has no words, the window is not an integer or is
             negative, or by_lemma or ignore_case is not a bool

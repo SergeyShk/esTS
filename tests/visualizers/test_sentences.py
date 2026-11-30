@@ -3,12 +3,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pytest
-import spacy
 from matplotlib.axes import Axes
 
 from ests import SentsExtractor, WordsExtractor
 from ests.exceptions import ParameterError, SourceError, SourceTypeError
-from ests.utils import get_nlp
+from ests.utils import get_document, parse_document
 from ests.visualizers import sentence_lengths, sentence_lengths_plot
 
 matplotlib.use("Agg")
@@ -21,11 +20,8 @@ text = (
 
 def test_sentence_lengths():
     assert sentence_lengths(text) == [6, 8, 1, 7]
-    assert sentence_lengths(spacy.blank("es")(text)) == [6, 8, 1, 7]
-    nlp = spacy.blank("es")
-    nlp.add_pipe("sentencizer")
-    assert sentence_lengths(nlp(text)) == [6, 8, 1, 7]
-    assert sentence_lengths(get_nlp()(text)) == [6, 8, 1, 7]
+    assert sentence_lengths(get_document(text)) == [6, 8, 1, 7]
+    assert sentence_lengths(parse_document(text)) == [6, 8, 1, 7]
     # A remark of the narrator after a dash stays in the sentence of the line
     assert sentence_lengths("—¿Vienes? —preguntó ella. —Sí.") == [3, 1]
     assert sentence_lengths([3, 5, 2]) == [3, 5, 2]

@@ -1,4 +1,4 @@
-# The ZeroGPU hardware of the Space wants its package imported before spaCy
+# The Space runs on the ZeroGPU hardware, which starts with a GPU function of the package spaces
 try:
     import spaces
 except ImportError:
@@ -16,9 +16,8 @@ import gradio as gr
 import matplotlib
 import matplotlib.pyplot as plt
 import pandas as pd
-import spacy
+from anyseg import Document
 from PIL import Image
-from spacy.tokens import Doc
 
 from ests import (
     BasicStats,
@@ -32,6 +31,7 @@ from ests import (
     SyntaxStats,
     VerseStats,
     WordsExtractor,
+    parse_document,
 )
 from ests.constants import (
     COHESION_STATS_DESC,
@@ -50,7 +50,6 @@ from ests.corpus import collocations, keyness
 from ests.datasets import FreqDict
 from ests.exceptions import SourceError
 from ests.style_stats import is_stopword
-from ests.utils import get_nlp
 from ests.visualizers import highlight, sentence_lengths_plot, zipf
 
 matplotlib.use("Agg")
@@ -157,7 +156,6 @@ DEFAULT_GROUP_LAYERS = [
     [layer for layer in group if layer in HIGHLIGHT_DEFAULT_LAYERS]
     for group in HIGHLIGHT_LAYER_GROUPS.values()
 ]
-nlp = get_nlp()
 freq_dict = FreqDict()
 if not freq_dict.filepath:
     try:
@@ -174,8 +172,8 @@ if spaces is not None:
 
 
 @lru_cache(maxsize=32)
-def parse(text: str) -> Doc:
-    return nlp(text, disable=["ner"])
+def parse(text: str) -> Document:
+    return parse_document(text)
 
 
 def format_value(value: float | int | str | None) -> str:
@@ -283,7 +281,7 @@ def collocations_table(lemmas: tuple[str, ...]) -> pd.DataFrame:
     )
 
 
-def verse_tables(doc: Doc) -> tuple[pd.DataFrame, str]:
+def verse_tables(doc: Document) -> tuple[pd.DataFrame, str]:
     vs = VerseStats(doc)
     if not vs.n_lines:
         return stats_table(vs.get_stats(), VERSE_STATS_DESC), "*The text has no Spanish words.*"
@@ -342,7 +340,7 @@ def zipf_image(lemmas: tuple[str, ...]) -> Image.Image:
         return figure_image(fig)
 
 
-def sentences_image(doc: Doc) -> Image.Image:
+def sentences_image(doc: Document) -> Image.Image:
     with plot_lock:
         fig, ax = plt.subplots(figsize=(7, 3.5))
         sentence_lengths_plot(doc, window=SENTENCES_WINDOW, ax=ax)
@@ -448,8 +446,7 @@ highlighting of the fragments these numbers come from.
 """
 FOOTER = (
     f"esTS {version('pyests')} · anyTS {version('anyts')} · anySeg {version('anyseg')} · "
-    f"esMorph {version('esmorph')} · spaCy {spacy.__version__} · "
-    f"es_core_news_sm {nlp.meta['version']}"
+    f"esMorph {version('esmorph')} · esSyntax {version('essyntax')}"
 )
 CSS = """
 .ests-highlight { font-size: 1.05em; }

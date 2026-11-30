@@ -36,7 +36,7 @@ class UnadaptedReadabilityStats(anyts.unadapted_readability_stats.UnadaptedReada
         (17.0, 56.33)
 
     Arguments:
-        source (str|Doc|Document|BasicStats): Data source - a string, a Doc, a Document
+        source (str|Document|BasicStats): Data source - a string, a Document
             or a ready BasicStats object
         sents_extractor (SentsExtractor): Sentence extraction tool; not used for ready
             basic statistics
@@ -70,7 +70,7 @@ class UnadaptedReadabilityStats(anyts.unadapted_readability_stats.UnadaptedReada
         print_stats: Printing the computed formulas with descriptions
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc, a Document nor a
+        SourceTypeError: If the source is neither a string, a Document nor a
             BasicStats object, the basic statistics are not those of esTS, or an extractor is of another type
         SourceError: If the source has no words or no sentences
         ParameterError: If filter_nums is not a bool or differs from the ready basic

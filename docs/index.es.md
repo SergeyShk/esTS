@@ -6,7 +6,7 @@
 
 **esTS** calcula estadísticas de textos en español: estadísticas básicas, legibilidad, diversidad léxica, complejidad léxica, estilo, fonoestadística, morfología, sintaxis y cohesión, con fórmulas publicadas y con los coeficientes y las escalas de sus autores, y con las categorías, los rasgos y las dependencias de Universal Dependencies.
 
-La biblioteca trabaja tanto con cadenas como con objetos `Doc` de [spaCy](https://github.com/explosion/spaCy); la mayoría de las estadísticas no necesita un modelo entrenado ([Instalación](installation.md#model)).
+La fuente es una cadena o un documento de [anySeg](https://github.com/SergeyShk/anySeg); la morfología la da el analizador [esMorph](https://github.com/SergeyShk/esMorph), y el árbol de dependencias, el analizador sintáctico [esSyntax](https://github.com/SergeyShk/esSyntax).
 
 Se puede probar sin instalar en la [demo en Hugging Face Spaces](https://huggingface.co/spaces/SergeyShk/esTS): pegue un texto y obtenga su legibilidad, las métricas, los gráficos y el resaltado de sus fragmentos.
 
@@ -114,7 +114,7 @@ Se puede probar sin instalar en la [demo en Hugging Face Spaces](https://hugging
 
     ---
 
-    [Palabras clave](corpus/keyness.md) frente a un corpus de referencia o al diccionario de frecuencias, [colocaciones](corpus/collocations.md), la [dispersión](corpus/dispersion.md) de una palabra por las partes de un texto, una [concordancia KWIC](corpus/kwic.md), la autoría por [estilometría](corpus/stylometry.md) (la Delta de Burrows y la Delta móvil, Zeta y sus marcadores en segmentos, la curva de Mendenhall, las palabras funcionales) y la [comparación de corpus](corpus/compare.md) por 164 rasgos de un texto
+    [Palabras clave](corpus/keyness.md) frente a un corpus de referencia o al diccionario de frecuencias, [colocaciones](corpus/collocations.md), la [dispersión](corpus/dispersion.md) de una palabra por las partes de un texto, una [concordancia KWIC](corpus/kwic.md), la autoría por [estilometría](corpus/stylometry.md) (la Delta de Burrows y la Delta móvil, Zeta y sus marcadores en segmentos, la curva de Mendenhall, las palabras funcionales) y la [comparación de corpus](corpus/compare.md) por 209 rasgos de un texto
 
     [:octicons-arrow-right-24: Medidas de corpus](corpus/keyness.md)
 
@@ -142,14 +142,6 @@ Se puede probar sin instalar en la [demo en Hugging Face Spaces](https://hugging
 
     [:octicons-arrow-right-24: Línea de comandos](cli.md)
 
--   :material-pipe:{ .lg .middle } __Componentes__
-
-    ---
-
-    Componentes de un pipeline de spaCy, de modo que el texto se anote y se mida en una sola pasada y las estadísticas viajen con el `Doc`; `load_pipeline` da a un `Doc` los tokens, las oraciones y la morfología de su cadena
-
-    [:octicons-arrow-right-24: Componentes de spaCy](components.md)
-
 -   :material-alert-circle-outline:{ .lg .middle } __Excepciones__
 
     ---
@@ -168,7 +160,7 @@ Se requiere Python 3.11 o superior.
 pip install pyests
 ```
 
-La distribución en PyPI se llama `pyests` y el paquete que instala es `ests`. Las dependencias, el modelo de spaCy y los conjuntos de datos están en la página de [Instalación](installation.md).
+La distribución en PyPI se llama `pyests` y el paquete que instala es `ests`. Las dependencias y los conjuntos de datos están en la página de [Instalación](installation.md).
 
 ## Primeros pasos
 
@@ -261,7 +253,6 @@ Un cuento analizado con todas las herramientas de la biblioteca está en el cuad
         *   basic_stats.py - estadísticas básicas del texto
         *   cohesion_stats.py - estadísticas de cohesión
         *   cli.py - el comando ests
-        *   components.py - componentes de spaCy
         *   constants.py - constantes de la lengua española y de las métricas
         *   diversity_stats.py - métricas de diversidad léxica
         *   exceptions.py - excepciones de la biblioteca

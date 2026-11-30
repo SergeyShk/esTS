@@ -14,7 +14,7 @@ from anyts.style_stats import (
     calc_zipf_naturalness as calc_zipf_naturalness,
     check_params as check_params,
 )
-from anyts.utils import check_words, in_order, is_doc, is_document, is_punctuation, safe_divide
+from anyts.utils import check_words, in_order, is_document, is_punctuation, safe_divide
 
 from .constants import (
     COMPOUND_PREPOSITIONS,
@@ -28,7 +28,6 @@ from .utils import _annotate_text, _verb_lemmas, get_document, is_verbal_noun, l
 
 if TYPE_CHECKING:
     from anyseg import Document
-    from spacy.tokens import Doc
 
 # One-word parenthetical expressions, which the water counts as stopwords
 PARENTHETICAL_WORDS = frozenset(phrase for phrase in PARENTHETICALS if " " not in phrase)
@@ -65,9 +64,9 @@ class StyleStats(anyts.style_stats.StyleStats):
         (8.333333333333332, 8.333333333333332, 8.333333333333332)
 
     Arguments:
-        source (str|Doc|Document): Data source (a string, a Doc or a Document)
-        words_extractor (WordsExtractor): Word extraction tool; for a Doc it is applied
-            to its text
+        source (str|Document): Data source (a string or a Document)
+        words_extractor (WordsExtractor): Word extraction tool; for a Document it is
+            applied to its text
         stopwords (list[str]|set[str]): Stopwords for the water content; is_stopword if
             not set
         top_n (int): Number of the most frequent words for the academic nausea
@@ -100,11 +99,11 @@ class StyleStats(anyts.style_stats.StyleStats):
         print_stats: Printing the computed style metrics with descriptions
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc nor a Document, the stopwords,
+        SourceTypeError: If the source is neither a string nor a Document, the stopwords,
             the nausea stopwords or the clichés are not a list or a set of strings, or
             the extractor is of another type
-        SourceError: If the source has no words; when the verbal nouns are read, if a Doc
-            or a Document lacks the parts of speech or the lemmas
+        SourceError: If the source has no words; when the verbal nouns are read, if a
+            Document lacks the parts of speech or the lemmas
         ParameterError: If the number of the most frequent words is not an integer or is
             below one
     """
@@ -116,7 +115,7 @@ class StyleStats(anyts.style_stats.StyleStats):
 
     def __init__(
         self,
-        source: str | Doc | Document,
+        source: str | Document,
         words_extractor: anyts.WordsExtractor | None = None,
         stopwords: Collection[str] | None = None,
         top_n: int = NAUSEA_TOP_N,
@@ -124,7 +123,6 @@ class StyleStats(anyts.style_stats.StyleStats):
         nausea_stopwords: Collection[str] | None = None,
     ):
         super().__init__(source, words_extractor, stopwords, top_n, cliches, nausea_stopwords)
-        # The Doc is not kept: this object in an extension of the Doc would make a cycle
         self._text: str | None = None
         self._nouns: list[tuple[str, str]] | None = None
         self._annotation_error = ""
@@ -136,12 +134,12 @@ class StyleStats(anyts.style_stats.StyleStats):
             except SourceError as error:
                 self._annotation_error = str(error)
 
-    def parse(self, source: str | Doc | Document) -> Document:
+    def parse(self, source: str | Document) -> Document:
         """The document of anySeg (ests.utils.get_document)"""
         return get_document(source)
 
     @classmethod
-    def parts_document(cls, source: str | Doc | Document, **params: Any) -> Document:
+    def parts_document(cls, source: str | Document, **params: Any) -> Document:
         """The document of parse, a string with the analyses of esMorph in the context of its
         sentences, so that the nouns of a part are those of the whole text"""
         if isinstance(source, str):
@@ -165,14 +163,14 @@ class StyleStats(anyts.style_stats.StyleStats):
         Getting the nouns of the text with their lemmas
 
         Description:
-            The words tagged NOUN of a Doc or a Document, or of a string analyzed
-            by esMorph in the context of its sentences when they are first read
+            The words tagged NOUN of a Document, or of a string analyzed by esMorph
+            in the context of its sentences when they are first read
 
         Returns:
             list[tuple[str, str]]: Nouns in lower case with their lemmas
 
         Raises:
-            SourceError: If a Doc or a Document lacks the parts of speech or the lemmas
+            SourceError: If a Document lacks the parts of speech or the lemmas
         """
         if self._nouns is None:
             if self._text is None:
@@ -185,29 +183,27 @@ class StyleStats(anyts.style_stats.StyleStats):
         return is_verbal_noun(lemma)
 
 
-def noun_lemmas(doc: Doc | Document) -> list[str]:
+def noun_lemmas(doc: Document) -> list[str]:
     """
-    Getting the lemmas of the nouns of a Doc or a Document
+    Getting the lemmas of the nouns of a Document
 
     Arguments:
-        doc (Doc|Document): Doc object or Document
+        doc (Document): Document
 
     Returns:
         list[str]: Lemmas of the words tagged NOUN
 
     Raises:
-        SourceTypeError: If the source is neither a Doc nor a Document
+        SourceTypeError: If the source is not a Document
         SourceError: If the source lacks the parts of speech or the lemmas
     """
-    if not (is_doc(doc) or is_document(doc)):
-        raise SourceTypeError(f"A Doc or a Document is expected, not {type(doc).__name__}")
+    if not is_document(doc):
+        raise SourceTypeError(f"A Document is expected, not {type(doc).__name__}")
     return [lemma for _, lemma in _doc_nouns(doc)]
 
 
-def _doc_nouns(
-    doc: Doc | Document, messages: Mapping[str, str] = MESSAGES
-) -> list[tuple[str, str]]:
-    """The words of a Doc or a Document tagged NOUN, in lower case, with their lemmas"""
+def _doc_nouns(doc: Document, messages: Mapping[str, str] = MESSAGES) -> list[tuple[str, str]]:
+    """The words of a Document tagged NOUN, in lower case, with their lemmas"""
     document = get_document(doc)
     words = [word for word in get_tree(document).words if not is_punctuation(word.form)]
     if not any(word.upos for word in words) and (words or not any(document.column("upos"))):

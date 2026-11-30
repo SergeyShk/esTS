@@ -1,7 +1,7 @@
 # Readability metrics
 
 ``` {.python .signature}
-ReadabilityStats(source, sents_extractor=None, words_extractor=None, preset='general', filter_nums=None)
+ReadabilityStats(source, sents_extractor=None, words_extractor=None, preset=None, filter_nums=None)
 ```
 
 --8<-- "stats/readability_stats.md:ReadabilityStats"
@@ -40,10 +40,10 @@ The class extends the `ReadabilityStats` of the [anyTS](https://sergeyshk.github
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `source` | `str` / `Doc` / `Document` / `BasicStats` | - | Data source (a string, a Doc object, a Document or ready basic statistics) |
+| `source` | `str` / `Document` / `BasicStats` | - | Data source (a string, a Document or ready basic statistics) |
 | `sents_extractor` | `SentsExtractor` | `None` | Sentence extraction tool |
 | `words_extractor` | `WordsExtractor` | `None` | Word extraction tool |
-| `preset` | `str` | `'general'` | Coefficient preset: `general` or `classic` |
+| `preset` | `str` | `None` | Coefficient preset: `general` or `classic`; `None` - the class attribute `default_preset`, `general` in esTS |
 | `filter_nums` | `bool` | `None` | Leave out the numbers among the words; `None` - the class attribute `filter_nums`, `True` in esTS, for ready `BasicStats` - as in them; a value that differs from theirs raises `ParameterError` |
 
 The object keeps the basic statistics of the text in `bs`, the name of the preset in `preset`, read-only, and the coefficients of the preset by formula in `coefficients`, a copy that can be changed for one object. An object of another preset can reuse the basic statistics: `ReadabilityStats(rs.bs, preset="classic")`. A ready `BasicStats(text)` counts the numbers as words; the formulas of `ReadabilityStats(text)` come from `BasicStats(text, filter_nums=True)`, as a number has no syllables.

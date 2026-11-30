@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Callable, Mapping, Sequence
 from math import nan
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import anyts.corpus.compare
 import numpy as np
@@ -19,7 +19,7 @@ from anyts.corpus.compare import (
     sentence_rhythm as sentence_rhythm,
 )
 from anyts.extractors import FixedSentsExtractor, FixedWordsExtractor
-from anyts.utils import check_words
+from anyts.utils import check_bool, check_words
 
 from ..basic_stats import BasicStats, punctuation_profile
 from ..cohesion_stats import CohesionStats
@@ -30,16 +30,12 @@ from ..morph_stats import FINITE_MOODS, MorphStats
 from ..readability_stats import ReadabilityStats
 from ..syntax_stats import SyntaxStats
 from ..utils import (
-    _check_nlp,
+    _annotate_text,
     count_words_by_spans,
-    get_nlp,
     iter_text_sents,
     iter_text_words,
+    parse_document,
 )
-
-if TYPE_CHECKING:
-    from spacy.language import Language
-    from spacy.tokens import Doc
 
 Features = Callable[[str], Mapping[str, float]]
 # Measures of lexical diversity unstable on a window of a thousand words: Orlov's Z, and
@@ -102,7 +98,7 @@ def _check_windows(window: int | None, min_words: int | None) -> None:
     split_windows("", window, min_words)
 
 
-def text_features(text: str, nlp: Language | None = None) -> dict[str, float]:
+def text_features(text: str, syntax: bool = True) -> dict[str, float]:
     """
     Computing the features of a text for the comparison of corpora
 
@@ -120,35 +116,30 @@ def text_features(text: str, nlp: Language | None = None) -> dict[str, float]:
         of the sentences (sentence_rhythm); punct_ - punctuation_profile;
         cohesion_ - the cohesion statistics (CohesionStats) but the overlaps
         between paragraphs, which the windows cut; syntax_ - the syntactic
-        statistics (SyntaxStats) when the parse has dependencies. The model of
-        get_nlp parses the sentences of the other groups (load_pipeline)
+        statistics (SyntaxStats). The morphology is that of esMorph in the
+        context of the sentences, the tree that of esSyntax (parse_document);
+        without the syntax the cohesion reads no tree
         A morphological value that does not occur gives 0, a feature absent
         from the window (no verbs - no tense) nan. The parts of speech and the
         features of a single value (polarity, polite, poss, reflex) are shares
         of all the words, the other features shares of the words that carry
         them; a value of several values (Case=Acc,Nom of usted) is shared equally
-        among its parts. The default model runs without its parser; a
-        pipeline passed in nlp runs whole except the entity recognizer, and
-        with a parser it adds the group syntax_
+        among its parts.
         The shares of spaces, letters and marks count the characters as they
-        are: in a corpus from different editions collapse the whitespace beforehand.
-        The group morph_ reads the Doc, where a contraction or a verb with
-        clitics is one word, so its shares differ from those of MorphStats on
-        the string
+        are: in a corpus from different editions collapse the whitespace beforehand
 
     Arguments:
         text (str): Text string
-        nlp (Language): Pipeline for the morphology, the cohesion and, with a parser,
-            the syntax; None - the default model without its parser
+        syntax (bool): Compute the syntactic features; False - without the parse of
+            esSyntax, faster
 
     Returns:
         dict[str, float]: Features; the undefined values are nan
 
     Raises:
-        SourceTypeError: If the text is not a string or the pipeline is not a spaCy Language
-        SourceError: If the text has no words, is longer than the max_length of the pipeline, or
-            the pipeline gives no parts of speech or no lemmas
-        DatasetNotFoundError: If the default model is not installed
+        SourceTypeError: If the text is not a string
+        ParameterError: If syntax is not a bool
+        SourceError: If the text has no words
 
     Example:
         >>> from ests.corpus import text_features
@@ -158,7 +149,7 @@ def text_features(text: str, nlp: Language | None = None) -> dict[str, float]:
     """
     if not isinstance(text, str):
         raise SourceTypeError(f"A text string is expected, not {type(text).__name__}")
-    _check_nlp(nlp)
+    check_bool(syntax, "syntax")
     positions = list(iter_text_words(text))
     spans = [(start, stop) for start, stop, _ in iter_text_sents(text)]
     words = FixedWordsExtractor([word for _, _, word in positions])
@@ -186,9 +177,8 @@ def text_features(text: str, nlp: Language | None = None) -> dict[str, float]:
     for key, score in DiversityStats(text, words_extractor=words).get_stats().items():
         if key not in WINDOW_UNSTABLE_DIVERSITY:
             features[f"diversity_{key}"] = float(score)
-    doc = _parse(text, nlp)
-    parsed = doc.has_annotation("DEP")
-    features.update(_morph_features(MorphStats(doc)))
+    document = parse_document(text) if syntax else _annotate_text(text)
+    features.update(_morph_features(MorphStats(document)))
     features.update(
         sentence_rhythm(count_words_by_spans([start for start, _, _ in positions], spans))
     )
@@ -198,27 +188,15 @@ def text_features(text: str, nlp: Language | None = None) -> dict[str, float]:
     )
     features.update(
         (f"cohesion_{key}", float(value))
-        for key, value in CohesionStats(doc).get_stats().items()
+        for key, value in CohesionStats(document).get_stats().items()
         if not key.endswith("_para")
     )
-    if parsed:
+    if syntax:
         features.update(
-            (f"syntax_{key}", float(value)) for key, value in SyntaxStats(doc).get_stats().items()
+            (f"syntax_{key}", float(value))
+            for key, value in SyntaxStats(document).get_stats().items()
         )
     return features
-
-
-def _parse(text: str, nlp: Language | None) -> Doc:
-    """Parsing a text by the default pipeline without its parser and the tok2vec that feeds it,
-    or by the pipeline without ner"""
-    pipeline = nlp or get_nlp()
-    if len(text) > pipeline.max_length:
-        raise SourceError(
-            f"The text of {len(text)} characters is longer than the limit of the "
-            f"pipeline ({pipeline.max_length}): split it into windows or raise "
-            "max_length on a pipeline of your own and pass it in nlp"
-        )
-    return pipeline(text, disable=["tok2vec", "parser", "ner"] if nlp is None else ["ner"])
 
 
 def _morph_features(morph: MorphStats) -> dict[str, float]:
@@ -277,7 +255,6 @@ def corpus_features(
         SourceError: If the corpus has no window of enough words
         ParameterError: If the size of a window or min_words is not an integer or is
             below one, or min_words is greater than the window
-        DatasetNotFoundError: If the default features need the model and it is not installed
 
     Example:
         >>> from ests.corpus import corpus_features
@@ -377,8 +354,6 @@ def compare_corpora(
         SourceTypeError: If the texts are not a list of strings, or the features are not a
             function or give no mapping of numbers by name
         SourceError: If one of the corpora has no window of enough words
-        DatasetNotFoundError: If the default features are read and the model is not
-            installed
         ParameterError: If the names of the corpora are not two strings that give
             distinct columns, the number of samples, the size of a window or min_words
             is not an integer or is below one, min_words is greater than the window, or

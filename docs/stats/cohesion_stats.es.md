@@ -1,23 +1,20 @@
 # Estadísticas de cohesión
 
 ``` {.python .signature}
-CohesionStats(source, sents_extractor=None, connectors=None, nlp=None, blank_lines=False)
+CohesionStats(source, sents_extractor=None, connectors=None, blank_lines=False)
 ```
 
-Las estadísticas de cohesión de un texto a la manera de [Coh-Metrix](https://doi.org/10.1017/CBO9780511894664) y de su adaptación española [Coh-Metrix-Esp](https://aclanthology.org/L16-1745/): la repetición entre las oraciones, la información dada, la cohesión temporal y los conectores de un diccionario. Las oraciones se comparan por lemas. Las palabras de un conector de varias palabras (*por lo tanto*, *es decir*) cuentan solo como el conector: no son sustantivos, pronombres ni palabras con contenido, tampoco sus anáforas (*eso* de *por eso*), y no dan tiempo, modo ni aspecto. La fuente de datos es un texto, un objeto `Doc` de [spaCy](https://github.com/explosion/spaCy) o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg), y tiene que estar anotada: una cadena se analiza con el pipeline de [`load_pipeline`](../components.md#load_pipeline) - [`es_core_news_sm`](../installation.md#model) con los análisis de esMorph - o con el pipeline indicado en `nlp`, sin las entidades nombradas, y un `Doc` o un `Document` debe llevar las categorías gramaticales y los lemas, que vienen de `esmorph` de `load_pipeline` o de un `morphologizer` (o de un `tagger` con un `attribute_ruler`) y de un `lemmatizer`. Los conectores siguen las etiquetas del `Doc`: en un pipeline propio, `es_core_news_sm` lee algunos marcadores que abren una oración como nombres propios (`Primeramente`, `Conque`), que entonces no cuentan, y da a algunos verbos ante `si` un lema que no es verbo (`Veamos si` - `vear`), de modo que `si` cuenta como condición.
+Las estadísticas de cohesión de un texto a la manera de [Coh-Metrix](https://doi.org/10.1017/CBO9780511894664) y de su adaptación española [Coh-Metrix-Esp](https://aclanthology.org/L16-1745/): la repetición entre las oraciones, la información dada, la cohesión temporal y los conectores de un diccionario. Las oraciones se comparan por lemas. Las palabras de un conector de varias palabras (*por lo tanto*, *es decir*) cuentan solo como el conector: no son sustantivos, pronombres ni palabras con contenido, tampoco sus anáforas (*eso* de *por eso*), y no dan tiempo, modo ni aspecto. La fuente de datos es un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg), y tiene que estar anotada: una cadena la analiza [`parse_document`](syntax_stats.md#parse_document) - los análisis de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de la oración y el árbol de dependencias de [esSyntax](https://github.com/SergeyShk/esSyntax) -, y un `Document` se lee tal cual y debe llevar las categorías gramaticales y los lemas; su análisis de dependencias, si lo tiene, sirve a la regla de [`si`](#is_connector_blocked). Los conectores siguen las etiquetas del documento.
 
 Excepciones:
 
-- `SourceTypeError` - una fuente que no es ni una cadena, ni un `Doc` ni un `Document`, un extractor de otra clase, un pipeline en `nlp` que no es un `Language` de spaCy, unos conectores que no son un diccionario de locuciones y pares de cadenas;
-- `SourceError` - una fuente sin palabras; un `Doc` sin las categorías gramaticales o los lemas (un `Doc` de `spacy.blank("es")`); una cadena más larga que el `max_length` del pipeline;
-- `ParameterError` - una clase o un tipo de conector desconocidos, un `blank_lines` que no es un `bool`;
-- `DatasetNotFoundError` - una cadena sin `nlp` cuando el modelo no está instalado.
+- `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`, un extractor de otra clase, unos conectores que no son un diccionario de locuciones y pares de cadenas;
+- `SourceError` - una fuente sin palabras; un `Document` sin las categorías gramaticales o los lemas;
+- `ParameterError` - una clase o un tipo de conector desconocidos, un `blank_lines` que no es un `bool`.
 
-La clase extiende el `CohesionStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/cohesion_stats/) con la capa del español. Un `Doc` sin límites de oración - de un pipeline sin analizador - se divide en oraciones con el [`SentsExtractor`](../extractors/sentences.md) del español. Los rasgos de las palabras vienen de la anotación de [Universal Dependencies](https://universaldependencies.org/u/feat/), la cohesión temporal compara el tiempo y el modo de los verbos, y los conectores los halla [`SpanishConnectorMatcher`](#ConnectorMatcher) en el diccionario de [`load_connectors`](#connectors). La tabla de `print_stats` toma las descripciones de `COHESION_STATS_DESC` de `ests.constants`.
+La clase extiende el `CohesionStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/cohesion_stats/) con la capa del español. Los rasgos de las palabras vienen de la anotación de [Universal Dependencies](https://universaldependencies.org/u/feat/), la cohesión temporal compara el tiempo y el modo de los verbos, y los conectores los halla [`SpanishConnectorMatcher`](#ConnectorMatcher) en el diccionario de [`load_connectors`](#connectors). La tabla de `print_stats` toma las descripciones de `COHESION_STATS_DESC` de `ests.constants`.
 
-El `max_length` del pipeline es de un millón de caracteres por defecto: divida un texto más largo en partes o suba `max_length` en un pipeline propio y páselo en `nlp`.
-
-El [comando `ests`](../cli.md#Command) y su informe leen una cadena sin spaCy, con las palabras de anySeg y esMorph, así que su cohesión difiere de la que da aquí una cadena; la página de la línea de comandos dice cuánto.
+El [comando `ests`](../cli.md#Command) y su informe analizan un texto como aquí cuando `cohesion` está entre sus clases, así que su cohesión es la de una cadena aquí.
 
 Las palabras se clasifican por la anotación de Universal Dependencies:
 
@@ -88,10 +85,9 @@ Las palabras se clasifican por la anotación de Universal Dependencies:
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Fuente de datos: un texto, o un `Doc` o un `Document` con las categorías gramaticales y los lemas |
-| `sents_extractor` | `SentsExtractor` | `None` | Herramienta de extracción de oraciones; si se indica, divide un texto y un `Doc` por su texto, sean cuales sean los límites de oración del pipeline |
+| `source` | `str` / `Document` | - | Fuente de datos: un texto, o un `Document` con las categorías gramaticales y los lemas |
+| `sents_extractor` | `SentsExtractor` | `None` | Herramienta de extracción de oraciones; si se indica, divide un texto y un `Document` por su texto, sean cuales sean las oraciones del documento |
 | `connectors` | `dict[str, tuple[str, str]]` | `None` | Clase y tipo por conector; el diccionario de `load_connectors` por defecto |
-| `nlp` | `Language` | `None` | Pipeline de spaCy que analiza una cadena; si no se indica, el modelo `es_core_news_sm` de `ests.utils.get_nlp` |
 | `blank_lines` | `bool` | `False` | Empezar los párrafos solo tras las líneas en blanco, para un texto con líneas cortadas dentro de sus párrafos; por defecto, tras cada salto de línea |
 
 ## Atributos
@@ -205,7 +201,7 @@ $$
 <!-- core: stats/cohesion_stats.md:CohesionStats-forward_overlap 7779dcb -->
 La repetición contigua de TAACO, por los lemas de los sustantivos, de los argumentos y de las palabras con contenido: la proporción de los lemas distintos de una oración repetidos en una de las dos oraciones siguientes (`adjacent_overlap_2_*_sent`), y de un párrafo repetidos en el párrafo siguiente (`adjacent_overlap_*_para`), sobre todas las oraciones o párrafos que los tienen (`calc_forward_overlap`). A diferencia de la repetición binaria, un par de segmentos cuenta por la proporción de los lemas que comparten. Un párrafo es una línea del texto, como en TAACO, o una parte entre líneas en blanco con `blank_lines`, para un texto con líneas cortadas dentro de sus párrafos; una palabra que lleva `paragraph_start` abre uno, también dentro de una oración, como cuando un parser une un título a la oración siguiente. Un párrafo sin palabras con contenido, como el número de un capítulo, se une al siguiente, o al anterior si es el último.
 
-<!-- core: stats/cohesion_stats.md:calc_forward_overlap 7389f78 -->
+<!-- core: stats/cohesion_stats.md:calc_forward_overlap c36162e -->
 ``` {.python .signature}
 calc_forward_overlap(sets, span=1)
 ```
@@ -221,9 +217,9 @@ $$
 | `sets` | `list[set[str]]` | - | Elementos de cada segmento |
 | `span` | `int` | `1` | Número $k$ de los segmentos siguientes con los que se compara un segmento |
 
-Unos segmentos que son una cadena, un `Doc`, un iterador o un segmento que no es una lista de cadenas lanzan `SourceTypeError`, y un alcance que no es un entero mayor que 0, `ParameterError`.
+Unos segmentos que son una cadena, un iterador o un segmento que no es una lista de cadenas lanzan `SourceTypeError`, y un alcance que no es un entero mayor que 0, `ParameterError`.
 
-En esTS una cadena se analiza en un `Doc`, así que ambos se dividen en párrafos por los saltos de línea entre sus tokens (por las líneas en blanco con `blank_lines`). Un texto con líneas cortadas dentro de sus párrafos, como los textos de [`SpanishLiterature`](../datasets/spanishliterature.md), necesita `blank_lines=True`, o sus líneas se comparan como párrafos; el [componente](../components.md#CohesionStatsComponent) lo toma en su `config`.
+En esTS una cadena y un `Document` se dividen en párrafos por los saltos de línea entre sus tokens (por las líneas en blanco con `blank_lines`). Un texto con líneas cortadas dentro de sus párrafos, como los textos de [`SpanishLiterature`](../datasets/spanishliterature.md), necesita `blank_lines=True`, o sus líneas se comparan como párrafos.
 
 === "Código"
 
@@ -294,7 +290,7 @@ $$
 \frac{\textrm{Número de pares con el mismo valor dominante}}{\textrm{Número de pares con el rasgo}}
 $$
 
-El español no tiene aspecto en la anotación de Universal Dependencies de los modelos, así que esTS compara el modo junto al tiempo (`temporal_features` es `("tense", "mood")`): `temporal_cohesion` es la media de `tense_repetition` y `mood_repetition`. El atributo `aspect_repetition` del núcleo es `nan` sin el rasgo `Aspect`.
+El español no tiene aspecto en su anotación de Universal Dependencies, así que esTS compara el modo junto al tiempo (`temporal_features` es `("tense", "mood")`): `temporal_cohesion` es la media de `tense_repetition` y `mood_repetition`. El atributo `aspect_repetition` del núcleo es `nan` sin el rasgo `Aspect`.
 
 </div>
 
@@ -418,7 +414,7 @@ Excepciones:
 
 `SpanishConnectorMatcher` es una subclase del `ConnectorMatcher` del núcleo con las reglas del español; las palabras y los conectores se comparan en minúscula. Un conector de una palabra lleva una categoría de `CONNECTOR_POS` de `anyts.constants` - conjunción, partícula, adverbio, adposición, interjección o `X` - o de `CONNECTOR_POS_EXTRA` para su forma (`resumiendo`, `recapitulando` y `concluyendo` como `VERB`). No es conector justo tras un determinante, así que `el antes y el después` lleva un conector, `y`, y no tres. Un marcador que forma parte de otra locución se descarta: las palabras que lo siguen de `CONNECTOR_BLOCKED_AFTER` (`antes de la reunión`, `en cuanto a`, `a pesar de todo lo que`), las que lo preceden de `CONNECTOR_BLOCKED_BEFORE` (`algo así como`, `como si fuera`) y las categorías de la palabra siguiente de `CONNECTOR_BLOCKED_AFTER_POS` (`sobre todo el texto`, `a pesar de todo el esfuerzo`) lo anulan, mientras que `antes, firmó el acta` y `sobre todo cuando llueve` cuentan su marcador. Algunos marcadores dependen de su lugar: `pues` al principio de la oración abre una réplica (`Pues bien`) y no es conector (`CONNECTOR_NOT_AT_START`), y `encima` cuenta dentro de la oración solo tras `y`, `e`, `ni` o `pero` (`y encima llueve`, `CONNECTOR_ONLY_AFTER`). Estas listas son atributos del buscador: `CONNECTOR_POS` es `pos_tags`, las demás se llaman sin `CONNECTOR_` en minúscula (`CONNECTOR_BLOCKED_AFTER` es `blocked_after`); `not_after_pos` es el determinante `DET`, y `start_only_pos` y `read_through_marks` están vacíos en esTS. Un signo de puntuación dentro de una locución conjuntiva que acaba en `que`, `como` o `si` (`CONNECTOR_SPLIT_BY_MARKS`) hace de la conjunción una palabra aparte, así que `No tire así, que se romperá` y `lo de siempre, que...` no tienen conector; las locuciones consecutivas con `de modo`, `de manera`, `de forma` o `de suerte` (`de modo que`, `de tal manera que`) y `bien es verdad que` quedan fuera, porque los textos antiguos ponen una coma antes de su `que` (`de tal modo, que`).
 
-<!-- core: stats/cohesion_stats.md:ConnectorMatcher-find 8e0022c -->
+<!-- core: stats/cohesion_stats.md:ConnectorMatcher-find 79b94cc -->
 `find(words, sent_index, pos, breaks, blocked)` devuelve las apariciones de los conectores en una oración en el orden de sus palabras. Las palabras son las de una oración sin puntuación, la primera su inicio. Con las categorías gramaticales, un conector de una palabra cuenta solo con una de `pos_tags` o de `pos_extra` para su forma, nunca tras una de `not_after_pos`, y con una de `start_only_pos` solo al principio de la oración; una palabra sin categoría (`None`) pasa. Sin las categorías gramaticales se omiten las reglas que las leen. Las posiciones de los signos de puntuación `breaks` separan un conector de sus vecinas: una regla no lee una palabra a través de un signo, así que en *so, the end* la palabra tras la coma ni bloquea el conector ni le deja contar, salvo que el conector sea uno de `read_through_marks`, y un signo entre las palabras de un conector de `split_by_marks` lo anula; sin ellas las palabras se leen como contiguas. Ningún conector empieza en una palabra de `blocked`, que una lengua descarta por algo más que las palabras y sus categorías gramaticales, como su análisis sintáctico.
 
 | Parámetro | Tipo | Por defecto | Descripción |
@@ -429,7 +425,7 @@ Excepciones:
 | `breaks` | `set[int]` | `None` | Posiciones de las palabras precedidas por un signo de puntuación |
 | `blocked` | `set[int]` | `None` | Posiciones de las palabras en las que no empieza ningún conector |
 
-Unas palabras que no son una lista de cadenas, unas categorías gramaticales que no son una lista de cadenas y `None` (las etiquetas `token.pos_` de spaCy, no los números `token.pos`) y unas posiciones que no son una colección lanzan `SourceTypeError`; un número de oración o una posición que no es un entero, una posición de un signo que no es la de una palabra después de la primera, una posición bloqueada que no es la de una palabra y unas categorías gramaticales que no son tantas como las palabras, `ParameterError`.
+Unas palabras que no son una lista de cadenas, unas categorías gramaticales que no son una lista de cadenas y `None` y unas posiciones que no son una colección lanzan `SourceTypeError`; un número de oración o una posición que no es un entero, una posición de un signo que no es la de una palabra después de la primera, una posición bloqueada que no es la de una palabra y unas categorías gramaticales que no son tantas como las palabras, `ParameterError`.
 
 `CohesionStats` pasa las posiciones de los signos de puntuación de cada oración, así que en `sin gracia alguna, y el amor` la coma separa `y` del determinante `alguna` y cuenta, y `encima` tras una coma también cuenta.
 
@@ -519,10 +515,10 @@ Los rasgos de una palabra del árbol (`TreeWord` del núcleo [anyTS](https://ser
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.cohesion_stats import token_info
-    from ests.utils import get_document, get_nlp
 
-    words = get_tree(get_document(get_nlp()("Mi hermano miraba este libro."))).words
+    words = get_tree(parse_document("Mi hermano miraba este libro.")).words
     token_info(words[2])
     token_info(words[3])
     ```
@@ -540,7 +536,7 @@ Los rasgos de una palabra del árbol (`TreeWord` del núcleo [anyTS](https://ser
 is_connector_blocked(token)
 ```
 
-Comprueba si ningún conector empieza en una palabra del árbol por las palabras que la preceden: un `si` que no abre ninguna condición. Es así tras un verbo de `CONNECTOR_QUESTION_VERBS` - `saber`, `ver`, `mirar`, `preguntar`, `dudar`, `ignorar`, `pensar`, `averiguar`, `probar`, `comprobar`, `observar`, `examinar`, `determinar`, `decidir`, `considerar`, `consultar`, `investigar`, `adivinar`, y los del estilo administrativo `indicar`, `señalar`, `especificar`, `precisar`, `verificar`, `confirmar`, `aclarar`, `valorar`, `evaluar`, `analizar`, `establecer`, `desconocer`, `manifestar`, `constar` - etiquetado `VERB` o `AUX`, por su lema (`no sé si vendrá`, `a ver si llega`, `preguntó si tenía hambre`, `preguntándose si`, `la comisión valorará si`), o una palabra que el etiquetador lee como un nombre propio o común, por el lema de `ests.utils.lemmatize` (`Confírmenos si desea...`, `Indícanos si desea...`), salvo que el verbo tenga antes de `si` el complemento que llenaría la interrogativa, de modo que `si` es una condición: un clítico de objeto al final (`indíquelo si es necesario`), un complemento directo que no sea uno de los dativos `le` y `les` que el modelo etiqueta así (`lo veré si tengo tiempo`, mientras que `le preguntaré si puede venir` es una interrogativa), o el sujeto de una pasiva con `se` o de `constar` (`la solicitud se valorará si cumple los requisitos`), sin contar el `se` pronominal de `preguntar` (`el juez se preguntaba si...`); y tras un `¡` de apertura (`¡Si ya te lo dije!`). En una muestra de la literatura la regla de los verbos acertó en todos los casos revisados, la de `¡` en unos nueve de cada diez; de 22 interrogativas indirectas del estilo administrativo toma 18, y ninguna de 7 condiciones. `informar`, `comunicar` y `estudiar` quedan fuera: tras ellos `si` abre a menudo una condición (`le informaremos si hay cambios`). `CohesionStats` fija con ella el `connector_blocked` de las palabras del núcleo, y la capa [`connectors`](../visualizers/highlight.md) del resaltado descarta los mismos `si`; en una cadena, que tiene las categorías gramaticales de esMorph pero no análisis sintáctico, el único complemento que ve es un clítico del verbo (`indíquelo si es necesario`), y sin las categorías gramaticales solo se conoce el `si` tras `¡`.
+Comprueba si ningún conector empieza en una palabra del árbol por las palabras que la preceden: un `si` que no abre ninguna condición. Es así tras un verbo de `CONNECTOR_QUESTION_VERBS` - `saber`, `ver`, `mirar`, `preguntar`, `dudar`, `ignorar`, `pensar`, `averiguar`, `probar`, `comprobar`, `observar`, `examinar`, `determinar`, `decidir`, `considerar`, `consultar`, `investigar`, `adivinar`, y los del estilo administrativo `indicar`, `señalar`, `especificar`, `precisar`, `verificar`, `confirmar`, `aclarar`, `valorar`, `evaluar`, `analizar`, `establecer`, `desconocer`, `manifestar`, `constar` - etiquetado `VERB` o `AUX`, por su lema (`no sé si vendrá`, `a ver si llega`, `preguntó si tenía hambre`, `preguntándose si`, `la comisión valorará si`), o una palabra que el etiquetador lee como un nombre propio o común, por el lema de `ests.utils.lemmatize` de su token (`Confírmenos si desea...`); el verbo es la primera palabra del token ante `si`, así que la de un verbo con clíticos, que esMorph divide en palabras (`Indíquenos` - `Indique`, `nos`), salvo que el verbo tenga antes de `si` el complemento que llenaría la interrogativa, de modo que `si` es una condición: un clítico de objeto al final (`indíquelo si es necesario`), un complemento directo que no sea uno de los dativos `le` y `les` que el analizador etiqueta así (`lo veré si tengo tiempo`, mientras que `le preguntaré si puede venir` es una interrogativa), o el sujeto de una pasiva con `se` o de `constar` (`la solicitud se valorará si cumple los requisitos`), sin contar el `se` pronominal de `preguntar` (`el juez se preguntaba si...`); y tras un `¡` de apertura (`¡Si ya te lo dije!`). En una muestra de la literatura la regla de los verbos acertó en todos los casos revisados, la de `¡` en unos nueve de cada diez; de 22 interrogativas indirectas del estilo administrativo toma 18, y ninguna de 7 condiciones. `informar`, `comunicar` y `estudiar` quedan fuera: tras ellos `si` abre a menudo una condición (`le informaremos si hay cambios`). `CohesionStats` fija con ella el `connector_blocked` de las palabras del núcleo, y la capa [`connectors`](../visualizers/highlight.md) del resaltado descarta los mismos `si`; en un `Document` sin análisis sintáctico, como el del resaltado sin sus capas sintácticas, el único complemento que ve es un clítico del verbo (`indíquelo si es necesario`), y sin las categorías gramaticales solo se conoce el `si` tras `¡`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -550,11 +546,11 @@ Comprueba si ningún conector empieza en una palabra del árbol por las palabras
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.cohesion_stats import is_connector_blocked
-    from ests.utils import get_document, get_nlp
 
     text = "No sé si vendrá. Si llueve, me quedo. ¡Si ya te lo dije!"
-    words = get_tree(get_document(get_nlp()(text))).words
+    words = get_tree(parse_document(text)).words
     [is_connector_blocked(word) for word in words if word.form.lower() == "si"]
     ```
 
