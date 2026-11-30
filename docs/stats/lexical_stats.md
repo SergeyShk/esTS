@@ -209,12 +209,9 @@ $$
 `p_proper_nouns` · `p_abbreviations`
 { .metric-meta }
 
-The shares of the proper nouns and of the abbreviations among the words. A proper noun is a word that esMorph or the annotation of a `Document` tags `PROPN`. An abbreviation is a word that ends with a period, or with a period and a raised letter (`ABBREVIATION_ENDINGS` of `ests.constants`). anySeg keeps the period in the abbreviations it knows (`Sr.`, `pág.`, `EE. UU.`, `D.ª`, `n.º`) and in the initials (`J.`), so an initial counts in both shares; an address or a file name (`www.rae.es`, `datos.csv`) is no abbreviation. esMorph tags the titles as nouns (`Sr.`, `D.ª`) and `Ud.` as a pronoun, while `D.` before a name, like an initial, is a proper noun. Two kinds of abbreviation are not counted:
+The shares of the proper nouns and of the abbreviations among the words. A proper noun is a word that esMorph or the annotation of a `Document` tags `PROPN`. An abbreviation is a word that ends with a period, or with a period and a raised letter (`ABBREVIATION_ENDINGS` of `ests.constants`). anySeg keeps the period in the abbreviations it knows (`Sr.`, `pág.`, `EE. UU.`, `D.ª`, `n.º`) and in the initials (`J.`), so an initial counts in both shares; an address or a file name (`www.rae.es`, `datos.csv`) is no abbreviation. esMorph tags the titles as nouns (`Sr.`, `D.ª`) and `Ud.` as a pronoun, while `D.` before a name, like an initial, is a proper noun. At the end of a sentence the segmenter gives the period to the sentence (`compró pan, leche, etc.`), so a word that esMorph marks as an abbreviation (`Abbr=Yes`) right before that period counts too (`ests.lexical_stats.is_abbreviation`); on the 300 fragments below these are 37 `etc` and nothing else. Initialisms and acronyms (`ONU`, `DNI`) are not counted, since no sign tells them apart: the words in capitals of the corpus are the names of the characters of the plays, the titles of works and emphasis, and esMorph marks them `Abbr=Yes` too.
 
-- initialisms and acronyms (`ONU`, `DNI`), since no sign tells them apart: the words in capitals of the corpus are the names of the characters of the plays, the titles of works and emphasis;
-- an abbreviation at the end of a sentence (`etc.`), whose period closes the sentence.
-
-On 300 fragments of the corpus, about 15,000 characters each, the median share of the proper nouns is 3.4%, and 137 fragments have an abbreviation.
+On 300 fragments of the corpus, about 15,000 characters each, the median share of the proper nouns is 3.4%, and 141 fragments have an abbreviation.
 
 === "Code"
 

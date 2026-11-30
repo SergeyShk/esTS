@@ -10,17 +10,18 @@ import anyts.lexical_stats
 from anyts.constants import FREQUENCY_BANDS as FREQUENCY_BANDS
 from anyts.document import get_tree
 from anyts.lexical_stats import LexicalWord
-from anyts.utils import check_word, has_words, is_number
+from anyts.utils import check_word, has_words, is_number, unchecked
 
 from .cohesion_stats import _token_info
 from .constants import ABBREVIATION_ENDINGS, LEXICAL_STATS_DESC
 from .datasets.freq_dict import FreqDict, lemma_key
 from .exceptions import SourceError, SourceTypeError
 from .extractors import NUMBER_PATTERN
-from .utils import _annotate_text, get_document
+from .utils import _annotate_text, _takes_word, get_document
 
 if TYPE_CHECKING:
     from anyseg import Document
+    from anyts.document import TreeWord
 
 TOP_LEMMAS_FILE = Path(__file__).parent / "resources" / "google_books_top10000.txt"
 
@@ -31,6 +32,48 @@ def _without_period(word: str) -> str:
     an initial (D., J.) keeps it, since its letter is another word
     """
     return word[:-1] if len(word) > 2 and word.endswith(".") else word
+
+
+@_takes_word
+def is_abbreviation(token: TreeWord) -> bool:
+    """
+    Checking whether a word of the tree is an abbreviation
+
+    Description:
+        A word with an ending of ABBREVIATION_ENDINGS - a period or a period and
+        a raised letter (Sr., D.ª, n.º, the initial J.) -, or a word that esMorph
+        marks Abbr=Yes right before the period that ends its sentence, which the
+        segmenter splits off (compró pan, leche, etc.); a word in capitals - the
+        name of a character of a play, an acronym - and a punctuation mark are none
+
+    Arguments:
+        token (TreeWord): Word of the tree
+
+    Returns:
+        bool: Result of the check
+
+    Example:
+        >>> from anyts.document import get_tree
+        >>> from ests.lexical_stats import is_abbreviation
+        >>> from ests import parse_document
+        >>> tree = get_tree(parse_document("El Sr. Pérez compró pan, leche, etc. PURA. ¡Ay!"))
+        >>> [word.form for word in tree.words if is_abbreviation(word)]
+        ['Sr.', 'etc']
+    """
+    if not has_words(token.form):
+        return False
+    if token.form.endswith(ABBREVIATION_ENDINGS):
+        return True
+    if token.feats.get("Abbr") != "Yes" or token.form.isupper():
+        return False
+    words = token.tree.words
+    following = words[token.index + 1] if token.index + 1 < len(words) else None
+    return (
+        following is not None
+        and following.form == "."
+        and following.start == token.end
+        and following.sentence == token.sentence
+    )
 
 
 class LexicalStats(anyts.lexical_stats.LexicalStats):
@@ -98,8 +141,8 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         p_beyond_top10000 (float): Share of words with a lemma beyond the top 10000
         lexical_density (float): Share of content words
         p_proper_nouns (float): Share of proper nouns
-        p_abbreviations (float): Share of abbreviations - the words that end with a
-            period or a period and a raised letter: Sr., D.ª, n.º, the initials
+        p_abbreviations (float): Share of abbreviations (is_abbreviation): Sr., D.ª, n.º,
+            the initials, etc. at the end of a sentence
 
     Methods:
         band_coverage: Shares of the words or of the lemmas by frequency bands
@@ -150,8 +193,8 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
             The words of the tree of the document of parse with a letter or a
             digit, without the numbers of NUMBER_PATTERN; the lemma of lemma_key by the
             part of speech of the word, a proper noun in lower case, the content
-            words of token_info, the proper nouns by PROPN, and as abbreviations the
-            words with an ending of ABBREVIATION_ENDINGS (Sr., D.ª, n.º, the initial J.)
+            words of token_info, the proper nouns by PROPN, and the abbreviations of
+            is_abbreviation
 
         Arguments:
             source (str|Document): Data source
@@ -177,7 +220,7 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
                 lemma_key(_without_period(word.form), word.upos == "PROPN", word.upos or ""),
                 _token_info(word).content,
                 word.upos == "PROPN",
-                word.form.endswith(ABBREVIATION_ENDINGS),
+                _is_abbreviation(word),
             )
             for word in words
         ]
@@ -275,3 +318,7 @@ def calc_surprisal(lemmas: Sequence[str], freq_dict: FreqDict) -> float:
     if not isinstance(freq_dict, FreqDict):
         raise SourceTypeError("The frequency dictionary must be a FreqDict")
     return anyts.lexical_stats.calc_surprisal(lemmas, freq_dict)
+
+
+# The functions of the module without the check of the word, for the words of its trees
+_is_abbreviation = unchecked(is_abbreviation)
