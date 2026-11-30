@@ -43,10 +43,6 @@ La clase extiende el `SentsExtractor` del núcleo [anyTS](https://sergeyshk.gith
 !!! note "Nota"
     Una expresión regular como tokenizador es un separador para `re.split`. Una línea en blanco (`BLANK_LINE`) termina una oración con cualquier tokenizador: el texto se divide primero por las líneas en blanco y cada parte pasa al tokenizador, así que un título o un párrafo sin signo final es una oración propia, y también lo es una parte sin palabras, como una línea de asteriscos, que las estadísticas descartan. A las oraciones se les quitan los espacios, los caracteres de control y los separadores invisibles (el guion blando, los caracteres de anchura cero, la marca de orden de bytes) de los extremos antes de aplicar los límites de longitud, y las vacías se descartan.
 
-<!-- core: extractors/sentences.md:SentsExtractor-pipeline 13ed66c -->
-!!! note "Nota"
-    Se puede pasar un pipeline de spaCy como tokenizador: `tokenizer=lambda text: (sent.text for sent in nlp(text).sents)`.
-
 ## Métodos
 
 <!-- core: extractors/sentences.md:SentsExtractor-extract 10444dc -->

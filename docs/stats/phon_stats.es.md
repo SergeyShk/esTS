@@ -4,16 +4,16 @@
 PhonStats(source, words_extractor=None, window_len=3)
 ```
 
-<!-- core: stats/phon_stats.md:PhonStats 1a12443 -->
-Las estadísticas fonéticas de un texto: sus sonidos por clase, sus grupos, secuencias y repeticiones, y sus sílabas. Un sonido es por defecto una letra de una palabra, o un sonido de su transcripción cuando una biblioteca la da. La fuente de datos es un texto, un objeto `Doc` de [spaCy](https://github.com/explosion/spaCy) o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg); las palabras son las de su [documento](https://sergeyshk.github.io/anyTS/document/) en minúsculas (`doc_words`), o las de un extractor pasado explícitamente, que se aplica al texto.
+<!-- core: stats/phon_stats.md:PhonStats 87eda9f -->
+Las estadísticas fonéticas de un texto: sus sonidos por clase, sus grupos, secuencias y repeticiones, y sus sílabas. Un sonido es por defecto una letra de una palabra, o un sonido de su transcripción cuando una biblioteca la da. La fuente de datos es un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg); las palabras son las de su [documento](https://sergeyshk.github.io/anyTS/document/) en minúsculas (`doc_words`), o las de un extractor pasado explícitamente, que se aplica al texto.
 
 Excepciones:
 
-- `SourceTypeError` - una fuente que no es ni una cadena, ni un `Doc`, ni un `Document`, un `parse` que no devuelve un `Document`, un `doc_words`, `syllabify` o `transcribe` que no devuelve cadenas, un extractor de otro tipo;
+- `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`, un `parse` que no devuelve un `Document`, un `doc_words`, `syllabify` o `transcribe` que no devuelve cadenas, un extractor de otro tipo;
 - `SourceError` - una fuente sin palabras;
 - `ParameterError` - una ventana que no es un entero de al menos 2.
 
-La clase extiende el `PhonStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/phon_stats/) con los sonidos del español. Los sonidos son los de la transcripción de las palabras ([`transcribe`](#transcribe)), no sus letras: `ch`, `ll`, `rr` y `qu` son un sonido, la `h` y la `u` de `que` y `gui` ninguno, y la `x` dos. La pronunciación es la del estándar de España: yeísmo (`ll` e `y` son un solo sonido) y distinción (`c` ante `e` e `i` y `z` son θ, distinta de `s`). Las clases de los sonidos son las constantes de `ests.constants` de la tabla siguiente. Las sílabas son las de [`syllabify`](../syllables.md#syllabify), por las reglas ortográficas, y un hiato son dos vocales en dos sílabas vecinas de una palabra (`po-e-ta`, `dí-a`, `bú-ho`). Las palabras de una cadena las extrae el [`WordsExtractor`](../extractors/words.md) español; sin extractor, las palabras de un `Doc` salen de sus tokens. No hace falta ningún modelo entrenado. La tabla de `print_stats` lleva las descripciones inglesas del núcleo, `anyts.constants.PHON_STATS_DESC`.
+La clase extiende el `PhonStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/phon_stats/) con los sonidos del español. Los sonidos son los de la transcripción de las palabras ([`transcribe`](#transcribe)), no sus letras: `ch`, `ll`, `rr` y `qu` son un sonido, la `h` y la `u` de `que` y `gui` ninguno, y la `x` dos. La pronunciación es la del estándar de España: yeísmo (`ll` e `y` son un solo sonido) y distinción (`c` ante `e` e `i` y `z` son θ, distinta de `s`). Las clases de los sonidos son las constantes de `ests.constants` de la tabla siguiente. Las sílabas son las de [`syllabify`](../syllables.md#syllabify), por las reglas ortográficas, y un hiato son dos vocales en dos sílabas vecinas de una palabra (`po-e-ta`, `dí-a`, `bú-ho`). Las palabras de una cadena las extrae el [`WordsExtractor`](../extractors/words.md) español; sin extractor, las palabras de un `Document` salen de sus tokens. No hace falta ningún modelo entrenado. La tabla de `print_stats` lleva las descripciones inglesas del núcleo, `anyts.constants.PHON_STATS_DESC`.
 
 | Clase | Sonidos | Constante |
 | :---- | :------ | :-------- |
@@ -64,10 +64,10 @@ La clase extiende el `PhonStats` del núcleo [anyTS](https://sergeyshk.github.io
 
 ## Parámetros
 
-<!-- core: stats/phon_stats.md:PhonStats-parameters e3fdd09 -->
+<!-- core: stats/phon_stats.md:PhonStats-parameters 5338ac1 -->
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Fuente de datos |
+| `source` | `str` / `Document` | - | Fuente de datos |
 | `words_extractor` | `WordsExtractor` | `None` | Herramienta de extracción de palabras, que se usa sobre el texto en lugar de las palabras del documento |
 | `window_len` | `int` | `3` | Ventana en palabras de la aliteración y la asonancia (`PHON_WINDOW_LEN`) |
 

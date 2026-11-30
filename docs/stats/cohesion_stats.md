@@ -1,23 +1,20 @@
 # Cohesion statistics
 
 ``` {.python .signature}
-CohesionStats(source, sents_extractor=None, connectors=None, nlp=None, blank_lines=False)
+CohesionStats(source, sents_extractor=None, connectors=None, blank_lines=False)
 ```
 
-The cohesion statistics of a text in the manner of [Coh-Metrix](https://doi.org/10.1017/CBO9780511894664) and of its Spanish adaptation [Coh-Metrix-Esp](https://aclanthology.org/L16-1745/): the overlap of the sentences, the givenness, the temporal cohesion and the connectors of a dictionary. The sentences are compared by lemmas. The words of a connector of several words (*por lo tanto*, *es decir*) count as the connector alone: they are no nouns, pronouns or content words, its anaphors included (*eso* of *por eso*), and give no tense, mood or aspect. The data source is a text, a `Doc` object of [spaCy](https://github.com/explosion/spaCy) or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg), and it has to be annotated: a string is parsed with the pipeline of [`load_pipeline`](../components.md#load_pipeline) - [`es_core_news_sm`](../installation.md#model) with the analyses of esMorph - or with the pipeline passed in `nlp`, without the named entities, and a `Doc` or a `Document` must carry the parts of speech and the lemmas, which come from `esmorph` of `load_pipeline` or from a `morphologizer` (or a `tagger` with an `attribute_ruler`) and a `lemmatizer`. The connectors follow the tags of the `Doc`: in a pipeline of one's own, `es_core_news_sm` reads some markers opening a sentence as proper nouns (`Primeramente`, `Conque`), which then do not count, and gives some verbs before `si` a lemma of no verb (`Veamos si` - `vear`), so that `si` counts as a condition.
+The cohesion statistics of a text in the manner of [Coh-Metrix](https://doi.org/10.1017/CBO9780511894664) and of its Spanish adaptation [Coh-Metrix-Esp](https://aclanthology.org/L16-1745/): the overlap of the sentences, the givenness, the temporal cohesion and the connectors of a dictionary. The sentences are compared by lemmas. The words of a connector of several words (*por lo tanto*, *es decir*) count as the connector alone: they are no nouns, pronouns or content words, its anaphors included (*eso* of *por eso*), and give no tense, mood or aspect. The data source is a text or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg), and it has to be annotated: a string is parsed by [`parse_document`](syntax_stats.md#parse_document) - the analyses of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentence and the dependency tree of [esSyntax](https://github.com/SergeyShk/esSyntax) -, and a `Document` is read as it is and must carry the parts of speech and the lemmas; its dependency parse, when it has one, serves the rule of [`si`](#is_connector_blocked). The connectors follow the tags of the document.
 
 Raises:
 
-- `SourceTypeError` - a source that is neither a string, a `Doc` nor a `Document`, an extractor of another type, a pipeline in `nlp` that is not a spaCy `Language`, connectors that are not a dictionary of phrases and pairs of strings;
-- `SourceError` - a source without words; a `Doc` without the parts of speech or the lemmas (a `Doc` of `spacy.blank("es")`); a string longer than the `max_length` of the pipeline;
-- `ParameterError` - an unknown class or kind of a connector, a `blank_lines` that is not a `bool`;
-- `DatasetNotFoundError` - a string without `nlp` when the model is not installed.
+- `SourceTypeError` - a source that is neither a string nor a `Document`, an extractor of another type, connectors that are not a dictionary of phrases and pairs of strings;
+- `SourceError` - a source without words; a `Document` without the parts of speech or the lemmas;
+- `ParameterError` - an unknown class or kind of a connector, a `blank_lines` that is not a `bool`.
 
-The class extends the `CohesionStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/cohesion_stats/) core with the Spanish layer. A `Doc` without sentence boundaries - from a pipeline without a parser - is split into sentences by the Spanish [`SentsExtractor`](../extractors/sentences.md). The features of the words come from the [Universal Dependencies](https://universaldependencies.org/u/feat/) annotation, the temporal cohesion compares the tense and the mood of the verbs, and the connectors are found by [`SpanishConnectorMatcher`](#ConnectorMatcher) over the dictionary of [`load_connectors`](#connectors). The `print_stats` table takes the descriptions of `COHESION_STATS_DESC` of `ests.constants`.
+The class extends the `CohesionStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/cohesion_stats/) core with the Spanish layer. The features of the words come from the [Universal Dependencies](https://universaldependencies.org/u/feat/) annotation, the temporal cohesion compares the tense and the mood of the verbs, and the connectors are found by [`SpanishConnectorMatcher`](#ConnectorMatcher) over the dictionary of [`load_connectors`](#connectors). The `print_stats` table takes the descriptions of `COHESION_STATS_DESC` of `ests.constants`.
 
-The `max_length` of the pipeline is a million characters by default: split a longer text into parts, or raise `max_length` on a pipeline of your own and pass it in `nlp`.
-
-The [command `ests`](../cli.md#Command) and its report read a string without spaCy, by the words of anySeg and esMorph, so their cohesion differs from that of a string here; the command line page gives by how much.
+The [command `ests`](../cli.md#Command) and its report parse a text as here when `cohesion` is among their classes, so their cohesion is that of a string here.
 
 The words are classified by the Universal Dependencies annotation:
 
@@ -88,10 +85,9 @@ The words are classified by the Universal Dependencies annotation:
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Data source: a text, or a `Doc` or a `Document` with the parts of speech and the lemmas |
-| `sents_extractor` | `SentsExtractor` | `None` | Sentence extraction tool; given, it splits a text and a `Doc` by their text, whatever the sentence boundaries of the pipeline |
+| `source` | `str` / `Document` | - | Data source: a text, or a `Document` with the parts of speech and the lemmas |
+| `sents_extractor` | `SentsExtractor` | `None` | Sentence extraction tool; given, it splits a text and a `Document` by their text, whatever the sentences of the document |
 | `connectors` | `dict[str, tuple[str, str]]` | `None` | Class and kind by connector; the dictionary of `load_connectors` by default |
-| `nlp` | `Language` | `None` | spaCy pipeline that parses a string; the model `es_core_news_sm` of `ests.utils.get_nlp` if not given |
 | `blank_lines` | `bool` | `False` | Start the paragraphs after the blank lines alone, for a text whose lines are wrapped inside its paragraphs; after every line break by default |
 
 ## Attributes
@@ -196,7 +192,7 @@ $$
 
 --8<-- "stats/cohesion_stats.md:calc_forward_overlap"
 
-In esTS a string is parsed into a `Doc`, so both are split into paragraphs by the line breaks between their tokens (by the blank lines with `blank_lines`). A text whose lines are wrapped inside its paragraphs, such as the texts of [`SpanishLiterature`](../datasets/spanishliterature.md), needs `blank_lines=True`, or its lines are compared as paragraphs; the [component](../components.md#CohesionStatsComponent) takes it in its `config`.
+In esTS a string and a `Document` are split into paragraphs by the line breaks between their tokens (by the blank lines with `blank_lines`). A text whose lines are wrapped inside its paragraphs, such as the texts of [`SpanishLiterature`](../datasets/spanishliterature.md), needs `blank_lines=True`, or its lines are compared as paragraphs.
 
 === "Code"
 
@@ -262,7 +258,7 @@ $$
 \frac{\textrm{Number of pairs with the same dominant value}}{\textrm{Number of pairs with the feature}}
 $$
 
-Spanish has no aspect in the Universal Dependencies annotation of the models, so esTS compares the mood next to the tense (`temporal_features` is `("tense", "mood")`): `temporal_cohesion` is the mean of `tense_repetition` and `mood_repetition`. The attribute `aspect_repetition` of the core is `nan` without the feature `Aspect`.
+Spanish has no aspect in its Universal Dependencies annotation, so esTS compares the mood next to the tense (`temporal_features` is `("tense", "mood")`): `temporal_cohesion` is the mean of `tense_repetition` and `mood_repetition`. The attribute `aspect_repetition` of the core is `nan` without the feature `Aspect`.
 
 </div>
 
@@ -464,10 +460,10 @@ The features of a word of the tree (`TreeWord` of the [anyTS](https://sergeyshk.
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.cohesion_stats import token_info
-    from ests.utils import get_document, get_nlp
 
-    words = get_tree(get_document(get_nlp()("Mi hermano miraba este libro."))).words
+    words = get_tree(parse_document("Mi hermano miraba este libro.")).words
     token_info(words[2])
     token_info(words[3])
     ```
@@ -485,7 +481,7 @@ The features of a word of the tree (`TreeWord` of the [anyTS](https://sergeyshk.
 is_connector_blocked(token)
 ```
 
-Checks whether no connector starts at a word of the tree by the words before it: a `si` that opens no condition. It is so after a verb of `CONNECTOR_QUESTION_VERBS` - `saber`, `ver`, `mirar`, `preguntar`, `dudar`, `ignorar`, `pensar`, `averiguar`, `probar`, `comprobar`, `observar`, `examinar`, `determinar`, `decidir`, `considerar`, `consultar`, `investigar`, `adivinar`, and those of the administrative style `indicar`, `señalar`, `especificar`, `precisar`, `verificar`, `confirmar`, `aclarar`, `valorar`, `evaluar`, `analizar`, `establecer`, `desconocer`, `manifestar`, `constar` - tagged `VERB` or `AUX`, by its lemma (`no sé si vendrá`, `a ver si llega`, `preguntó si tenía hambre`, `preguntándose si`, `la comisión valorará si`), or a word that the tagger reads as a proper or a common noun, by the lemma of `ests.utils.lemmatize` (`Confírmenos si desea...`, `Indícanos si desea...`), unless the verb has before `si` the complement the question would fill, so that `si` is a condition: an object clitic at its end (`indíquelo si es necesario`), a direct object other than the datives `le` and `les` the model tags as one (`lo veré si tengo tiempo`, while `le preguntaré si puede venir` is a question), or the subject of a passive with `se` or of `constar` (`la solicitud se valorará si cumple los requisitos`), the pronominal `se` of `preguntar` being none (`el juez se preguntaba si...`); and after an opening `¡` (`¡Si ya te lo dije!`). On a sample of the literature the rule of the verbs was right in all the cases checked, that of `¡` in about nine of ten; of 22 indirect questions of the administrative style it takes 18, and none of 7 conditions. `informar`, `comunicar` and `estudiar` are left out: after them `si` often opens a condition (`le informaremos si hay cambios`). `CohesionStats` sets `connector_blocked` of the words of the core by it, and the [`connectors`](../visualizers/highlight.md) layer of the highlighting drops the same `si`; in a string, which has the parts of speech of esMorph but no parse, a clitic on the verb is the only complement it sees (`indíquelo si es necesario`), and without the parts of speech only the `si` after `¡` is known.
+Checks whether no connector starts at a word of the tree by the words before it: a `si` that opens no condition. It is so after a verb of `CONNECTOR_QUESTION_VERBS` - `saber`, `ver`, `mirar`, `preguntar`, `dudar`, `ignorar`, `pensar`, `averiguar`, `probar`, `comprobar`, `observar`, `examinar`, `determinar`, `decidir`, `considerar`, `consultar`, `investigar`, `adivinar`, and those of the administrative style `indicar`, `señalar`, `especificar`, `precisar`, `verificar`, `confirmar`, `aclarar`, `valorar`, `evaluar`, `analizar`, `establecer`, `desconocer`, `manifestar`, `constar` - tagged `VERB` or `AUX`, by its lemma (`no sé si vendrá`, `a ver si llega`, `preguntó si tenía hambre`, `preguntándose si`, `la comisión valorará si`), or a word that the tagger reads as a proper or a common noun, by the lemma of `ests.utils.lemmatize` of its token (`Confírmenos si desea...`); the verb is the first word of the token before `si`, so that of a verb with clitics, which esMorph splits into words (`Indíquenos` - `Indique`, `nos`), unless the verb has before `si` the complement the question would fill, so that `si` is a condition: an object clitic at its end (`indíquelo si es necesario`), a direct object other than the datives `le` and `les` the parser tags as one (`lo veré si tengo tiempo`, while `le preguntaré si puede venir` is a question), or the subject of a passive with `se` or of `constar` (`la solicitud se valorará si cumple los requisitos`), the pronominal `se` of `preguntar` being none (`el juez se preguntaba si...`); and after an opening `¡` (`¡Si ya te lo dije!`). On a sample of the literature the rule of the verbs was right in all the cases checked, that of `¡` in about nine of ten; of 22 indirect questions of the administrative style it takes 18, and none of 7 conditions. `informar`, `comunicar` and `estudiar` are left out: after them `si` often opens a condition (`le informaremos si hay cambios`). `CohesionStats` sets `connector_blocked` of the words of the core by it, and the [`connectors`](../visualizers/highlight.md) layer of the highlighting drops the same `si`; in a `Document` without a parse, such as that of the highlighting without its syntactic layers, a clitic on the verb is the only complement it sees (`indíquelo si es necesario`), and without the parts of speech only the `si` after `¡` is known.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -495,11 +491,11 @@ Checks whether no connector starts at a word of the tree by the words before it:
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.cohesion_stats import is_connector_blocked
-    from ests.utils import get_document, get_nlp
 
     text = "No sé si vendrá. Si llueve, me quedo. ¡Si ya te lo dije!"
-    words = get_tree(get_document(get_nlp()(text))).words
+    words = get_tree(parse_document(text)).words
     [is_connector_blocked(word) for word in words if word.form.lower() == "si"]
     ```
 

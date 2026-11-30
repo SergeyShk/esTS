@@ -1,20 +1,17 @@
 # Syntactic statistics
 
 ``` {.python .signature}
-SyntaxStats(source, nlp=None)
+SyntaxStats(source)
 ```
 
-The syntactic statistics of a text by its dependency tree ([Ivanov, Solnyshkina and Solovyev 2018](https://dialogue-conf.org/media/4302/ivanovvv.pdf)): the measures of the tree and of the syntactic constructions. The data source is a text, a `Doc` object of [spaCy](https://github.com/explosion/spaCy) or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg), and it has to be parsed: a string is parsed with the pipeline of [`load_pipeline`](../components.md#load_pipeline) - [`es_core_news_sm`](../installation.md#model) with the analyses of esMorph - or with the pipeline passed in `nlp`, without the named entities, and a `Doc` or a `Document` must carry the dependencies, which come from a `parser`, and the parts of speech and the lemmas, which come from `esmorph` of `load_pipeline` or from a `morphologizer` (or a `tagger` with an `attribute_ruler`) and a `lemmatizer`. Punctuation marks, symbols (`%`, `€`, `+`) and whitespace are no nodes of the tree, and the distances are counted in positions of words.
+The syntactic statistics of a text by its dependency tree ([Ivanov, Solnyshkina and Solovyev 2018](https://dialogue-conf.org/media/4302/ivanovvv.pdf)): the measures of the tree and of the syntactic constructions. The data source is a text or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg): a string and a `Document` without a dependency parse are parsed by [`parse_document`](#parse_document) - the parts of speech, the features and the lemmas of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentence and the relations of the parser [esSyntax](https://github.com/SergeyShk/esSyntax) -, and a `Document` with a parse is read as it is and must carry the parts of speech and the lemmas. Punctuation marks, symbols (`%`, `€`, `+`) and whitespace are no nodes of the tree, and the distances are counted in positions of words.
 
 Raises:
 
-- `SourceTypeError` - a source that is neither a string, a `Doc` nor a `Document`, a pipeline in `nlp` that is not a spaCy `Language`;
-- `SourceError` - a source without words; a `Doc` without the dependencies, the parts of speech or the lemmas (a `Doc` of `spacy.blank("es")`, of a pipeline without a parser or without `esmorph`, a `morphologizer` or a `lemmatizer`); a string longer than the `max_length` of the pipeline;
-- `DatasetNotFoundError` - a string without `nlp` when the model is not installed.
+- `SourceTypeError` - a source that is neither a string nor a `Document`;
+- `SourceError` - a source without words; a `Document` with a dependency parse but without the parts of speech or the lemmas.
 
-The class extends the `SyntaxStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) core with the Spanish layer. The relations and features are those of the [Universal Dependencies](https://universaldependencies.org/u/dep/) annotation of the `es_core_news_sm`, `es_core_news_md` and `es_core_news_lg` models, and the statistics are as good as the parse. The clauses, the passive, the negations and the split predicates follow the rules of Spanish given in the cards of the metrics, and esTS adds its own metrics of the chains of `de`, the gerund clauses and the sentences with `se`. The constructions of the administrative style - the passive with `ser` and with `se`, the participial and gerund clauses, the chains of `de`, the split predicates - are the ones the Spanish-language guides to plain language (*lenguaje claro*) warn about. The `print_stats` table takes the descriptions of `SYNTAX_STATS_DESC` of `ests.constants`.
-
-The `max_length` of the pipeline is a million characters by default: split a longer text into parts, or raise `max_length` on a pipeline of your own and pass it in `nlp`.
+The class extends the `SyntaxStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) core with the Spanish layer. The relations and features are those of the [Universal Dependencies](https://universaldependencies.org/u/dep/) annotation of the treebanks AnCora and GSD, which esSyntax is trained on, and the statistics are as good as the parse. The clauses, the passive, the negations and the split predicates follow the rules of Spanish given in the cards of the metrics, and esTS adds its own metrics of the chains of `de`, the gerund clauses and the sentences with `se`. The constructions of the administrative style - the passive with `ser` and with `se`, the participial and gerund clauses, the chains of `de`, the split predicates - are the ones the Spanish-language guides to plain language (*lenguaje claro*) warn about. The `print_stats` table takes the descriptions of `SYNTAX_STATS_DESC` of `ests.constants`.
 
 === "Code"
 
@@ -35,31 +32,31 @@ The `max_length` of the pipeline is a million characters by default: split a lon
     ```
                              Statistic                         |  Value
     ----------------------------------------------------------------------
-    Mean dependency distance                                   |   2.26
-    Standard deviation of the dependency distance              |   2.15
-    Mean of the longest dependencies of the sentences          |   9.00
-    Share of adjacent dependencies                             |   0.48
+    Mean dependency distance                                   |   2.32
+    Standard deviation of the dependency distance              |   2.20
+    Mean of the longest dependencies of the sentences          |   9.50
+    Share of adjacent dependencies                             |   0.46
     Depth of the dependency tree                               |   4.00
-    Leaves per sentence                                        |   8.00
+    Leaves per sentence                                        |   8.50
     Subtrees per sentence                                      |   6.50
-    Mean of the nodes per leaf of the sentences                |   1.80
-    Mean number of words before the root of a sentence         |   4.50
+    Mean of the nodes per leaf of the sentences                |   1.76
+    Mean number of words before the root of a sentence         |   5.00
     Valency of the finite verbs                                |   4.00
     Coordination chains per sentence                           |   0.00
     Mean length of a coordination chain                        |   nan
     Clauses per sentence                                       |   1.50
-    Mean length of a clause (words)                            |   9.67
+    Mean length of a clause (words)                            |  10.00
     Subordinate clauses per sentence                           |   0.50
     Share of sentences with a subordinate clause               |   0.50
     Infinitive clauses per sentence                            |   0.00
     T-units per sentence                                       |   1.00
-    Mean length of a T-unit (words)                            |  14.50
+    Mean length of a T-unit (words)                            |  15.00
     Clauses per T-unit                                         |   1.50
     Share of T-units with a subordinate clause                 |   0.50
     Verb phrases per T-unit                                    |   1.50
     Coordinate phrases per clause                              |   0.00
     Complex nominals per clause                                |   1.33
-    Modifiers per noun phrase                                  |   1.12
+    Modifiers per noun phrase                                  |   1.25
     Prepositional chains per sentence                          |   0.50
     Maximum length of a prepositional chain                    |    2
     Chains of de per sentence                                  |   0.50
@@ -78,7 +75,7 @@ The `max_length` of the pipeline is a million characters by default: split a lon
     Share of nominal subjects before their head                |   0.50
     Share of nominal objects before their head                 |   0.00
     Edit distance of the parts of speech of adjacent sentences |   0.53
-    Syntactic similarity of adjacent sentences                 |   0.38
+    Syntactic similarity of adjacent sentences                 |   0.30
     Ratio of nouns to verbs                                    |   2.67
     ```
 
@@ -86,8 +83,7 @@ The `max_length` of the pipeline is a million characters by default: split a lon
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Data source: a text, or a `Doc` or a `Document` with the dependencies and the lemmas |
-| `nlp` | `Language` | `None` | spaCy pipeline that parses a string; the model `es_core_news_sm` of `ests.utils.get_nlp` if not given |
+| `source` | `str` / `Document` | - | Data source: a text, or a `Document` with or without a dependency parse |
 
 ## Attributes
 
@@ -110,26 +106,29 @@ The attributes of the constructions of esTS are `n_de_chains`, `n_gerund_clauses
     ```
     (3, 8, 3)
     (1, 1, ('llevó cabo', 'hiciera mención'))
-    {0: 16, 1: 5, 2: 4, 3: 2, 4: 2}
+    {0: 17, 1: 4, 2: 5, 3: 2, 4: 2}
     {'advcl': 1,
      'amod': 1,
-     'aux': 1,
+     'aux:pass': 1,
      'case': 6,
      'compound': 1,
-     'det': 5,
+     'det': 6,
      'expl:pass': 1,
      'mark': 2,
      'nmod': 3,
-     'nsubj': 3,
-     'obj': 2,
+     'nsubj': 2,
+     'nsubj:pass': 1,
+     'obj': 1,
      'obl': 1,
+     'obl:agent': 1,
      'root': 2}
     ['La',
      'revisión',
      'de',
      'las',
      'cuentas',
-     'del',
+     'de',
+     'el',
      'organismo',
      'fue',
      'realizada',
@@ -247,7 +246,7 @@ The distribution of the words by number of dependents is the attribute `c_childr
 
 --8<-- "stats/syntax_stats.md:calc_valency"
 
-A finite verb is a word tagged `VERB` with `VerbForm=Fin` (`is_finite_verb` of `anyts.utils`). The Spanish models tag the participle of a compound tense or of the passive with `ser` (`ha llegado`, `fue construida`) as the verb and its auxiliary as `AUX`, so such predicates are left out.
+A finite verb is a word tagged `VERB` with `VerbForm=Fin` (`is_finite_verb` of `anyts.utils`). esMorph tags the participle of a compound tense or of the passive with `ser` (`ha llegado`, `fue construida`) as the verb and its auxiliary as `AUX`, so such predicates are left out.
 
 </div>
 
@@ -273,7 +272,7 @@ A coordination chain is a group of words linked by `conj`: `manzanas, peras y ci
 is_clause_head(token)
 ```
 
-Checks whether a word heads a clause: the head of the sentence or, by the form of its predicate ([`predicate_form`](#verb-forms)), a word with `ccomp`, `advcl`, `acl` (a relative clause included), `csubj` or `parataxis` (`anyts.constants.CLAUSE_DEPS`). A finite predicate heads its clause (`dijo que había llegado`, `estaba cantando`, `los regalos que te van a dar`, `sé que os habéis posado`), also under `xcomp`, which the models give to some finite complements; a predicate in the form of a participle or a gerund heads no clause of that kind - such predicates are counted apart (`llegando tarde`, `habiendo llegado tarde`) - and neither does one in the form of an infinitive under `acl` (`el deseo de irse`, `el miedo de ser robado`). Under `xcomp` an infinitive heads a clause by `is_infinitive_clause`, and a predicative adjective (`parece cansado`) heads none. A parenthetical (`parataxis`) and a coordinated predicate (`conj` of the head of a clause) count only when they can be a predicate ([`is_predicate`](#is_predicate)), so that parentheticals such as `por ejemplo` are no clauses; an infinitive the models attach as `conj` or `csubj` to the verb of its periphrasis (`hay que salir`, `llega a convertirse`) makes one predicate with it (`is_infinitive_periphrasis`). It is the [`is_clause_head`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#clauses) of the anyTS core with the Spanish rules of `is_infinitive_periphrasis` and `predicate_form`.
+Checks whether a word heads a clause: the head of the sentence or, by the form of its predicate ([`predicate_form`](#verb-forms)), a word with `ccomp`, `advcl`, `acl` (a relative clause included), `csubj` or `parataxis` (`anyts.constants.CLAUSE_DEPS`). A finite predicate heads its clause (`dijo que había llegado`, `estaba cantando`, `los regalos que te van a dar`, `sé que os habéis posado`), also under `xcomp`, which a parser may give to some finite complements; a predicate in the form of a participle or a gerund heads no clause of that kind - such predicates are counted apart (`llegando tarde`, `habiendo llegado tarde`) - and neither does one in the form of an infinitive under `acl` (`el deseo de irse`, `el miedo de ser robado`). Under `xcomp` an infinitive heads a clause by `is_infinitive_clause`, and a predicative adjective (`parece cansado`) heads none. A parenthetical (`parataxis`) and a coordinated predicate (`conj` of the head of a clause) count only when they can be a predicate ([`is_predicate`](#is_predicate)), so that parentheticals such as `por ejemplo` are no clauses; an infinitive a parser attaches as `conj` or `csubj` to the verb of its periphrasis (`hay que salir`, `llega a convertirse`) makes one predicate with it (`is_infinitive_periphrasis`). It is the [`is_clause_head`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#clauses) of the anyTS core with the Spanish rules of `is_infinitive_periphrasis` and `predicate_form`.
 
 ``` {.python .signature}
 is_infinitive_clause(token)
@@ -285,7 +284,7 @@ Checks whether an infinitive under `xcomp` heads a clause of its own: a predicat
 is_infinitive_periphrasis(token)
 ```
 
-Checks whether an infinitive makes one predicate with its head: an infinitive under `xcomp` of a verb of `RAISING_VERBS`, `parecer` (`parece dormir`), or a periphrasis. In a periphrasis the head is a verb of `INFINITIVE_PERIPHRASES` (NGLE, ch. 28) and the infinitive is linked to it by one of the words of that verb - a `mark`, `case` or `cc` before the infinitive, or the word right before it, the old spelling `á` read as `a`. The verbs are `poder`, `soler` and `deber` with no word (`puede salir`, `suele salir`), `deber de`, `tener que`, `haber que`, `haber de`, `ir a`, `venir a`, `pasar a`, `volver a`, `tornar a`, `empezar a` and `por`, `comenzar a` and `por`, `principiar a`, `poner a`, `echar a`, `romper a`, `llegar a`, `alcanzar a`, `acabar de` and `por`, `terminar de` and `por`, `dejar de`, `cesar de`, `parar de`, `estar para` and `por`. The lemma of the head is that of the tagger, or of `ests.utils.lemmatize` when the tagger gives none of these verbs (it can read a verb as a noun or give it the lemma of another verb: `vayas` - `vaya`, `venga` - `vengar`).
+Checks whether an infinitive makes one predicate with its head: an infinitive under `xcomp` of a verb of `RAISING_VERBS`, `parecer` (`parece dormir`), or under `csubj` after it when the verb has no `xcomp` of its own (`parece dormir` read as a subject, while `desnudar parecía tolerable` and `parecía fácil fabricar bombas` have their predicate), or a periphrasis. In a periphrasis the head is a verb of `INFINITIVE_PERIPHRASES` (NGLE, ch. 28) and the infinitive is linked to it by one of the words of that verb - a `mark`, `case` or `cc` before the infinitive, or the word right before it, the old spelling `á` read as `a`. The verbs are `poder`, `soler` and `deber` with no word (`puede salir`, `suele salir`), `deber de`, `tener que`, `haber que`, `haber de`, `ir a`, `venir a`, `pasar a`, `volver a`, `tornar a`, `empezar a` and `por`, `comenzar a` and `por`, `principiar a`, `poner a`, `echar a`, `romper a`, `llegar a`, `alcanzar a`, `acabar de` and `por`, `terminar de` and `por`, `dejar de`, `cesar de`, `parar de`, `estar para` and `por`. The lemma of the head is that of the tagger, or of `ests.utils.lemmatize` when the tagger gives none of these verbs (it can read a verb as a noun or give it the lemma of another verb: `vayas` - `vaya`, `venga` - `vengar`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -306,7 +305,7 @@ The mean length of a clause is the number of the words over the number of the cl
 is_subordinate_clause_head(token)
 ```
 
-Checks whether a word heads a subordinate clause: a clause head (`is_clause_head`) whose predicate is no infinitive, with `ccomp`, `advcl`, `acl` or `csubj` (`anyts.constants.SUBORDINATE_CLAUSE_DEPS`) or under `xcomp`, or a coordinated predicate of a subordinate clause, by the relation of the first word up its chain of conjuncts. A clause under `conj` or `parataxis` with a subordinating conjunction (`is_subordinating_mark`) is subordinate too, with its conjuncts that have a subject of their own: the models attach a clause after `y`, `pero` or `sino` as a conjunct of the clause before it (`sino porque le había cobrado afición`, `quiero salir y que vengas`). An infinitive clause (`quiere salir`, `salió para ayudar`) is counted apart, among the [infinitive clauses](#infinitive_clauses).
+Checks whether a word heads a subordinate clause: a clause head (`is_clause_head`) whose predicate is no infinitive, with `ccomp`, `advcl`, `acl` or `csubj` (`anyts.constants.SUBORDINATE_CLAUSE_DEPS`) or under `xcomp`, or a coordinated predicate of a subordinate clause, by the relation of the first word up its chain of conjuncts. A clause under `conj` or `parataxis` with a subordinating conjunction (`is_subordinating_mark`) is subordinate too, with its conjuncts that have a subject of their own: a parser may attach a clause after `y`, `pero` or `sino` as a conjunct of the clause before it (`sino porque le había cobrado afición`, `quiero salir y que vengas`). An infinitive clause (`quiere salir`, `salió para ayudar`) is counted apart, among the [infinitive clauses](#infinitive_clauses).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -318,7 +317,7 @@ Checks whether a word heads a subordinate clause: a clause head (`is_clause_head
 is_subordinating_mark(token)
 ```
 
-Checks whether a word with the relation `mark` is a subordinating conjunction: one of `SUBORDINATING_MARKS` with the words of its fixed expression (`que`, `si`, `como`, `cuando`, `porque`, `aunque`, `ya que`, `puesto que`), but not `que` after `sino`, which coordinates (`no lo dijo, sino que lo calló`). The models parse `para que`, `sin que` and `hasta que` with a mark `que` of their own. Prepositions are left out: `a` and `de` before an infinitive mostly make a periphrasis (`iba a preparar`, `ha de vivir`). It is the hook `is_subordinating_mark` of the `SyntaxStats` of the anyTS core.
+Checks whether a word with the relation `mark` is a subordinating conjunction: one of `SUBORDINATING_MARKS` with the words of its fixed expression (`que`, `si`, `como`, `cuando`, `porque`, `aunque`, `ya que`, `puesto que`), but not `que` after `sino`, which coordinates (`no lo dijo, sino que lo calló`). esSyntax parses `para que`, `sin que` and `hasta que` with a mark `que` of its own. Prepositions are left out: `a` and `de` before an infinitive mostly make a periphrasis (`iba a preparar`, `ha de vivir`). It is the hook `is_subordinating_mark` of the `SyntaxStats` of the anyTS core.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -328,16 +327,17 @@ Checks whether a word with the relation `mark` is a subordinating conjunction: o
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import is_clause_head, is_subordinate_clause_head
-    from ests.utils import get_document, get_nlp
 
-    nlp = get_nlp()
-    doc = nlp("Él quiere salir, pero tiene que quedarse porque parece cansado.")
-    words = get_tree(get_document(doc)).words
+    doc = parse_document("Él quiere salir, pero tiene que quedarse porque parece cansado.")
+    words = get_tree(doc).words
     [word.form for word in words if is_clause_head(word)]
     [word.form for word in words if is_subordinate_clause_head(word)]
-    doc = nlp("Se sentaba a sus pies, no por servicio, sino porque le había cobrado afición.")
-    words = get_tree(get_document(doc)).words
+    doc = parse_document(
+        "Se sentaba a sus pies, no por servicio, sino porque le había cobrado afición."
+    )
+    words = get_tree(doc).words
     [word.form for word in words if is_subordinate_clause_head(word)]
     ```
 
@@ -372,11 +372,11 @@ Checks whether a word heads an infinitive clause: a clause head (`is_clause_head
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import is_clause_head, is_infinitive_clause_head
-    from ests.utils import get_document, get_nlp
 
-    doc = get_nlp()("Quiere salir y volver, pero intentando salir se cayó.")
-    words = get_tree(get_document(doc)).words
+    doc = parse_document("Quiere salir y volver, pero intentando salir se cayó.")
+    words = get_tree(doc).words
     [word.form for word in words if is_clause_head(word)]
     [word.form for word in words if is_infinitive_clause_head(word)]
     ```
@@ -399,7 +399,7 @@ Checks whether a word heads an infinitive clause: a clause head (`is_clause_head
 
 --8<-- "stats/syntax_stats.md:SyntaxStats-l2sca"
 
-The clauses and the subordinate clauses are those of the Spanish rules of the cards above, and a periphrasis is one verb phrase (`puede venir`). The models attach the infinitive of some periphrases as a conjunct of their verb (`tiene que venir`): it stays inside the verb phrase of the verb and is no coordinate phrase.
+The clauses and the subordinate clauses are those of the Spanish rules of the cards above, and a periphrasis is one verb phrase (`puede venir`). A parser may attach the infinitive of a periphrasis as a conjunct of its verb (`tiene que venir`): it stays inside the verb phrase of the verb and is no coordinate phrase.
 
 </div>
 
@@ -459,12 +459,12 @@ Checks whether a word is a complement introduced by `de`: a word with the relati
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import calc_de_chains
-    from ests.utils import get_document, get_nlp
 
     calc_de_chains(
         get_tree(
-            get_document(get_nlp()("El aumento de la eficiencia del uso de los recursos fue notable."))
+            parse_document("El aumento de la eficiencia del uso de los recursos fue notable.")
         ).words
     )
     ```
@@ -500,12 +500,13 @@ Checks whether a word heads a participial clause: a participle ([`is_participle`
 
     ``` python
     from anyts.document import get_tree
-    from ests.syntax_stats import is_participle_clause, subtree_len
-    from ests.utils import get_document, get_nlp
+    from anyts.syntax_stats import phrase_len
+    from ests import parse_document
+    from ests.syntax_stats import is_participle_clause
 
-    doc = get_nlp()("La casa, construida por los obreros en 1900, fue vendida.")
-    words = get_tree(get_document(doc)).words
-    [(word.form, subtree_len(word)) for word in words if is_participle_clause(word)]
+    doc = parse_document("La casa, construida por los obreros en 1900, fue vendida.")
+    words = get_tree(doc).words
+    [(word.form, phrase_len(word)) for word in words if is_participle_clause(word)]
     ```
 
 === "Result"
@@ -527,7 +528,7 @@ Checks whether a word heads a participial clause: a participle ([`is_participle`
 is_gerund_clause(token)
 ```
 
-Checks whether a word heads a gerund clause: a predicate in the form of a gerund ([`predicate_form`](#verb-forms)), simple or compound (`llegando tarde`, `habiendo llegado tarde`, `siendo elegido presidente`), that is not the head of the sentence and has at least one dependent besides its auxiliaries and copulas ([`calc_valency`](#valency)). The periphrases are left out: one with a finite auxiliary (`está cantando`) is a finite predicate, and a gerund the models attach as `xcomp` or `advcl` to a verb of `GERUND_PERIPHRASIS_VERBS` - `quedar`, `llevar`, `seguir`, `venir`, `ir`, `andar`, `continuar`, `acabar` - after it, with no punctuation between them, heads no clause (`sigue trabajando`, `acabó reconociendo`), while one before it or after a comma does (`Llegando tarde, se fue`, `Se fue, dejando la puerta abierta`). The length of a clause is the number of the words in the subtree of the gerund (`subtree_len`).
+Checks whether a word heads a gerund clause: a predicate in the form of a gerund ([`predicate_form`](#verb-forms)), simple or compound (`llegando tarde`, `habiendo llegado tarde`, `siendo elegido presidente`), that is not the head of the sentence and has at least one dependent besides its auxiliaries and copulas ([`calc_valency`](#valency)). The periphrases are left out: one with a finite auxiliary (`está cantando`) is a finite predicate, and a gerund attached as `xcomp` or `advcl` to a verb of `GERUND_PERIPHRASIS_VERBS` - `quedar`, `llevar`, `seguir`, `venir`, `ir`, `andar`, `continuar`, `acabar` - after it, with no punctuation between them, heads no clause (`sigue trabajando`, `acabó reconociendo`), while one before it or after a comma does (`Llegando tarde, se fue`, `Se fue, dejando la puerta abierta`). The length of a clause is the number of the words in the subtree of the gerund (`subtree_len`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -537,11 +538,11 @@ Checks whether a word heads a gerund clause: a predicate in the form of a gerund
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import is_gerund_clause
-    from ests.utils import get_document, get_nlp
 
-    doc = get_nlp()("Llegando tarde, encontró la puerta cerrada y siguió trabajando.")
-    words = get_tree(get_document(doc)).words
+    doc = parse_document("Llegando tarde, encontró la puerta cerrada y siguió trabajando.")
+    words = get_tree(doc).words
     [word.form for word in words if is_gerund_clause(word)]
     ```
 
@@ -564,7 +565,7 @@ Checks whether a word heads a gerund clause: a predicate in the form of a gerund
 is_passive(token)
 ```
 
-Checks whether a word is a passive verb form: a verb (`VERB`) that is a participle with the auxiliary `ser` (`PASSIVE_AUX`) as `aux` or `cop` - `la casa fue construida`, also when the models read the auxiliary as a copula, `el proyecto es financiado` - or that carries the `se` of the passive (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`). A participle that modifies a noun (`la casa construida por los obreros`) is a participial clause instead.
+Checks whether a word is a passive verb form: a verb (`VERB`) that is a participle with the auxiliary `ser` (`PASSIVE_AUX`) as `aux` or `cop` - `la casa fue construida`, also when a parser reads the auxiliary as a copula, `el proyecto es financiado` - or that carries the `se` of the passive (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`). A participle that modifies a noun (`la casa construida por los obreros`) is a participial clause instead.
 
 ``` {.python .signature}
 is_agentless(token)
@@ -576,7 +577,7 @@ Checks whether a passive form has no agent: none of its dependents is one of `is
 is_agent(token)
 ```
 
-Checks whether a word is the agent of a passive: a complement whose preposition (`case`) is `por` (`AGENT_PREPOSITION`), whatever its relation, since the models have no `obl:agent`.
+Checks whether a word is the agent of a passive: a complement whose preposition (`case`) is `por` (`AGENT_PREPOSITION`), whatever its relation, `obl:agent` or `obl`.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -588,14 +589,14 @@ The verb forms of `p_passive` are the words tagged `VERB`.
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import is_agentless, is_passive
-    from ests.utils import get_document, get_nlp
 
-    doc = get_nlp()(
+    doc = parse_document(
         "La casa fue construida por los obreros y el proyecto es financiado por el Estado. "
         "Se construyó la casa."
     )
-    words = get_tree(get_document(doc)).words
+    words = get_tree(doc).words
     [(word.form, is_agentless(word)) for word in words if is_passive(word)]
     ```
 
@@ -614,10 +615,10 @@ The verb forms of `p_passive` are the words tagged `VERB`.
 `se_passives_per_sent` · `impersonal_se_per_sent`
 { .metric-meta }
 
-`se_passives_per_sent` counts the `se` of the passive (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`) per sentence, `impersonal_se_per_sent` the `se` of an impersonal sentence (`expl:impers`, `SE_IMPERSONAL_DEP`: `se vive bien`, `aquí se trabaja mucho`), as the model labels them. A verb with the `se` of the passive is a passive form of `p_passive` too.
+`se_passives_per_sent` counts the `se` of the passive (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`) per sentence, `impersonal_se_per_sent` the `se` of an impersonal sentence (`expl:impers`, `SE_IMPERSONAL_DEP`: `se vive bien`, `aquí se trabaja mucho`), as the parser labels them. A verb with the `se` of the passive is a passive form of `p_passive` too.
 
 !!! warning "Warning"
-    `es_core_news_sm` tells the three `se` of Spanish apart poorly - it rarely marks an impersonal `se` and reads `se fue dando un portazo` as a passive - so read `se_passives_per_sent` and `impersonal_se_per_sent` together rather than apart.
+    esSyntax labels nearly every `se` without a subject of its own as the `se` of the passive, the impersonal `se` of an intransitive verb (`aquí se trabaja mucho`, `se vive bien`) and the pronominal `se` of `se fue dando un portazo` included: the treebank AnCora it learns from has six times more `se` of the passive than impersonal ones. Read `se_passives_per_sent` and `impersonal_se_per_sent` together rather than apart.
 
 === "Code"
 
@@ -629,7 +630,7 @@ The verb forms of `p_passive` are the words tagged `VERB`.
 === "Result"
 
     ```
-    (0.5, 0.5)
+    (1.0, 0.0)
     ```
 
 </div>
@@ -647,7 +648,7 @@ The verb forms of `p_passive` are the words tagged `VERB`.
 is_negation(token)
 ```
 
-Checks whether a word is a word of negation: a word with `Polarity=Neg`, which the models give to `no` alone, or one of `NEGATION_WORDS` in any case - `no`, `nunca`, `jamás`, `nada`, `nadie`, `ninguno` with its forms, `tampoco`; a conjunction (`ni` of `ni... ni`) is none. Every such word counts, so the negative concord of Spanish, where one negation is written twice (`no vino nadie`), gives two. `SyntaxStats` counts the negations by the same rule.
+Checks whether a word is a word of negation: a word with `Polarity=Neg`, which esMorph gives to `no` alone, or one of `NEGATION_WORDS` in any case - `no`, `nunca`, `jamás`, `nada`, `nadie`, `ninguno` with its forms, `tampoco`; a conjunction (`ni` of `ni... ni`) is none. Every such word counts, so the negative concord of Spanish, where one negation is written twice (`no vino nadie`), gives two. `SyntaxStats` counts the negations by the same rule.
 
 ``` {.python .signature}
 find_split_predicates(tokens)
@@ -673,14 +674,14 @@ The split predicates, pairs of a verb and a noun in the order of the words, repl
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import find_split_predicates, is_negation
-    from ests.utils import get_document, get_nlp
 
-    doc = get_nlp()(
+    doc = parse_document(
         "Se procedió a la votación y el comité tomó parte en la revisión. "
         "No vino nadie, ni Juan ni María."
     )
-    words = get_tree(get_document(doc)).words
+    words = get_tree(doc).words
     [(verb.form, noun.form) for verb, noun in find_split_predicates(words)]
     [word.form for word in words if is_negation(word)]
     ```
@@ -703,7 +704,7 @@ The split predicates, pairs of a verb and a noun in the order of the words, repl
 
 --8<-- "stats/syntax_stats.md:SyntaxStats-word_order"
 
-Spanish puts the subject after the verb more often than English does (`llegó el tren`, `me gusta el café`). A fronted object comes back as a clitic (`el libro lo compré ayer`), and the models take the noun for an indirect object, so the share of the nominal objects before their head stays near 0.
+Spanish puts the subject after the verb more often than English does (`llegó el tren`, `me gusta el café`). A fronted object comes back as a clitic (`el libro lo compré ayer`), and esSyntax labels the noun `dislocated`, so the share of the nominal objects before their head stays near 0.
 
 </div>
 
@@ -744,31 +745,31 @@ The methods `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), 
 === "Result"
 
     ```
-    {'mean_dependency_distance': 2.259259259259259,
-     'std_dependency_distance': 2.1532506449997975,
-     'max_dependency_distance': 9.0,
-     'p_adjacent_dependencies': 0.48148148148148145,
+    {'mean_dependency_distance': 2.3214285714285716,
+     'std_dependency_distance': 2.2047606191500932,
+     'max_dependency_distance': 9.5,
+     'p_adjacent_dependencies': 0.4642857142857143,
      'tree_depth': 4.0,
-     'leaves_per_sent': 8.0,
+     'leaves_per_sent': 8.5,
      'subtrees_per_sent': 6.5,
-     'nodes_per_leaf': 1.8015873015873014,
-     'words_before_root': 4.5,
+     'nodes_per_leaf': 1.7569444444444444,
+     'words_before_root': 5.0,
      'verb_valency': 4.0,
      'coordination_chains_per_sent': 0.0,
      'mean_coordination_chain_len': nan,
      'clauses_per_sent': 1.5,
-     'mean_clause_len': 9.666666666666666,
+     'mean_clause_len': 10.0,
      'subordinate_clauses_per_sent': 0.5,
      'p_complex_sents': 0.5,
      'infinitive_clauses_per_sent': 0.0,
      't_units_per_sent': 1.0,
-     'mean_t_unit_len': 14.5,
+     'mean_t_unit_len': 15.0,
      'clauses_per_t_unit': 1.5,
      'p_complex_t_units': 0.5,
      'verb_phrases_per_t_unit': 1.5,
      'coordinate_phrases_per_clause': 0.0,
      'complex_nominals_per_clause': 1.3333333333333333,
-     'modifiers_per_noun': 1.125,
+     'modifiers_per_noun': 1.25,
      'prep_chains_per_sent': 0.5,
      'max_prep_chain_len': 2,
      'de_chains_per_sent': 0.5,
@@ -787,12 +788,43 @@ The methods `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), 
      'p_preverbal_subjects': 0.5,
      'p_preverbal_objects': 0.0,
      'pos_edit_distance': 0.5294117647058824,
-     'syntax_similarity': 0.38095238095238093,
+     'syntax_similarity': 0.30434782608695654,
      'noun_verb_ratio': 2.6666666666666665}
     (None, None)
     ```
 
-The functions work with the words of the tree of a document (`TreeWord`, `get_tree` of the [anyTS](https://sergeyshk.github.io/anyTS/document/) core): the `calc_*` and `find_*` functions and `dependency_triples` take a list of them, the `is_*`, `has_*` and `count_*` functions a single word, and `calc_edit_distance` and `calc_multiset_similarity` lists of the items of sentences; the words of a list are those with a letter or a digit (`get_words`). The functions of the dependency tree come from the core, those of the Spanish constructions are esTS's own. A value that is no `TreeWord`, such as a spaCy `Token`, or a sequence with one raises `SourceTypeError` in all of them but `calc_edit_distance` and `calc_multiset_similarity`, which take any items, and so it does in the functions of a word of the morphology (`is_auxiliary`, `has_enclitics`, `has_proclitics`), of the cohesion (`is_connector_blocked`, `token_info`) and of the highlighting (`is_anaphoric_mismo`). The words of a `Doc` are `get_tree(get_document(doc)).words` (`ests.utils.get_document`); code written for spaCy tokens moves as the [migration page](https://sergeyshk.github.io/anyTS/migration/#tree-words) of anyTS says.
+The functions work with the words of the tree of a document (`TreeWord`, `get_tree` of the [anyTS](https://sergeyshk.github.io/anyTS/document/) core): the `calc_*` and `find_*` functions and `dependency_triples` take a list of them, the `is_*`, `has_*` and `count_*` functions a single word, and `calc_edit_distance` and `calc_multiset_similarity` lists of the items of sentences; the words of a list are those with a letter or a digit (`get_words`). The functions of the dependency tree come from the core, those of the Spanish constructions are esTS's own. A value that is no `TreeWord`, such as a word of a `Document`, or a sequence with one raises `SourceTypeError` in all of them but `calc_edit_distance` and `calc_multiset_similarity`, which take any items, and so it does in the functions of a word of the morphology (`is_auxiliary`, `has_enclitics`, `has_proclitics`), of the cohesion (`is_connector_blocked`, `token_info`) and of the highlighting (`is_anaphoric_mismo`). The words of the tree of a text are `get_tree(parse_document(text)).words`, with `get_tree` from `anyts.document` and [`parse_document`](#parse_document) from `ests`.
+
+## Document parse { #parse_document }
+
+``` {.python .signature}
+parse_document(source)
+```
+
+The parse that `SyntaxStats`, the cohesion of a string and the syntactic layers of the [highlighting](../visualizers/highlight.md) read: the document of anySeg with the parts of speech, the features and the lemmas of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentence and the dependency tree of [esSyntax](https://github.com/SergeyShk/esSyntax). A token that esMorph reads as several words gets them (`dámelo` - `da`, `me`, `lo`), as `del` does. A `Document` with a dependency parse is returned as it is, one without it is parsed as a copy with the same tokens and sentences; the copy of the last such `Document` is kept, so that the classes and the highlighting of one document parse it once. A parse of one's own is a `Document` of anySeg read from CoNLL-U (`anyseg.read_conllu`) with the annotation of Universal Dependencies. A source that is neither a string nor a `Document` raises `SourceTypeError`; the parser itself is `ests.utils.get_syntax_parser()`, one per process.
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `source` | `str` / `Document` | - | Data source |
+
+=== "Code"
+
+    ``` python
+    from ests import parse_document
+
+    document = parse_document("Salió del cine.")
+    [(word.form, word.lemma, word.upos, word.head, word.deprel) for word in document.words]
+    ```
+
+=== "Result"
+
+    ```
+    [('Salió', 'salir', 'VERB', 0, 'root'),
+     ('de', 'de', 'ADP', 4, 'case'),
+     ('el', 'el', 'DET', 4, 'det'),
+     ('cine', 'cine', 'NOUN', 1, 'obl'),
+     ('.', '.', 'PUNCT', 1, 'punct')]
+    ```
 
 ## Words of a sequence { #get_words }
 
@@ -814,7 +846,7 @@ The functions work with the words of the tree of a document (`TreeWord`, `get_tr
 predicate_form(token)
 ```
 
-The verb form of a predicate by the forms (`VerbForm`) of its auxiliaries and copulas (`aux`, `cop`): a finite auxiliary makes the predicate finite (`había llegado`, `estaba cantando`); otherwise the first auxiliary decides (`de haber matado` is an infinitive, `siendo elegido` a gerund), and without auxiliaries the word itself. A participle auxiliary counts as finite: `sido` and `estado` follow a form of `haber`, which the models may attach to another word (`hubieras sido albañil`). An auxiliary the tagger leaves without a form, as an infinitive read as a noun (`el ser saludado`), is read by its ending when it is a verb of `AUXILIARY_VERBS` - an infinitive in `-r` and a gerund in `-ndo`, enclitics after them (`ENCLITICS`), a finite form otherwise - and skipped when it is not (the old spelling `á`). It is the `predicate_form` of the anyTS core with the Spanish reading of an auxiliary without a form. The form is `'Fin'`, `'Inf'`, `'Ger'` or `'Part'`, an empty string for a word with no verb form.
+The verb form of a predicate by the forms (`VerbForm`) of its auxiliaries and copulas (`aux`, `cop`): a finite auxiliary makes the predicate finite (`había llegado`, `estaba cantando`); otherwise the first auxiliary decides (`de haber matado` is an infinitive, `siendo elegido` a gerund), and without auxiliaries the word itself. A participle auxiliary counts as finite: `sido` and `estado` follow a form of `haber`, which a parser may attach to another word (`hubieras sido albañil`). An auxiliary the tagger leaves without a form, as an infinitive read as a noun (`el ser saludado`), is read by its ending when it is a verb of `AUXILIARY_VERBS` - an infinitive in `-r` and a gerund in `-ndo`, enclitics after them (`ENCLITICS`), a finite form otherwise - and skipped when it is not (the old spelling `á`). It is the `predicate_form` of the anyTS core with the Spanish reading of an auxiliary without a form. The form is `'Fin'`, `'Inf'`, `'Ger'` or `'Part'`, an empty string for a word with no verb form.
 
 ``` {.python .signature}
 is_participle(token)
@@ -828,7 +860,7 @@ is_gerund(token)
 has_auxiliary(token)
 ```
 
-`is_participle` checks whether a token is a participle (`VerbForm=Part`) whatever its part of speech, since the models tag a participle that modifies a noun as an adjective (`la casa pintada`); `is_gerund` whether it is a gerund (`VerbForm=Ger`); `has_auxiliary` whether it carries an auxiliary or a copula (`aux`, `cop`).
+`is_participle` checks whether a token is a participle (`VerbForm=Part`) whatever its part of speech, since esMorph tags a participle that modifies a noun as an adjective (`la casa pintada`); `is_gerund` whether it is a gerund (`VerbForm=Ger`); `has_auxiliary` whether it carries an auxiliary or a copula (`aux`, `cop`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -838,13 +870,13 @@ has_auxiliary(token)
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import is_participle, predicate_form
-    from ests.utils import get_document, get_nlp
 
-    doc = get_nlp()(
+    doc = parse_document(
         "Dijo que había llegado tarde. Lo acusan de haber matado al rey siendo elegido presidente."
     )
-    words = get_tree(get_document(doc)).words
+    words = get_tree(doc).words
     [(word.form, predicate_form(word)) for word in words if is_participle(word)]
     ```
 

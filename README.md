@@ -35,7 +35,7 @@
 
 **esTS** computes statistics of Spanish texts: basic statistics, readability, lexical diversity, lexical sophistication, style, phonostatistics, morphology, syntax and cohesion - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.
 
-The library works both with raw strings and with `Doc` objects of [spaCy](https://github.com/explosion/spaCy); most statistics need no trained model (see Installation). Try it without installing in the [demo on Hugging Face Spaces](https://huggingface.co/spaces/SergeyShk/esTS): paste a text and get its readability, the metrics, the plots and the highlighting of its fragments. The [notebooks](https://sergeyshk.github.io/esTS/examples/) show the library on its datasets - a short story through every tool, prose authors, sonnets and corpus measures; the first one opens in [Colab](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb).
+The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the morphology comes from the [esMorph](https://github.com/SergeyShk/esMorph) analyzer, the dependency tree from the [esSyntax](https://github.com/SergeyShk/esSyntax) parser. Try it without installing in the [demo on Hugging Face Spaces](https://huggingface.co/spaces/SergeyShk/esTS): paste a text and get its readability, the metrics, the plots and the highlighting of its fragments. The [notebooks](https://sergeyshk.github.io/esTS/examples/) show the library on its datasets - a short story through every tool, prose authors, sonnets and corpus measures; the first one opens in [Colab](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb).
 
 * **[Object extraction](https://sergeyshk.github.io/esTS/extractors/sentences/)** - configurable sentence, word and character N-gram tokenizers that know the inverted marks, the dialogue dash and the abbreviations of Spanish, and the paragraphs of a text
 * **[Syllables and stress](https://sergeyshk.github.io/esTS/syllables/)** - rule-based syllabification and the stressed syllable derived from the spelling, with no dictionary
@@ -43,11 +43,10 @@ The library works both with raw strings and with `Doc` objects of [spaCy](https:
 * **[Readability metrics](https://sergeyshk.github.io/esTS/stats/readability_stats/)** - Fernández Huerta, Szigriszt-Pazos with the INFLESZ scale, Gutiérrez de Polini, Crawford, Legibilidad µ, SOL, LIX and RIX, with a consensus grade, the school stages of Spain and reading time, and formulas of other languages with their own coefficients
 * **[Lexical diversity metrics](https://sergeyshk.github.io/esTS/stats/diversity_stats/)** - TTR and its variations, MATTR, MSTTR, MTLD and MAMTLD, HD-D, Simpson's and Yule's indices, entropy, Orlov's Z, the burstiness of the lexemes, Zipf's and Heaps' laws
 * **[Morphological statistics](https://sergeyshk.github.io/esTS/stats/morph_stats/)** - parts of speech and fifteen grammatical features of Universal Dependencies, with the markers of Spanish: the moods, the non-finite forms, the clitic pronouns, `ser` against `estar`, the adverbs in `-mente`
-* **[Corpus measures](https://sergeyshk.github.io/esTS/corpus/keyness/)** - keywords against a reference corpus, collocations, the dispersion of a word over the parts of a text, a KWIC concordance and the stylometry of authorship: Burrows's Delta with its variants, Zeta, the Mendenhall curve, the profile of the function words; the comparison of two corpora by 164 features of a text with effect sizes
+* **[Corpus measures](https://sergeyshk.github.io/esTS/corpus/keyness/)** - keywords against a reference corpus, collocations, the dispersion of a word over the parts of a text, a KWIC concordance and the stylometry of authorship: Burrows's Delta with its variants, Zeta, the Mendenhall curve, the profile of the function words; the comparison of two corpora by 209 features of a text with effect sizes
 * **[Visualizers](https://sergeyshk.github.io/esTS/visualizers/zipf/)** - Zipf's law, literature fingerprinting, a word tree, lexical dispersion and keywords, a network of collocations, a dendrogram, PCA and MDS by Delta, the distances within and between authors, rolling Delta and Zeta, vocabulary growth, sentence lengths, the rhythm of the lines of a verse, and the highlighting of the fragments the statistics count, such as long sentences and passives
 * **[Datasets](https://sergeyshk.github.io/esTS/datasets/spanishliterature/)** - Spanish-language literature in the public domain: 150 works by 33 authors in four genres; 4,259 sonnets of the 15th-20th centuries with the metrical pattern and the rhyme of every line; a frequency dictionary of 86,091 lemmas by Google Books Ngram
 * **[Command line](https://sergeyshk.github.io/esTS/cli/)** - the command `ests`: the statistics of text files as a table, JSON or CSV, for the whole text or by sentences, lines and paragraphs, an HTML report of a text in one page and the download of the frequency dictionary
-* **[spaCy components](https://sergeyshk.github.io/esTS/components/)** - every statistics class as a component of a pipeline, the statistics attached to the `Doc` in one pass; `ests.load_pipeline()` gives a `Doc` the tokens, sentences and morphology of its string
 * **[Cohesion statistics](https://sergeyshk.github.io/esTS/stats/cohesion_stats/)** - the overlap of nouns, arguments and content words between sentences, givenness and temporal cohesion in the manner of Coh-Metrix, the overlap with the next sentences and paragraphs of TAACO, with the density of 273 Spanish discourse markers by class and by place
 * **[Lexical sophistication statistics](https://sergeyshk.github.io/esTS/stats/lexical_stats/)** - how rare the words of a text are in the language: the frequency, range and dispersion of the lemmas by a dictionary of Google Books Ngram, the frequency bands top-1000 to 10000, surprisal, perplexity, lexical density and the shares of the proper nouns and the abbreviations
 * **[Style metrics](https://sergeyshk.github.io/esTS/stats/style_stats/)** - the SEO indicators of Advego and Text.ru (nausea, water content, spam score, naturalness by Zipf's law, keyword density) and the markers of the officialese style by the Spanish-language guides to plain language: verbal nouns, compound prepositions, parenthetical expressions and clichés
@@ -69,11 +68,7 @@ Or with [uv](https://docs.astral.sh/uv/):
 uv add pyests
 ```
 
-The distribution on PyPI is `pyests`, the package it installs is `ests`. The basic statistics, readability, lexical diversity, the morphological and lexical sophistication statistics, the style metrics, phonostatistics and verse statistics of a string need no spaCy model: the morphology comes from esMorph. The syntactic and cohesion statistics of a string need one, and so do the features of a text, the comparison of corpora and parsing a `Doc` yourself:
-
-```bash
-python -m spacy download es_core_news_sm
-```
+The distribution on PyPI is `pyests`, the package it installs is `ests`. No trained model is downloaded apart: the morphology and the dependency parse come with esMorph and esSyntax.
 
 The statistics by the frequency dictionary need it downloaded once with `ests download` or `FreqDict().download()`. The datasets go to the directory `ests_data` next to the installed package, or to the one passed in `data_dir` or set in `ESTS_DATA_DIR` before the package is imported.
 
@@ -339,7 +334,7 @@ More in the [documentation](https://sergeyshk.github.io/esTS/stats/diversity_sta
 
 <br>
 
-The parts of speech and the grammatical features of Universal Dependencies, as the Spanish models of spaCy give them:
+The parts of speech and the grammatical features of Universal Dependencies, as esMorph gives them:
 
 *   the part of speech and fifteen features: case, definiteness, degree, gender, mood, numeral type, number, person, polarity, politeness, possessive, pronoun type, reflexive, tense and verb form
 *   the distribution of the words by the values of any feature, and the parse of the text word by word
@@ -363,7 +358,7 @@ The parts of speech and the grammatical features of Universal Dependencies, as t
 0.5
 ```
 
-A text is analyzed by [esMorph](https://github.com/SergeyShk/esMorph) in the context of its sentences, without spaCy; a `Doc` keeps the annotation of its pipeline.
+A text is analyzed by [esMorph](https://github.com/SergeyShk/esMorph) in the context of its sentences; a `Document` keeps its own annotation.
 
 More in the [documentation](https://sergeyshk.github.io/esTS/stats/morph_stats/).
 
@@ -397,10 +392,10 @@ The dependency tree of Universal Dependencies and the constructions that the Spa
 ('llevó cabo', 'hiciera mención')
 
 >>> round(ss.mean_dependency_distance, 2)
-2.05
+2.23
 ```
 
-A text is parsed with `es_core_news_sm`; another pipeline with a parser can be passed in `nlp`.
+A text is parsed by [esSyntax](https://github.com/SergeyShk/esSyntax) over the analyses of esMorph ([`parse_document`](https://sergeyshk.github.io/esTS/stats/syntax_stats/#parse_document)); a `Document` with a parse of one's own is read as it is.
 
 More in the [documentation](https://sergeyshk.github.io/esTS/stats/syntax_stats/).
 
@@ -438,7 +433,7 @@ Referential cohesion in the manner of Coh-Metrix and its Spanish adaptation Coh-
 (86.96, 43.48)
 ```
 
-A text is parsed with `es_core_news_sm`; another pipeline can be passed in `nlp`.
+A text is parsed as for the syntactic statistics, and the parse serves the rule of the `si` that opens no condition.
 
 More in the [documentation](https://sergeyshk.github.io/esTS/stats/cohesion_stats/).
 
@@ -534,30 +529,24 @@ More in the [documentation](https://sergeyshk.github.io/esTS/stats/verse_stats/)
 </details>
 
 <details>
-<summary><b>spaCy components</b></summary>
+<summary><b>Document parse</b></summary>
 
 <br>
 
-Every statistics class is also a component of a pipeline, so a text is annotated and measured in one pass and the statistics travel with the `Doc`:
+`parse_document` gives the document every class reads: the tokens and the sentences of [anySeg](https://github.com/SergeyShk/anySeg), the parts of speech, the features and the lemmas of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentence and the dependency tree of [esSyntax](https://github.com/SergeyShk/esSyntax). A document parsed once is passed to several classes, which read it as it is:
 
 ```python
->>> import ests
+>>> from ests import MorphStats, SyntaxStats, parse_document
 
->>> nlp = ests.load_pipeline()
->>> for factory in ("basic", "morph", "syntax"):
-...     _ = nlp.add_pipe(f"ests_{factory}", name=factory, last=True)
+>>> document = parse_document("Salió del cine.")
+>>> [(word.form, word.lemma, word.upos, word.head, word.deprel) for word in document.words]
+[('Salió', 'salir', 'VERB', 0, 'root'), ('de', 'de', 'ADP', 4, 'case'), ('el', 'el', 'DET', 4, 'det'), ('cine', 'cine', 'NOUN', 1, 'obl'), ('.', '.', 'PUNCT', 1, 'punct')]
 
->>> nlp.pipe_names[-3:]
-['basic', 'morph', 'syntax']
-
->>> doc = nlp("El gato duerme en la ventana. Los niños juegan en el parque.")
->>> doc._.basic.n_words, doc._.morph.pos[:2], doc._.syntax.tree_depth
-(12, ('DET', 'NOUN'), 2.0)
+>>> MorphStats(document).pos, SyntaxStats(document).tree_depth
+(('VERB', 'ADP', 'DET', 'NOUN'), 2.0)
 ```
 
-The factories are `ests_basic`, `ests_readability`, `ests_unadapted_readability`, `ests_diversity`, `ests_morph`, `ests_syntax`, `ests_cohesion`, `ests_lexical`, `ests_style`, `ests_phon` and `ests_verse`; the name of the pipe is the name of the extension. The pipeline of `ests.load_pipeline()` takes the tokens and the sentences of [anySeg](https://github.com/SergeyShk/anySeg) and the parts of speech, the features and the lemmas of [esMorph](https://github.com/SergeyShk/esMorph), so a `Doc` counts the words and the sentences of its string and has its morphology.
-
-More in the [documentation](https://sergeyshk.github.io/esTS/components/).
+More in the [documentation](https://sergeyshk.github.io/esTS/stats/syntax_stats/#parse_document).
 
 </details>
 
@@ -573,7 +562,7 @@ The measures of corpus linguistics that compare corpora and describe the use of 
 *   the dispersion of a word over the parts of a text: DP of Gries, normalized DP, Juilland's D, Carroll's D2, Rosengren's S and the Kullback-Leibler divergence
 *   a KWIC concordance by word form or by lemma
 *   stylometry: the distances between texts by Burrows's Delta and its variants, with the attribution of a text to reference authors and rolling Delta along a text, the markers of preferred and avoided words by Zeta and their shares in segments, Kilgarriff's chi-square, the Mendenhall curve and the profile of the function words
-*   the comparison of two corpora by 164 features of a text over windows of the same size: Cliff's delta, Cohen's d and the AUC of every feature, the Mann-Whitney test with Holm's correction and a bootstrap interval of the difference of the medians
+*   the comparison of two corpora by 209 features of a text over windows of the same size: Cliff's delta, Cohen's d and the AUC of every feature, the Mann-Whitney test with Holm's correction and a bootstrap interval of the difference of the medians
 
 ```python
 >>> from ests import WordsExtractor
@@ -731,11 +720,10 @@ Bug reports, ideas and pull requests are welcome in the [issues](https://github.
     *   cohesion_stats.py - cohesion statistics
     *   lexical_stats.py - lexical sophistication statistics
     *   cli.py - the command ests
-    *   components.py - components of a spaCy pipeline
     *   corpus - measures of corpus linguistics: keywords, collocations, dispersion, concordance, stylometry, comparison of corpora
     *   datasets - datasets: Spanish-language literature, Spanish sonnets, the frequency dictionary
     *   constants.py - constants of the Spanish language and of the metrics
-    *   diversity_stats.py - lexical diversity metrics of the anyTS core over a string or a Doc
+    *   diversity_stats.py - lexical diversity metrics of the anyTS core over a string or a Document
     *   exceptions.py - library exceptions
     *   extractors.py - the extractors of the anyTS core with the Spanish tokenizers, the paragraphs of a text
     *   morph_stats.py - morphological statistics

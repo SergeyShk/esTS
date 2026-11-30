@@ -64,9 +64,8 @@ Unas colocaciones que no son una lista lanzan `SourceTypeError`, la falta de un 
 Los gráficos de *Marianela* de Galdós y de seis novelas del [corpus de literatura](../datasets/spanishliterature.md) - *Marianela*, *Misericordia* y *Torquemada en la hoguera* frente a *Niebla*, *Abel Sánchez* y *La tía Tula* de Unamuno:
 
 ``` python
-from spacy.lang.es.stop_words import STOP_WORDS
-
 from ests import WordsExtractor
+from ests.constants import STOPWORDS
 from ests.corpus import collocations, keyness
 from ests.datasets import SpanishLiterature
 from ests.visualizers import collocation_network, dispersion_plot, keyness_plot
@@ -93,7 +92,7 @@ words = WordsExtractor(lowercase=True).extract(novels["Marianela"])
 dispersion_plot(words, ["nela", "pablo", "florentina", "golfín", "ciego", "luz"])
 
 # Palabras clave de Galdós frente a Unamuno, lemas sin palabras vacías
-we = WordsExtractor(use_lexemes=True, lowercase=True, filter_nums=True, stopwords=STOP_WORDS)
+we = WordsExtractor(use_lexemes=True, lowercase=True, filter_nums=True, stopwords=STOPWORDS)
 galdos = [lemma for title in titles[:3] for lemma in we.extract(novels[title])]
 unamuno = [lemma for title in titles[3:] for lemma in we.extract(novels[title])]
 keyness_plot(
@@ -115,4 +114,4 @@ graph.render("network", format="png")
 
 ![ests](../img/network.png){: .center }
 
-Nela recorre toda la novela, Florentina entra en su segunda mitad, y el doctor Golfín la abre y la cierra; la ceguera de Pablo (`ciego`) pertenece sobre todo a la primera mitad. Además de los nombres de los personajes, las palabras clave muestran la ortografía antigua de las ediciones (`á`, `fué`) y palabras de los temas de Unamuno: `acaso`, `hijo`. La red de colocaciones reúne los nombres y los lugares de *Marianela* en torno a `d.`, el *don* abreviado: Teodoro Golfín, Aldeacorba de Suso, las minas de Socartes.
+Nela recorre toda la novela, Florentina entra en su segunda mitad, y el doctor Golfín la abre y la cierra; la ceguera de Pablo (`ciego`) pertenece sobre todo a la primera mitad. Además de los nombres de los personajes, las palabras clave muestran cómo escriben las ediciones el tratamiento *don* - la abreviatura `d.` de Galdós frente al `don` de Unamuno -, el verbo `ser`, más frecuente en Unamuno, y una palabra de sus temas, `acaso`. La red de colocaciones reúne los nombres de *Marianela* en torno a `d.`, el *don* abreviado (Teodoro, Francisco, Manuel, Carlos), y sus lugares: Aldeacorba de Suso, las minas de Socartes.

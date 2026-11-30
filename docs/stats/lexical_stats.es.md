@@ -4,19 +4,19 @@
 LexicalStats(source, freq_dict=None)
 ```
 
-<!-- core: stats/lexical_stats.md:LexicalStats dfdfd1b -->
-Complejidad léxica a la manera de TAALES (Kyle, Crossley y Berger, 2018) - cuán raras son las palabras de un texto: estadísticas según un diccionario de frecuencias y su modelo de unigramas, las proporciones de las bandas de frecuencia de una lista de los lemas más frecuentes, la densidad léxica y las proporciones de los nombres propios y de las abreviaturas. Las estadísticas según el diccionario se calculan la primera vez que se leen, así que las bandas y las proporciones no necesitan los datos del diccionario. La fuente de datos es un texto, un objeto `Doc` de [spaCy](https://github.com/explosion/spaCy) o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg), que se lee a través de su [documento](https://sergeyshk.github.io/anyTS/document/): por defecto, sus palabras de Universal Dependencies sin los números, con sus lemas, sus categorías gramaticales y sus rasgos.
+<!-- core: stats/lexical_stats.md:LexicalStats dd21beb -->
+Complejidad léxica a la manera de TAALES (Kyle, Crossley y Berger, 2018) - cuán raras son las palabras de un texto: estadísticas según un diccionario de frecuencias y su modelo de unigramas, las proporciones de las bandas de frecuencia de una lista de los lemas más frecuentes, la densidad léxica y las proporciones de los nombres propios y de las abreviaturas. Las estadísticas según el diccionario se calculan la primera vez que se leen, así que las bandas y las proporciones no necesitan los datos del diccionario. La fuente de datos es un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg), que se lee a través de su [documento](https://sergeyshk.github.io/anyTS/document/): por defecto, sus palabras de Universal Dependencies sin los números, con sus lemas, sus categorías gramaticales y sus rasgos.
 
 Excepciones:
 
-- `SourceTypeError` - una fuente que no es ni una cadena, ni un `Doc`, ni un `Document`, un `parse` que no devuelve un `Document`, un diccionario de otra clase que la de la biblioteca o, sin `freq_dict_class`, uno sin `lookup` e `ipm` o ninguno; un `analyze` que no da objetos `LexicalWord`;
+- `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`, un `parse` que no devuelve un `Document`, un diccionario de otra clase que la de la biblioteca o, sin `freq_dict_class`, uno sin `lookup` e `ipm` o ninguno; un `analyze` que no da objetos `LexicalWord`;
 - `SourceError` - palabras sin categorías gramaticales, una fuente sin palabras.
 
-En esTS las métricas según el diccionario sin el diccionario descargado lanzan `DatasetNotFoundError`. Un `Doc` conserva una contracción o un verbo con clíticos como una sola palabra, que una cadena divide, así que la perplejidad y la frecuencia media de un `Doc` y de su cadena difieren en un 5-10 % ([`load_pipeline`](../components.md#load_pipeline)).
+En esTS las métricas según el diccionario sin el diccionario descargado lanzan `DatasetNotFoundError`.
 
 A diferencia de las [métricas de diversidad léxica](diversity_stats.md), que comparan las palabras de un texto entre sí, aquí las palabras se comparan con las frecuencias de la lengua ([TAALES](https://doi.org/10.3758/s13428-017-0924-4)).
 
-La clase extiende el `LexicalStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/lexical_stats/) con la capa del español: el diccionario es el [`FreqDict`](../datasets/freqdict.md) de Google Books Ngram (`freq_dict_class`), y las posiciones de los lemas y el tamaño de la lista (`rank`, `top_size`) salen de la lista integrada de sus 10 000 lemas más frecuentes ([`get_rank`](#bands)). Si una palabra es un nombre propio, y si es una palabra con contenido, sale de la anotación, así que la fuente tiene que estar anotada: una cadena recibe los análisis de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de sus oraciones, sin spaCy, y un `Doc` debe llevar las categorías gramaticales (`esmorph` de [`load_pipeline`](../components.md#load_pipeline), un `morphologizer`, o un `tagger` con un `attribute_ruler`). Los números (`2020`, `5,5`, `3.º`) no son palabras. Los lemas salen de [`lemma_key`](../datasets/freqdict.md#lemma_key) con la categoría gramatical de la palabra, el lema de esMorph en minúsculas, el lematizador con el que se construye el diccionario, no del modelo; un nombre propio conserva su forma en minúsculas. Una palabra con contenido se define como en [`CohesionStats`](cohesion_stats.md): una de `CONTENT_UD_POS` (sustantivos, nombres propios, adjetivos, verbos, adverbios) y no demostrativa. La tabla de `print_stats` lleva las descripciones de `LEXICAL_STATS_DESC` de `ests.constants`, con el rango en años de 40.
+La clase extiende el `LexicalStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/lexical_stats/) con la capa del español: el diccionario es el [`FreqDict`](../datasets/freqdict.md) de Google Books Ngram (`freq_dict_class`), y las posiciones de los lemas y el tamaño de la lista (`rank`, `top_size`) salen de la lista integrada de sus 10 000 lemas más frecuentes ([`get_rank`](#bands)). Si una palabra es un nombre propio, y si es una palabra con contenido, sale de la anotación, así que la fuente tiene que estar anotada: una cadena recibe los análisis de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de sus oraciones, y un `Document` debe llevar las categorías gramaticales. Los números (`2020`, `5,5`, `3.º`) no son palabras. Los lemas salen de [`lemma_key`](../datasets/freqdict.md#lemma_key) con la categoría gramatical de la palabra, el lema de esMorph en minúsculas, el lematizador con el que se construye el diccionario, no de la anotación; un nombre propio conserva su forma en minúsculas. Una palabra con contenido se define como en [`CohesionStats`](cohesion_stats.md): una de `CONTENT_UD_POS` (sustantivos, nombres propios, adjetivos, verbos, adverbios) y no demostrativa. La tabla de `print_stats` lleva las descripciones de `LEXICAL_STATS_DESC` de `ests.constants`, con el rango en años de 40.
 
 === "Código"
 
@@ -57,7 +57,7 @@ La clase extiende el `LexicalStats` del núcleo [anyTS](https://sergeyshk.github
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Fuente de datos |
+| `source` | `str` / `Document` | - | Fuente de datos |
 | `freq_dict` | `FreqDict` | `None` | Diccionario de frecuencias; `FreqDict()` del directorio por defecto si no se indica |
 
 ## Atributos
@@ -208,7 +208,7 @@ Así se construye un perfil de bandas de frecuencia a la manera del Lexical Freq
 get_rank(lemma)
 ```
 
-La posición de un lema según la lista integrada, `None` para un lema fuera de la lista; el lema puede ir en cualquier caja. Un lema que no es una cadena, como un `Token` de spaCy en lugar de su `lemma_`, lanza `SourceTypeError`.
+La posición de un lema según la lista integrada, `None` para un lema fuera de la lista; el lema puede ir en cualquier caja. Un lema que no es una cadena, como una palabra de un `Document` en lugar de su `lemma`, lanza `SourceTypeError`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -260,12 +260,12 @@ $$
 `p_proper_nouns` · `p_abbreviations`
 { .metric-meta }
 
-Las proporciones de los nombres propios y de las abreviaturas entre las palabras. Un nombre propio es una palabra con la etiqueta `PROPN` de esMorph o del modelo de un `Doc`. Una abreviatura es una palabra que termina en un punto, o en un punto y una letra volada (`ABBREVIATION_ENDINGS` de `ests.constants`). anySeg conserva el punto en las abreviaturas que conoce (`Sr.`, `pág.`, `EE. UU.`, `D.ª`, `n.º`) y en las iniciales (`J.`), así que una inicial cuenta en las dos proporciones; una dirección o un nombre de fichero (`www.rae.es`, `datos.csv`) no es una abreviatura. esMorph también etiqueta los tratamientos como nombres propios (`Sr.`, `D.`, `Ud.`); son cerca del 3% de los nombres propios del [corpus de literatura](../datasets/spanishliterature.md). Dos clases de abreviatura no se cuentan:
+Las proporciones de los nombres propios y de las abreviaturas entre las palabras. Un nombre propio es una palabra con la etiqueta `PROPN` de esMorph o de la anotación de un `Document`. Una abreviatura es una palabra que termina en un punto, o en un punto y una letra volada (`ABBREVIATION_ENDINGS` de `ests.constants`). anySeg conserva el punto en las abreviaturas que conoce (`Sr.`, `pág.`, `EE. UU.`, `D.ª`, `n.º`) y en las iniciales (`J.`), así que una inicial cuenta en las dos proporciones; una dirección o un nombre de fichero (`www.rae.es`, `datos.csv`) no es una abreviatura. esMorph etiqueta los tratamientos como sustantivos (`Sr.`, `D.ª`) y `Ud.` como pronombre, mientras que `D.` ante un nombre, como una inicial, es un nombre propio. Dos clases de abreviatura no se cuentan:
 
 - las siglas y los acrónimos (`ONU`, `DNI`), porque ningún signo los distingue: las palabras en mayúsculas del corpus son los nombres de los personajes de las obras de teatro, los títulos de obras y el énfasis;
 - una abreviatura al final de una oración (`etc.`), cuyo punto cierra la oración.
 
-En 300 fragmentos del corpus, de 6000 caracteres cada uno, la mediana de la proporción de los nombres propios es del 3,2%, y solo 101 fragmentos tienen una abreviatura.
+En 300 fragmentos del corpus, de unos 15 000 caracteres cada uno, la mediana de la proporción de los nombres propios es del 3,4%, y 137 fragmentos tienen una abreviatura.
 
 === "Código"
 
@@ -279,7 +279,7 @@ En 300 fragmentos del corpus, de 6000 caracteres cada uno, la mediana de la prop
 === "Resultado"
 
     ```
-    (0.5, 0.2857142857142857)
+    (0.35714285714285715, 0.2857142857142857)
     ```
 
 </div>

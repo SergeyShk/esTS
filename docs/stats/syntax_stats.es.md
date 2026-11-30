@@ -1,20 +1,17 @@
 # Estadísticas sintácticas
 
 ``` {.python .signature}
-SyntaxStats(source, nlp=None)
+SyntaxStats(source)
 ```
 
-Las estadísticas sintácticas de un texto por su árbol de dependencias ([Ivanov, Solnyshkina y Solovyev 2018](https://dialogue-conf.org/media/4302/ivanovvv.pdf)): las medidas del árbol y de las construcciones sintácticas. La fuente de datos es un texto, un objeto `Doc` de [spaCy](https://github.com/explosion/spaCy) o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg), y tiene que estar analizada: una cadena se analiza con el pipeline de [`load_pipeline`](../components.md#load_pipeline) - [`es_core_news_sm`](../installation.md#model) con los análisis de esMorph - o con el pipeline indicado en `nlp`, sin las entidades nombradas, y un `Doc` o un `Document` debe llevar las dependencias, que vienen de un `parser`, y las categorías gramaticales y los lemas, que vienen de `esmorph` de `load_pipeline` o de un `morphologizer` (o de un `tagger` con un `attribute_ruler`) y de un `lemmatizer`. Los signos de puntuación, los símbolos (`%`, `€`, `+`) y los espacios no son nodos del árbol, y las distancias se cuentan en posiciones de palabras.
+Las estadísticas sintácticas de un texto por su árbol de dependencias ([Ivanov, Solnyshkina y Solovyev 2018](https://dialogue-conf.org/media/4302/ivanovvv.pdf)): las medidas del árbol y de las construcciones sintácticas. La fuente de datos es un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg): una cadena y un `Document` sin análisis de dependencias los analiza [`parse_document`](#parse_document) - las categorías gramaticales, los rasgos y los lemas de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de la oración y las relaciones del analizador sintáctico [esSyntax](https://github.com/SergeyShk/esSyntax) -, y un `Document` con análisis se lee tal cual y debe llevar las categorías gramaticales y los lemas. Los signos de puntuación, los símbolos (`%`, `€`, `+`) y los espacios no son nodos del árbol, y las distancias se cuentan en posiciones de palabras.
 
 Excepciones:
 
-- `SourceTypeError` - una fuente que no es ni una cadena, ni un `Doc` ni un `Document`, un pipeline en `nlp` que no es un `Language` de spaCy;
-- `SourceError` - una fuente sin palabras; un `Doc` sin las dependencias, las categorías gramaticales o los lemas (un `Doc` de `spacy.blank("es")`, de un pipeline sin analizador o sin `esmorph`, un `morphologizer` o un `lemmatizer`); una cadena más larga que el `max_length` del pipeline;
-- `DatasetNotFoundError` - una cadena sin `nlp` cuando el modelo no está instalado.
+- `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`;
+- `SourceError` - una fuente sin palabras; un `Document` con análisis de dependencias pero sin las categorías gramaticales o los lemas.
 
-La clase extiende el `SyntaxStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) con la capa del español. Las relaciones y los rasgos son los de la anotación de [Universal Dependencies](https://universaldependencies.org/u/dep/) de los modelos `es_core_news_sm`, `es_core_news_md` y `es_core_news_lg`, y las estadísticas valen lo que vale el análisis sintáctico. Las cláusulas, la pasiva, las negaciones y los predicados escindidos siguen las reglas del español descritas en las tarjetas de las métricas, y esTS añade sus propias métricas de las cadenas de `de`, las cláusulas de gerundio y las oraciones con `se`. Las construcciones del estilo administrativo - la pasiva con `ser` y con `se`, las cláusulas de participio y de gerundio, las cadenas de `de`, los predicados escindidos - son las que advierten las guías de lenguaje claro en español. La tabla de `print_stats` toma las descripciones de `SYNTAX_STATS_DESC` de `ests.constants`.
-
-El `max_length` del pipeline es de un millón de caracteres por defecto: divida un texto más largo en partes o suba `max_length` en un pipeline propio y páselo en `nlp`.
+La clase extiende el `SyntaxStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) con la capa del español. Las relaciones y los rasgos son los de la anotación de [Universal Dependencies](https://universaldependencies.org/u/dep/) de los treebanks AnCora y GSD, con los que se entrena esSyntax, y las estadísticas valen lo que vale el análisis sintáctico. Las cláusulas, la pasiva, las negaciones y los predicados escindidos siguen las reglas del español descritas en las tarjetas de las métricas, y esTS añade sus propias métricas de las cadenas de `de`, las cláusulas de gerundio y las oraciones con `se`. Las construcciones del estilo administrativo - la pasiva con `ser` y con `se`, las cláusulas de participio y de gerundio, las cadenas de `de`, los predicados escindidos - son las que advierten las guías de lenguaje claro en español. La tabla de `print_stats` toma las descripciones de `SYNTAX_STATS_DESC` de `ests.constants`.
 
 === "Código"
 
@@ -35,31 +32,31 @@ El `max_length` del pipeline es de un millón de caracteres por defecto: divida 
     ```
                              Statistic                         |  Value
     ----------------------------------------------------------------------
-    Mean dependency distance                                   |   2.26
-    Standard deviation of the dependency distance              |   2.15
-    Mean of the longest dependencies of the sentences          |   9.00
-    Share of adjacent dependencies                             |   0.48
+    Mean dependency distance                                   |   2.32
+    Standard deviation of the dependency distance              |   2.20
+    Mean of the longest dependencies of the sentences          |   9.50
+    Share of adjacent dependencies                             |   0.46
     Depth of the dependency tree                               |   4.00
-    Leaves per sentence                                        |   8.00
+    Leaves per sentence                                        |   8.50
     Subtrees per sentence                                      |   6.50
-    Mean of the nodes per leaf of the sentences                |   1.80
-    Mean number of words before the root of a sentence         |   4.50
+    Mean of the nodes per leaf of the sentences                |   1.76
+    Mean number of words before the root of a sentence         |   5.00
     Valency of the finite verbs                                |   4.00
     Coordination chains per sentence                           |   0.00
     Mean length of a coordination chain                        |   nan
     Clauses per sentence                                       |   1.50
-    Mean length of a clause (words)                            |   9.67
+    Mean length of a clause (words)                            |  10.00
     Subordinate clauses per sentence                           |   0.50
     Share of sentences with a subordinate clause               |   0.50
     Infinitive clauses per sentence                            |   0.00
     T-units per sentence                                       |   1.00
-    Mean length of a T-unit (words)                            |  14.50
+    Mean length of a T-unit (words)                            |  15.00
     Clauses per T-unit                                         |   1.50
     Share of T-units with a subordinate clause                 |   0.50
     Verb phrases per T-unit                                    |   1.50
     Coordinate phrases per clause                              |   0.00
     Complex nominals per clause                                |   1.33
-    Modifiers per noun phrase                                  |   1.12
+    Modifiers per noun phrase                                  |   1.25
     Prepositional chains per sentence                          |   0.50
     Maximum length of a prepositional chain                    |    2
     Chains of de per sentence                                  |   0.50
@@ -78,7 +75,7 @@ El `max_length` del pipeline es de un millón de caracteres por defecto: divida 
     Share of nominal subjects before their head                |   0.50
     Share of nominal objects before their head                 |   0.00
     Edit distance of the parts of speech of adjacent sentences |   0.53
-    Syntactic similarity of adjacent sentences                 |   0.38
+    Syntactic similarity of adjacent sentences                 |   0.30
     Ratio of nouns to verbs                                    |   2.67
     ```
 
@@ -86,8 +83,7 @@ El `max_length` del pipeline es de un millón de caracteres por defecto: divida 
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Fuente de datos: un texto, o un `Doc` o un `Document` con las dependencias y los lemas |
-| `nlp` | `Language` | `None` | Pipeline de spaCy que analiza una cadena; si no se indica, el modelo `es_core_news_sm` de `ests.utils.get_nlp` |
+| `source` | `str` / `Document` | - | Fuente de datos: un texto, o un `Document` con análisis de dependencias o sin él |
 
 ## Atributos
 
@@ -131,26 +127,29 @@ Los atributos de las construcciones de esTS son `n_de_chains`, `n_gerund_clauses
     ```
     (3, 8, 3)
     (1, 1, ('llevó cabo', 'hiciera mención'))
-    {0: 16, 1: 5, 2: 4, 3: 2, 4: 2}
+    {0: 17, 1: 4, 2: 5, 3: 2, 4: 2}
     {'advcl': 1,
      'amod': 1,
-     'aux': 1,
+     'aux:pass': 1,
      'case': 6,
      'compound': 1,
-     'det': 5,
+     'det': 6,
      'expl:pass': 1,
      'mark': 2,
      'nmod': 3,
-     'nsubj': 3,
-     'obj': 2,
+     'nsubj': 2,
+     'nsubj:pass': 1,
+     'obj': 1,
      'obl': 1,
+     'obl:agent': 1,
      'root': 2}
     ['La',
      'revisión',
      'de',
      'las',
      'cuentas',
-     'del',
+     'de',
+     'el',
      'organismo',
      'fue',
      'realizada',
@@ -283,7 +282,7 @@ La valencia de una palabra: el número de sus palabras dependientes (`get_childr
 | :-------- | :--- | :---------- | :---------- |
 | `word` | `TreeWord` | - | Palabra del árbol |
 
-Un verbo en forma personal es una palabra etiquetada `VERB` con `VerbForm=Fin` (`is_finite_verb` de `anyts.utils`). Los modelos del español etiquetan el participio de un tiempo compuesto o de la pasiva con `ser` (`ha llegado`, `fue construida`) como el verbo y su auxiliar como `AUX`, así que esos predicados quedan fuera.
+Un verbo en forma personal es una palabra etiquetada `VERB` con `VerbForm=Fin` (`is_finite_verb` de `anyts.utils`). esMorph etiqueta el participio de un tiempo compuesto o de la pasiva con `ser` (`ha llegado`, `fue construida`) como el verbo y su auxiliar como `AUX`, así que esos predicados quedan fuera.
 
 </div>
 
@@ -309,7 +308,7 @@ Una cadena de coordinación es un grupo de palabras unidas por `conj`: `manzanas
 is_clause_head(token)
 ```
 
-Comprueba si una palabra encabeza una cláusula: el núcleo de la oración o, según la forma de su predicado ([`predicate_form`](#verb-forms)), una palabra con `ccomp`, `advcl`, `acl` (incluida una oración de relativo), `csubj` o `parataxis` (`anyts.constants.CLAUSE_DEPS`). Un predicado en forma personal encabeza su cláusula (`dijo que había llegado`, `estaba cantando`, `los regalos que te van a dar`, `sé que os habéis posado`), también bajo `xcomp`, que los modelos dan a algunos complementos en forma personal; un predicado en forma de participio o de gerundio no encabeza una cláusula de esa clase - esos predicados se cuentan aparte (`llegando tarde`, `habiendo llegado tarde`) -, ni tampoco uno en forma de infinitivo bajo `acl` (`el deseo de irse`, `el miedo de ser robado`). Bajo `xcomp` un infinitivo encabeza una cláusula según `is_infinitive_clause`, y un adjetivo predicativo (`parece cansado`) no encabeza ninguna. Un inciso (`parataxis`) y un predicado coordinado (`conj` del núcleo de una cláusula) cuentan solo cuando pueden ser un predicado ([`is_predicate`](#is_predicate)), de modo que incisos como `por ejemplo` no son cláusulas; un infinitivo que los modelos cuelgan como `conj` o `csubj` del verbo de su perífrasis (`hay que salir`, `llega a convertirse`) forma un solo predicado con él (`is_infinitive_periphrasis`). Es el [`is_clause_head`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#clauses) del núcleo anyTS con las reglas españolas de `is_infinitive_periphrasis` y `predicate_form`.
+Comprueba si una palabra encabeza una cláusula: el núcleo de la oración o, según la forma de su predicado ([`predicate_form`](#verb-forms)), una palabra con `ccomp`, `advcl`, `acl` (incluida una oración de relativo), `csubj` o `parataxis` (`anyts.constants.CLAUSE_DEPS`). Un predicado en forma personal encabeza su cláusula (`dijo que había llegado`, `estaba cantando`, `los regalos que te van a dar`, `sé que os habéis posado`), también bajo `xcomp`, que un analizador puede dar a algunos complementos en forma personal; un predicado en forma de participio o de gerundio no encabeza una cláusula de esa clase - esos predicados se cuentan aparte (`llegando tarde`, `habiendo llegado tarde`) -, ni tampoco uno en forma de infinitivo bajo `acl` (`el deseo de irse`, `el miedo de ser robado`). Bajo `xcomp` un infinitivo encabeza una cláusula según `is_infinitive_clause`, y un adjetivo predicativo (`parece cansado`) no encabeza ninguna. Un inciso (`parataxis`) y un predicado coordinado (`conj` del núcleo de una cláusula) cuentan solo cuando pueden ser un predicado ([`is_predicate`](#is_predicate)), de modo que incisos como `por ejemplo` no son cláusulas; un infinitivo que un analizador cuelga como `conj` o `csubj` del verbo de su perífrasis (`hay que salir`, `llega a convertirse`) forma un solo predicado con él (`is_infinitive_periphrasis`). Es el [`is_clause_head`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#clauses) del núcleo anyTS con las reglas españolas de `is_infinitive_periphrasis` y `predicate_form`.
 
 ``` {.python .signature}
 is_infinitive_clause(token)
@@ -321,7 +320,7 @@ Comprueba si un infinitivo bajo `xcomp` encabeza una cláusula propia: un predic
 is_infinitive_periphrasis(token)
 ```
 
-Comprueba si un infinitivo forma un solo predicado con su núcleo: un infinitivo bajo `xcomp` de un verbo de `RAISING_VERBS`, `parecer` (`parece dormir`), o una perífrasis. En una perífrasis el núcleo es un verbo de `INFINITIVE_PERIPHRASES` (NGLE, cap. 28) y el infinitivo se une a él por uno de los nexos de ese verbo - un `mark`, `case` o `cc` antes del infinitivo, o la palabra justo anterior, con la grafía antigua `á` leída como `a`. Los verbos son `poder`, `soler` y `deber` sin nexo (`puede salir`, `suele salir`), `deber de`, `tener que`, `haber que`, `haber de`, `ir a`, `venir a`, `pasar a`, `volver a`, `tornar a`, `empezar a` y `por`, `comenzar a` y `por`, `principiar a`, `poner a`, `echar a`, `romper a`, `llegar a`, `alcanzar a`, `acabar de` y `por`, `terminar de` y `por`, `dejar de`, `cesar de`, `parar de`, `estar para` y `por`. El lema del núcleo es el del etiquetador, o el de `ests.utils.lemmatize` cuando el del etiquetador no es ninguno de esos verbos (puede leer un verbo como sustantivo o darle el lema de otro verbo: `vayas` - `vaya`, `venga` - `vengar`).
+Comprueba si un infinitivo forma un solo predicado con su núcleo: un infinitivo bajo `xcomp` de un verbo de `RAISING_VERBS`, `parecer` (`parece dormir`), o bajo `csubj` tras él cuando el verbo no tiene un `xcomp` propio (`parece dormir` leído como sujeto, mientras que `desnudar parecía tolerable` y `parecía fácil fabricar bombas` tienen su predicado), o una perífrasis. En una perífrasis el núcleo es un verbo de `INFINITIVE_PERIPHRASES` (NGLE, cap. 28) y el infinitivo se une a él por uno de los nexos de ese verbo - un `mark`, `case` o `cc` antes del infinitivo, o la palabra justo anterior, con la grafía antigua `á` leída como `a`. Los verbos son `poder`, `soler` y `deber` sin nexo (`puede salir`, `suele salir`), `deber de`, `tener que`, `haber que`, `haber de`, `ir a`, `venir a`, `pasar a`, `volver a`, `tornar a`, `empezar a` y `por`, `comenzar a` y `por`, `principiar a`, `poner a`, `echar a`, `romper a`, `llegar a`, `alcanzar a`, `acabar de` y `por`, `terminar de` y `por`, `dejar de`, `cesar de`, `parar de`, `estar para` y `por`. El lema del núcleo es el del etiquetador, o el de `ests.utils.lemmatize` cuando el del etiquetador no es ninguno de esos verbos (puede leer un verbo como sustantivo o darle el lema de otro verbo: `vayas` - `vaya`, `venga` - `vengar`).
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -342,7 +341,7 @@ La longitud media de una cláusula es el número de las palabras entre el númer
 is_subordinate_clause_head(token)
 ```
 
-Comprueba si una palabra encabeza una cláusula subordinada: un núcleo de cláusula (`is_clause_head`) cuyo predicado no es un infinitivo, con `ccomp`, `advcl`, `acl` o `csubj` (`anyts.constants.SUBORDINATE_CLAUSE_DEPS`) o bajo `xcomp`, o un predicado coordinado de una cláusula subordinada, por la relación de la primera palabra de su cadena de conjuntos hacia arriba. También es subordinada una cláusula bajo `conj` o `parataxis` con una conjunción subordinante (`is_subordinating_mark`), con sus conjuntos que tienen sujeto propio: los modelos unen una cláusula tras `y`, `pero` o `sino` como conjunto de la cláusula anterior (`sino porque le había cobrado afición`, `quiero salir y que vengas`). Una cláusula de infinitivo (`quiere salir`, `salió para ayudar`) se cuenta aparte, entre las [cláusulas de infinitivo](#infinitive_clauses).
+Comprueba si una palabra encabeza una cláusula subordinada: un núcleo de cláusula (`is_clause_head`) cuyo predicado no es un infinitivo, con `ccomp`, `advcl`, `acl` o `csubj` (`anyts.constants.SUBORDINATE_CLAUSE_DEPS`) o bajo `xcomp`, o un predicado coordinado de una cláusula subordinada, por la relación de la primera palabra de su cadena de conjuntos hacia arriba. También es subordinada una cláusula bajo `conj` o `parataxis` con una conjunción subordinante (`is_subordinating_mark`), con sus conjuntos que tienen sujeto propio: un analizador puede unir una cláusula tras `y`, `pero` o `sino` como conjunto de la cláusula anterior (`sino porque le había cobrado afición`, `quiero salir y que vengas`). Una cláusula de infinitivo (`quiere salir`, `salió para ayudar`) se cuenta aparte, entre las [cláusulas de infinitivo](#infinitive_clauses).
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -354,7 +353,7 @@ Comprueba si una palabra encabeza una cláusula subordinada: un núcleo de cláu
 is_subordinating_mark(token)
 ```
 
-Comprueba si una palabra con la relación `mark` es una conjunción subordinante: una de `SUBORDINATING_MARKS` con las palabras de su expresión fija (`que`, `si`, `como`, `cuando`, `porque`, `aunque`, `ya que`, `puesto que`), pero no `que` tras `sino`, que coordina (`no lo dijo, sino que lo calló`). Los modelos analizan `para que`, `sin que` y `hasta que` con una marca `que` propia. Las preposiciones quedan fuera: `a` y `de` ante un infinitivo forman sobre todo una perífrasis (`iba a preparar`, `ha de vivir`). Es el gancho `is_subordinating_mark` del `SyntaxStats` del núcleo anyTS.
+Comprueba si una palabra con la relación `mark` es una conjunción subordinante: una de `SUBORDINATING_MARKS` con las palabras de su expresión fija (`que`, `si`, `como`, `cuando`, `porque`, `aunque`, `ya que`, `puesto que`), pero no `que` tras `sino`, que coordina (`no lo dijo, sino que lo calló`). esSyntax analiza `para que`, `sin que` y `hasta que` con una marca `que` propia. Las preposiciones quedan fuera: `a` y `de` ante un infinitivo forman sobre todo una perífrasis (`iba a preparar`, `ha de vivir`). Es el gancho `is_subordinating_mark` del `SyntaxStats` del núcleo anyTS.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -364,16 +363,17 @@ Comprueba si una palabra con la relación `mark` es una conjunción subordinante
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import is_clause_head, is_subordinate_clause_head
-    from ests.utils import get_document, get_nlp
 
-    nlp = get_nlp()
-    doc = nlp("Él quiere salir, pero tiene que quedarse porque parece cansado.")
-    words = get_tree(get_document(doc)).words
+    doc = parse_document("Él quiere salir, pero tiene que quedarse porque parece cansado.")
+    words = get_tree(doc).words
     [word.form for word in words if is_clause_head(word)]
     [word.form for word in words if is_subordinate_clause_head(word)]
-    doc = nlp("Se sentaba a sus pies, no por servicio, sino porque le había cobrado afición.")
-    words = get_tree(get_document(doc)).words
+    doc = parse_document(
+        "Se sentaba a sus pies, no por servicio, sino porque le había cobrado afición."
+    )
+    words = get_tree(doc).words
     [word.form for word in words if is_subordinate_clause_head(word)]
     ```
 
@@ -408,11 +408,11 @@ Comprueba si una palabra encabeza una cláusula de infinitivo: un núcleo de cl�
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import is_clause_head, is_infinitive_clause_head
-    from ests.utils import get_document, get_nlp
 
-    doc = get_nlp()("Quiere salir y volver, pero intentando salir se cayó.")
-    words = get_tree(get_document(doc)).words
+    doc = parse_document("Quiere salir y volver, pero intentando salir se cayó.")
+    words = get_tree(doc).words
     [word.form for word in words if is_clause_head(word)]
     [word.form for word in words if is_infinitive_clause_head(word)]
     ```
@@ -449,7 +449,7 @@ $$
 \textrm{CN/C} = \frac{\textrm{Nominales complejos}}{\textrm{Cláusulas de L2SCA}}
 $$
 
-Las cláusulas y las cláusulas subordinadas son las de las reglas españolas de las tarjetas de arriba, y una perífrasis es un solo sintagma verbal (`puede venir`). Los modelos cuelgan el infinitivo de algunas perífrasis como conjunto de su verbo (`tiene que venir`): queda dentro del sintagma verbal del verbo y no es un sintagma coordinado.
+Las cláusulas y las cláusulas subordinadas son las de las reglas españolas de las tarjetas de arriba, y una perífrasis es un solo sintagma verbal (`puede venir`). Un analizador puede colgar el infinitivo de una perífrasis como conjunto de su verbo (`tiene que venir`): queda dentro del sintagma verbal del verbo y no es un sintagma coordinado.
 
 </div>
 
@@ -519,12 +519,12 @@ Comprueba si una palabra es un complemento introducido por `de`: una palabra con
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import calc_de_chains
-    from ests.utils import get_document, get_nlp
 
     calc_de_chains(
         get_tree(
-            get_document(get_nlp()("El aumento de la eficiencia del uso de los recursos fue notable."))
+            parse_document("El aumento de la eficiencia del uso de los recursos fue notable.")
         ).words
     )
     ```
@@ -544,8 +544,8 @@ Comprueba si una palabra es un complemento introducido por `de`: una palabra con
 `participle_clauses_per_sent` · `mean_participle_clause_len`
 { .metric-meta }
 
-<!-- core: stats/syntax_stats.md:SyntaxStats-participle_clauses 098c370 -->
-Las cláusulas que encabezan las palabras del gancho `is_participle_clause`; la longitud de una cláusula es el número de las palabras del subárbol de su núcleo (`subtree_len`).
+<!-- core: stats/syntax_stats.md:SyntaxStats-participle_clauses 7e84531 -->
+Las cláusulas que encabezan las palabras del gancho `is_participle_clause`; la longitud de una cláusula es el número de las palabras del sintagma de su núcleo (`phrase_len`), así que cada una de las cláusulas coordinadas cuenta por separado.
 
 ``` {.python .signature}
 is_participle_clause(token)
@@ -561,12 +561,13 @@ Comprueba si una palabra encabeza una cláusula de participio: un participio ([`
 
     ``` python
     from anyts.document import get_tree
-    from ests.syntax_stats import is_participle_clause, subtree_len
-    from ests.utils import get_document, get_nlp
+    from anyts.syntax_stats import phrase_len
+    from ests import parse_document
+    from ests.syntax_stats import is_participle_clause
 
-    doc = get_nlp()("La casa, construida por los obreros en 1900, fue vendida.")
-    words = get_tree(get_document(doc)).words
-    [(word.form, subtree_len(word)) for word in words if is_participle_clause(word)]
+    doc = parse_document("La casa, construida por los obreros en 1900, fue vendida.")
+    words = get_tree(doc).words
+    [(word.form, phrase_len(word)) for word in words if is_participle_clause(word)]
     ```
 
 === "Resultado"
@@ -588,7 +589,7 @@ Comprueba si una palabra encabeza una cláusula de participio: un participio ([`
 is_gerund_clause(token)
 ```
 
-Comprueba si una palabra encabeza una cláusula de gerundio: un predicado en forma de gerundio ([`predicate_form`](#verb-forms)), simple o compuesta (`llegando tarde`, `habiendo llegado tarde`, `siendo elegido presidente`), que no es el núcleo de la oración y tiene al menos una dependiente además de sus auxiliares y cópulas ([`calc_valency`](#valency)). Las perífrasis quedan fuera: una con un auxiliar en forma personal (`está cantando`) es un predicado en forma personal, y un gerundio que los modelos cuelgan como `xcomp` o `advcl` de un verbo de `GERUND_PERIPHRASIS_VERBS` - `quedar`, `llevar`, `seguir`, `venir`, `ir`, `andar`, `continuar`, `acabar` - tras él, sin puntuación entre ambos, no encabeza ninguna cláusula (`sigue trabajando`, `acabó reconociendo`), mientras que uno delante de él o tras una coma sí (`Llegando tarde, se fue`, `Se fue, dejando la puerta abierta`). La longitud de una cláusula es el número de las palabras del subárbol del gerundio (`subtree_len`).
+Comprueba si una palabra encabeza una cláusula de gerundio: un predicado en forma de gerundio ([`predicate_form`](#verb-forms)), simple o compuesta (`llegando tarde`, `habiendo llegado tarde`, `siendo elegido presidente`), que no es el núcleo de la oración y tiene al menos una dependiente además de sus auxiliares y cópulas ([`calc_valency`](#valency)). Las perífrasis quedan fuera: una con un auxiliar en forma personal (`está cantando`) es un predicado en forma personal, y un gerundio colgado como `xcomp` o `advcl` de un verbo de `GERUND_PERIPHRASIS_VERBS` - `quedar`, `llevar`, `seguir`, `venir`, `ir`, `andar`, `continuar`, `acabar` - tras él, sin puntuación entre ambos, no encabeza ninguna cláusula (`sigue trabajando`, `acabó reconociendo`), mientras que uno delante de él o tras una coma sí (`Llegando tarde, se fue`, `Se fue, dejando la puerta abierta`). La longitud de una cláusula es el número de las palabras del subárbol del gerundio (`subtree_len`).
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -598,11 +599,11 @@ Comprueba si una palabra encabeza una cláusula de gerundio: un predicado en for
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import is_gerund_clause
-    from ests.utils import get_document, get_nlp
 
-    doc = get_nlp()("Llegando tarde, encontró la puerta cerrada y siguió trabajando.")
-    words = get_tree(get_document(doc)).words
+    doc = parse_document("Llegando tarde, encontró la puerta cerrada y siguió trabajando.")
+    words = get_tree(doc).words
     [word.form for word in words if is_gerund_clause(word)]
     ```
 
@@ -625,7 +626,7 @@ Comprueba si una palabra encabeza una cláusula de gerundio: un predicado en for
 is_passive(token)
 ```
 
-Comprueba si una palabra es una forma verbal pasiva: un verbo (`VERB`) que es un participio con el auxiliar `ser` (`PASSIVE_AUX`) como `aux` o `cop` - `la casa fue construida`, también cuando los modelos leen el auxiliar como cópula, `el proyecto es financiado` - o que lleva el `se` de la pasiva (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`). Un participio que modifica a un sustantivo (`la casa construida por los obreros`) es en cambio una cláusula de participio.
+Comprueba si una palabra es una forma verbal pasiva: un verbo (`VERB`) que es un participio con el auxiliar `ser` (`PASSIVE_AUX`) como `aux` o `cop` - `la casa fue construida`, también cuando un analizador lee el auxiliar como cópula, `el proyecto es financiado` - o que lleva el `se` de la pasiva (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`). Un participio que modifica a un sustantivo (`la casa construida por los obreros`) es en cambio una cláusula de participio.
 
 ``` {.python .signature}
 is_agentless(token)
@@ -637,7 +638,7 @@ Comprueba si una forma pasiva no tiene agente: ninguna de sus dependientes es de
 is_agent(token)
 ```
 
-Comprueba si una palabra es el agente de una pasiva: un complemento cuya preposición (`case`) es `por` (`AGENT_PREPOSITION`), sea cual sea su relación, porque los modelos no tienen `obl:agent`.
+Comprueba si una palabra es el agente de una pasiva: un complemento cuya preposición (`case`) es `por` (`AGENT_PREPOSITION`), sea cual sea su relación, `obl:agent` u `obl`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -649,14 +650,14 @@ Las formas verbales de `p_passive` son las palabras etiquetadas `VERB`.
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import is_agentless, is_passive
-    from ests.utils import get_document, get_nlp
 
-    doc = get_nlp()(
+    doc = parse_document(
         "La casa fue construida por los obreros y el proyecto es financiado por el Estado. "
         "Se construyó la casa."
     )
-    words = get_tree(get_document(doc)).words
+    words = get_tree(doc).words
     [(word.form, is_agentless(word)) for word in words if is_passive(word)]
     ```
 
@@ -675,10 +676,10 @@ Las formas verbales de `p_passive` son las palabras etiquetadas `VERB`.
 `se_passives_per_sent` · `impersonal_se_per_sent`
 { .metric-meta }
 
-`se_passives_per_sent` cuenta el `se` de la pasiva (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`) por oración, `impersonal_se_per_sent` el `se` de una oración impersonal (`expl:impers`, `SE_IMPERSONAL_DEP`: `se vive bien`, `aquí se trabaja mucho`), tal como los etiqueta el modelo. Un verbo con el `se` de la pasiva es también una forma pasiva de `p_passive`.
+`se_passives_per_sent` cuenta el `se` de la pasiva (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`) por oración, `impersonal_se_per_sent` el `se` de una oración impersonal (`expl:impers`, `SE_IMPERSONAL_DEP`: `se vive bien`, `aquí se trabaja mucho`), tal como los etiqueta el analizador. Un verbo con el `se` de la pasiva es también una forma pasiva de `p_passive`.
 
 !!! warning "Aviso"
-    `es_core_news_sm` distingue mal los tres `se` del español - rara vez marca un `se` impersonal y lee `se fue dando un portazo` como una pasiva -, así que lea `se_passives_per_sent` e `impersonal_se_per_sent` juntas y no por separado.
+    esSyntax etiqueta casi todo `se` sin sujeto propio como el `se` de la pasiva, incluidos el `se` impersonal de un verbo intransitivo (`aquí se trabaja mucho`, `se vive bien`) y el `se` pronominal de `se fue dando un portazo`: en el treebank AnCora, del que aprende, el `se` de la pasiva es seis veces más frecuente que el impersonal. Lea `se_passives_per_sent` e `impersonal_se_per_sent` juntas y no por separado.
 
 === "Código"
 
@@ -690,7 +691,7 @@ Las formas verbales de `p_passive` son las palabras etiquetadas `VERB`.
 === "Resultado"
 
     ```
-    (0.5, 0.5)
+    (1.0, 0.0)
     ```
 
 </div>
@@ -709,7 +710,7 @@ Los infinitivos (`is_infinitive` de `anyts.utils`), las palabras de negación de
 is_negation(token)
 ```
 
-Comprueba si una palabra es una palabra de negación: una palabra con `Polarity=Neg`, que los modelos dan solo a `no`, o una de `NEGATION_WORDS` en mayúsculas o minúsculas - `no`, `nunca`, `jamás`, `nada`, `nadie`, `ninguno` con sus formas, `tampoco`; una conjunción (`ni` de `ni... ni`) no lo es. Cuenta cada una de esas palabras, así que la concordancia negativa del español, donde una negación se escribe dos veces (`no vino nadie`), da dos. `SyntaxStats` cuenta las negaciones con la misma regla.
+Comprueba si una palabra es una palabra de negación: una palabra con `Polarity=Neg`, que esMorph da solo a `no`, o una de `NEGATION_WORDS` en mayúsculas o minúsculas - `no`, `nunca`, `jamás`, `nada`, `nadie`, `ninguno` con sus formas, `tampoco`; una conjunción (`ni` de `ni... ni`) no lo es. Cuenta cada una de esas palabras, así que la concordancia negativa del español, donde una negación se escribe dos veces (`no vino nadie`), da dos. `SyntaxStats` cuenta las negaciones con la misma regla.
 
 ``` {.python .signature}
 find_split_predicates(tokens)
@@ -735,14 +736,14 @@ Los predicados escindidos, pares de un verbo y un sustantivo en el orden de las 
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import find_split_predicates, is_negation
-    from ests.utils import get_document, get_nlp
 
-    doc = get_nlp()(
+    doc = parse_document(
         "Se procedió a la votación y el comité tomó parte en la revisión. "
         "No vino nadie, ni Juan ni María."
     )
-    words = get_tree(get_document(doc)).words
+    words = get_tree(doc).words
     [(verb.form, noun.form) for verb, noun in find_split_predicates(words)]
     [word.form for word in words if is_negation(word)]
     ```
@@ -771,7 +772,7 @@ $$
 \frac{\textrm{Objetos nominales antes de su núcleo}}{\textrm{Objetos nominales}}
 $$
 
-El español pone el sujeto tras el verbo más a menudo que el inglés (`llegó el tren`, `me gusta el café`). Un objeto antepuesto se retoma con un clítico (`el libro lo compré ayer`), y los modelos toman el sustantivo por un objeto indirecto, así que la proporción de los objetos nominales antes de su núcleo queda cerca de 0.
+El español pone el sujeto tras el verbo más a menudo que el inglés (`llegó el tren`, `me gusta el café`). Un objeto antepuesto se retoma con un clítico (`el libro lo compré ayer`), y esSyntax etiqueta el sustantivo como `dislocated`, así que la proporción de los objetos nominales antes de su núcleo queda cerca de 0.
 
 </div>
 
@@ -823,31 +824,31 @@ Los métodos `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts),
 === "Resultado"
 
     ```
-    {'mean_dependency_distance': 2.259259259259259,
-     'std_dependency_distance': 2.1532506449997975,
-     'max_dependency_distance': 9.0,
-     'p_adjacent_dependencies': 0.48148148148148145,
+    {'mean_dependency_distance': 2.3214285714285716,
+     'std_dependency_distance': 2.2047606191500932,
+     'max_dependency_distance': 9.5,
+     'p_adjacent_dependencies': 0.4642857142857143,
      'tree_depth': 4.0,
-     'leaves_per_sent': 8.0,
+     'leaves_per_sent': 8.5,
      'subtrees_per_sent': 6.5,
-     'nodes_per_leaf': 1.8015873015873014,
-     'words_before_root': 4.5,
+     'nodes_per_leaf': 1.7569444444444444,
+     'words_before_root': 5.0,
      'verb_valency': 4.0,
      'coordination_chains_per_sent': 0.0,
      'mean_coordination_chain_len': nan,
      'clauses_per_sent': 1.5,
-     'mean_clause_len': 9.666666666666666,
+     'mean_clause_len': 10.0,
      'subordinate_clauses_per_sent': 0.5,
      'p_complex_sents': 0.5,
      'infinitive_clauses_per_sent': 0.0,
      't_units_per_sent': 1.0,
-     'mean_t_unit_len': 14.5,
+     'mean_t_unit_len': 15.0,
      'clauses_per_t_unit': 1.5,
      'p_complex_t_units': 0.5,
      'verb_phrases_per_t_unit': 1.5,
      'coordinate_phrases_per_clause': 0.0,
      'complex_nominals_per_clause': 1.3333333333333333,
-     'modifiers_per_noun': 1.125,
+     'modifiers_per_noun': 1.25,
      'prep_chains_per_sent': 0.5,
      'max_prep_chain_len': 2,
      'de_chains_per_sent': 0.5,
@@ -866,12 +867,43 @@ Los métodos `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts),
      'p_preverbal_subjects': 0.5,
      'p_preverbal_objects': 0.0,
      'pos_edit_distance': 0.5294117647058824,
-     'syntax_similarity': 0.38095238095238093,
+     'syntax_similarity': 0.30434782608695654,
      'noun_verb_ratio': 2.6666666666666665}
     (None, None)
     ```
 
-Las funciones trabajan con las palabras del árbol de un documento (`TreeWord`, `get_tree` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/document/)): las funciones `calc_*` y `find_*` y `dependency_triples` reciben una lista de ellas, las funciones `is_*`, `has_*` y `count_*` una sola palabra, y `calc_edit_distance` y `calc_multiset_similarity` listas de los elementos de las oraciones; las palabras de una lista son las que tienen una letra o una cifra (`get_words`). Las funciones del árbol de dependencias vienen del núcleo, las de las construcciones del español son propias de esTS. Un valor que no es un `TreeWord`, como un `Token` de spaCy, o una secuencia con uno lanza `SourceTypeError` en todas ellas salvo `calc_edit_distance` y `calc_multiset_similarity`, que reciben elementos cualesquiera, y también en las funciones de una palabra de la morfología (`is_auxiliary`, `has_enclitics`, `has_proclitics`), de la cohesión (`is_connector_blocked`, `token_info`) y del resaltado (`is_anaphoric_mismo`). Las palabras de un `Doc` son `get_tree(get_document(doc)).words` (`ests.utils.get_document`); el código escrito para los tokens de spaCy cambia como dice la [página de migración](https://sergeyshk.github.io/anyTS/migration/#tree-words) de anyTS.
+Las funciones trabajan con las palabras del árbol de un documento (`TreeWord`, `get_tree` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/document/)): las funciones `calc_*` y `find_*` y `dependency_triples` reciben una lista de ellas, las funciones `is_*`, `has_*` y `count_*` una sola palabra, y `calc_edit_distance` y `calc_multiset_similarity` listas de los elementos de las oraciones; las palabras de una lista son las que tienen una letra o una cifra (`get_words`). Las funciones del árbol de dependencias vienen del núcleo, las de las construcciones del español son propias de esTS. Un valor que no es un `TreeWord`, como una palabra de un `Document`, o una secuencia con uno lanza `SourceTypeError` en todas ellas salvo `calc_edit_distance` y `calc_multiset_similarity`, que reciben elementos cualesquiera, y también en las funciones de una palabra de la morfología (`is_auxiliary`, `has_enclitics`, `has_proclitics`), de la cohesión (`is_connector_blocked`, `token_info`) y del resaltado (`is_anaphoric_mismo`). Las palabras del árbol de un texto son `get_tree(parse_document(text)).words`, con `get_tree` de `anyts.document` y [`parse_document`](#parse_document) de `ests`.
+
+## Análisis del documento { #parse_document }
+
+``` {.python .signature}
+parse_document(source)
+```
+
+El análisis que leen `SyntaxStats`, la cohesión de una cadena y las capas sintácticas del [resaltado](../visualizers/highlight.md): el documento de anySeg con las categorías gramaticales, los rasgos y los lemas de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de la oración y el árbol de dependencias de [esSyntax](https://github.com/SergeyShk/esSyntax). Un token que esMorph lee como varias palabras las recibe (`dámelo` - `da`, `me`, `lo`), igual que `del`. Un `Document` con análisis de dependencias se devuelve tal cual, y uno sin él se analiza como una copia con los mismos tokens y oraciones; la copia del último `Document` así se guarda, de modo que las clases y el resaltado de un mismo documento lo analizan una sola vez. Un análisis propio es un `Document` de anySeg leído de CoNLL-U (`anyseg.read_conllu`) con la anotación de Universal Dependencies. Una fuente que no es ni una cadena ni un `Document` lanza `SourceTypeError`; el analizador mismo es `ests.utils.get_syntax_parser()`, uno por proceso.
+
+| Parámetro | Tipo | Por defecto | Descripción |
+| :-------- | :--- | :---------- | :---------- |
+| `source` | `str` / `Document` | - | Fuente de datos |
+
+=== "Código"
+
+    ``` python
+    from ests import parse_document
+
+    document = parse_document("Salió del cine.")
+    [(word.form, word.lemma, word.upos, word.head, word.deprel) for word in document.words]
+    ```
+
+=== "Resultado"
+
+    ```
+    [('Salió', 'salir', 'VERB', 0, 'root'),
+     ('de', 'de', 'ADP', 4, 'case'),
+     ('el', 'el', 'DET', 4, 'det'),
+     ('cine', 'cine', 'NOUN', 1, 'obl'),
+     ('.', '.', 'PUNCT', 1, 'punct')]
+    ```
 
 ## Palabras de una secuencia { #get_words }
 
@@ -925,7 +957,7 @@ El número de palabras del subárbol de una palabra: la propia palabra y todas s
 predicate_form(token)
 ```
 
-La forma verbal de un predicado por las formas (`VerbForm`) de sus auxiliares y cópulas (`aux`, `cop`): un auxiliar en forma personal hace el predicado personal (`había llegado`, `estaba cantando`); si no, decide el primer auxiliar (`de haber matado` es un infinitivo, `siendo elegido` un gerundio), y sin auxiliares la propia palabra. Un auxiliar en participio cuenta como forma personal: `sido` y `estado` siguen a una forma de `haber`, que los modelos pueden colgar de otra palabra (`hubieras sido albañil`). Un auxiliar que el etiquetador deja sin forma, como un infinitivo leído como sustantivo (`el ser saludado`), se lee por su terminación cuando es un verbo de `AUXILIARY_VERBS` - un infinitivo en `-r` y un gerundio en `-ndo`, con enclíticos detrás (`ENCLITICS`), una forma personal en otro caso - y se omite cuando no lo es (la grafía antigua `á`). Es el `predicate_form` del núcleo anyTS con la lectura española de un auxiliar sin forma. La forma es `'Fin'`, `'Inf'`, `'Ger'` o `'Part'`, una cadena vacía para una palabra sin forma verbal.
+La forma verbal de un predicado por las formas (`VerbForm`) de sus auxiliares y cópulas (`aux`, `cop`): un auxiliar en forma personal hace el predicado personal (`había llegado`, `estaba cantando`); si no, decide el primer auxiliar (`de haber matado` es un infinitivo, `siendo elegido` un gerundio), y sin auxiliares la propia palabra. Un auxiliar en participio cuenta como forma personal: `sido` y `estado` siguen a una forma de `haber`, que un analizador puede colgar de otra palabra (`hubieras sido albañil`). Un auxiliar que el etiquetador deja sin forma, como un infinitivo leído como sustantivo (`el ser saludado`), se lee por su terminación cuando es un verbo de `AUXILIARY_VERBS` - un infinitivo en `-r` y un gerundio en `-ndo`, con enclíticos detrás (`ENCLITICS`), una forma personal en otro caso - y se omite cuando no lo es (la grafía antigua `á`). Es el `predicate_form` del núcleo anyTS con la lectura española de un auxiliar sin forma. La forma es `'Fin'`, `'Inf'`, `'Ger'` o `'Part'`, una cadena vacía para una palabra sin forma verbal.
 
 ``` {.python .signature}
 is_participle(token)
@@ -939,7 +971,7 @@ is_gerund(token)
 has_auxiliary(token)
 ```
 
-`is_participle` comprueba si un token es un participio (`VerbForm=Part`) sea cual sea su categoría, porque los modelos etiquetan como adjetivo un participio que modifica a un sustantivo (`la casa pintada`); `is_gerund`, si es un gerundio (`VerbForm=Ger`); `has_auxiliary`, si lleva un auxiliar o una cópula (`aux`, `cop`).
+`is_participle` comprueba si un token es un participio (`VerbForm=Part`) sea cual sea su categoría, porque esMorph etiqueta como adjetivo un participio que modifica a un sustantivo (`la casa pintada`); `is_gerund`, si es un gerundio (`VerbForm=Ger`); `has_auxiliary`, si lleva un auxiliar o una cópula (`aux`, `cop`).
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -949,13 +981,13 @@ has_auxiliary(token)
 
     ``` python
     from anyts.document import get_tree
+    from ests import parse_document
     from ests.syntax_stats import is_participle, predicate_form
-    from ests.utils import get_document, get_nlp
 
-    doc = get_nlp()(
+    doc = parse_document(
         "Dijo que había llegado tarde. Lo acusan de haber matado al rey siendo elegido presidente."
     )
-    words = get_tree(get_document(doc)).words
+    words = get_tree(doc).words
     [(word.form, predicate_form(word)) for word in words if is_participle(word)]
     ```
 
@@ -967,12 +999,12 @@ has_auxiliary(token)
 
 ## Predicado de una cláusula { #is_predicate }
 
-<!-- core: stats/syntax_stats.md:is_predicate c753c13 -->
+<!-- core: stats/syntax_stats.md:is_predicate b131dac -->
 ``` {.python .signature}
 is_predicate(word)
 ```
 
-Comprueba si una palabra puede ser el predicado de su cláusula: un verbo (`VERB`, `AUX`), una palabra con sujeto propio (`nsubj`, `csubj` y sus subtipos, `anyts.constants.SUBJECT_DEPS`) o con cópula (`cop`), de modo que el predicado nominal de `he is tall` y de una lengua que omite el sujeto pasa y una palabra parentética no.
+Comprueba si una palabra puede ser el predicado de su cláusula: un verbo (`VERB`, `AUX`), una palabra con sujeto propio (`nsubj`, `csubj` y sus subtipos, `anyts.constants.SUBJECT_DEPS`) o con cópula (`cop`), de modo que el predicado nominal de `he is tall` y de una lengua que omite el sujeto pasa y un adverbio parentético (`of course`) no.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |

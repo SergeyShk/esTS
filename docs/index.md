@@ -6,7 +6,7 @@
 
 **esTS** computes statistics of Spanish texts: basic statistics, readability, lexical diversity, lexical sophistication, style, phonostatistics, morphology, syntax and cohesion - by published formulas with the coefficients and the scales of their authors, and by the parts of speech, the features and the dependencies of Universal Dependencies.
 
-The library works both with raw strings and with `Doc` objects of [spaCy](https://github.com/explosion/spaCy); most statistics need no trained model ([Installation](installation.md#model)).
+The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the morphology comes from the [esMorph](https://github.com/SergeyShk/esMorph) analyzer, the dependency tree from the [esSyntax](https://github.com/SergeyShk/esSyntax) parser.
 
 Try it without installing in the [demo on Hugging Face Spaces](https://huggingface.co/spaces/SergeyShk/esTS): paste a text and get its readability, the metrics, the plots and the highlighting of its fragments.
 
@@ -114,7 +114,7 @@ Try it without installing in the [demo on Hugging Face Spaces](https://huggingfa
 
     ---
 
-    [Keywords](corpus/keyness.md) against a reference corpus or the frequency dictionary, [collocations](corpus/collocations.md), the [dispersion](corpus/dispersion.md) of a word over the parts of a text, a [KWIC concordance](corpus/kwic.md), authorship by [stylometry](corpus/stylometry.md) (Burrows's Delta and rolling Delta, Zeta and its markers in segments, the Mendenhall curve, the function words) and the [comparison of corpora](corpus/compare.md) over 164 features of a text
+    [Keywords](corpus/keyness.md) against a reference corpus or the frequency dictionary, [collocations](corpus/collocations.md), the [dispersion](corpus/dispersion.md) of a word over the parts of a text, a [KWIC concordance](corpus/kwic.md), authorship by [stylometry](corpus/stylometry.md) (Burrows's Delta and rolling Delta, Zeta and its markers in segments, the Mendenhall curve, the function words) and the [comparison of corpora](corpus/compare.md) over 209 features of a text
 
     [:octicons-arrow-right-24: Corpus measures](corpus/keyness.md)
 
@@ -142,14 +142,6 @@ Try it without installing in the [demo on Hugging Face Spaces](https://huggingfa
 
     [:octicons-arrow-right-24: Command line](cli.md)
 
--   :material-pipe:{ .lg .middle } __Components__
-
-    ---
-
-    Components of a spaCy pipeline, so that a text is annotated and measured in one pass and the statistics travel with the `Doc`; `load_pipeline` gives a `Doc` the tokens, sentences and morphology of its string
-
-    [:octicons-arrow-right-24: spaCy components](components.md)
-
 -   :material-alert-circle-outline:{ .lg .middle } __Exceptions__
 
     ---
@@ -168,7 +160,7 @@ Requires Python 3.11 or newer.
 pip install pyests
 ```
 
-The distribution on PyPI is `pyests`, the package it installs is `ests`. The dependencies, the spaCy model and the datasets are on the [Installation](installation.md) page.
+The distribution on PyPI is `pyests`, the package it installs is `ests`. The dependencies and the datasets are on the [Installation](installation.md) page.
 
 ## Quick start
 
@@ -261,7 +253,6 @@ A walkthrough of one short story with every tool of the library is in the notebo
         *   basic_stats.py - basic text statistics
         *   cohesion_stats.py - cohesion statistics
         *   cli.py - the command ests
-        *   components.py - spaCy components
         *   constants.py - constants of the Spanish language and of the metrics
         *   diversity_stats.py - lexical diversity metrics
         *   exceptions.py - library exceptions

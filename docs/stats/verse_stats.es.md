@@ -4,13 +4,13 @@
 VerseStats(source, seseo=False)
 ```
 
-Las estadísticas del verso de un texto: la escansión de los versos, el metro y el número de sílabas métricas, los acentos rítmicos y el perfil acentual, los tipos del endecasílabo, las terminaciones de los versos, la rima, su esquema y las estrofas. La fuente de datos es un texto con sus saltos de línea o un objeto `Doc` de la biblioteca [spaCy](https://github.com/explosion/spaCy); las estadísticas se calculan al crear el objeto, y no hacen falta ni un modelo entrenado ni un diccionario.
+Las estadísticas del verso de un texto: la escansión de los versos, el metro y el número de sílabas métricas, los acentos rítmicos y el perfil acentual, los tipos del endecasílabo, las terminaciones de los versos, la rima, su esquema y las estrofas. La fuente de datos es un texto con sus saltos de línea o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg); las estadísticas se calculan al crear el objeto, y no hacen falta ni un modelo entrenado ni un diccionario.
 
 El metro del verso español es silábico: un verso se mide por sus sílabas métricas, y los acentos dan forma a su ritmo. El texto se divide en versos y estrofas (por las líneas en blanco), las palabras se dividen en sílabas y se acentúan con [`syllabify`](../syllables.md) y [`word_stresses`](../syllables.md#word_stresses), y las sílabas de un verso se cuentan con las sinalefas y la ley del acento final; un verso compuesto, ante todo el alejandrino, se lee como dos hemistiquios ([algoritmo](#algorithm)). Un texto con letras pero sin sílabas españolas (otro alfabeto) da estadísticas vacías: `n_lines` 0, el metro `None`, las proporciones `nan`.
 
 Excepciones:
 
-- `SourceTypeError` - una fuente que no es ni una cadena, ni un `Doc` ni un `Document`;
+- `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`;
 - `SourceError` - una fuente sin letras (vacía, solo cifras y signos de puntuación);
 - `ParameterError` - un `seseo` que no es un `bool`.
 
@@ -50,7 +50,7 @@ Excepciones:
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Fuente de datos |
+| `source` | `str` / `Document` | - | Fuente de datos |
 | `seseo` | `bool` | `False` | Pronunciar `c` y `z` ante `e` e `i` como `s` en la rima, como en Andalucía y en América: `voz` - `dos` |
 
 ## Atributos

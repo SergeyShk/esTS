@@ -6,11 +6,11 @@ LexicalStats(source, freq_dict=None)
 
 --8<-- "stats/lexical_stats.md:LexicalStats"
 
-In esTS the metrics by the dictionary without the dictionary downloaded raise `DatasetNotFoundError`. A `Doc` keeps a contraction or a verb with clitics as one word, which a string splits, so the perplexity and the mean frequency of a `Doc` and of its string differ by 5-10 % ([`load_pipeline`](../components.md#load_pipeline)).
+In esTS the metrics by the dictionary without the dictionary downloaded raise `DatasetNotFoundError`.
 
 Unlike the [lexical diversity metrics](diversity_stats.md), which compare the words of a text with each other, here the words are compared with the frequencies of the language ([TAALES](https://doi.org/10.3758/s13428-017-0924-4)).
 
-The class extends the `LexicalStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/lexical_stats/) core with the Spanish layer: the dictionary is the Google Books Ngram [`FreqDict`](../datasets/freqdict.md) (`freq_dict_class`), and the ranks of the lemmas and the size of the list (`rank`, `top_size`) come from the embedded list of its 10,000 most frequent lemmas ([`get_rank`](#bands)). Whether a word is a proper noun, and whether it is a content word, comes from the annotation, so the source has to be annotated: a string gets the analyses of [esMorph](https://github.com/SergeyShk/esMorph) in the context of its sentences, without spaCy, and a `Doc` must carry the parts of speech (`esmorph` of [`load_pipeline`](../components.md#load_pipeline), a `morphologizer`, or a `tagger` with an `attribute_ruler`). Numbers (`2020`, `5,5`, `3.º`) are not words. The lemmas come from [`lemma_key`](../datasets/freqdict.md#lemma_key) with the part of speech of the word, the lemma of esMorph in lower case, the lemmatizer the dictionary is built with, not from the model; a proper noun keeps its lower-case form. A content word is defined as in [`CohesionStats`](cohesion_stats.md): one of `CONTENT_UD_POS` (nouns, proper nouns, adjectives, verbs, adverbs) and no demonstrative. The `print_stats` table has the descriptions of `LEXICAL_STATS_DESC` of `ests.constants`, with the range in years out of 40.
+The class extends the `LexicalStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/lexical_stats/) core with the Spanish layer: the dictionary is the Google Books Ngram [`FreqDict`](../datasets/freqdict.md) (`freq_dict_class`), and the ranks of the lemmas and the size of the list (`rank`, `top_size`) come from the embedded list of its 10,000 most frequent lemmas ([`get_rank`](#bands)). Whether a word is a proper noun, and whether it is a content word, comes from the annotation, so the source has to be annotated: a string gets the analyses of [esMorph](https://github.com/SergeyShk/esMorph) in the context of its sentences, and a `Document` must carry the parts of speech. Numbers (`2020`, `5,5`, `3.º`) are not words. The lemmas come from [`lemma_key`](../datasets/freqdict.md#lemma_key) with the part of speech of the word, the lemma of esMorph in lower case, the lemmatizer the dictionary is built with, not from the annotation; a proper noun keeps its lower-case form. A content word is defined as in [`CohesionStats`](cohesion_stats.md): one of `CONTENT_UD_POS` (nouns, proper nouns, adjectives, verbs, adverbs) and no demonstrative. The `print_stats` table has the descriptions of `LEXICAL_STATS_DESC` of `ests.constants`, with the range in years out of 40.
 
 === "Code"
 
@@ -51,7 +51,7 @@ The class extends the `LexicalStats` of the [anyTS](https://sergeyshk.github.io/
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Data source |
+| `source` | `str` / `Document` | - | Data source |
 | `freq_dict` | `FreqDict` | `None` | Frequency dictionary; `FreqDict()` from the default directory by default |
 
 ## Attributes
@@ -157,7 +157,7 @@ This builds a frequency band profile in the manner of the Lexical Frequency Prof
 get_rank(lemma)
 ```
 
-The rank of a lemma by the embedded list, `None` for a lemma outside the list; the lemma may be in any case. A lemma that is not a string, such as a spaCy `Token` in place of its `lemma_`, raises `SourceTypeError`.
+The rank of a lemma by the embedded list, `None` for a lemma outside the list; the lemma may be in any case. A lemma that is not a string, such as a word of a `Document` in place of its `lemma`, raises `SourceTypeError`.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -209,12 +209,12 @@ $$
 `p_proper_nouns` · `p_abbreviations`
 { .metric-meta }
 
-The shares of the proper nouns and of the abbreviations among the words. A proper noun is a word that esMorph tags `PROPN`, or the model of a `Doc` does. An abbreviation is a word that ends with a period, or with a period and a raised letter (`ABBREVIATION_ENDINGS` of `ests.constants`). anySeg keeps the period in the abbreviations it knows (`Sr.`, `pág.`, `EE. UU.`, `D.ª`, `n.º`) and in the initials (`J.`), so an initial counts in both shares; an address or a file name (`www.rae.es`, `datos.csv`) is no abbreviation. esMorph also tags the titles as proper nouns (`Sr.`, `D.`, `Ud.`); they are about 3% of the proper nouns of the [corpus of literature](../datasets/spanishliterature.md). Two kinds of abbreviation are not counted:
+The shares of the proper nouns and of the abbreviations among the words. A proper noun is a word that esMorph or the annotation of a `Document` tags `PROPN`. An abbreviation is a word that ends with a period, or with a period and a raised letter (`ABBREVIATION_ENDINGS` of `ests.constants`). anySeg keeps the period in the abbreviations it knows (`Sr.`, `pág.`, `EE. UU.`, `D.ª`, `n.º`) and in the initials (`J.`), so an initial counts in both shares; an address or a file name (`www.rae.es`, `datos.csv`) is no abbreviation. esMorph tags the titles as nouns (`Sr.`, `D.ª`) and `Ud.` as a pronoun, while `D.` before a name, like an initial, is a proper noun. Two kinds of abbreviation are not counted:
 
 - initialisms and acronyms (`ONU`, `DNI`), since no sign tells them apart: the words in capitals of the corpus are the names of the characters of the plays, the titles of works and emphasis;
 - an abbreviation at the end of a sentence (`etc.`), whose period closes the sentence.
 
-On 300 fragments of the corpus, 6,000 characters each, the median share of the proper nouns is 3.2%, and only 101 fragments have an abbreviation.
+On 300 fragments of the corpus, about 15,000 characters each, the median share of the proper nouns is 3.4%, and 137 fragments have an abbreviation.
 
 === "Code"
 
@@ -228,7 +228,7 @@ On 300 fragments of the corpus, 6,000 characters each, the median share of the p
 === "Result"
 
     ```
-    (0.5, 0.2857142857142857)
+    (0.35714285714285715, 0.2857142857142857)
     ```
 
 </div>

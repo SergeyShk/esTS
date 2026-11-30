@@ -4,20 +4,20 @@
 StyleStats(source, words_extractor=None, stopwords=None, top_n=10, cliches=None, nausea_stopwords=None)
 ```
 
-<!-- core: stats/style_stats.md:StyleStats 8cd38b0 -->
-Las métricas de estilo de un texto: las métricas SEO de Advego y Text.ru y los marcadores del estilo burocrático. Los servicios no publican sus fórmulas, así que se toman las definiciones comunes. La fuente de datos es un texto, un objeto `Doc` de [spaCy](https://github.com/explosion/spaCy) o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg).
+<!-- core: stats/style_stats.md:StyleStats 104a73b -->
+Las métricas de estilo de un texto: las métricas SEO de Advego y Text.ru y los marcadores del estilo burocrático. Los servicios no publican sus fórmulas, así que se toman las definiciones comunes. La fuente de datos es un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg).
 
 Las métricas SEO se cuentan sobre las palabras del [documento](https://sergeyshk.github.io/anyTS/document/) de la fuente en minúsculas (`doc_words`), o sobre las de un extractor pasado explícitamente, que se aplica al texto. Los marcadores se cuentan sobre las palabras del documento (`forms`), sea cual sea el extractor.
 
 Excepciones:
 
-- `SourceTypeError` - una fuente que no es ni una cadena, ni un `Doc`, ni un `Document`, un `parse` que no devuelve un `Document`, un `doc_words` que no devuelve una secuencia de cadenas, un extractor de otro tipo, una lista que no es una lista de cadenas;
+- `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`, un `parse` que no devuelve un `Document`, un `doc_words` que no devuelve una secuencia de cadenas, un extractor de otro tipo, una lista que no es una lista de cadenas;
 - `SourceError` - una fuente sin palabras;
 - `ParameterError` - un `top_n` que no es un entero de al menos uno.
 
 La clase extiende el `StyleStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/style_stats/) con los ganchos del español, descritos en las tarjetas de las métricas: las palabras vacías, las locuciones prepositivas, las expresiones parentéticas y los clichés contra los que advierten las guías de lenguaje claro en español, que se encuentran con sus contracciones y las formas de sus verbos, y los sustantivos derivados de un verbo entre los sustantivos. Las palabras de una cadena las extrae el [`WordsExtractor`](../extractors/words.md) del español y no se lematizan, así que las formas de una palabra cuentan como palabras distintas, como en Advego; para calcular por lemas, pase un `WordsExtractor` con `use_lexemes=True` y `lowercase=True`. La tabla de `print_stats` toma las descripciones de `ests.constants.STYLE_STATS_DESC`.
 
-Los sustantivos deverbales necesitan las categorías gramaticales y los lemas: un `Doc` da su propia anotación, también cuando un extractor toma su texto, y una cadena recibe los de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de sus oraciones la primera vez que se lee `verbal_nouns` o [`markers()`](#methods); las demás métricas de una cadena no necesitan análisis. Además de las excepciones anteriores, leer `verbal_nouns` o `markers()` lanza `SourceError` para un `Doc` sin las categorías gramaticales o los lemas.
+Los sustantivos deverbales necesitan las categorías gramaticales y los lemas: un `Document` da su propia anotación, también cuando un extractor toma su texto, y una cadena recibe los de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de sus oraciones la primera vez que se lee `verbal_nouns` o [`markers()`](#methods); las demás métricas de una cadena no necesitan análisis. Además de las excepciones anteriores, leer `verbal_nouns` o `markers()` lanza `SourceError` para un `Document` sin las categorías gramaticales o los lemas.
 
 Los ejemplos de esta página toman un aviso escrito en estilo administrativo:
 
@@ -56,8 +56,8 @@ Los ejemplos de esta página toman un aviso escrito en estilo administrativo:
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Fuente de datos |
-| `words_extractor` | `WordsExtractor` | `None` | Herramienta de extracción de palabras; para un `Doc` se aplica a su texto |
+| `source` | `str` / `Document` | - | Fuente de datos |
+| `words_extractor` | `WordsExtractor` | `None` | Herramienta de extracción de palabras; para un `Document` se aplica a su texto |
 | `stopwords` | `list[str]` / `set[str]` | `None` | Palabras de agua; `is_stopword` si no se dan |
 | `top_n` | `int` | `10` | Número de las palabras más frecuentes de la náusea académica y de la naturalidad según la ley de Zipf (`NAUSEA_TOP_N`) |
 | `cliches` | `list[str]` / `set[str]` | `None` | Clichés; `OFFICIALESE_CLICHES` si no se dan |
@@ -305,25 +305,25 @@ Excepciones:
 noun_lemmas(doc)
 ```
 
-Los lemas de las palabras de un `Doc` o un `Document` etiquetadas `NOUN`. `StyleStats` toma así los sustantivos de un `Doc`, y los de una cadena, de los análisis de esMorph en el contexto de sus oraciones.
+Los lemas de las palabras de un `Document` etiquetadas `NOUN`. `StyleStats` toma así los sustantivos de un `Document`, y los de una cadena, de los análisis de esMorph en el contexto de sus oraciones.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `doc` | `Doc` / `Document` | - | Objeto Doc o Document |
+| `doc` | `Document` | - | Document |
 
 Excepciones:
 
-- `SourceTypeError` - una fuente que no es ni un `Doc` ni un `Document`;
+- `SourceTypeError` - una fuente que no es un `Document`;
 - `SourceError` - una fuente sin las categorías gramaticales o los lemas.
 
 === "Código"
 
     ``` python
+    from ests import parse_document
     from ests.style_stats import calc_verbal_nouns, noun_lemmas
-    from ests.utils import get_nlp
 
     calc_verbal_nouns(["revisión", "proyecto", "nombramiento", "casa"])
-    lemmas = noun_lemmas(get_nlp()("Se procedió a la revisión de los proyectos"))
+    lemmas = noun_lemmas(parse_document("Se procedió a la revisión de los proyectos"))
     lemmas, calc_verbal_nouns(lemmas)
     ```
 
@@ -535,7 +535,7 @@ Las funciones de las tarjetas del núcleo también comprueban sus palabras: unas
 <!-- core: stats/style_stats.md:StyleStats-markers 18537e6 -->
 `markers()` devuelve los marcadores del estilo burocrático encontrados por métrica - `verbal_nouns`, `compound_prepositions`, `parentheticals`, `cliches` - tal como los escriben las formas, en el orden del texto.
 
-Una expresión se encuentra con sus contracciones y las formas de su verbo ([`expand_phrases`](#phrase_density)). Los sustantivos deverbales necesitan las categorías gramaticales y los lemas, como su métrica, así que una cadena recibe los de esMorph y un `Doc` sin ellos lanza `SourceError`.
+Una expresión se encuentra con sus contracciones y las formas de su verbo ([`expand_phrases`](#phrase_density)). Los sustantivos deverbales necesitan las categorías gramaticales y los lemas, como su métrica, así que una cadena recibe los de esMorph y un `Document` sin ellos lanza `SourceError`.
 
 === "Código"
 

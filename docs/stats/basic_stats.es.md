@@ -4,18 +4,18 @@
 BasicStats(source, sents_extractor=None, words_extractor=None, normalize=False, complex_syl_factor=3, long_word_letter_factor=7, filter_nums=False)
 ```
 
-<!-- core: stats/basic_stats.md:BasicStats 259a268 -->
-Las estadísticas básicas de un texto: el número de sus oraciones, palabras, caracteres, sílabas y signos de puntuación y las distribuciones de sus palabras. La fuente de datos es un texto, un objeto `Doc` de [spaCy](https://github.com/explosion/spaCy) o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg). Las letras se cuentan con `str.isalpha`, así que las cifras, los guiones y los signos dentro de una palabra no son letras.
+<!-- core: stats/basic_stats.md:BasicStats 17474b0 -->
+Las estadísticas básicas de un texto: el número de sus oraciones, palabras, caracteres, sílabas y signos de puntuación y las distribuciones de sus palabras. La fuente de datos es un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg). Las letras se cuentan con `str.isalpha`, así que las cifras, los guiones y los signos dentro de una palabra no son letras.
 
-Las palabras y las oraciones salen del [documento](https://sergeyshk.github.io/anyTS/document/) de la fuente (`parse`): sus tokens sin los signos de puntuación ni los símbolos como `€` o `%` (`doc_words`) y sus oraciones; un extractor indicado se usa en su lugar, sobre el texto. Un `Doc` conserva sus comienzos de oración, y uno que no los tiene o solo tiene algunos (un token cuyo `is_sent_start` no está fijado) recibe los de `parse`. Una línea en blanco termina una oración de cualquier fuente, ya que termina un párrafo del documento. Una oración sin palabras, como una de pura puntuación, no se cuenta.
+Las palabras y las oraciones salen del [documento](https://sergeyshk.github.io/anyTS/document/) de la fuente (`parse`): sus tokens sin los signos de puntuación ni los símbolos como `€` o `%` (`doc_words`) y sus oraciones; un extractor indicado se usa en su lugar, sobre el texto. Una línea en blanco termina una oración de cualquier fuente, ya que termina un párrafo del documento. Una oración sin palabras, como una de pura puntuación, no se cuenta.
 
 Excepciones:
 
-- `SourceTypeError` - una fuente que no es ni una cadena, ni un `Doc`, ni un `Document`, un `parse` que no devuelve un `Document`, un `doc_words` que no devuelve una secuencia de cadenas, un extractor de otro tipo;
+- `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`, un `parse` que no devuelve un `Document`, un `doc_words` que no devuelve una secuencia de cadenas, un extractor de otro tipo;
 - `SourceError` - una fuente sin palabras;
 - `ParameterError` - un umbral que no es un entero de al menos uno, un `normalize` que no es un `bool`.
 
-La clase extiende el `BasicStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/basic_stats/) con los ganchos del español: las sílabas de una palabra se cuentan con [`count_syllables`](../syllables.md#count_syllables), y los extractores por defecto son los [`SentsExtractor`](../extractors/sentences.md) y [`WordsExtractor`](../extractors/words.md) del español. Los indicadores ordinales `º` y `ª` son letras (`3.º` es una palabra de una letra). Un `Doc` de [`ests.load_pipeline()`](../components.md#load_pipeline) tiene las oraciones de su cadena, y una línea en blanco cierra una. Las estadísticas se calculan al crear el objeto.
+La clase extiende el `BasicStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/basic_stats/) con los ganchos del español: las sílabas de una palabra se cuentan con [`count_syllables`](../syllables.md#count_syllables), y los extractores por defecto son los [`SentsExtractor`](../extractors/sentences.md) y [`WordsExtractor`](../extractors/words.md) del español. Los indicadores ordinales `º` y `ª` son letras (`3.º` es una palabra de una letra). Un documento de [`parse_document`](syntax_stats.md#parse_document) tiene las palabras y las oraciones de su cadena. Las estadísticas se calculan al crear el objeto.
 
 === "Código"
 
@@ -51,10 +51,10 @@ La clase extiende el `BasicStats` del núcleo [anyTS](https://sergeyshk.github.i
 
 ## Parámetros
 
-<!-- core: stats/basic_stats.md:BasicStats-parameters 831bb3f -->
+<!-- core: stats/basic_stats.md:BasicStats-parameters e4a2afe -->
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Fuente de datos |
+| `source` | `str` / `Document` | - | Fuente de datos |
 | `sents_extractor` | `SentsExtractor` | `None` | Herramienta de extracción de oraciones, que se usa sobre el texto en lugar de las oraciones del documento |
 | `words_extractor` | `WordsExtractor` | `None` | Herramienta de extracción de palabras, que se usa sobre el texto en lugar de las palabras del documento |
 | `normalize` | `bool` | `False` | Calcular las estadísticas normalizadas |

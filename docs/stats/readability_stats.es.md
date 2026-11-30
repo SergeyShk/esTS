@@ -1,17 +1,17 @@
 # Métricas de legibilidad
 
 ``` {.python .signature}
-ReadabilityStats(source, sents_extractor=None, words_extractor=None, preset='general', filter_nums=None)
+ReadabilityStats(source, sents_extractor=None, words_extractor=None, preset=None, filter_nums=None)
 ```
 
-<!-- core: stats/readability_stats.md:ReadabilityStats 7a36eb3 -->
-Las métricas de [legibilidad](https://es.wikipedia.org/wiki/Legibilidad) de un texto a partir de sus estadísticas básicas: la longitud media de la oración en palabras, la longitud media de la palabra en sílabas o en letras, la proporción de palabras polisílabas y de palabras largas y la variabilidad de la longitud de las palabras. La fuente de datos es un texto, un objeto `Doc` de [spaCy](https://github.com/explosion/spaCy), un `Document` de [anySeg](https://github.com/SergeyShk/anySeg) o unas estadísticas básicas ya calculadas, que se reutilizan tal cual; los extractores se pasan a las estadísticas básicas de las demás fuentes. Las fórmulas solo cuentan las letras de las palabras contadas, así que un extractor de palabras que descarta palabras no alarga la palabra media.
+<!-- core: stats/readability_stats.md:ReadabilityStats cb513c1 -->
+Las métricas de [legibilidad](https://es.wikipedia.org/wiki/Legibilidad) de un texto a partir de sus estadísticas básicas: la longitud media de la oración en palabras, la longitud media de la palabra en sílabas o en letras, la proporción de palabras polisílabas y de palabras largas y la variabilidad de la longitud de las palabras. La fuente de datos es un texto, un `Document` de [anySeg](https://github.com/SergeyShk/anySeg) o unas estadísticas básicas ya calculadas, que se reutilizan tal cual; los extractores se pasan a las estadísticas básicas de las demás fuentes. Las fórmulas solo cuentan las letras de las palabras contadas, así que un extractor de palabras que descarta palabras no alarga la palabra media.
 
 Las métricas son propiedades que se calculan en cada acceso, así que un cambio de los `coefficients` de un objeto se aplica en el acto.
 
 Excepciones:
 
-- `SourceTypeError` - una fuente que no es ni una cadena, ni un `Doc`, ni un `Document`, ni unas estadísticas básicas, unas estadísticas básicas de una clase distinta de las de la biblioteca, un extractor de otro tipo, una fuente distinta de unas estadísticas básicas pasada a una clase sin `basic_stats_class`;
+- `SourceTypeError` - una fuente que no es ni una cadena, ni un `Document`, ni unas estadísticas básicas, unas estadísticas básicas de una clase distinta de las de la biblioteca, un extractor de otro tipo, una fuente distinta de unas estadísticas básicas pasada a una clase sin `basic_stats_class`;
 - `SourceError` - una fuente sin palabras o sin oraciones;
 - `ParameterError` - un preajuste desconocido o que no es una cadena.
 
@@ -49,10 +49,10 @@ La clase extiende el `ReadabilityStats` del núcleo [anyTS](https://sergeyshk.gi
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `source` | `str` / `Doc` / `Document` / `BasicStats` | - | Fuente de datos (cadena, objeto Doc, `Document` o estadísticas básicas ya calculadas) |
+| `source` | `str` / `Document` / `BasicStats` | - | Fuente de datos (cadena, `Document` o estadísticas básicas ya calculadas) |
 | `sents_extractor` | `SentsExtractor` | `None` | Herramienta de extracción de oraciones |
 | `words_extractor` | `WordsExtractor` | `None` | Herramienta de extracción de palabras |
-| `preset` | `str` | `'general'` | Preajuste de coeficientes: `general` o `classic` |
+| `preset` | `str` | `None` | Preajuste de coeficientes: `general` o `classic`; `None` - el atributo de clase `default_preset`, `general` en esTS |
 | `filter_nums` | `bool` | `None` | Dejar fuera los números entre las palabras; `None` - el atributo de clase `filter_nums`, `True` en esTS, para un `BasicStats` ya calculado - como en él; un valor distinto del suyo lanza `ParameterError` |
 
 El objeto guarda las estadísticas básicas del texto en `bs`, el nombre del preajuste en `preset`, de solo lectura, y los coeficientes del preajuste por fórmula en `coefficients`, una copia que se puede cambiar para un objeto. Un objeto de otro preajuste puede reutilizar las estadísticas básicas: `ReadabilityStats(rs.bs, preset="classic")`. Un `BasicStats(text)` ya calculado cuenta los números como palabras; las fórmulas de `ReadabilityStats(text)` salen de `BasicStats(text, filter_nums=True)`, porque un número no tiene sílabas.

@@ -8,11 +8,11 @@ DiversityStats(source, words_extractor=None, window_len=50, mtld_threshold=0.72,
 
 Raises:
 
-- `SourceTypeError` - a source that is neither a string, a `Doc` nor a `Document`, an extractor of another type;
+- `SourceTypeError` - a source that is neither a string nor a `Document`, an extractor of another type;
 - `SourceError` - a source without words;
 - `ParameterError` - a parameter that `check_params` rejects.
 
-The class extends the `DiversityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/diversity_stats/) core: instead of a list of words it takes a text or a `Doc` object of the [spaCy](https://github.com/explosion/spaCy) library. The words of a text are extracted by the Spanish [`WordsExtractor`](../extractors/words.md) or by a given one, which for a `Doc` is applied to its text; without an extractor the words of a `Doc` come from its tokens. The words are always lower-cased, since every metric counts lexemes. The `print_stats` table has the English descriptions of the metrics of the core, `anyts.constants.DIVERSITY_STATS_DESC`.
+The class extends the `DiversityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/diversity_stats/) core: instead of a list of words it takes a text or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg). The words of a text are extracted by the Spanish [`WordsExtractor`](../extractors/words.md) or by a given one, which for a `Document` is applied to its text; without an extractor the words of a `Document` come from its tokens. The words are always lower-cased, since every metric counts lexemes. The `print_stats` table has the English descriptions of the metrics of the core, `anyts.constants.DIVERSITY_STATS_DESC`.
 
 === "Code"
 
@@ -69,8 +69,8 @@ The class extends the `DiversityStats` of the [anyTS](https://sergeyshk.github.i
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Data source |
-| `words_extractor` | `WordsExtractor` | `None` | Word extraction tool; for a `Doc` it is applied to its text |
+| `source` | `str` / `Document` | - | Data source |
+| `words_extractor` | `WordsExtractor` | `None` | Word extraction tool; for a `Document` it is applied to its text |
 | `window_len` | `int` | `50` | Window size for MATTR and segment size for MSTTR (`MATTR_WINDOW_LEN`) |
 | `mtld_threshold` | `float` | `0.72` | TTR threshold for MTLD, MA-MTLD and MTLD-W (`MTLD_TTR_THRESHOLD`) |
 | `mtld_min_len` | `int` | `10` | Minimum factor length for MTLD, MA-MTLD and MTLD-W (`MTLD_MIN_LEN`) |

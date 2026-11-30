@@ -21,9 +21,8 @@ The words are extracted by [`WordsExtractor`](../extractors/words.md): lower cas
 The plots of *Marianela* by Galdós and of six novels from the [corpus of literature](../datasets/spanishliterature.md) - *Marianela*, *Misericordia* and *Torquemada en la hoguera* against *Niebla*, *Abel Sánchez* and *La tía Tula* by Unamuno:
 
 ``` python
-from spacy.lang.es.stop_words import STOP_WORDS
-
 from ests import WordsExtractor
+from ests.constants import STOPWORDS
 from ests.corpus import collocations, keyness
 from ests.datasets import SpanishLiterature
 from ests.visualizers import collocation_network, dispersion_plot, keyness_plot
@@ -50,7 +49,7 @@ words = WordsExtractor(lowercase=True).extract(novels["Marianela"])
 dispersion_plot(words, ["nela", "pablo", "florentina", "golfín", "ciego", "luz"])
 
 # Keywords of Galdós against Unamuno, lemmas without stop words
-we = WordsExtractor(use_lexemes=True, lowercase=True, filter_nums=True, stopwords=STOP_WORDS)
+we = WordsExtractor(use_lexemes=True, lowercase=True, filter_nums=True, stopwords=STOPWORDS)
 galdos = [lemma for title in titles[:3] for lemma in we.extract(novels[title])]
 unamuno = [lemma for title in titles[3:] for lemma in we.extract(novels[title])]
 keyness_plot(
@@ -72,4 +71,4 @@ graph.render("network", format="png")
 
 ![ests](../img/network.png){: .center }
 
-Nela runs through the whole novel, Florentina enters in its second half, and the doctor Golfín opens and closes it; the blindness of Pablo (`ciego`) belongs mostly to the first half. Beside the names of the characters, the keywords show the old spelling of the editions (`á`, `fué`) and words of the themes of Unamuno: `acaso`, `hijo`. The network of collocations gathers the names and the places of *Marianela* around `d.`, the abbreviated *don*: Teodoro Golfín, Aldeacorba de Suso, the mines of Socartes.
+Nela runs through the whole novel, Florentina enters in its second half, and the doctor Golfín opens and closes it; the blindness of Pablo (`ciego`) belongs mostly to the first half. Beside the names of the characters, the keywords show how the editions write the title *don* - Galdós's abbreviated `d.` against Unamuno's `don` -, the verb `ser`, more frequent in Unamuno, and a word of his themes, `acaso`. The network of collocations gathers the names of *Marianela* around `d.`, the abbreviated *don* (Teodoro, Francisco, Manuel, Carlos), and its places: Aldeacorba de Suso, the mines of Socartes.

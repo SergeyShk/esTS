@@ -13,7 +13,7 @@ ests report texto.txt -t "Mi texto" -o informe.html
 
 ## Comando { #Command }
 
-<!-- core: cli.md:Command 84cbecf -->
+<!-- core: cli.md:Command 473ed3a -->
 ``` {.python .signature}
 Command()
 ```
@@ -26,7 +26,7 @@ La línea de comandos de las estadísticas de una biblioteca de un idioma. Su co
 | `-s`, `--stats` | las clases de `default_stats` | Clases de estadísticas, por nombre y separadas por comas; con `-p`, por defecto las de `default_stats` que cuentan esas partes |
 | `-p`, `--parts` | - | `sentences`, `lines` o `paragraphs`: una fila por parte ([`by_parts`](https://sergeyshk.github.io/anyTS/stats/stats/#by_parts)); una clase de `-s` que no cuenta esas partes es un error |
 | `-f`, `--format` | `table` | `table` - la tabla de `print_stats` de cada clase, o de las partes; `json` - las estadísticas planas de cada clase por texto, `get_stats(flat=True)`, o los registros de las partes, con `nan` y los infinitos como `null`; `csv` - una fila por texto, o por parte de un texto, con una columna `<clase>.<estadística>` para cada estadística y 0 para un recuento de una distribución que falta en un texto ([`stats_dataframe`](https://sergeyshk.github.io/anyTS/stats/stats/#stats_dataframe)) |
-| `-o`, `--output` | la salida estándar | Fichero de la salida, que solo un resultado reemplaza; la salida estándar para `-` |
+| `-o`, `--output` | la salida estándar | Fichero de la salida, que solo un resultado escribe: sin resultado un fichero existente conserva su texto y uno nuevo no queda; la salida estándar para `-`. Una tabla, que se escribe a medida que se cuenta cada texto, rechaza uno de sus textos a partir del segundo |
 | `-e`, `--encoding` | `utf-8-sig` | Codificación de los ficheros: por defecto UTF-8, sin la marca de orden de bytes; la salida va en UTF-8 |
 
 La entrada estándar se lee como un fichero, igual sus saltos de línea y su marca de orden de bytes, y una tabla se imprime a medida que se cuenta cada texto.
@@ -39,7 +39,7 @@ Su comando `report` escribe el [informe HTML](https://sergeyshk.github.io/anyTS/
 
 Lanza `ParameterError` cuando una subclase se define con textos que `check_messages` rechaza frente a `CLI_TEXTS`, o con un `default_stats` que nombra una clase que no está en `stats_classes`.
 
-En esTS anySeg divide el texto y esMorph lo analiza en el contexto de sus oraciones una vez para todas las clases, sin spaCy, y las clases de `-s` son:
+En esTS anySeg divide el texto y esMorph lo analiza en el contexto de sus oraciones una vez para todas las clases; si entre ellas están `syntax` o `cohesion`, esSyntax además lo analiza sintácticamente ([`parse_document`](stats/syntax_stats.md#parse_document)), el paso más largo del cálculo, que `-s` sin ninguna de las dos se ahorra. Las clases de `-s` son:
 
 | Nombre | Clase |
 | :----- | :---- |
@@ -52,13 +52,14 @@ En esTS anySeg divide el texto y esMorph lo analiza en el contexto de sus oracio
 | `style` | [`StyleStats`](stats/style_stats.md) |
 | `phon` | [`PhonStats`](stats/phon_stats.md) |
 | `cohesion` | [`CohesionStats`](stats/cohesion_stats.md) |
+| `syntax` | [`SyntaxStats`](stats/syntax_stats.md) |
 | `verse` | [`VerseStats`](stats/verse_stats.md), solo por su nombre en `-s` |
 
-El comando no tiene estadísticas sintácticas, porque no analiza dependencias, y `cohesion` lee los análisis de esMorph sin análisis sintáctico: el [`si` que no abre ninguna condición](stats/cohesion_stats.md#is_connector_blocked) se reconoce tras un `¡` de apertura y tras un verbo que toma una interrogativa indirecta, con un clítico unido al verbo (`indíquelo si es necesario`) como el único complemento que ve. Sus palabras son las de anySeg y esMorph, con las contracciones y los clíticos separados (`del` como `de el`); `CohesionStats(text)` en Python, en cambio, lee las palabras de un `Doc` de spaCy: en 30 fragmentos del [corpus de literatura](datasets/spanishliterature.md) el solapamiento de argumentos del comando es un 10-19% mayor, la proporción de pronombres y su razón con los sustantivos un 7-9% mayor, y la densidad de conectores por 1000 palabras y la proporción de demostrativos un 3% menor, mientras que el solapamiento de las palabras con contenido y de los sustantivos es el mismo. `ests download` descarga el [diccionario de frecuencias](datasets/freqdict.md) `freq_dict` para `lexical`; sin él la clase no se cuenta, y su error nombra este comando.
+El comando analiza un texto igual que `SyntaxStats(text)` y `CohesionStats(text)` en Python, así que sus estadísticas son las mismas. `ests download` descarga el [diccionario de frecuencias](datasets/freqdict.md) `freq_dict` para `lexical`; sin él la clase no se cuenta, y su error nombra este comando.
 
 ## Informe { #Report }
 
-<!-- core: report.md:Report a4ff058 -->
+<!-- core: report.md:Report 588e77b -->
 ``` {.python .signature}
 Report(source, title=None, stats_classes=None, *, skip_errors=False)
 ```
@@ -76,12 +77,12 @@ La página es la misma para el mismo texto, y ningún texto de la fuente o de la
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `source` | `str` / `Doc` / `Document` | - | Fuente de datos |
+| `source` | `str` / `Document` | - | Fuente de datos |
 | `title` | `str` | `None` | Título del informe; por defecto el texto `title` |
 | `stats_classes` | `dict[str, type[Stats]]` | `None` | Clases de estadísticas por nombre; por defecto las de la clase |
 | `skip_errors` | `bool` | `False` | Dejar fuera una clase que no puede contar la fuente, con su error en `errors`, en lugar de lanzarlo |
 
-El objeto guarda `document`, `title`, las estadísticas de cada clase por nombre, `stats`, y los errores de las clases dejadas fuera, `errors`. `to_html()` devuelve la página, y `save(path)` la escribe en un fichero en UTF-8, la codificación que la página declara. Una fuente que una clase no puede contar lanza el error de la clase, salvo con `skip_errors`; un `skip_errors` que no es un `bool` y unos `stats_classes` que no son un diccionario de clases de estadísticas lanzan `ParameterError`.
+El objeto guarda sus clases por nombre, `classes`, `document`, `title`, las estadísticas de cada clase por nombre, `stats`, y los errores de las clases dejadas fuera, `errors`. `to_html()` devuelve la página, y `save(path)` la escribe en un fichero en UTF-8, la codificación que la página declara. Una fuente que una clase no puede contar lanza el error de la clase, salvo con `skip_errors`; un `skip_errors` que no es un `bool` y unos `stats_classes` que no son un diccionario de clases de estadísticas lanzan `ParameterError`.
 
 En esTS `Report` está en `ests.report`: sus clases son `STATS_CLASSES` del mismo módulo, las clases del comando salvo `verse`; una cadena se analiza como en el comando; las columnas de las oraciones son los caracteres, las palabras, las sílabas, la facilidad de lectura de Flesch y el contenido de agua; el resaltado es [`HighlightedText`](visualizers/highlight.md) con sus capas por defecto. Los textos del informe están en inglés, como los de `print_stats`, y las lecturas conservan los nombres de las bandas de sus escalas (`bastante fácil`).
 
