@@ -58,7 +58,7 @@ if TYPE_CHECKING:
 
 # Dependencies of the nominal part of a split predicate, in the order of preference
 SPLIT_PREDICATE_DEPS = ("compound", "obj", "nsubj", "iobj", "nmod", "obl")
-# Relations by which the models attach the gerund of a periphrasis to its verb
+# Relations by which a parser attaches the gerund of a periphrasis to its verb
 PERIPHRASIS_DEPS = ("xcomp", "advcl")
 # The endings of the infinitive and the gerund, enclitics after them
 NONFINITE_ENDINGS = (
@@ -274,7 +274,7 @@ def is_participle(token: TreeWord) -> bool:
     Checking whether a token is a participle
 
     Description:
-        A word with VerbForm=Part, whatever its part of speech: the models tag
+        A word with VerbForm=Part, whatever its part of speech: a tagger may tag
         a participle that modifies a noun (la casa pintada) as an adjective
 
     Arguments:
@@ -329,15 +329,15 @@ def is_clause_head(token: TreeWord) -> bool:
         The is_clause_head of the core with the Spanish rules of
         is_infinitive_periphrasis and predicate_form: the head of the sentence
         or a word with the relation ccomp, advcl, acl, csubj or parataxis, and
-        under xcomp a finite predicate, which the models give to some finite
+        under xcomp a finite predicate, which a parser gives to some finite
         complements, or an infinitive clause (is_infinitive_clause: quiere
         salir). The form of a predicate (predicate_form) decides: a participle
         or a gerund is counted apart (llegando tarde, habiendo llegado tarde),
         an infinitive under acl is no clause (el deseo de irse), and había
         llegado and estaba cantando are finite. A parataxis or a conj of the
         head of a clause counts only as a predicate (is_predicate), so that
-        parentheticals such as por ejemplo are no clauses, and an infinitive the
-        models attach as conj or csubj to the verb of its periphrasis (hay que
+        parentheticals such as por ejemplo are no clauses, and an infinitive a
+        parser attaches as conj or csubj to the verb of its periphrasis (hay que
         salir, llega a convertirse) is none
 
     Arguments:
@@ -465,9 +465,10 @@ def is_infinitive_periphrasis(token: TreeWord) -> bool:
 
     Description:
         An infinitive under xcomp of a verb of RAISING_VERBS (parece dormir),
-        or under csubj after it when the verb has no xcomp of its own (parece
-        dormir read as a subject, but desnudar parecía tolerable and parecía
-        fácil fabricar bombas have their predicate), or the head is a verb of INFINITIVE_PERIPHRASES and the infinitive is
+        or under csubj right after it when the verb has no xcomp of its own
+        (parece dormir read as a subject, but desnudar parecía tolerable,
+        parecía fácil fabricar bombas and me parece bien ir have their
+        predicate), or the head is a verb of INFINITIVE_PERIPHRASES and the infinitive is
         linked to it by one of the words of that verb: a mark, case or cc
         before the infinitive or the word right before it, the old spelling á
         read as a; the verbs taking no word (puede salir) need none
@@ -488,7 +489,7 @@ def is_infinitive_periphrasis(token: TreeWord) -> bool:
         for child in token.children
         if child.index < token.index and _base_dep(child) in LINKING_DEPS
     }
-    # The models parse the old spelling á as a dependent of the head; the head of a root is itself
+    # A parser reads the old spelling á as a dependent of the head; the head of a root is itself
     if token.index - 1 > (token.head or token).index:
         previous = _linking_word(token.tree.words[token.index - 1])
         if previous in LINKING_WORDS:
@@ -498,14 +499,17 @@ def is_infinitive_periphrasis(token: TreeWord) -> bool:
 
 def _is_raised(token: TreeWord) -> bool:
     """An infinitive that takes the place of the predicate of its raising verb: under xcomp, or
-    under csubj after the verb with no xcomp"""
+    under csubj right after the verb with no xcomp (parece dormir; me parece bien ir has its
+    predicate bien)"""
     if _base_dep(token) == "xcomp":
         return True
     head = token.head or token
+    children = _get_children(head)
     return (
         _base_dep(token) == "csubj"
         and head.index < token.index
-        and not any(_base_dep(child) == "xcomp" for child in _get_children(head))
+        and not any(_base_dep(child) == "xcomp" for child in children)
+        and not any(head.index < child.index < token.index for child in children)
     )
 
 
@@ -645,7 +649,7 @@ def predicate_form(token: TreeWord) -> str:
         auxiliary the tagger leaves without a form, as an infinitive read as a
         noun (puede ser, va a poder), is read by its ending when it is a verb of
         AUXILIARY_VERBS and skipped otherwise (the old spelling á). A participle auxiliary counts as finite: sido and estado
-        follow a form of haber, which the models may attach to another word
+        follow a form of haber, which a parser may attach to another word
         (hubieras sido albañil). The predicate_form of the core with the
         Spanish reading of an auxiliary without a form
 
@@ -735,8 +739,8 @@ def is_agent(token: TreeWord) -> bool:
     Checking whether a token is the agent of a passive
 
     Description:
-        A complement whose preposition is por, whatever its relation: the
-        models have no obl:agent
+        A complement whose preposition is por, whatever its relation: a parser
+        may give obl in place of obl:agent
 
     Arguments:
         token (TreeWord): TreeWord

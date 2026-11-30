@@ -123,7 +123,7 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/cli/).
 
 ### Extracción de objetos
 
-Herramientas configurables extraen de un texto las oraciones, las palabras y los N-gramas de caracteres para las estadísticas, y `split_paragraphs` sus párrafos entre líneas en blanco. Las oraciones y los tokens vienen del segmentador [anySeg](https://github.com/SergeyShk/anySeg), que conoce los signos de apertura, la raya de diálogo y las abreviaturas del español y mantiene enteros los clíticos, los ordinales y los números escritos a la española, y los lemas vienen del analizador morfológico [esMorph](https://github.com/SergeyShk/esMorph), que no necesita ningún modelo de spaCy.
+Herramientas configurables extraen de un texto las oraciones, las palabras y los N-gramas de caracteres para las estadísticas, y `split_paragraphs` sus párrafos entre líneas en blanco. Las oraciones y los tokens vienen del segmentador [anySeg](https://github.com/SergeyShk/anySeg), que conoce los signos de apertura, la raya de diálogo y las abreviaturas del español y mantiene enteros los clíticos, los ordinales y los números escritos a la española, y los lemas vienen del analizador morfológico [esMorph](https://github.com/SergeyShk/esMorph).
 
 ```python
 >>> from ests import CharNgramsExtractor, SentsExtractor, WordsExtractor

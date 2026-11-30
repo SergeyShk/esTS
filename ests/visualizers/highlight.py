@@ -72,7 +72,7 @@ SPANISH_WORD = re.compile(r"[a-záéíóúüñ]{2,}", re.IGNORECASE)
 # Frequencies of the consonant sounds for the alliteration
 ALLITERATION_FREQUENCIES = {sound: SOUND_FREQUENCIES[sound] for sound in CONSONANT_SOUNDS}
 # Relations of an anaphoric el mismo to its head, of the words of its noun phrase, and the parts of
-# speech that go on a noun phrase after a mismo the models attach to its article
+# speech that go on a noun phrase after a mismo a parser attaches to its article
 ARGUMENT_DEPS = frozenset({"nsubj", "obj", "iobj", "obl", "nmod", "conj"})
 NP_DEPS = frozenset({"det", "case", "cc"})
 NOMINAL_POS = frozenset({"NOUN", "PROPN", "ADJ", "NUM", "PRON"})
@@ -122,10 +122,11 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
                 unlikely by the frequencies of the Spanish sounds (PhonStats)
         HIGHLIGHT_LAYER_GROUPS groups the layers. A string gets the parts of
         speech and the lemmas of esMorph in the context of its sentences, and for
-        the syntactic layers (passive to split_predicates and anaphoric_mismo) a
-        string and a Document without a dependency parse are parsed by esMorph and
-        esSyntax (parse_document); a Document must carry the parts of speech and
-        the lemmas for verbal_nouns.
+        the syntactic layers (passive to split_predicates and anaphoric_mismo) and
+        the connectors, whose rule of si reads the tree, a string and a Document
+        without a dependency parse are parsed by esMorph and esSyntax
+        (parse_document); a Document must carry the parts of speech and the lemmas
+        for verbal_nouns.
         By default the layers of HIGHLIGHT_DEFAULT_LAYERS are on (long sentences,
         complex words, passive, chains of de, split predicates, clichés)
         A word is complex from 4 syllables here; complex_syl_factor=3 shows the
@@ -175,8 +176,9 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
         SourceTypeError: If the source is neither a string nor a Document
         SourceError: If the source has no words
         SourceTypeError: If the stopwords or the clichés are not a list or a set of strings
-        ParameterError: If a layer is unknown or not allowed by a Document with a
-            dependency parse, or a threshold of a layer is out of its range
+        ParameterError: If a layer is unknown or not allowed by a Document that lacks
+            its annotation (HIGHLIGHT_LAYER_ANNOTATIONS), or a threshold of a layer is
+            out of its range
     """
 
     layers_desc = HIGHLIGHT_LAYERS_DESC
@@ -223,10 +225,11 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
 
     def parse(self, source: str | Document) -> Document:
         """The document of anySeg (ests.utils.get_document), a string with the analyses of
-        esMorph in the context of its sentences; for the syntactic layers its parse by esMorph
-        and esSyntax (ests.utils.parse_document)"""
-        document = _annotate_text(source) if isinstance(source, str) else get_document(source)
-        return parse_document(document) if self._tree else document
+        esMorph in the context of its sentences; for the layers that read the tree its parse by
+        esMorph and esSyntax (ests.utils.parse_document)"""
+        if self._tree:
+            return parse_document(source)
+        return _annotate_text(source) if isinstance(source, str) else get_document(source)
 
     def find(
         self, layer: str, words: Sequence[Word], sents: Sequence[Sent], doc: Document
@@ -261,11 +264,12 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
 
 
 def _needs_tree(layers: object) -> bool:
-    """Whether the layers need a dependency parse; the core checks wrong layers"""
+    """Whether the layers read the dependency tree: the syntactic layers and the connectors; the
+    core checks wrong layers"""
     if isinstance(layers, str):
-        return layers == "all" or layers in SYNTAX_FINDERS
+        return layers == "all" or layers in TREE_LAYERS
     return isinstance(layers, Sequence) and any(
-        isinstance(layer, str) and layer in SYNTAX_FINDERS for layer in layers
+        isinstance(layer, str) and layer in TREE_LAYERS for layer in layers
     )
 
 
@@ -305,8 +309,9 @@ def highlight(
         SourceTypeError: If the source is neither a string nor a Document
         SourceError: If the source has no words
         SourceTypeError: If the stopwords or the clichés are not a list or a set of strings
-        ParameterError: If a layer is unknown or not allowed by a Document with a
-            dependency parse, or a threshold of a layer is out of its range
+        ParameterError: If a layer is unknown or not allowed by a Document that lacks
+            its annotation (HIGHLIGHT_LAYER_ANNOTATIONS), or a threshold of a layer is
+            out of its range
     """
     return HighlightedText(
         source,
@@ -830,11 +835,11 @@ def is_anaphoric_mismo(token: TreeWord) -> bool:
         article of MISMO_ARTICLES and no other dependent but a conjunct and a
         clause after a comma, as an argument (se archivó el mismo, la duración
         del mismo y el precio, contra la misma, que pone fin...), but not as the subject or the
-        object after a verb of PREDICATIVE_VERBS by the lemma of the pipeline or
-        of lemmatize, where it means the same one (no parecía la misma,
+        object after a verb of PREDICATIVE_VERBS by its lemma or that of
+        lemmatize, where it means the same one (no parecía la misma,
         serás el mismo), right before que (el mismo que el año pasado) or
         before a conjunction and an adjective or a determiner that shares its
-        noun (de la misma o distinta categoría). The models attach some of
+        noun (de la misma o distinta categoría). A parser may attach some of
         them to their article (en la misma hay oficinas): such a form counts
         when no noun, adjective, numeral or pronoun follows it in its
         sentence, an adjective whose noun disagrees with the form being a verb
@@ -995,6 +1000,8 @@ SYNTAX_FINDERS: dict[str, Callable[[Document], list[Highlight]]] = {
     "split_predicates": find_split_predicate_highlights,
     "anaphoric_mismo": find_anaphoric_mismo,
 }
+# Layers that read the dependency tree: the syntactic ones and the connectors (is_connector_blocked)
+TREE_LAYERS = frozenset({*SYNTAX_FINDERS, "connectors"})
 
 
 # The functions of the module without the check of the word, for the words of its trees

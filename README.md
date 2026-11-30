@@ -123,7 +123,7 @@ More in the [documentation](https://sergeyshk.github.io/esTS/cli/).
 
 ### Object extraction
 
-Configurable tools extract sentences, words and character N-grams from a text for the statistics, and `split_paragraphs` its paragraphs between blank lines. Sentences and tokens come from the segmenter [anySeg](https://github.com/SergeyShk/anySeg), which knows the inverted marks, the dialogue dash and the abbreviations of Spanish and keeps clitics, ordinals and Spanish numbers whole, and lemmas come from the morphological analyzer [esMorph](https://github.com/SergeyShk/esMorph), which needs no model of spaCy.
+Configurable tools extract sentences, words and character N-grams from a text for the statistics, and `split_paragraphs` its paragraphs between blank lines. Sentences and tokens come from the segmenter [anySeg](https://github.com/SergeyShk/anySeg), which knows the inverted marks, the dialogue dash and the abbreviations of Spanish and keeps clitics, ordinals and Spanish numbers whole, and lemmas come from the morphological analyzer [esMorph](https://github.com/SergeyShk/esMorph).
 
 ```python
 >>> from ests import CharNgramsExtractor, SentsExtractor, WordsExtractor

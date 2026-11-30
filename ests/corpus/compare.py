@@ -255,7 +255,6 @@ def corpus_features(
         SourceError: If the corpus has no window of enough words
         ParameterError: If the size of a window or min_words is not an integer or is
             below one, or min_words is greater than the window
-        DatasetNotFoundError: If the default features need the model and it is not installed
 
     Example:
         >>> from ests.corpus import corpus_features
@@ -355,8 +354,6 @@ def compare_corpora(
         SourceTypeError: If the texts are not a list of strings, or the features are not a
             function or give no mapping of numbers by name
         SourceError: If one of the corpora has no window of enough words
-        DatasetNotFoundError: If the default features are read and the model is not
-            installed
         ParameterError: If the names of the corpora are not two strings that give
             distinct columns, the number of samples, the size of a window or min_words
             is not an integer or is below one, min_words is greater than the window, or

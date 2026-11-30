@@ -425,6 +425,8 @@ def test_split_predicate_prefers_the_fixed_part():
         ("Acaba de salir.", 1, 0),
         ("Volvió á salir.", 1, 0),
         ("Parece dormir.", 1, 0),
+        ("Me pareció oír un ruido.", 1, 0),
+        ("Me parece bien ir.", 2, 1),
         ("Parece cansado.", 1, 0),
         ("Quiere ser médico.", 2, 1),
         ("Quiere ser elegido.", 2, 1),

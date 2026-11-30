@@ -438,7 +438,8 @@ def _has_question_complement(verb: TreeWord, lemmas: Collection[str], end: int) 
         (lo veré, te lo explicaré; le preguntaré is a question), or the
         subject of a passive with se or of constar (la solicitud se valorará,
         el dato constará); the pronominal se of CONNECTOR_PRONOMINAL_VERBS is
-        none (se preguntó)
+        none (se preguntó). A clitic of the verb's own token is read by its
+        ending alone, whatever its relation (indíquenos si tiene dudas)
 
     Arguments:
         verb (TreeWord): Verb before si
@@ -453,7 +454,7 @@ def _has_question_complement(verb: TreeWord, lemmas: Collection[str], end: int) 
         stem = form.removesuffix(clitic)
         if stem != form and len(stem) > 2 and lemmatize(_without_accent(stem)) in lemmas:
             return True
-    before = [child for child in verb.children if child.index < end]
+    before = [child for child in verb.children if child.index < end and child.start != verb.start]
     if any(
         child.deprel == "obj" and child.form.lower() not in CONNECTOR_DATIVE_CLITICS
         for child in before

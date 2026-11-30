@@ -274,7 +274,7 @@ COPULAS = ("ser", "estar")
 # The verb form after a copula that makes it an auxiliary: ser of the passive (fue
 # escrito), estar of the progressive (está cantando)
 COPULA_AUXILIARY_FORMS = {"ser": "Part", "estar": "Ger"}
-# Verbs the models attach as auxiliaries or copulas, by lemma
+# Verbs a parser attaches as auxiliaries or copulas, by lemma
 AUXILIARY_VERBS = frozenset(
     {"haber", "ser", "estar", "ir", "poder", "deber", "querer", "soler", "tener", "saber"}
 )
@@ -309,7 +309,7 @@ NEGATION_WORDS = frozenset(
     }
 )
 # Subordinating conjunctions that make a clause under conj or parataxis a subordinate one:
-# the models attach a clause after y or pero to the main one (y como dormía, no quiso
+# a parser attaches a clause after y or pero to the main one (y como dormía, no quiso
 # despertarle); para que, sin que and hasta que are parsed with a mark que of their own.
 # Prepositions are left out: a and de before an infinitive are periphrases (iba a preparar)
 SUBORDINATING_MARKS = frozenset(
@@ -603,7 +603,7 @@ CONNECTOR_QUESTION_VERBS = frozenset(
     }
 )
 # The complement of a verb of CONNECTOR_QUESTION_VERBS before si makes si a condition: an object
-# clitic (indíquelo si es necesario) or a direct object other than the datives the models tag as
+# clitic (indíquelo si es necesario) or a direct object other than the datives a parser tags as
 # one (le preguntaré si viene); the pronominal se of these verbs is tagged as that of a passive
 CONNECTOR_OBJECT_CLITICS = ("lo", "la", "los", "las")
 CONNECTOR_DATIVE_CLITICS = frozenset({"le", "les"})

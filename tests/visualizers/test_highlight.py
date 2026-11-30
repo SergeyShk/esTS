@@ -157,7 +157,7 @@ def test_layers_unknown():
 
 
 def test_word_layers_parse_nothing(monkeypatch):
-    """Only a syntactic layer parses the text"""
+    """Only a layer that reads the tree parses the text"""
 
     def parse(source):
         raise AssertionError("parsed")
@@ -165,10 +165,29 @@ def test_word_layers_parse_nothing(monkeypatch):
     monkeypatch.setattr(
         importlib.import_module("ests.visualizers.highlight"), "parse_document", parse
     )
-    assert highlight(text, layers=["long_sents", "connectors"]).layers == (
-        "long_sents",
-        "connectors",
+    assert highlight(text, layers=["long_sents", "cliches"]).layers == ("long_sents", "cliches")
+
+
+def test_tree_layers_analyze_a_string_once(monkeypatch):
+    """A string is analyzed by esMorph once, by its parse, for the layers that read the tree"""
+
+    def annotate(source):
+        raise AssertionError("annotated apart")
+
+    monkeypatch.setattr(
+        importlib.import_module("ests.visualizers.highlight"), "_annotate_text", annotate
     )
+    assert highlight(text).counts["passive"] == 2
+
+
+@pytest.mark.parametrize(
+    "text", ["Lo veré si tengo tiempo.", "La solicitud se valorará si cumple."]
+)
+def test_connectors_alone_read_the_tree(text):
+    """The connectors of a string are those of CohesionStats whatever the other layers"""
+    alone = highlight(text, layers=["connectors"]).counts["connectors"]
+    assert alone == highlight(text, layers=["connectors", "passive"]).counts["connectors"]
+    assert alone == len(CohesionStats(text).connector_spans) == 1
 
 
 @pytest.mark.parametrize("layer", SYNTAX_LAYERS)

@@ -464,6 +464,8 @@ def test_overlaps_with_the_next_two_sentences():
         ("Se hará constar si el interesado comparece.", []),
         ("Indique si desea recibir notificaciones.", []),
         ("Indíquenos si acepta la propuesta.", []),
+        ("Indíquenos si tiene dudas.", []),
+        ("Señálenos si hay errores.", []),
         ("—Indique si desea factura.", []),
         ("Confírmenos si desea recibir la información.", []),
         ("Indícanos si desea recibir la información.", []),
