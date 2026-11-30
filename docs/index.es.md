@@ -8,6 +8,8 @@
 
 La fuente es una cadena o un documento de [anySeg](https://github.com/SergeyShk/anySeg); la morfología la da el analizador [esMorph](https://github.com/SergeyShk/esMorph), y el árbol de dependencias, el analizador sintáctico [esSyntax](https://github.com/SergeyShk/esSyntax).
 
+![Cómo calcula esTS las estadísticas](img/pipeline.es.svg)
+
 Se puede probar sin instalar en la [demo en Hugging Face Spaces](https://huggingface.co/spaces/SergeyShk/esTS): pegue un texto y obtenga su legibilidad, las métricas, los gráficos y el resaltado de sus fragmentos.
 
 ## Funcionalidad
@@ -291,5 +293,5 @@ Un cuento analizado con todas las herramientas de la biblioteca está en el cuad
             *   word_tree.py - árbol de palabras
             *   zipf.py - ley de Zipf
     *   **examples** - cuadernos con ejemplos
-    *   **scripts** - scripts que construyen los archivos de los conjuntos de datos, traen las páginas de anyTS de la documentación, comprueban las salidas de los cuadernos y comprueban la escansión en sonetos anotados a mano
+    *   **scripts** - scripts que construyen los archivos de los conjuntos de datos, traen las páginas de anyTS de la documentación, comprueban las salidas de los cuadernos, comprueban la escansión en sonetos anotados a mano y dibujan la figura del proceso
     *   **tests** - pruebas que reproducen la estructura del paquete

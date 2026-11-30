@@ -37,6 +37,10 @@
 
 La fuente es una cadena o un documento de [anySeg](https://github.com/SergeyShk/anySeg); la morfología la da el analizador [esMorph](https://github.com/SergeyShk/esMorph), y el árbol de dependencias, el analizador sintáctico [esSyntax](https://github.com/SergeyShk/esSyntax). Se puede probar sin instalar en la [demo en Hugging Face Spaces](https://huggingface.co/spaces/SergeyShk/esTS): pegue un texto y obtenga su legibilidad, las métricas, los gráficos y el resaltado de sus fragmentos. Los [cuadernos](https://sergeyshk.github.io/esTS/es/examples/) muestran la biblioteca sobre sus conjuntos de datos - un cuento analizado con todas las herramientas, los prosistas, los sonetos y las medidas de corpus; el primero se abre en [Colab](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb).
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SergeyShk/esTS/master/docs/img/pipeline.es.svg" alt="Cómo calcula esTS las estadísticas" width="760">
+</p>
+
 * **[Extracción de objetos](https://sergeyshk.github.io/esTS/es/extractors/sentences/)** - tokenizadores configurables de oraciones, palabras y N-gramas de caracteres que conocen los signos de apertura, la raya de diálogo y las abreviaturas del español, y los párrafos de un texto
 * **[Sílabas y acento](https://sergeyshk.github.io/esTS/es/syllables/)** - silabificación por reglas y sílaba tónica deducida de la escritura, sin diccionario
 * **[Estadísticas básicas](https://sergeyshk.github.io/esTS/es/stats/basic_stats/)** - recuentos de oraciones, palabras, letras, sílabas y signos de puntuación por tipo, con distribuciones, proporciones normalizadas y las entropías de las longitudes de las palabras
@@ -738,7 +742,7 @@ Los informes de errores, las ideas y los pull requests son bienvenidos en las [i
     *   utils.py - herramientas auxiliares
     *   visualizers - gráficos: ley de Zipf, huella literaria, árbol de palabras, gráficos de corpus y estilométricos, crecimiento del vocabulario, longitudes de las oraciones, ritmo de los versos, resaltado del texto
 *   **examples** - cuadernos con ejemplos
-*   **scripts** - scripts que construyen los archivos de los conjuntos de datos, traen las páginas de anyTS de la documentación, comprueban las salidas de los cuadernos y comprueban la escansión en sonetos anotados a mano
+*   **scripts** - scripts que construyen los archivos de los conjuntos de datos, traen las páginas de anyTS de la documentación, comprueban las salidas de los cuadernos, comprueban la escansión en sonetos anotados a mano y dibujan la figura del proceso
 *   **tests** - pruebas que reproducen la estructura del paquete
 
 </details>

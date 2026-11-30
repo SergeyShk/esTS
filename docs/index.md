@@ -8,6 +8,8 @@
 
 The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the morphology comes from the [esMorph](https://github.com/SergeyShk/esMorph) analyzer, the dependency tree from the [esSyntax](https://github.com/SergeyShk/esSyntax) parser.
 
+![How esTS computes the statistics](img/pipeline.svg)
+
 Try it without installing in the [demo on Hugging Face Spaces](https://huggingface.co/spaces/SergeyShk/esTS): paste a text and get its readability, the metrics, the plots and the highlighting of its fragments.
 
 ## Features
@@ -291,5 +293,5 @@ A walkthrough of one short story with every tool of the library is in the notebo
             *   word_tree.py - word tree
             *   zipf.py - Zipf's law
     *   **examples** - notebooks with examples
-    *   **scripts** - scripts that build the archives of the datasets, fetch the anyTS pages of the documentation, check the outputs of the notebooks and check the scansion on sonnets annotated by hand
+    *   **scripts** - scripts that build the archives of the datasets, fetch the anyTS pages of the documentation, check the outputs of the notebooks, check the scansion on sonnets annotated by hand and draw the pipeline figure
     *   **tests** - tests mirroring the package structure
