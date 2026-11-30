@@ -2215,7 +2215,7 @@ diversity_yule_k              103.620         112.500 -17.620   -2.660   -0.675 
 </div>
 </div>
 <p>Galdós tiene el vocabulario más rico: las medidas basadas en el número de palabras distintas - el TTR y sus transformaciones, MATTR, MTLD, los hápax - distinguen a los autores con una delta cercana a 0,9 o mayor, mientras que la K de Yule, que pondera las palabras frecuentes, da un efecto mediano (0,35), así que la diferencia está sobre todo en el vocabulario raro. Sus palabras y oraciones son más largas, con casi el doble de gerundios entre las formas verbales. Unamuno escribe en diálogo: dos veces y media más rayas y signos de exclamación por cada 1000 palabras, y más negaciones. La cohesión también los distingue (<code>result.filter(like="cohesion_", axis=0)</code>): por cada 1000 palabras Unamuno abre con un conector más del triple de oraciones (<code>cohesion_connectors_inter</code>, 19 frente a 6) - unas 2,3 veces más por oración, ya que sus oraciones son más cortas - y repite más palabras con contenido de una oración en las dos siguientes (0,128 frente a 0,074). Parte de la cohesión sigue la longitud de las oraciones: la ρ de Spearman con <code>sents_mean</code> por ventanas es de 0,75 en Galdós y 0,71 en Unamuno para <code>cohesion_content_overlap_all</code>, la repetición binaria en todos los pares de oraciones, y de -0,49 y -0,59 para los conectores que abren una oración, mientras que la proporción de palabras con contenido repetidas en las dos oraciones siguientes apenas depende de ella (-0,07 y -0,16).</p>
-<p>Los valores p toman las 272 ventanas de seis novelas por independientes (véase el <a href="#statistics">aviso</a> de abajo), y según la misma prueba dos novelas de Galdós, <em>Marianela</em> y <em>Misericordia</em>, difieren en 70 de los 209 rasgos. El intervalo de la diferencia de las medianas remuestrea novelas enteras y es la guía más segura: para la longitud de una oración va de 3,3 a 6,7 palabras, donde las ventanas solas darían de 4,1 a 6,2.</p>
+<p>Los valores p toman las 272 ventanas de seis novelas por independientes (véase el <a href="#statistics">aviso</a> de abajo), y según la misma prueba dos novelas de Galdós, <em>Marianela</em> y <em>Misericordia</em>, difieren en 70 de los 210 rasgos. El intervalo de la diferencia de las medianas remuestrea novelas enteras y es la guía más segura: para la longitud de una oración va de 3,3 a 6,7 palabras, donde las ventanas solas darían de 4,1 a 6,2.</p>
 <h2 id="parametros">Parámetros<a class="headerlink" href="#parametros" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2269,7 +2269,7 @@ diversity_yule_k              103.620         112.500 -17.620   -2.660   -0.675 
 <h2 id="text_features">Rasgos<a class="headerlink" href="#text_features" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">text_features</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">syntax</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
-<p>Devuelve 209 rasgos de un texto con un prefijo según su fuente, 164 con <code>syntax=False</code>; un rasgo indefinido es <code>nan</code>.</p>
+<p>Devuelve 210 rasgos de un texto con un prefijo según su fuente, 165 con <code>syntax=False</code>; un rasgo indefinido es <code>nan</code>.</p>
 <table>
 <thead>
 <tr>
