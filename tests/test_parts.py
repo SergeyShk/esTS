@@ -1,13 +1,12 @@
 """Statistics by the parts of a document (by_parts of the core)"""
 
 import pytest
-import spacy
 from anyts.document import document_part
 
 import ests
-from ests.exceptions import ParameterError, SourceError, SourceTypeError
+from ests.exceptions import ParameterError
 from ests.style_stats import _doc_nouns
-from ests.utils import _annotate_text, get_nlp
+from ests.utils import _annotate_text, parse_document
 
 # A sentence of the verse runs over its lines
 VERSE = (
@@ -49,7 +48,7 @@ CLASSES = [
 
 @pytest.fixture(scope="module")
 def sources():
-    return {"str": TEXT, "Document": _annotate_text(TEXT), "Doc": get_nlp()(TEXT)}
+    return {"str": TEXT, "Document": _annotate_text(TEXT), "parsed": parse_document(TEXT)}
 
 
 @pytest.fixture(scope="module")
@@ -59,7 +58,7 @@ def params(freq_dict):
 
 
 @pytest.mark.parametrize("cls", list(ADDITIVE), ids=lambda cls: cls.__name__)
-@pytest.mark.parametrize("kind", ["str", "Document", "Doc"])
+@pytest.mark.parametrize("kind", ["str", "Document", "parsed"])
 def test_parts_add_up(cls, kind, sources):
     """The counts of the parts add up to the counts of the whole text"""
     source = sources[kind]
@@ -73,10 +72,9 @@ def test_parts_add_up(cls, kind, sources):
 
 @pytest.mark.parametrize("cls", CLASSES, ids=lambda cls: cls.__name__)
 def test_by_parts(cls, sources, params):
-    """A row of the table for every part of every kind of a string, a Document and a Doc"""
+    """A row of the table for every part of every kind of a string, a Document and a parsed
+    Document"""
     for kind, source in sources.items():
-        if cls is ests.SyntaxStats and kind == "Document":
-            continue
         for parts in cls.part_kinds:
             table = cls.by_parts(source, parts, **params.get(cls, {}))
             assert len(table) == SIZES[parts], (kind, parts)
@@ -93,17 +91,6 @@ def test_style_parts_analyzed_as_whole():
     for sentence in document.sentences:
         found += _doc_nouns(document_part(document, sentence.start, sentence.end))
     assert found == whole
-
-
-@pytest.mark.parametrize("cls", [ests.SyntaxStats, ests.CohesionStats], ids=lambda c: c.__name__)
-def test_by_parts_with_a_pipeline(cls):
-    """The parts of a string are parsed by the pipeline passed in nlp: a blank one has no
-    annotation"""
-    assert cls.by_parts(TEXT, "paragraphs", nlp=get_nlp()).equals(cls.by_parts(TEXT, "paragraphs"))
-    with pytest.raises(SourceError):
-        cls.by_parts(TEXT, "paragraphs", nlp=spacy.blank("es"))
-    with pytest.raises(SourceTypeError):
-        cls.by_parts(TEXT, "paragraphs", nlp="es_core_news_sm")
 
 
 def test_by_parts_kinds():

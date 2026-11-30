@@ -1,9 +1,8 @@
 import pytest
-import spacy
 
 from ests.corpus import Concordance, format_kwic, kwic, print_kwic
 from ests.exceptions import ParameterError, SourceTypeError
-from ests.utils import get_nlp
+from ests.utils import get_document, parse_document
 
 text = (
     "El gato estaba en la ventana. Al gato lo llamaban Tom, y los gatos querían la ventana. "
@@ -44,21 +43,23 @@ def test_kwic_by_case():
 
 
 @pytest.mark.parametrize("ignore_case", [True, False])
-def test_kwic_abbreviation_of_a_doc(ignore_case):
-    """An abbreviation of a keyword is found in a Doc with or without folding the case"""
-    doc = get_nlp()("El Sr. García vino y vio la Pág. 5.")
+def test_kwic_abbreviation_of_a_document(ignore_case):
+    """An abbreviation of a keyword is found in a Document with or without folding the case"""
+    document = parse_document("El Sr. García vino y vio la Pág. 5.")
     for keyword in ("Sr.", "Sr. García", "Pág. 5"):
-        assert [line.keyword for line in kwic(doc, keyword, ignore_case=ignore_case)] == [keyword]
-        assert [line.keyword for line in kwic(doc.text, keyword, ignore_case=ignore_case)] == [
+        assert [line.keyword for line in kwic(document, keyword, ignore_case=ignore_case)] == [
             keyword
         ]
-    assert kwic(doc, "sr.", ignore_case=False) == []
+        assert [
+            line.keyword for line in kwic(document.text, keyword, ignore_case=ignore_case)
+        ] == [keyword]
+    assert kwic(document, "sr.", ignore_case=False) == []
 
 
 def test_kwic_abbreviation_by_lemma():
     """An abbreviation and its form at the end of a sentence share a lemma"""
     text = "Compró pan, etc. y leche. Vio la pág. 5. Compró pan, etc."
-    for source in (text, get_nlp()(text)):
+    for source in (text, parse_document(text)):
         found = kwic(source, "etc.", by_lemma=True)
         assert [line.keyword.removesuffix(".") for line in found] == ["etc", "etc"]
         assert [line.keyword for line in kwic(source, "pág.", by_lemma=True)] == ["pág."]
@@ -69,7 +70,7 @@ def test_kwic_abbreviation_by_lemma():
 
 def test_kwic_by_lemma_of_a_verb_with_clitics():
     """A token of several words is found by the lemma of its first word, as a verb"""
-    for source in ("Dime la verdad.", get_nlp()("Dime la verdad.")):
+    for source in ("Dime la verdad.", parse_document("Dime la verdad.")):
         assert [line.keyword for line in kwic(source, "decir", by_lemma=True)] == ["Dime"]
 
 
@@ -93,7 +94,7 @@ def test_kwic_phrase_stays_within_a_sentence():
     text = "Vi al gato. Duerme mucho. El gato duerme."
     assert [line.start for line in kwic(text, "gato duerme")] == [29]
     assert [line.keyword for line in kwic(text, "gato. Duerme")] == ["gato. Duerme", "gato duerme"]
-    assert [line.start for line in kwic(get_nlp()(text), "gato duerme")] == [29]
+    assert [line.start for line in kwic(parse_document(text), "gato duerme")] == [29]
 
 
 @pytest.mark.parametrize(
@@ -108,8 +109,8 @@ def test_kwic_phrase_stays_within_a_sentence():
     ],
 )
 def test_kwic_phrase_within_a_spanish_sentence(text, keyword, found):
-    """A string, a blank Doc and a parsed Doc end a sentence by the Spanish rules"""
-    for source in (text, spacy.blank("es")(text), get_nlp()(text)):
+    """A string, a Document and a parsed Document end a sentence by the Spanish rules"""
+    for source in (text, get_document(text), parse_document(text)):
         assert [line.keyword for line in kwic(source, keyword)] == [found]
 
 
@@ -130,15 +131,15 @@ def test_kwic_collapses_whitespace():
     ]
 
 
-def test_kwic_of_a_blank_doc():
-    assert kwic(spacy.blank("es")(text), "gato", window=2) == kwic(text, "gato", window=2)
+def test_kwic_of_a_document():
+    assert kwic(get_document(text), "gato", window=2) == kwic(text, "gato", window=2)
 
 
 def test_kwic_by_lemma_with_the_part_of_speech():
-    """A word takes the lemma of its part of speech: of the model in a Doc, of esMorph in
+    """A word takes the lemma of its part of speech: of the tags of a Document, of esMorph in
     the context of its sentence in a string"""
     text = "Mi amigo vino con una botella de vino."
-    for source in (text, get_nlp()(text)):
+    for source in (text, parse_document(text)):
         assert [(line.start, line.keyword) for line in kwic(source, "venir", by_lemma=True)] == [
             (9, "vino")
         ]
@@ -153,18 +154,18 @@ def test_kwic_by_lemma_with_the_part_of_speech():
         ("poner", ["pusiste"]),
     ],
 )
-def test_kwic_of_a_doc_finds_what_the_model_misreads(keyword, expected):
+def test_kwic_of_a_document_finds_what_the_tagger_misreads(keyword, expected):
     text = "Ellas dijeron que vendrían mañana, pero no vinieron. ¿Dónde pusiste las llaves?"
-    doc = get_nlp()(text)
-    assert [line.keyword for line in kwic(doc, keyword, by_lemma=True)] == expected
+    document = parse_document(text)
+    assert [line.keyword for line in kwic(document, keyword, by_lemma=True)] == expected
     assert {line.keyword for line in kwic(text, keyword, by_lemma=True)} <= set(expected)
 
 
-def test_kwic_of_a_doc_finds_every_word_by_its_own_form():
+def test_kwic_of_a_document_finds_every_word_by_its_own_form():
     text = "Ellas dijeron que vendrían mañana, pero no vinieron. ¿Dónde pusiste las llaves?"
-    doc = get_nlp()(text)
+    document = parse_document(text)
     for word in ("dijeron", "vendrían", "vinieron", "pusiste", "llaves"):
-        assert word in [line.keyword for line in kwic(doc, word, by_lemma=True)]
+        assert word in [line.keyword for line in kwic(document, word, by_lemma=True)]
 
 
 @pytest.mark.parametrize(
@@ -177,7 +178,7 @@ def test_kwic_of_a_doc_finds_every_word_by_its_own_form():
 )
 def test_kwic_splits_the_keyword_like_the_text(text, keyword, expected):
     assert [line.keyword for line in kwic(text, keyword)] == [expected]
-    assert [line.keyword for line in kwic(get_nlp()(text), keyword)] == [expected]
+    assert [line.keyword for line in kwic(parse_document(text), keyword)] == [expected]
 
 
 def test_kwic_of_a_wrong_source():
@@ -219,4 +220,4 @@ def test_print_kwic(capsys):
 
 def test_kwic_byte_order_mark():
     text = "\ufeffGato y gato."
-    assert len(kwic(text, "gato")) == len(kwic(get_nlp()(text), "gato")) == 2
+    assert len(kwic(text, "gato")) == len(kwic(parse_document(text), "gato")) == 2

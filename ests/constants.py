@@ -150,9 +150,6 @@ READING_SPEED_NORMS: dict[str, tuple[int, int]] = {
     "adult": (191, 278),
 }
 
-# Model of spaCy that the statistics on Universal Dependencies fall back to
-SPACY_MODEL = "es_core_news_sm"
-
 # Default directory of the datasets: ESTS_DATA_DIR or ests_data next to the package
 DEFAULT_DATA_DIR = (
     Path(os.environ["ESTS_DATA_DIR"]).expanduser()
@@ -1189,8 +1186,8 @@ HIGHLIGHT_DEFAULT_LAYERS = (
     "split_predicates",
     "cliches",
 )
-# Annotations of a Doc a layer needs: the syntactic layers read the dependency tree, the
-# verbal nouns the parts of speech; the other layers are available for a string too
+# Annotations of a Document a layer needs: the syntactic layers read the dependency tree, the
+# verbal nouns the parts of speech; a string gets them all
 HIGHLIGHT_LAYER_ANNOTATIONS = {
     "passive": ("deprel", "lemma"),
     "participle_clauses": ("deprel", "lemma"),

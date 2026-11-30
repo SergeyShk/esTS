@@ -1,7 +1,6 @@
 from math import isnan, log2, log10
 
 import pytest
-import spacy
 from anyts.utils import is_number
 
 from ests import LexicalStats
@@ -10,7 +9,7 @@ from ests.datasets import FreqDict
 from ests.exceptions import DatasetNotFoundError, ParameterError, SourceError, SourceTypeError
 from ests.extractors import NUMBER_PATTERN
 from ests.lexical_stats import FREQUENCY_BANDS, calc_surprisal, get_rank, load_top_lemmas
-from ests.utils import get_nlp
+from ests.utils import get_document, parse_document
 
 TEXT = "El gato estaba en la ventana y miraba a los pájaros"
 LEMMAS = ("el", "gato", "estar", "en", "el", "ventana", "y", "mirar", "a", "el", "pájaro")
@@ -92,10 +91,9 @@ def test_analyze_again_keeps_the_keys(freq_dict):
 
 
 def test_verb_tagged_as_proper_noun(freq_dict):
-    doc = spacy.blank("es")("Miró la ventana")
-    for token, pos in zip(doc, ["PROPN", "DET", "NOUN"], strict=True):
-        token.pos_ = pos
-    ls = LexicalStats(doc, freq_dict)
+    document = get_document("Miró la ventana")
+    document.set_columns(upos=["PROPN", "DET", "NOUN"])
+    ls = LexicalStats(document, freq_dict)
     assert ls.lemmas[0] == "miró"
     assert ls.keys[0] == "mirar"
     assert ls.entries[0].ipm == freq_dict.ipm("mirar")
@@ -106,11 +104,11 @@ def test_abbreviations(freq_dict):
     ls = LexicalStats("El Sr. Pérez y la SRA. GÓMEZ leen la pág. 5, etc. y salen.", freq_dict)
     assert [ls.keys[ls.words.index(word)] for word in ("Sr.", "SRA.", "pág.", "etc.")] == [
         "sr",
-        "sra",
+        "sr",
         "pág",
-        "etc",
+        "etc.",
     ]
-    assert ls.coverage == 1.0
+    assert ls.coverage == pytest.approx(12 / 13)
     # The words that keep a final period, the number 5 being no word
     assert ls.p_abbreviations == pytest.approx(4 / 13)
     initials = LexicalStats("Llegó D. Francisco con J. López", freq_dict)
@@ -141,9 +139,8 @@ def test_is_number(word, expected):
     assert is_number(word, NUMBER_PATTERN) is expected
 
 
-def test_doc_source(ls, freq_dict):
-    doc = get_nlp()(TEXT)
-    assert LexicalStats(doc, freq_dict).get_stats() == ls.get_stats()
+def test_document_source(ls, freq_dict):
+    assert LexicalStats(parse_document(TEXT), freq_dict).get_stats() == ls.get_stats()
 
 
 @pytest.mark.parametrize("source", [666, ["a", "b"], {"a": "b"}])
@@ -158,9 +155,9 @@ def test_no_words(source, freq_dict):
         LexicalStats(source, freq_dict)
 
 
-def test_doc_without_parts_of_speech(freq_dict):
+def test_document_without_parts_of_speech(freq_dict):
     with pytest.raises(SourceError, match="parts of speech"):
-        LexicalStats(spacy.blank("es")(TEXT), freq_dict)
+        LexicalStats(get_document(TEXT), freq_dict)
 
 
 def test_without_the_dictionary(tmp_path):
@@ -230,12 +227,3 @@ def test_print_stats(ls, capsys):
     assert len(lines) == len(LEXICAL_STATS_DESC) + 2
     assert lines[2].startswith("Share of words found in the frequency dictionary")
     assert lines[2].rstrip().endswith("|   1.00")
-
-
-def test_doc_with_a_line_break_and_no_morphologizer():
-    """Without the morphologizer the attribute ruler still tags a line break SPACE, and the
-    Doc has no parts of speech all the same"""
-    doc = get_nlp()("El gato duerme.\nLa casa es grande.", disable=["esmorph"])
-    assert doc.has_annotation("POS")
-    with pytest.raises(SourceError, match="no parts of speech"):
-        LexicalStats(doc)

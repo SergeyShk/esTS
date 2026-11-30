@@ -12,7 +12,6 @@ from ests import (
     PhonStats,
     ReadabilityStats,
     StyleStats,
-    SyntaxStats,
     WordsExtractor,
 )
 from ests.basic_stats import punctuation_profile
@@ -85,6 +84,7 @@ INTEGERS = {
         None, None, None, 1850.5, None, None, None
     ),
     "ReadabilityStats(preset)": lambda: ReadabilityStats(TEXT, preset=["general"]),
+    "text_features(syntax)": lambda: text_features(TEXT, syntax="x"),
     "flesch_reading_easy_to_grade(preset)": lambda: flesch_reading_easy_to_grade(60, ["general"]),
     "SpanishLiterature(author)": lambda: SpanishLiterature._get_filters(
         None, 5, None, None, None, None, None
@@ -125,15 +125,12 @@ WORD_LISTS = {
     "DiversityStats(words_extractor)": lambda: DiversityStats(TEXT, words_extractor="x"),
     "PhonStats(words_extractor)": lambda: PhonStats(TEXT, words_extractor="x"),
     "StyleStats(words_extractor)": lambda: StyleStats(TEXT, words_extractor="x"),
-    "CohesionStats(nlp)": lambda: CohesionStats(TEXT, nlp="x"),
     "CohesionStats(sents_extractor)": lambda: CohesionStats(TEXT, sents_extractor="x"),
     "CohesionStats(connectors)": lambda: CohesionStats(TEXT, connectors=["porque"]),
     "CohesionStats(connector)": lambda: CohesionStats(TEXT, connectors={"porque": "causal"}),
-    "SyntaxStats(nlp)": lambda: SyntaxStats(TEXT, nlp="es_core_news_sm"),
     "LexicalStats(freq_dict)": lambda: LexicalStats(TEXT, freq_dict="x"),
     "calc_surprisal(freq_dict)": lambda: calc_surprisal(WORDS, "x"),
     "text_features": lambda: text_features(None),
-    "text_features(nlp)": lambda: text_features(TEXT, nlp="x"),
     "split_windows": lambda: split_windows(WORDS),
     "sentence_rhythm": lambda: sentence_rhythm("texto"),
     "sentence_rhythm(elements)": lambda: sentence_rhythm(["4", "8"]),
@@ -196,7 +193,10 @@ def test_frequency_dictionary(freq_dict):
         next(freq_dict.get_records(pos=["NOUN"]))
 
 
-def test_cohesion_checks_the_connectors_before_parsing():
-    # A string over the limit of the pipeline fails only when it comes to parsing
+def test_cohesion_checks_the_connectors_before_parsing(monkeypatch):
+    def parse(source):
+        raise AssertionError("parsed")
+
+    monkeypatch.setattr("ests.cohesion_stats.parse_document", parse)
     with pytest.raises(SourceTypeError):
-        CohesionStats("a " * 1_000_000, connectors=["porque"])
+        CohesionStats(TEXT, connectors=["porque"])

@@ -5,8 +5,6 @@ from typing import ClassVar
 import anyts.basic_stats
 import numpy as np
 import pytest
-import spacy
-from spacy.lang.es.stop_words import STOP_WORDS
 
 from ests import BasicStats, ReadabilityStats, SentsExtractor, WordsExtractor
 from ests.constants import (
@@ -16,6 +14,7 @@ from ests.constants import (
     READABILITY_STATS_DESC,
     READING_EASE_SCALES,
     READING_SPEED_NORMS,
+    STOPWORDS,
 )
 from ests.exceptions import ParameterError, SourceTypeError, UnknownStatError
 from ests.readability_stats import (
@@ -34,6 +33,7 @@ from ests.readability_stats import (
     grade_to_age,
     mu_to_level,
 )
+from ests.utils import get_document
 
 TEXT = (
     "Los tesauros son una clase especial de recursos lexicográficos que se caracterizan por"
@@ -96,9 +96,8 @@ def test_init_basic_stats_of_the_core():
         ReadabilityStats(Stats(TEXT))
 
 
-def test_init_doc(rs):
-    doc = spacy.blank("es")(TEXT)
-    assert ReadabilityStats(doc).get_stats() == rs.get_stats()
+def test_init_document(rs):
+    assert ReadabilityStats(get_document(TEXT)).get_stats() == rs.get_stats()
 
 
 def test_default_preset(rs):
@@ -198,11 +197,11 @@ def test_crawford_grade(rs):
 
 def test_gutierrez_polini_index_with_word_filter():
     """The mean word length comes from the extracted words, not from the whole text"""
-    rs = ReadabilityStats(TEXT, words_extractor=WordsExtractor(stopwords=STOP_WORDS))
+    rs = ReadabilityStats(TEXT, words_extractor=WordsExtractor(stopwords=STOPWORDS))
     letters = sum(letters * count for letters, count in rs.bs.c_letters.items())
-    assert (rs.bs.n_words, letters) == (38, 356)
-    assert rs.gutierrez_polini_index == pytest.approx(95.2 - 9.7 * 356 / 38 - 0.35 * 38 / 2)
-    assert rs.gutierrez_polini_index > 95.2 - 9.7 * 519 / 38 - 0.35 * 38 / 2
+    assert (rs.bs.n_words, letters) == (41, 372)
+    assert rs.gutierrez_polini_index == pytest.approx(95.2 - 9.7 * 372 / 41 - 0.35 * 41 / 2)
+    assert rs.gutierrez_polini_index > 95.2 - 9.7 * 519 / 41 - 0.35 * 41 / 2
 
 
 def test_mu_index(rs):

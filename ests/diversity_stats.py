@@ -58,7 +58,7 @@ from anyts.diversity_stats import (
     vocabulary_growth as vocabulary_growth,
 )
 from anyts.document import document_words
-from anyts.utils import is_doc, is_document, source_type_error
+from anyts.utils import is_document, source_type_error
 
 from .exceptions import SourceTypeError
 from .extractors import WordsExtractor
@@ -66,7 +66,6 @@ from .utils import get_document
 
 if TYPE_CHECKING:
     from anyseg import Document
-    from spacy.tokens import Doc
 
 
 class DiversityStats(anyts.DiversityStats):
@@ -97,10 +96,10 @@ class DiversityStats(anyts.DiversityStats):
         WindowStats(mean=0.9333, std=0.1155, lower=0.6465, upper=1.2202, n_windows=3)
 
     Arguments:
-        source (str|Doc|Document): Data source (a string, a Doc or a Document); words are
+        source (str|Document): Data source (a string or a Document); words are
             always lower-cased
-        words_extractor (WordsExtractor): Word extraction tool; for a Doc it is
-            applied to the text of the Doc, without it the words come from the tokens
+        words_extractor (WordsExtractor): Word extraction tool; for a Document it is
+            applied to its text, without it the words come from the tokens
         window_len (int): Window size for MATTR and segment size for MSTTR
         mtld_threshold (float): TTR threshold for MTLD, MA-MTLD and MTLD-W
         mtld_min_len (int): Minimum factor length for MTLD, MA-MTLD and MTLD-W
@@ -159,7 +158,7 @@ class DiversityStats(anyts.DiversityStats):
         print_stats: Printing the computed lexical diversity metrics with descriptions
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc nor a Document, or
+        SourceTypeError: If the source is neither a string nor a Document, or
             the extractor is not a WordsExtractor
         SourceError: If the source has no words
         ParameterError: If the parameters of the metrics are set incorrectly
@@ -167,7 +166,7 @@ class DiversityStats(anyts.DiversityStats):
 
     def __init__(
         self,
-        source: str | Doc | Document,
+        source: str | Document,
         words_extractor: anyts.WordsExtractor | None = None,
         window_len: int = MATTR_WINDOW_LEN,
         mtld_threshold: float = MTLD_TTR_THRESHOLD,
@@ -178,7 +177,7 @@ class DiversityStats(anyts.DiversityStats):
         if words_extractor is not None and not isinstance(words_extractor, anyts.WordsExtractor):
             raise SourceTypeError("The word extractor must be a WordsExtractor")
         check_params(window_len, mtld_threshold, mtld_min_len, hdd_sample_size, log_base)
-        if is_doc(source) or is_document(source):
+        if is_document(source):
             words: Sequence[str] = (
                 document_words(get_document(source))
                 if words_extractor is None

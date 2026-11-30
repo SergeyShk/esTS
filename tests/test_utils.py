@@ -3,17 +3,17 @@ import inspect
 import pkgutil
 
 import pytest
-import spacy
 from anyts.document import document_words
 from anyts.utils import has_words, is_punctuation
 
 import ests
-from ests import BasicStats, CohesionStats, load_pipeline
-from ests.exceptions import DatasetNotFoundError, SourceTypeError
+from ests import BasicStats, CohesionStats, parse_document
+from ests.exceptions import SourceTypeError
 from ests.lexical_stats import get_rank
 from ests.utils import (
+    _annotate_text,
     get_document,
-    get_nlp,
+    get_syntax_parser,
     is_verbal_noun,
     iter_text_sents,
     iter_text_words,
@@ -393,7 +393,7 @@ def test_tokens_byte_order_mark(text, expected):
     assert split_tokens(text) == expected
     words = [token for token in expected if not is_punctuation(token)]
     assert [word for _, _, word in iter_text_words(text)] == words
-    assert list(document_words(get_document(get_nlp()(text)))) == words
+    assert list(document_words(parse_document(text))) == words
 
 
 def test_lemmatize_empty():
@@ -408,88 +408,65 @@ def test_lemmatize_cached():
     assert lemmatize.cache_info().misses == 1
 
 
-def test_get_nlp():
-    nlp = get_nlp()
-    assert nlp.lang == "es"
-    assert nlp("Los niños juegan")[2].pos_ == "VERB"
+def test_parse_document():
+    """A string gets the analyses of esMorph and the tree of esSyntax, with the words of a verb
+    with clitics apart"""
+    document = parse_document("Dámelo ya.")
+    assert [(word.form, word.upos, word.head, word.deprel) for word in document.words] == [
+        ("Da", "VERB", 0, "root"),
+        ("me", "PRON", 1, "obl:arg"),
+        ("lo", "PRON", 1, "obj"),
+        ("ya", "ADV", 1, "advmod"),
+        (".", "PUNCT", 1, "punct"),
+    ]
+    assert [token.text for token in document.tokens] == ["Dámelo", "ya", "."]
 
 
-def test_get_nlp_cached():
-    assert get_nlp() is get_nlp()
+def test_parse_document_of_a_document():
+    """A Document with a parse is returned as it is, one without it is parsed as a copy, the
+    copy of the last one once"""
+    parsed = parse_document("El gato duerme.")
+    assert parse_document(parsed) is parsed
+    plain = get_document("El gato duerme.")
+    copy = parse_document(plain)
+    assert copy is not plain and parse_document(plain) is copy
+    assert not any(plain.column("head"))
+    assert [word.deprel for word in copy.words] == [word.deprel for word in parsed.words]
+    with pytest.raises(SourceTypeError):
+        parse_document(["El", "gato"])
 
 
-def test_get_nlp_of_a_saved_pipeline(tmp_path):
-    """A saved pipeline of load_pipeline loads as it is"""
-    get_nlp().to_disk(tmp_path)
-    assert get_nlp(str(tmp_path)).pipe_names == get_nlp().pipe_names
+@pytest.mark.parametrize(
+    "text",
+    [
+        "--Dámelo --dijo el Sr. García.\n\nVino del pueblo al mar, etc. Luego se fue.",
+        "—¿Vienes? —preguntó María. —Sí —dijo él.\n1. Primero\n2. Segundo",
+        "Llegó a las 3 p. m. Comimos en EE. UU. el 3.º día; costó 1.500,50 euros.",
+        "Título sin punto\n\nPrimera frase. Segunda\nfrase con salto. Tercera",
+    ],
+)
+def test_parse_document_segments_like_a_string(text):
+    """The tokens and the sentences of a parsed Document are those of the string"""
+    document = parse_document(text)
+    assert [token.text for token in document.tokens] == split_tokens(text)
+    assert [sentence.text for sentence in document.sentences] == split_sents(text)
+    assert BasicStats(document).n_words == BasicStats(text).n_words
+    assert BasicStats(document).n_sents == BasicStats(text).n_sents
 
 
-def test_get_nlp_starts_a_sentence_after_a_blank_line():
-    text = "Novedades\n\nImportación rápida. Menos errores\n\nEl gato duerme"
-    sents = [sent.text.strip() for sent in get_nlp()(text).sents]
-    assert sents == split_sents(text)
+def test_get_syntax_parser_cached():
+    assert get_syntax_parser() is get_syntax_parser()
 
 
-def test_get_nlp_without_the_parser():
-    """The sentences of anyseg_sentencizer alone are those of the string"""
+def test_document_without_a_parse():
+    """The sentences of a Document with the analyses of esMorph alone are those of the string"""
     text = (
         "El perro come carne. La casa es grande. El gato duerme\n\nEl perro corre. La casa arde."
     )
-    doc = get_nlp()(text, disable=["parser"])
-    assert BasicStats(doc).n_sents == BasicStats(text).n_sents == 5
-    assert sentence_lengths(doc) == sentence_lengths(text) == [4, 4, 3, 3, 3]
-    assert CohesionStats(doc).noun_overlap_adjacent == 0.0
-
-
-TEXTS = [
-    "--Dámelo --dijo el Sr. García.\n\nVino del pueblo al mar, etc. Luego se fue.",
-    "—¿Vienes? —preguntó María. —Sí —dijo él.\n1. Primero\n2. Segundo",
-    "Llegó a las 3 p. m. Comimos en EE. UU. el 3.º día; costó 1.500,50 euros.",
-    "Título sin punto\n\nPrimera frase. Segunda\nfrase con salto. Tercera",
-]
-
-
-@pytest.mark.parametrize("text", TEXTS)
-def test_load_pipeline_segments_like_a_string(text):
-    """The tokens and the sentences of a Doc are those of the string"""
-    doc = get_nlp()(text)
-    assert [token.text for token in doc if not token.is_space] == split_tokens(text)
-    assert [sent.text.strip() for sent in doc.sents] == split_sents(text)
-    assert BasicStats(doc).n_words == BasicStats(text).n_words
-    assert BasicStats(doc).n_sents == BasicStats(text).n_sents
-
-
-def test_load_pipeline():
-    nlp = load_pipeline(exclude="ner")
-    assert nlp.pipe_names == [
-        "anyseg_sentencizer",
-        "esmorph",
-        "tok2vec",
-        "parser",
-        "attribute_ruler",
-    ]
-    assert nlp.config["nlp"]["tokenizer"] == {"@tokenizers": "anyseg.Tokenizer.v1"}
-    assert "ner" not in load_pipeline(exclude=["ner", "parser"]).component_names
-    contraction = nlp("Vino del pueblo")[1]
-    assert contraction.text == "del"
-    assert [word["form"] for word in contraction._.anyseg_words] == ["de", "el"]
-    # The other parameters go to spacy.load, the tokenizer of config is replaced
-    custom = load_pipeline(config={"nlp": {"batch_size": 7, "tokenizer": {"@tokenizers": "x"}}})
-    assert custom.batch_size == 7
-    assert custom.config["nlp"]["tokenizer"] == {"@tokenizers": "anyseg.Tokenizer.v1"}
-
-
-def test_load_pipeline_not_installed(tmp_path):
-    with pytest.raises(DatasetNotFoundError, match="spacy download es_core_news_xxl"):
-        load_pipeline("es_core_news_xxl")
-    # A path is a saved pipeline, not a model to download
-    with pytest.raises(DatasetNotFoundError, match=r"^No spaCy pipeline at .*my_pipeline: "):
-        load_pipeline(str(tmp_path / "my_pipeline"))
-
-
-def test_get_nlp_not_installed():
-    with pytest.raises(DatasetNotFoundError, match="spacy download"):
-        get_nlp("es_core_news_xxl")
+    document = _annotate_text(text)
+    assert BasicStats(document).n_sents == BasicStats(text).n_sents == 5
+    assert sentence_lengths(document) == sentence_lengths(text) == [4, 4, 3, 3, 3]
+    assert CohesionStats(document).noun_overlap_adjacent == 0.0
 
 
 @pytest.mark.parametrize(
@@ -508,16 +485,6 @@ def test_get_nlp_not_installed():
 )
 def test_has_words(text, expected):
     assert has_words(text) is expected
-
-
-@pytest.mark.parametrize("text", ["El gato duerme", "¿?", ""])
-def test_has_words_of_a_doc(text):
-    assert has_words(spacy.blank("es")(text)) is has_words(text)
-
-
-def test_has_words_of_a_span():
-    doc = spacy.blank("es")("El gato duerme. ¿?")
-    assert [has_words(sent) for sent in (doc[0:3], doc[4:])] == [True, False]
 
 
 def test_lone_surrogate():
@@ -553,10 +520,10 @@ def _word_functions():
     ids=lambda function: f"{function.__module__}.{function.__name__}",
 )
 def test_word_functions_check_the_word(function):
-    """A function of a word of the tree refuses a spaCy Token and a string"""
+    """A function of a word of the tree refuses a word of a Document and a string"""
     params = list(inspect.signature(function).parameters.values())
     many = "Iterable" in str(params[0].annotation)
-    for value in (get_nlp()("El libro fue escrito por él.")[2], "libro"):
+    for value in (parse_document("El libro fue escrito por él.").words[2], "libro"):
         others = [value] * (len(params) - 1)
         with pytest.raises(SourceTypeError):
             function([value] if many else value, *others)
@@ -564,6 +531,6 @@ def test_word_functions_check_the_word(function):
 
 @pytest.mark.parametrize("function", [get_rank, is_verbal_noun])
 def test_lemma_functions_check_the_lemma(function):
-    """A function of a lemma refuses a spaCy Token, whose lemma is token.lemma_"""
+    """A function of a lemma refuses a word of a Document, whose lemma is word.lemma"""
     with pytest.raises(SourceTypeError):
-        function(get_nlp()("El libro")[1])
+        function(parse_document("El libro").words[1])

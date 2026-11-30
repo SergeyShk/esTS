@@ -4,7 +4,7 @@ from collections.abc import Collection, Mapping, Sequence
 from functools import cache
 from pathlib import Path
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, NamedTuple
+from typing import TYPE_CHECKING, NamedTuple
 
 import anyts.cohesion_stats
 from anyts.cohesion_stats import (
@@ -32,19 +32,15 @@ from .constants import (
     CONNECTOR_SPLIT_BY_MARKS,
     CONNECTOR_SUBORDINATORS,
 )
-from .utils import _check_nlp, _parse_text, _takes_word, get_document, lemmatize
+from .utils import _takes_word, get_document, lemmatize, parse_document
 
 if TYPE_CHECKING:
     from anyseg import Document
     from anyts.document import TreeWord
-    from spacy.language import Language
-    from spacy.tokens import Doc
 
 # The vowels with a written accent and without it
 UNACCENTED = str.maketrans("áéíóú", "aeiou")
 CONNECTORS_FILE = Path(__file__).parent / "resources" / "connectors.tsv"
-# Components the statistics never read
-UNUSED_COMPONENTS = ["ner"]
 
 
 class WordInfo(NamedTuple):
@@ -122,15 +118,14 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
 
     Description:
         Extends the CohesionStats of the anyTS core with the Spanish layer: a
-        string is parsed by the spaCy model, the sentences of a Doc without
-        boundaries come from the Spanish SentsExtractor, the temporal cohesion
-        is the repetition of the tense and of the mood, and the connectors
-        (porque, sin embargo, es decir) are found in the dictionary of
+        string is parsed by esMorph and esSyntax (parse_document), a Document is
+        read as it is and must carry the parts of speech and the lemmas; the
+        temporal cohesion is the repetition of the tense and of the mood, and the
+        connectors (porque, sin embargo, es decir) are found in the dictionary of
         load_connectors by SpanishConnectorMatcher; si is no conditional
         connector after a verb of CONNECTOR_QUESTION_VERBS (no sé si viene) and
-        after an opening ¡ (¡Si ya te lo dije!). A Doc must
-        carry the parts of speech and the lemmas (from esmorph of
-        load_pipeline, or from a morphologizer and a lemmatizer)
+        after an opening ¡ (¡Si ya te lo dije!), which a Document without a
+        dependency parse finds only for a clitic in the verb (dime si)
 
     References:
         https://doi.org/10.1017/CBO9780511894664 (McNamara et al. 2014, Coh-Metrix)
@@ -151,14 +146,11 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
          Connector(sent=2, start=6, end=7, text='y', cls='additive', kind='primary'))
 
     Arguments:
-        source (str|Doc|Document): Data source (a string, a Doc or a Document)
+        source (str|Document): Data source (a string or a Document)
         sents_extractor (SentsExtractor): Sentence extraction tool; an extractor
-            given here is used whatever the source, and without one a Doc with no
-            sentence boundaries is split by the rules of the default extractor
+            given here is used whatever the source
         connectors (dict[str, tuple[str, str]]): Dictionary of the connectors - class
             and kind by connector; without it the dictionary of resources is used
-        nlp (Language): Pipeline of spaCy that parses a string; without it
-            the model of SPACY_MODEL is loaded
         blank_lines (bool): Start the paragraphs after the blank lines alone, for a text
             whose lines are wrapped inside its paragraphs; after every line break by
             default
@@ -238,15 +230,13 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
         print_stats: Printing the computed cohesion statistics with descriptions
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc nor a Document, the
-            extractor or the pipeline is of another type, or the connectors are not a dictionary
-            of phrases and pairs of strings
-        SourceError: If the source has no words, no annotation of the parts of
-            speech or no lemmas, or is a string longer than the max_length of
-            the pipeline
+        SourceTypeError: If the source is neither a string nor a Document, the
+            extractor is of another type, or the connectors are not a dictionary of
+            phrases and pairs of strings
+        SourceError: If the source has no words, or a Document has no parts of speech
+            or no lemmas
         ParameterError: If the dictionary of connectors has an unknown class or kind,
             or blank_lines is not a bool
-        DatasetNotFoundError: If a string is passed and the model is not installed
     """
 
     connector_matcher_class = SpanishConnectorMatcher
@@ -255,58 +245,23 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
 
     def __init__(
         self,
-        source: str | Doc | Document,
+        source: str | Document,
         sents_extractor: anyts.SentsExtractor | None = None,
         connectors: Mapping[str, tuple[str, str]] | None = None,
-        nlp: Language | None = None,
         blank_lines: bool = False,
     ):
-        _check_nlp(nlp)
-        self._nlp = nlp
         super().__init__(source, sents_extractor, connectors, blank_lines)
-
-    @classmethod
-    def parts_document(
-        cls, source: str | Doc | Document, nlp: Language | None = None, **params: Any
-    ) -> Document:
-        """The document of parse, a string parsed by the pipeline nlp of the parameters"""
-        _check_nlp(nlp)
-        stats = cls.__new__(cls)
-        stats._nlp = nlp
-        return stats.parse(source)
-
-    def __getstate__(self) -> dict[str, Any]:
-        """State for pickle and copy without the pipeline, which is no part of the statistics"""
-        state = self.__dict__.copy()
-        state.pop("_nlp", None)
-        return state
 
     @classmethod
     def load_connectors(cls) -> Mapping[str, tuple[str, str]]:
         """Dictionary of the Spanish connectors (load_connectors)"""
         return load_connectors()
 
-    def parse(self, source: str | Doc | Document) -> Document:
-        """
-        Getting the document of a source
-
-        Description:
-            A string is parsed by nlp or get_nlp() without the named entities; a
-            Doc or a Document goes to get_document
-
-        Arguments:
-            source (str|Doc|Document): Data source
-
-        Returns:
-            Document: Document of anySeg
-
-        Raises:
-            SourceTypeError: If the source is neither a string, a Doc nor a Document
-            SourceError: If a string is longer than the max_length of the pipeline
-            DatasetNotFoundError: If a string is passed and the model is not installed
-        """
+    def parse(self, source: str | Document) -> Document:
+        """The document of anySeg: a string with the parse of esMorph and esSyntax
+        (parse_document), a Document as it is (get_document)"""
         if isinstance(source, str):
-            return _parse_text(source, getattr(self, "_nlp", None), UNUSED_COMPONENTS)
+            return parse_document(source)
         return get_document(source)
 
     def word_info(self, word: TreeWord) -> CohesionWord:
@@ -423,9 +378,11 @@ def is_connector_blocked(token: TreeWord) -> bool:
         passive with se or of constar (indíquelo si es necesario, lo veré si
         tengo tiempo, la solicitud se valorará si cumple); and after an opening
         ¡ (¡Si ya te lo dije!); a si after como or vaya is dropped by the
-        matcher itself (CONNECTOR_BLOCKED_BEFORE). The verb is a VERB or AUX
-        by its lemma, or a word the tagger reads as a proper or a common noun
-        (Confírmenos, Indícanos) by the lemma of lemmatize
+        matcher itself (CONNECTOR_BLOCKED_BEFORE). The verb is the first word
+        of the token before si, so that of a verb with clitics (Indíquenos -
+        Indique, nos): a VERB or AUX by its lemma, or a word the tagger reads as
+        a proper or a common noun by the lemma of lemmatize of its token
+        (Confírmenos)
 
     Arguments:
         token (TreeWord): Word of the tree
@@ -436,24 +393,38 @@ def is_connector_blocked(token: TreeWord) -> bool:
     Example:
         >>> from anyts.document import get_tree
         >>> from ests.cohesion_stats import is_connector_blocked
-        >>> from ests.utils import get_document, get_nlp
-        >>> tree = get_tree(get_document(get_nlp()("No sé si vendrá. Si llueve, me quedo.")))
+        >>> from ests import parse_document
+        >>> tree = get_tree(parse_document("No sé si vendrá. Si llueve, me quedo."))
         >>> [is_connector_blocked(word) for word in tree.words if word.form.lower() == "si"]
         [True, False]
     """
     if token.form.lower() != "si" or not token.index:
         return False
-    previous = token.tree.words[token.index - 1]
+    previous = _first_of_token(token.tree.words[token.index - 1])
     if previous.form == "¡":
         return True
     if previous.upos in ("VERB", "AUX"):
         lemmas = {(previous.lemma or "").lower()}
     elif previous.upos in ("PROPN", "NOUN"):
-        lemmas = {lemmatize(previous.form.lower())}
+        lemmas = {lemmatize(_token_text(previous).lower())}
     else:
         return False
     lemmas &= CONNECTOR_QUESTION_VERBS
     return bool(lemmas) and not _has_question_complement(previous, lemmas, token.index)
+
+
+def _first_of_token(word: TreeWord) -> TreeWord:
+    """The first word of the token of a word: the verb of a verb with clitics"""
+    words = word.tree.words
+    index = word.index
+    while index and words[index - 1].start == word.start:
+        index -= 1
+    return words[index]
+
+
+def _token_text(word: TreeWord) -> str:
+    """The text of the token of a word, with the clitics of a verb"""
+    return word.tree.text[word.start : word.end]
 
 
 def _has_question_complement(verb: TreeWord, lemmas: Collection[str], end: int) -> bool:
@@ -477,7 +448,7 @@ def _has_question_complement(verb: TreeWord, lemmas: Collection[str], end: int) 
     Returns:
         bool: Result of the check
     """
-    form = verb.form.lower()
+    form = _token_text(verb).lower()
     for clitic in CONNECTOR_OBJECT_CLITICS:
         stem = form.removesuffix(clitic)
         if stem != form and len(stem) > 2 and lemmatize(_without_accent(stem)) in lemmas:

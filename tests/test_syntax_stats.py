@@ -2,7 +2,7 @@ import pickle
 from math import isnan
 
 import pytest
-import spacy
+from anyseg import Document
 from anyts.document import get_tree
 from anyts.syntax_stats import (
     base_dep,
@@ -16,7 +16,6 @@ from anyts.syntax_stats import (
     subtree_len,
 )
 from anyts.utils import has_feature, is_finite_verb, is_infinitive
-from spacy.tokens import Doc
 
 from ests import BasicStats, SyntaxStats
 from ests.constants import SYNTAX_STATS_DESC
@@ -46,17 +45,12 @@ from ests.syntax_stats import (
     is_subordinating_mark,
     predicate_form,
 )
-from ests.utils import get_document, get_nlp
+from ests.utils import get_document, parse_document
 
 TEXT = (
     "La casa, construida por los obreros en 1900, fue vendida. "
     "Dijo que no vendría y se fue dando un portazo."
 )
-
-
-@pytest.fixture(scope="module")
-def nlp():
-    return get_nlp()
 
 
 @pytest.fixture(scope="module")
@@ -69,8 +63,31 @@ def tree(source):
     return get_tree(get_document(source)).words
 
 
-def words(nlp, text):
-    return get_words(tree(nlp(text, disable=["ner"])))
+def words(text):
+    return get_words(tree(parse_document(text)))
+
+
+def parsed(words, heads, deps, pos=None, lemmas=None, morphs=None, text=None):
+    """A Document of one sentence of the words, the words joined by spaces without text, with a
+    parse given by the index of the head of every word, a root its own head"""
+    text = " ".join(words) if text is None else text
+    starts, position = [], 0
+    for word in words:
+        position = text.index(word, position)
+        starts.append(position)
+        position += len(word)
+    document = Document.from_tokens(
+        text, starts, [start + len(word) for start, word in zip(starts, words, strict=True)]
+    )
+    none = [None] * len(words)
+    document.set_columns(
+        head=[0 if head == index else head + 1 for index, head in enumerate(heads)],
+        deprel=["root" if dep == "ROOT" else dep for dep in deps],
+        upos=pos or none,
+        lemma=lemmas or none,
+        feats=[morph or None for morph in morphs] if morphs else none,
+    )
+    return document
 
 
 def test_counts(ss):
@@ -86,7 +103,7 @@ def test_get_stats(ss):
 
 def test_get_stats_values(ss):
     stats = ss.get_stats()
-    assert stats["mean_dependency_distance"] == pytest.approx(2.3333333, rel=1e-6)
+    assert stats["mean_dependency_distance"] == pytest.approx(43 / 18)
     assert stats["tree_depth"] == 4
     assert stats["clauses_per_sent"] == 2
     assert stats["p_complex_sents"] == 0.5
@@ -99,35 +116,33 @@ def test_print_stats(ss, capsys):
     assert [cell.strip() for cell in out[0].split("|")] == ["Statistic", "Value"]
     assert set(out[1]) == {"-"}
     assert len(out) == len(SYNTAX_STATS_DESC) + 2
-    assert [cell.strip() for cell in out[2].split("|")] == ["Mean dependency distance", "2.33"]
+    assert [cell.strip() for cell in out[2].split("|")] == ["Mean dependency distance", "2.39"]
 
 
-def test_doc_source(ss, nlp):
-    assert SyntaxStats(nlp(TEXT)).get_stats() == ss.get_stats()
+def test_document_source(ss):
+    assert SyntaxStats(parse_document(TEXT)).get_stats() == ss.get_stats()
+    assert SyntaxStats(get_document(TEXT)).get_stats() == ss.get_stats()
 
 
-def test_nlp_parameter(ss, nlp):
-    assert SyntaxStats(TEXT, nlp=nlp).get_stats() == ss.get_stats()
-
-
-@pytest.mark.parametrize("source", [1, ["La", "casa"], None, spacy.blank("es")])
+@pytest.mark.parametrize("source", [1, ["La", "casa"], None])
 def test_source_type_error(source):
     with pytest.raises(SourceTypeError):
         SyntaxStats(source)
 
 
-def test_pipeline_parses_after_and_is_not_pickled(nlp):
-    ss = SyntaxStats("La casa fue vendida.", nlp=nlp)
+def test_parses_after_and_pickles():
+    ss = SyntaxStats("La casa fue vendida.")
     assert ss.parse("Otra frase.").text == "Otra frase."
     restored = pickle.loads(pickle.dumps(ss))
-    assert "_nlp" not in vars(restored)
     assert repr(restored.get_stats()) == repr(ss.get_stats())
     assert [token.form for token in restored.sents[0]] == ["La", "casa", "fue", "vendida"]
 
 
-def test_source_without_parse():
-    with pytest.raises(SourceError, match="no dependency parse: parse the text with a model"):
-        SyntaxStats(spacy.blank("es")("La casa es blanca"))
+def test_source_without_the_parts_of_speech():
+    """A Document with a parse is read as it is"""
+    document = parsed(["La", "casa"], [1, 1], ["det", "ROOT"])
+    with pytest.raises(SourceError, match="no parts of speech"):
+        SyntaxStats(document)
 
 
 @pytest.mark.parametrize("source", ["", "   ", "¡¿...!"])
@@ -136,47 +151,44 @@ def test_source_without_words(source):
         SyntaxStats(source)
 
 
-def test_source_too_long(nlp):
-    with pytest.raises(SourceError, match="longer than the limit"):
-        SyntaxStats("hola " * (nlp.max_length // 4), nlp=nlp)
-
-
-def test_symbols_are_not_words(nlp):
-    doc = nlp("El 5 % de la gente paga 10 € o 3 $ + 2. Es así.")
+def test_symbols_are_not_words():
+    doc = parse_document("El 5 % de la gente paga 10 € o 3 $ + 2. Es así.")
     assert SyntaxStats(doc).n_words == BasicStats(doc).n_words
     assert "%" not in [token.form for token in get_words(tree(doc))]
 
 
-def test_is_root(nlp):
-    assert [token.form for token in tree(nlp("La casa es blanca")) if is_root(token)] == ["blanca"]
+def test_is_root():
+    assert [
+        token.form for token in tree(parse_document("La casa es blanca")) if is_root(token)
+    ] == ["blanca"]
 
 
-def test_base_dep(nlp):
-    assert next(base_dep(token) for token in words(nlp, "Se construyó la casa")) == "expl"
+def test_base_dep():
+    assert next(base_dep(token) for token in words("Se construyó la casa")) == "expl"
 
 
-def test_count_children_and_subtree(nlp):
-    tokens = words(nlp, "La casa blanca es bonita")
+def test_count_children_and_subtree():
+    tokens = words("La casa blanca es bonita")
     casa = tokens[1]
     assert count_children(casa) == 2
     assert subtree_len(casa) == 3
 
 
-def test_dependency_distances(nlp):
-    assert calc_dependency_distances(words(nlp, "La casa es blanca")) == [1, 2, 1]
+def test_dependency_distances():
+    assert calc_dependency_distances(words("La casa es blanca")) == [1, 2, 1]
 
 
-def test_dependency_distances_empty(nlp):
-    assert calc_dependency_distances(words(nlp, "Hola")) == []
+def test_dependency_distances_empty():
+    assert calc_dependency_distances(words("Hola")) == []
 
 
-def test_tree_depth(nlp):
-    assert calc_tree_depth(words(nlp, "La casa blanca es muy bonita")) == 2
-    assert calc_tree_depth(words(nlp, "Hola")) == 0
+def test_tree_depth():
+    assert calc_tree_depth(words("La casa blanca es muy bonita")) == 2
+    assert calc_tree_depth(words("Hola")) == 0
 
 
-def test_has_feature(nlp):
-    token = words(nlp, "Los niños juegan")[2]
+def test_has_feature():
+    token = words("Los niños juegan")[2]
     assert has_feature(token, "VerbForm", "Fin")
     assert not has_feature(token, "VerbForm", "Inf")
 
@@ -192,76 +204,75 @@ def test_has_feature(nlp):
         ("Ningún libro es perfecto", is_negation, "Ningún"),
     ],
 )
-def test_word_checks(nlp, text, check, expected):
-    assert [token.form for token in words(nlp, text) if check(token)] == [expected]
+def test_word_checks(text, check, expected):
+    assert [token.form for token in words(text) if check(token)] == [expected]
 
 
-def test_negative_concord(nlp):
-    assert [token.form for token in words(nlp, "No vino nadie") if is_negation(token)] == [
+def test_negative_concord():
+    assert [token.form for token in words("No vino nadie") if is_negation(token)] == [
         "No",
         "nadie",
     ]
 
 
-def test_negation_conjunction(nlp):
-    assert [token.form for token in words(nlp, "Ni tú ni yo") if is_negation(token)] == []
+def test_negation_conjunction():
+    assert [token.form for token in words("Ni tú ni yo") if is_negation(token)] == []
 
 
-def test_valency(nlp):
-    tokens = words(nlp, "El director hizo una revisión y firmó")
+def test_valency():
+    tokens = words("El director hizo una revisión y firmó")
     assert calc_valency(tokens[2]) == 2
 
 
-def test_coordination_chains(nlp):
-    assert calc_coordination_chains(words(nlp, "Compré libros, cuadernos y lápices")) == [3]
+def test_coordination_chains():
+    assert calc_coordination_chains(words("Compré libros, cuadernos y lápices")) == [3]
 
 
-def test_coordination_chains_none(nlp):
-    assert calc_coordination_chains(words(nlp, "Compré un libro")) == []
+def test_coordination_chains_none():
+    assert calc_coordination_chains(words("Compré un libro")) == []
 
 
-def test_clause_heads(nlp):
-    tokens = words(nlp, "Dijo que vendría y se fue")
+def test_clause_heads():
+    tokens = words("Dijo que vendría y se fue")
     assert [token.form for token in tokens if is_clause_head(token)] == ["Dijo", "vendría", "fue"]
 
 
-def test_subordinate_clause_heads(nlp):
-    tokens = words(nlp, "Dijo que vendría cuando terminara")
+def test_subordinate_clause_heads():
+    tokens = words("Dijo que vendría cuando terminara")
     assert [token.form for token in tokens if is_subordinate_clause_head(token)] == [
         "vendría",
         "terminara",
     ]
 
 
-def test_is_predicate(nlp):
-    tokens = words(nlp, "Ella es alta")
+def test_is_predicate():
+    tokens = words("Ella es alta")
     assert is_predicate(tokens[2])
     assert not is_predicate(tokens[0])
 
 
-def test_noun_modifiers(nlp):
-    tokens = words(nlp, "La casa blanca del pueblo es bonita")
+def test_noun_modifiers():
+    tokens = words("La casa blanca del pueblo es bonita")
     assert count_noun_modifiers(tokens[1]) == 3
 
 
-def test_de_modifier(nlp):
-    tokens = words(nlp, "El uso del agua y la vuelta al campo")
+def test_de_modifier():
+    tokens = words("El uso del agua y la vuelta al campo")
     assert [token.form for token in tokens if is_de_modifier(token)] == ["agua"]
 
 
-def test_de_chains(nlp):
-    tokens = words(nlp, "El aumento de la eficiencia del uso de los recursos es notable")
+def test_de_chains():
+    tokens = words("El aumento de la eficiencia del uso de los recursos es notable")
     assert calc_de_chains(tokens) == [3]
 
 
-def test_de_chains_single(nlp):
-    assert calc_de_chains(words(nlp, "El uso del agua es libre")) == []
+def test_de_chains_single():
+    assert calc_de_chains(words("El uso del agua es libre")) == []
 
 
 def test_de_chains_skip_punctuation():
     # A model may tag an opening quote as a complement with de
-    doc = Doc(
-        spacy.blank("es").vocab,
+    doc = parsed(
         words=["uso", "del", "agua", "de", "«", "Bruges"],
         heads=[0, 2, 0, 4, 2, 4],
         deps=["ROOT", "case", "nmod", "case", "nmod", "flat"],
@@ -283,8 +294,8 @@ def test_de_chains_skip_punctuation():
         ("Los niños juegan", []),
     ],
 )
-def test_passive(nlp, text, expected):
-    assert [token.form for token in words(nlp, text) if is_passive(token)] == expected
+def test_passive(text, expected):
+    assert [token.form for token in words(text) if is_passive(token)] == expected
 
 
 @pytest.mark.parametrize(
@@ -295,22 +306,22 @@ def test_passive(nlp, text, expected):
         ("El libro ha sido leído por todos", False),
     ],
 )
-def test_agentless(nlp, text, expected):
-    passive = next(token for token in words(nlp, text) if is_passive(token))
+def test_agentless(text, expected):
+    passive = next(token for token in words(text) if is_passive(token))
     assert is_agentless(passive) is expected
 
 
-def test_agentless_of_an_active_form(nlp):
-    assert not is_agentless(words(nlp, "Los niños juegan")[2])
+def test_agentless_of_an_active_form():
+    assert not is_agentless(words("Los niños juegan")[2])
 
 
-def test_agent(nlp):
-    tokens = words(nlp, "La casa fue construida por los obreros")
+def test_agent():
+    tokens = words("La casa fue construida por los obreros")
     assert [token.form for token in tokens if is_agent(token)] == ["obreros"]
 
 
-def test_has_auxiliary(nlp):
-    tokens = words(nlp, "La casa fue construida")
+def test_has_auxiliary():
+    tokens = words("La casa fue construida")
     assert has_auxiliary(tokens[-1])
     assert not has_auxiliary(tokens[1])
 
@@ -328,17 +339,17 @@ def test_has_auxiliary(nlp):
         ("La casa fue construida", 1, ""),
     ],
 )
-def test_predicate_form(nlp, text, index, form):
-    assert predicate_form(words(nlp, text)[index]) == form
+def test_predicate_form(text, index, form):
+    assert predicate_form(words(text)[index]) == form
 
 
-def test_participle_clause(nlp):
-    tokens = words(nlp, "La casa, construida por los obreros, se vendió")
+def test_participle_clause():
+    tokens = words("La casa, construida por los obreros, se vendió")
     assert [token.form for token in tokens if is_participle_clause(token)] == ["construida"]
 
 
-def test_participle_of_a_compound_tense_is_not_a_clause(nlp):
-    tokens = words(nlp, "El autor ha escrito el libro")
+def test_participle_of_a_compound_tense_is_not_a_clause():
+    tokens = words("El autor ha escrito el libro")
     assert [token.form for token in tokens if is_participle_clause(token)] == []
 
 
@@ -350,8 +361,8 @@ def test_participle_of_a_compound_tense_is_not_a_clause(nlp):
         ("Se fue, dejando la puerta abierta", ["dejando"]),
     ],
 )
-def test_gerund_clause(nlp, text, expected):
-    assert [token.form for token in words(nlp, text) if is_gerund_clause(token)] == expected
+def test_gerund_clause(text, expected):
+    assert [token.form for token in words(text) if is_gerund_clause(token)] == expected
 
 
 @pytest.mark.parametrize(
@@ -364,8 +375,8 @@ def test_gerund_clause(nlp, text, expected):
         "Acabó reconociendo el error",
     ],
 )
-def test_gerund_of_a_periphrasis_is_not_a_clause(nlp, text):
-    assert [token.form for token in words(nlp, text) if is_gerund_clause(token)] == []
+def test_gerund_of_a_periphrasis_is_not_a_clause(text):
+    assert [token.form for token in words(text) if is_gerund_clause(token)] == []
 
 
 @pytest.mark.parametrize(
@@ -393,13 +404,13 @@ def test_gerund_of_a_periphrasis_is_not_a_clause(nlp, text):
         ("El tren llevó a los viajeros al comienzo de la ruta", []),
     ],
 )
-def test_split_predicates(nlp, text, expected):
-    found = find_split_predicates(words(nlp, text))
+def test_split_predicates(text, expected):
+    found = find_split_predicates(words(text))
     assert [f"{verb.form} {noun.form}" for verb, noun in found] == expected
 
 
-def test_split_predicate_prefers_the_fixed_part(nlp):
-    found = find_split_predicates(words(nlp, "Dio comienzo a la sesión"))
+def test_split_predicate_prefers_the_fixed_part():
+    found = find_split_predicates(words("Dio comienzo a la sesión"))
     assert [noun.form for _, noun in found] == ["comienzo"]
 
 
@@ -428,9 +439,9 @@ def test_split_predicate_prefers_the_fixed_part(nlp):
         ("Hay que salir.", 1, 0),
     ],
 )
-def test_clause_head_of_an_infinitive(nlp, text, clauses, infinitive_clauses):
+def test_clause_head_of_an_infinitive(text, clauses, infinitive_clauses):
     """An infinitive under xcomp is a clause unless it makes one predicate with its verb"""
-    doc = nlp(text)
+    doc = parse_document(text)
     assert sum(is_clause_head(token) for token in tree(doc)) == clauses
     assert sum(is_infinitive_clause_head(token) for token in tree(doc)) == infinitive_clauses
     subordinate = sum(is_subordinate_clause_head(token) for token in tree(doc))
@@ -453,9 +464,9 @@ def test_clause_head_of_an_infinitive(nlp, text, clauses, infinitive_clauses):
         ("Sé que os habéis posado aquí.", 2, []),
     ],
 )
-def test_clause_head_by_the_form_of_the_predicate(nlp, text, clauses, gerund_clauses):
+def test_clause_head_by_the_form_of_the_predicate(text, clauses, gerund_clauses):
     """The first auxiliary or copula gives the form of a predicate"""
-    doc = nlp(text)
+    doc = parse_document(text)
     assert sum(is_clause_head(token) for token in tree(doc)) == clauses
     assert [token.form for token in tree(doc) if is_gerund_clause(token)] == gerund_clauses
 
@@ -480,9 +491,8 @@ def test_clause_head_by_the_form_of_the_predicate(nlp, text, clauses, gerund_cla
         (["Volvió", "á", "salir"], ["ROOT", "obj", "xcomp"], ["volver", "á", "salir"], False),
     ],
 )
-def test_clause_head_of_an_infinitive_by_its_link(nlp, words, deps, lemmas, expected):
-    doc = Doc(
-        nlp.vocab,
+def test_clause_head_of_an_infinitive_by_its_link(words, deps, lemmas, expected):
+    doc = parsed(
         words=words,
         heads=[0, 0 if deps[1] == "obj" else 2, 0],
         deps=deps,
@@ -493,10 +503,9 @@ def test_clause_head_of_an_infinitive_by_its_link(nlp, words, deps, lemmas, expe
     assert is_clause_head(tree(doc)[2]) is expected
 
 
-def test_clause_head_of_an_infinitive_under_a_misread_verb(nlp):
+def test_clause_head_of_an_infinitive_under_a_misread_verb():
     """A verb the model reads as a proper noun is looked up by its lemma of lemmatize"""
-    doc = Doc(
-        nlp.vocab,
+    doc = parsed(
         words=["Solía", "salir"],
         heads=[0, 0],
         deps=["ROOT", "xcomp"],
@@ -539,12 +548,9 @@ def test_clause_head_of_an_infinitive_under_a_misread_verb(nlp):
         ),
     ],
 )
-def test_clause_head_of_an_infinitive_subject_or_conjunct(
-    nlp, words, heads, deps, pos, lemmas, clause
-):
+def test_clause_head_of_an_infinitive_subject_or_conjunct(words, heads, deps, pos, lemmas, clause):
     """An infinitive under csubj or conj of a periphrasis is no clause; parecer raises only xcomp"""
-    doc = Doc(
-        nlp.vocab,
+    doc = parsed(
         words=words,
         heads=heads,
         deps=deps,
@@ -556,6 +562,19 @@ def test_clause_head_of_an_infinitive_subject_or_conjunct(
     assert is_clause_head(infinitive) is clause
 
 
+def test_clause_head_of_an_infinitive_under_xcomp_of_parecer():
+    """parecer raises an infinitive under xcomp, as under csubj after it"""
+    doc = parsed(
+        words=["Parece", "dormir"],
+        heads=[0, 0],
+        deps=["ROOT", "xcomp"],
+        pos=["VERB", "VERB"],
+        lemmas=["parecer", "dormir"],
+        morphs=["VerbForm=Fin", "VerbForm=Inf"],
+    )
+    assert not is_clause_head(tree(doc)[1])
+
+
 @pytest.mark.parametrize(
     ("text", "expected"),
     [
@@ -565,14 +584,14 @@ def test_clause_head_of_an_infinitive_subject_or_conjunct(
         ("Intentando salir, se cayó.", False),
     ],
 )
-def test_infinitive_clause(nlp, text, expected):
+def test_infinitive_clause(text, expected):
     """An infinitive in a gerund phrase belongs to that phrase"""
-    (infinitive,) = [token for token in tree(nlp(text)) if token.deprel == "xcomp"]
+    (infinitive,) = [token for token in tree(parse_document(text)) if is_infinitive(token)]
     assert is_infinitive_clause(infinitive) is expected
 
 
-def test_infinitive_clauses(nlp):
-    ss = SyntaxStats(nlp("Quiere salir. Sé que os habéis posado aquí."))
+def test_infinitive_clauses():
+    ss = SyntaxStats(parse_document("Quiere salir. Sé que os habéis posado aquí."))
     assert (ss.n_clauses, ss.n_subordinate_clauses, ss.n_infinitive_clauses) == (4, 1, 1)
     assert ss.get_stats()["infinitive_clauses_per_sent"] == 0.5
     assert ss.get_stats()["p_complex_sents"] == 0.5
@@ -582,10 +601,9 @@ def test_infinitive_clauses(nlp):
     ("auxiliary", "form"),
     [("habéis", "Fin"), ("haberse", "Inf"), ("habiéndose", "Ger"), ("á", "Part")],
 )
-def test_predicate_form_of_an_auxiliary_without_a_form(nlp, auxiliary, form):
+def test_predicate_form_of_an_auxiliary_without_a_form(auxiliary, form):
     """A form of a verb of AUXILIARY_VERBS is read by its ending, anything else skipped"""
-    doc = Doc(
-        nlp.vocab,
+    doc = parsed(
         words=[auxiliary, "llegado"],
         heads=[1, 1],
         deps=["aux", "ROOT"],
@@ -594,13 +612,18 @@ def test_predicate_form_of_an_auxiliary_without_a_form(nlp, auxiliary, form):
     assert predicate_form(tree(doc)[1]) == form
 
 
-def test_auxiliary_form_of_an_infinitive_read_as_a_noun(nlp):
+def test_auxiliary_form_of_an_infinitive_read_as_a_noun():
     """The tagger can read an infinitive auxiliary as a noun without a verb form (el ser)"""
-    doc = nlp("Me valió el ser saludado por todos.")
-    ss = SyntaxStats(doc)
+    doc = parsed(
+        words=["el", "ser", "saludado"],
+        heads=[1, 2, 2],
+        deps=["det", "aux:pass", "ROOT"],
+        pos=["DET", "NOUN", "VERB"],
+        lemmas=["el", "ser", "saludar"],
+        morphs=["", "", "VerbForm=Part"],
+    )
     (word,) = [word for word in tree(doc) if word.form == "ser"]
-    assert word.upos == "NOUN" and "VerbForm" not in word.feats
-    assert ss.auxiliary_form(word) == "Inf"
+    assert SyntaxStats(doc).auxiliary_form(word) == "Inf"
 
 
 @pytest.mark.parametrize(
@@ -644,9 +667,8 @@ def test_auxiliary_form_of_an_infinitive_read_as_a_noun(nlp):
         ),
     ],
 )
-def test_clause_head_by_a_built_form(nlp, words, heads, deps, morphs, form, clause):
-    doc = Doc(
-        nlp.vocab,
+def test_clause_head_by_a_built_form(words, heads, deps, morphs, form, clause):
+    doc = parsed(
         words=words,
         heads=heads,
         deps=deps,
@@ -658,17 +680,16 @@ def test_clause_head_by_a_built_form(nlp, words, heads, deps, morphs, form, clau
     assert is_clause_head(tree(doc)[-1]) is clause
 
 
-def test_clause_head_of_a_punctuation_mark(nlp):
-    assert not is_clause_head(tree(nlp("La casa es blanca."))[-1])
+def test_clause_head_of_a_punctuation_mark():
+    assert not is_clause_head(tree(parse_document("La casa es blanca."))[-1])
 
 
 @pytest.mark.parametrize(
     ("pos", "expected"),
     [("VERB", True), ("ADV", False)],
 )
-def test_clause_head_of_a_parenthetical(nlp, pos, expected):
-    doc = Doc(
-        nlp.vocab,
+def test_clause_head_of_a_parenthetical(pos, expected):
+    doc = parsed(
         words=["El", "libro", "es", "bueno", "claro"],
         heads=[1, 3, 3, 3, 3],
         deps=["det", "nsubj", "cop", "ROOT", "parataxis"],
@@ -677,9 +698,8 @@ def test_clause_head_of_a_parenthetical(nlp, pos, expected):
     assert is_clause_head(tree(doc)[4]) is expected
 
 
-def test_split_predicate_of_an_unlisted_relation(nlp):
-    doc = Doc(
-        nlp.vocab,
+def test_split_predicate_of_an_unlisted_relation():
+    doc = parsed(
         words=["Hizo", "el", "trabajo", "revisión"],
         heads=[0, 2, 0, 0],
         deps=["ROOT", "det", "obj", "appos"],
@@ -689,13 +709,13 @@ def test_split_predicate_of_an_unlisted_relation(nlp):
     assert find_split_predicates(get_words(tree(doc))) == []
 
 
-def test_light_verb(nlp):
-    tokens = words(nlp, "El director hizo una revisión")
+def test_light_verb():
+    tokens = words("El director hizo una revisión")
     assert [token.form for token in tokens if is_light_verb(token)] == ["hizo"]
 
 
-def test_split_predicate_noun(nlp):
-    verb, noun = words(nlp, "Hizo una revisión")[0], words(nlp, "Hizo una revisión")[2]
+def test_split_predicate_noun():
+    verb, noun = words("Hizo una revisión")[0], words("Hizo una revisión")[2]
     assert is_split_predicate_noun(noun, verb)
 
 
@@ -708,12 +728,12 @@ def test_split_predicate_noun(nlp):
         ("parte", "dio", False),
     ],
 )
-def test_split_predicate_noun_of_a_fixed_expression(nlp, noun_text, verb_text, expected):
+def test_split_predicate_noun_of_a_fixed_expression(noun_text, verb_text, expected):
     noun = next(
-        token for token in words(nlp, f"Se llevó a {noun_text} el plan") if token.form == noun_text
+        token for token in words(f"Se llevó a {noun_text} el plan") if token.form == noun_text
     )
     verb = next(
-        token for token in words(nlp, f"El juez {verb_text} el plan") if token.form == verb_text
+        token for token in words(f"El juez {verb_text} el plan") if token.form == verb_text
     )
     assert is_split_predicate_noun(noun, verb) is expected
 
@@ -726,10 +746,19 @@ def test_split_predicates_attribute():
 
 
 def test_se_constructions():
-    ss = SyntaxStats("Se construyó la casa. Aquí se trabaja mucho.")
+    """The passive and the impersonal se are counted by their relations"""
+    doc = parsed(
+        words=["Se", "construye", "la", "casa", "y", "se", "trabaja"],
+        heads=[1, 1, 3, 1, 6, 6, 1],
+        deps=["expl:pass", "ROOT", "det", "nsubj:pass", "cc", "expl:impers", "conj"],
+        pos=["PRON", "VERB", "DET", "NOUN", "CCONJ", "PRON", "VERB"],
+        lemmas=["él", "construir", "el", "casa", "y", "él", "trabajar"],
+        text="Se construye la casa y se trabaja",
+    )
+    ss = SyntaxStats(doc)
     assert ss.n_se_passives == 1
     assert ss.n_impersonal_se == 1
-    assert ss.se_passives_per_sent == 0.5
+    assert ss.se_passives_per_sent == 1.0
 
 
 def test_single_word_sentence():
@@ -759,73 +788,80 @@ def test_empty_bases():
     assert ss.max_de_chain_len == 0
 
 
-def marked_conjunct(words, deps, heads):
-    """A Doc of a main clause and a clause under conj with a subject of its own"""
-    pos = {"ROOT": "VERB", "conj": "VERB", "nsubj": "PRON", "cc": "CCONJ", "dep": "SPACE"}
-    return Doc(
-        spacy.blank("es").vocab,
+def marked_conjunct(words, deps, heads, text=None):
+    """A Document of a main clause and a clause under conj with a subject of its own"""
+    pos = {"ROOT": "VERB", "conj": "VERB", "nsubj": "PRON", "cc": "CCONJ"}
+    return parsed(
         words=words,
         heads=heads,
         deps=deps,
         pos=[pos.get(dep, "SCONJ") for dep in deps],
         morphs=["Mood=Ind|VerbForm=Fin" if pos.get(dep) == "VERB" else "" for dep in deps],
         lemmas=[word.lower() for word in words],
+        text=text,
     )
 
 
 @pytest.mark.parametrize(
-    ("words", "deps", "heads", "expected"),
+    ("words", "deps", "heads", "text", "expected"),
     [
-        # A model attaches a clause after y to the main one
+        # A parser attaches a clause after y to the main one
         (
             ["Entró", "y", "como", "ella", "dormía"],
             ["ROOT", "cc", "mark", "nsubj", "conj"],
             [0, 4, 4, 4, 0],
+            None,
             True,
         ),
         (
             ["Salió", "ya", "que", "ella", "dormía"],
             ["ROOT", "mark", "fixed", "nsubj", "conj"],
             [0, 4, 1, 4, 0],
+            None,
             True,
         ),
         (
             ["Salió", "ya", "ella", "dormía"],
             ["ROOT", "mark", "nsubj", "conj"],
             [0, 3, 3, 0],
+            None,
             False,
         ),
         (
             ["Calló", "sino", "que", "ella", "habló"],
             ["ROOT", "cc", "mark", "nsubj", "conj"],
             [0, 4, 4, 4, 0],
+            None,
             False,
         ),
         # A line break of a wrapped text between the two words
         (
-            ["Calló", "sino", "\n", "que", "ella", "habló"],
-            ["ROOT", "cc", "dep", "mark", "nsubj", "conj"],
-            [0, 5, 1, 5, 5, 0],
+            ["Calló", "sino", "que", "ella", "habló"],
+            ["ROOT", "cc", "mark", "nsubj", "conj"],
+            [0, 4, 4, 4, 0],
+            "Calló sino\nque ella habló",
             False,
         ),
         (
             ["Calló", "sino", "porque", "ella", "habló"],
             ["ROOT", "cc", "mark", "nsubj", "conj"],
             [0, 4, 4, 4, 0],
+            None,
             True,
         ),
         (
             ["Habló", "y", "que", "ella", "calló"],
             ["ROOT", "cc", "mark", "nsubj", "conj"],
             [0, 4, 4, 4, 0],
+            None,
             True,
         ),
     ],
 )
-def test_conjunct_with_a_subordinating_mark(words, deps, heads, expected):
+def test_conjunct_with_a_subordinating_mark(words, deps, heads, text, expected):
     """A conjunct with a conjunction of SUBORDINATING_MARKS, of one word or fixed, is a
     subordinate clause and no T-unit of its own; sino que coordinates, sino porque does not"""
-    doc = marked_conjunct(words, deps, heads)
+    doc = marked_conjunct(words, deps, heads, text)
     mark = next(token for token in tree(doc) if token.deprel == "mark")
     assert is_subordinating_mark(mark) is expected
     assert is_subordinate_clause_head(tree(doc)[-1]) is expected
@@ -833,25 +869,20 @@ def test_conjunct_with_a_subordinating_mark(words, deps, heads, expected):
     assert (stats.n_subordinate_clauses, stats.n_t_units) == ((1, 1) if expected else (0, 2))
 
 
-def test_infinitive_conjunct_with_a_subordinating_mark(nlp):
-    """The model attaches an indirect question with an infinitive as a conjunct of its verb:
-    with its conjunction it heads an infinitive clause"""
-    tokens = words(nlp, "No sabía si quedarse o si marcharse.")
-    assert [token.deprel for token in tokens if token.form in ("quedarse", "marcharse")] == [
-        "conj",
-        "conj",
-    ]
+def test_infinitive_conjunct_with_a_subordinating_mark():
+    """An indirect question with an infinitive heads an infinitive clause with its conjunction,
+    and so does its conjunct"""
+    tokens = words("No sabía si quedarse o si marcharse.")
     assert [token.form for token in tokens if is_infinitive_clause_head(token)] == [
-        "quedarse",
-        "marcharse",
+        "quedar",
+        "marchar",
     ]
 
 
 def test_subordinate_clause_up_a_long_chain_of_conjuncts():
     """A chain of conjuncts longer than the limit of recursion is followed up to its head"""
     n = 700
-    doc = Doc(
-        spacy.blank("es").vocab,
+    doc = parsed(
         words=["va"] * n,
         heads=[0, *range(n - 1)],
         deps=["ROOT", "advcl", *["conj"] * (n - 2)],
@@ -860,8 +891,7 @@ def test_subordinate_clause_up_a_long_chain_of_conjuncts():
     assert is_subordinate_clause_head(tree(doc)[-1])
     assert not is_subordinate_clause_head(tree(doc)[0])
     # A clause beside the root, not under it, is not subordinate
-    doc = Doc(
-        spacy.blank("es").vocab,
+    doc = parsed(
         words=["va", "viene", "sale"],
         heads=[0, 0, 1],
         deps=["ROOT", "parataxis", "conj"],
@@ -894,18 +924,18 @@ def test_subordinate_clause_up_a_long_chain_of_conjuncts():
         ("Quiere venir.", {"clauses_per_t_unit": 1.0, "verb_phrases_per_t_unit": 2.0}),
     ],
 )
-def test_order_chains_and_t_units(nlp, text, expected):
+def test_order_chains_and_t_units(text, expected):
     """Words before the root, preverbal subjects, prepositional chains and T-units on Spanish
     sentences, with the Spanish hooks of the clauses"""
-    stats = SyntaxStats(nlp(text)).get_stats()
+    stats = SyntaxStats(parse_document(text)).get_stats()
     assert {key: stats[key] for key in expected} == pytest.approx(expected)
 
 
-def test_similarity_of_adjacent_sentences(nlp):
+def test_similarity_of_adjacent_sentences():
     """Sentences of one structure: no edit distance of their parts of speech, the same triples"""
-    stats = SyntaxStats(nlp("El niño lee un libro. La niña escribe una carta."))
+    stats = SyntaxStats(parse_document("El niño lee un libro. La niña escribe una carta."))
     assert (stats.pos_edit_distance, stats.syntax_similarity) == (0.0, 1.0)
-    one = SyntaxStats(nlp("El niño lee un libro."))
+    one = SyntaxStats(parse_document("El niño lee un libro."))
     assert isnan(one.pos_edit_distance) and isnan(one.syntax_similarity)
 
 
@@ -921,15 +951,15 @@ def test_similarity_of_adjacent_sentences(nlp):
         ("Compré el libro.", {"n_nominal_objects": 1, "n_preverbal_objects": 0}),
     ],
 )
-def test_counts_of_l2sca_and_word_order(nlp, text, expected):
-    stats = SyntaxStats(nlp(text))
+def test_counts_of_l2sca_and_word_order(text, expected):
+    stats = SyntaxStats(parse_document(text))
     assert {key: getattr(stats, key) for key in expected} == expected
 
 
-def test_prep_complements_of_spanish_prepositions(nlp):
+def test_prep_complements_of_spanish_prepositions():
     """A contraction (del) and a preposition of several words (junto a, a pesar de) mark a
     complement; the complements of one chain make a prepositional chain"""
-    doc = nlp("Vive junto a la playa del norte. A pesar de la lluvia, salimos.")
+    doc = parse_document("Vive junto a la playa del norte. A pesar de la lluvia, salimos.")
     assert [token.form for token in tree(doc) if is_prep_complement(token)] == [
         "playa",
         "norte",

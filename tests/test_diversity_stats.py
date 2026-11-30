@@ -1,7 +1,6 @@
 from math import e, isnan, log10
 
 import pytest
-import spacy
 from anyts.constants import DIVERSITY_STATS_DESC
 
 from ests import DiversityStats, WordsExtractor
@@ -17,7 +16,7 @@ from ests.diversity_stats import (
     calc_orlov_z,
 )
 from ests.exceptions import ParameterError, SourceError, SourceTypeError
-from ests.utils import get_document, get_nlp
+from ests.utils import get_document, parse_document
 
 TEXT = (
     "Los tesauros son una clase especial de recursos lexicográficos que se caracterizan por"
@@ -82,16 +81,16 @@ def test_init_type_error(text):
         DiversityStats(text)
 
 
-def test_init_doc_lowercase():
-    doc = spacy.blank("es")(RIDDLE_TEXT)
-    assert DiversityStats(doc).words == DiversityStats(RIDDLE_TEXT).words == riddle
-    assert DiversityStats(doc).ttr == DiversityStats(RIDDLE_TEXT).ttr
+def test_init_document_lowercase():
+    document = get_document(RIDDLE_TEXT)
+    assert DiversityStats(document).words == DiversityStats(RIDDLE_TEXT).words == riddle
+    assert DiversityStats(document).ttr == DiversityStats(RIDDLE_TEXT).ttr
 
 
 def test_init_byte_order_mark():
-    """The words of a string and of its Doc are the same with a byte order mark"""
+    """The words of a string and of its Document are the same with a byte order mark"""
     text = "\ufeff" + RIDDLE_TEXT
-    assert DiversityStats(text).words == DiversityStats(spacy.blank("es")(text)).words == riddle
+    assert DiversityStats(text).words == DiversityStats(get_document(text)).words == riddle
 
 
 def test_init_extractor_lowercase():
@@ -103,12 +102,14 @@ def test_init_extractor_lowercase():
     assert custom.ttr == default.ttr == pytest.approx(6 / 11)
 
 
-def test_init_doc_with_extractor():
-    """A given extractor is applied to the text of a Doc instead of its tokens"""
-    doc = spacy.blank("es")(RIDDLE_TEXT)
+def test_init_document_with_extractor():
+    """A given extractor is applied to the text of a Document instead of its tokens"""
+    document = get_document(RIDDLE_TEXT)
     extractor = WordsExtractor(stopwords=["no", "cuándo"])
-    assert DiversityStats(doc, extractor).words == DiversityStats(RIDDLE_TEXT, extractor).words
-    assert "no" not in DiversityStats(doc, extractor).words
+    assert (
+        DiversityStats(document, extractor).words == DiversityStats(RIDDLE_TEXT, extractor).words
+    )
+    assert "no" not in DiversityStats(document, extractor).words
 
 
 def test_init_params_checked_first():
@@ -175,15 +176,15 @@ def test_print_stats(capsys, ds):
 
 def test_orlov_z_and_burstiness(ds):
     """Orlov's Z and the burstiness of the core over the lower-cased Spanish words, of a string
-    and of a Doc"""
+    and of a Document"""
     words = list(ds.words)
     assert ds.orlov_z == pytest.approx(1568.9097662611887)
     assert ds.orlov_z == calc_orlov_z(words)
     # de, la, los, significados occur five times or more
     assert ds.burstiness == pytest.approx(-0.2595819943256205)
     assert ds.burstiness == calc_burstiness(words)
-    doc = DiversityStats(get_nlp()(TEXT))
-    assert (doc.orlov_z, doc.burstiness) == (ds.orlov_z, ds.burstiness)
+    document = DiversityStats(parse_document(TEXT))
+    assert (document.orlov_z, document.burstiness) == (ds.orlov_z, ds.burstiness)
     assert isnan(DiversityStats(RIDDLE_TEXT).burstiness)
     assert DiversityStats("sí no sí no sí no sí no sí no").burstiness == -1.0
 

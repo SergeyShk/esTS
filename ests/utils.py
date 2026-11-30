@@ -3,11 +3,11 @@ from __future__ import annotations
 import functools
 from collections.abc import Callable, Iterable, Iterator
 from functools import lru_cache
-from pathlib import Path
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import Any, TypeVar, cast
 
 import esmorph
-from anyseg import Segmenter
+import essyntax
+from anyseg import Document, Segmenter
 from anyts.constants import MESSAGES
 from anyts.document import to_document
 from anyts.utils import (
@@ -15,17 +15,11 @@ from anyts.utils import (
     check_word,
     count_words_by_spans as count_words_by_spans,
     find_phrases as find_phrases,
-    is_language,
     is_punctuation,
 )
 
-from .constants import SPACY_MODEL, VERBAL_NOUN_LEMMAS, VERBAL_NOUN_SUFFIXES
-from .exceptions import DatasetNotFoundError, SourceError, SourceTypeError
-
-if TYPE_CHECKING:
-    from anyseg import Document
-    from spacy.language import Language
-    from spacy.tokens import Doc
+from .constants import VERBAL_NOUN_LEMMAS, VERBAL_NOUN_SUFFIXES
+from .exceptions import SourceTypeError
 
 # The segmenter of Spanish into tokens and sentences
 SEGMENTER = Segmenter("es")
@@ -59,10 +53,6 @@ def _takes_words(function: F) -> F:
 
     checked.__unchecked__ = function  # type: ignore[attr-defined]
     return cast(F, checked)
-
-
-# Components of a model that the component esmorph replaces in load_pipeline
-MORPH_COMPONENTS = ("morphologizer", "lemmatizer")
 
 
 def iter_tokens(text: str) -> Iterator[tuple[int, int, str]]:
@@ -161,24 +151,22 @@ def iter_text_sents(text: str) -> Iterator[tuple[int, int, str]]:
     return ((span.start, span.end, span.text) for span in SEGMENTER.sentenize(text))
 
 
-def get_document(source: str | Doc | Document) -> Document:
+def get_document(source: str | Document) -> Document:
     """
     Getting the document of a data source in the model of anySeg
 
     Description:
         A string is segmented by anySeg (the tokens of iter_tokens, the sentences
-        of iter_text_sents); a Doc keeps its tokens, columns and sentences, and a
-        Doc without sentences gets those of iter_text_sents (to_document of the
-        core); a Document is returned as it is
+        of iter_text_sents); a Document is returned as it is
 
     Arguments:
-        source (str|Doc|Document): Data source
+        source (str|Document): Data source
 
     Returns:
         Document: Document of anySeg
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc nor a Document
+        SourceTypeError: If the source is neither a string nor a Document
 
     Example:
         >>> from ests.utils import get_document
@@ -190,43 +178,102 @@ def get_document(source: str | Doc | Document) -> Document:
     """
     if isinstance(source, str):
         return SEGMENTER.segment(source)
-    return to_document(source, sentenize=iter_text_sents)
+    return to_document(source)
 
 
 def _annotate_text(text: str) -> Document:
     """The document of a string (get_document) with the lemmas, the parts of speech and the
-    features of esMorph in the context of its sentences"""
-    document = SEGMENTER.segment(text)
-    get_morph_analyzer().annotate(document)
+    features of esMorph in the context of its sentences; a token esMorph reads as several
+    words (dámelo) gets them"""
+    return get_morph_analyzer().annotate(SEGMENTER.segment(text))
+
+
+@lru_cache(maxsize=1)
+def get_syntax_parser() -> essyntax.Parser:
+    """
+    Getting the dependency parser esSyntax
+
+    Returns:
+        Parser: Dependency parser
+    """
+    return essyntax.Parser()
+
+
+def parse_document(source: str | Document) -> Document:
+    """
+    Getting the document of anySeg with its morphology and syntax
+
+    Description:
+        The document of get_document with the lemmas, the parts of speech and the
+        features of esMorph in the context of its sentences and the dependency tree
+        of esSyntax; a token esMorph reads as several words (dámelo) gets them. A
+        Document with a dependency parse is returned as it is, one without it is
+        parsed as a copy with the same tokens and sentences; the copy of the last
+        such document is kept, so that the syntax and the highlighting of one
+        document parse it once
+
+    Arguments:
+        source (str|Document): Data source
+
+    Returns:
+        Document: Parsed document of anySeg
+
+    Raises:
+        SourceTypeError: If the source is neither a string nor a Document
+
+    Example:
+        >>> from ests import parse_document
+        >>> document = parse_document("Salió del cine.")
+        >>> [(word.form, word.lemma, word.upos, word.head, word.deprel) for word in document.words]
+        [('Salió', 'salir', 'VERB', 0, 'root'), ('de', 'de', 'ADP', 4, 'case'), ('el', 'el', 'DET', 4, 'det'), ('cine', 'cine', 'NOUN', 1, 'obl'), ('.', '.', 'PUNCT', 1, 'punct')]
+    """
+    global _last_parse
+    document = get_document(source)
+    if isinstance(source, str):
+        return _parsed(document)
+    if any(head is not None for head in document.column("head")):
+        return document
+    last = _last_parse
+    if last is not None and last[0] is document:
+        return last[1]
+    parsed = _parsed(_copy_tokens(document))
+    _last_parse = (document, parsed)
+    return parsed
+
+
+# A document without a dependency parse and its parsed copy from the last call of parse_document
+_last_parse: tuple[Document, Document] | None = None
+
+
+def _parsed(document: Document) -> Document:
+    """The document with the analyses of esMorph and the tree of esSyntax"""
+    document = get_morph_analyzer().annotate(document)
+    get_syntax_parser().annotate(document)
     return document
 
 
-def _parse_text(text: str, nlp: Language | None, disable: Iterable[str]) -> Document:
-    """
-    The document of a string parsed by a pipeline, nlp or get_nlp(), without the
-    components of disable; a string longer than the max_length of the pipeline raises
-    SourceError
-    """
-    pipeline = nlp or get_nlp()
-    if len(text) > pipeline.max_length:
-        raise SourceError(
-            f"The text of {len(text)} characters is longer than the limit of the "
-            f"pipeline ({pipeline.max_length}): split it into parts or raise "
-            "max_length on a pipeline of your own and pass it in nlp"
-        )
-    return get_document(pipeline(text, disable=list(disable)))
+def _copy_tokens(document: Document) -> Document:
+    """A document with the tokens and the sentences of document, without the columns of the
+    words"""
+    tokens = document.tokens
+    starts: list[int] = []
+    sentence = -1
+    for number, token in enumerate(tokens):
+        if token.sentence.index != sentence:
+            starts.append(number)
+            sentence = token.sentence.index
+    return Document.from_tokens(
+        document.text,
+        [token.start for token in tokens],
+        [token.end for token in tokens],
+        sentence_starts=starts,
+    )
 
 
 def _check_text(text: object) -> None:
     """A text that is not a string"""
     if not isinstance(text, str):
         raise SourceTypeError(MESSAGES["text_type"].format(type=type(text).__name__))
-
-
-def _check_nlp(nlp: object) -> None:
-    """A pipeline that is not a spaCy Language (is_language)"""
-    if nlp is not None and not is_language(nlp):
-        raise SourceTypeError("The pipeline must be a spaCy Language")
 
 
 @lru_cache(maxsize=1)
@@ -275,95 +322,6 @@ def _verb_lemmas(word: str) -> tuple[str, ...]:
     in their order: fue - ser, ir"""
     analyses = get_morph_analyzer().analyze(word)
     return tuple(dict.fromkeys(a.lemma for a in analyses if a.pos in ("VERB", "AUX")))
-
-
-def load_pipeline(
-    model: str = SPACY_MODEL, exclude: str | Iterable[str] = (), **kwargs: Any
-) -> Language:
-    """
-    Loading the recommended spaCy pipeline
-
-    Description:
-        A spaCy model with the tokenizer anyseg.Tokenizer.v1 and the component
-        anyseg_sentencizer first, so that the tokens and the sentences of a Doc are
-        those of a string (iter_tokens, iter_text_sents), and the component esmorph
-        of esMorph after it in place of the morphologizer and the lemmatizer of the
-        model, so that the parts of speech, the features and the lemmas are those
-        of a string too; the parser and the other components are the model's. A
-        contraction (del, al) is one token with the analysis of its first word, its
-        words are in token._.anyseg_words. A saved pipeline loads with spacy.load,
-        as the factories of anySeg and esMorph are entry points
-
-    Arguments:
-        model (str): Name or path of a spaCy model: es_core_news_sm, es_core_news_md,
-            es_core_news_lg
-        exclude (str|list[str]): Components of the model not to load, e.g. ner
-        **kwargs: The other parameters of spacy.load; the tokenizer of config is
-            replaced by that of anySeg
-
-    Returns:
-        Language: Pipeline
-
-    Raises:
-        DatasetNotFoundError: If the model is not installed or there is no pipeline at the path
-
-    Example:
-        >>> from ests import load_pipeline
-        >>> nlp = load_pipeline(exclude="ner")
-        >>> nlp.pipe_names
-        ['anyseg_sentencizer', 'esmorph', 'tok2vec', 'parser', 'attribute_ruler']
-        >>> doc = nlp("--Dámelo --dijo el Sr. García.\\n\\nVino del pueblo")
-        >>> [token.text for token in doc if not token.is_space]
-        ['--', 'Dámelo', '--', 'dijo', 'el', 'Sr.', 'García', '.', 'Vino', 'del', 'pueblo']
-        >>> [sent.text.strip() for sent in doc.sents]
-        ['--Dámelo --dijo el Sr. García.', 'Vino del pueblo']
-    """
-    import spacy
-
-    excluded = [exclude] if isinstance(exclude, str) else list(exclude)
-    config = dict(kwargs.pop("config", {}))
-    config["nlp"] = {**config.get("nlp", {}), "tokenizer": {"@tokenizers": "anyseg.Tokenizer.v1"}}
-    try:
-        nlp = spacy.load(model, exclude=[*excluded, *MORPH_COMPONENTS], config=config, **kwargs)
-    except OSError as error:
-        # A path names a saved pipeline, which no download gives
-        if Path(model).exists() or any(sep in str(model) for sep in ("/", "\\")):
-            raise DatasetNotFoundError(f"No spaCy pipeline at {model}: {error}") from error
-        raise DatasetNotFoundError(
-            f"The spaCy model {model} is not installed: python -m spacy download {model}"
-        ) from error
-    if "anyseg_sentencizer" not in nlp.component_names:
-        nlp.add_pipe("anyseg_sentencizer", first=True)
-    if "esmorph" not in nlp.component_names:
-        nlp.add_pipe("esmorph", after="anyseg_sentencizer")
-    return nlp
-
-
-@lru_cache(maxsize=4)
-def _load_nlp(model: str) -> Language:
-    """The pipeline of load_pipeline, once per model"""
-    return load_pipeline(model)
-
-
-def get_nlp(model: str = SPACY_MODEL) -> Language:
-    """
-    Loading the pipeline of load_pipeline, once per process and model
-
-    Arguments:
-        model (str): Name or path of the model
-
-    Returns:
-        Language: Loaded pipeline
-
-    Raises:
-        DatasetNotFoundError: If the model is not installed
-
-    Example:
-        >>> from ests.utils import get_nlp
-        >>> get_nlp() is get_nlp("es_core_news_sm")
-        True
-    """
-    return _load_nlp(model)
 
 
 def is_verbal_noun(lemma: str) -> bool:

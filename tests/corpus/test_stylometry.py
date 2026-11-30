@@ -1,13 +1,12 @@
 import numpy as np
 import pandas as pd
 import pytest
-import spacy
 
 from ests import WordsExtractor
 from ests.constants import FUNCTION_UD_POS
 from ests.corpus import function_words_profile
 from ests.exceptions import SourceError, SourceTypeError
-from ests.utils import get_nlp
+from ests.utils import get_document, get_morph_analyzer
 
 texts = {
     "A": (
@@ -38,25 +37,19 @@ def test_function_words_profile():
     assert function_words_profile(["el", " ", "gato", ""]) == function_words_profile(
         ["el", "gato"]
     )
-    # A Doc without parts of speech is tagged as a list of its words
-    assert function_words_profile(spacy.blank("es")(" ".join(words))) == profile
-    untagged = get_nlp()(texts["A"], disable=["esmorph"])
-    assert not untagged.has_annotation("POS")
+    # A Document without parts of speech is tagged as a list of its words
+    assert function_words_profile(get_document(" ".join(words))) == profile
+    untagged = get_document(texts["A"])
     assert function_words_profile(untagged) == function_words_profile(
-        [token.text for token in untagged]
-    )
-    # The SPACE of a line break that the attribute ruler tags is no tagging of the words
-    lines = texts["A"].replace(". ", ".\n")
-    untagged = get_nlp()(lines, disable=["esmorph"])
-    assert untagged.has_annotation("POS")
-    assert function_words_profile(untagged) == function_words_profile(
-        [token.text for token in untagged]
+        [token.text for token in untagged.tokens]
     )
 
 
 def test_function_words_profile_tagged():
-    doc = get_nlp()("Él dijo que el gato dormía, pero ¡ay!, nadie lo vio.")
-    profile = function_words_profile(doc)
+    document = get_morph_analyzer().annotate(
+        get_document("Él dijo que el gato dormía, pero ¡ay!, nadie lo vio.")
+    )
+    profile = function_words_profile(document)
     assert profile["PRON"] == pytest.approx(3 / 11)
     assert profile["SCONJ"] == pytest.approx(1 / 11)
     assert profile["CCONJ"] == pytest.approx(1 / 11)
@@ -70,7 +63,7 @@ def test_function_words_profile_errors():
     with pytest.raises(SourceError):
         function_words_profile([])
     with pytest.raises(SourceError):
-        function_words_profile(spacy.blank("es")("¿?"))
+        function_words_profile(get_document("¿?"))
     with pytest.raises(SourceTypeError):
         function_words_profile(texts["A"])
 

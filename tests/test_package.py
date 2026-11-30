@@ -10,25 +10,11 @@ from pathlib import Path
 from types import ModuleType
 
 import pytest
-from spacy.language import Language
 
 import ests
 
 ROOT = Path(__file__).parents[1]
 SUBPACKAGES = ("corpus", "datasets", "visualizers")
-FACTORIES = {
-    "ests_basic",
-    "ests_readability",
-    "ests_unadapted_readability",
-    "ests_diversity",
-    "ests_morph",
-    "ests_syntax",
-    "ests_cohesion",
-    "ests_lexical",
-    "ests_style",
-    "ests_phon",
-    "ests_verse",
-}
 RESOURCES = {"connectors.tsv", "google_books_top10000.txt"}
 # Modules of the library and the modules of the core they build on
 CORE_MODULES = {
@@ -53,7 +39,6 @@ CORE_MODULES = {
     "ests.basic_stats": "anyts.basic_stats",
     "ests.readability_stats": "anyts.readability_stats",
     "ests.unadapted_readability_stats": "anyts.unadapted_readability_stats",
-    "ests.components": "anyts.components",
     "ests.datasets.freq_dict": "anyts.datasets",
     "ests.datasets.spanish_literature": "anyts.datasets",
     "ests.datasets.spanish_sonnets": "anyts.datasets",
@@ -130,27 +115,6 @@ SPANISH = {
     "ests.basic_stats": {*EXTRACTORS, "BasicStats", "NUMBER_PATTERN"},
     "ests.readability_stats": {*EXTRACTORS, *READABILITY, "BasicStats"},
     "ests.unadapted_readability_stats": {"BasicStats", "UnadaptedReadabilityStats"},
-    "ests.components": {
-        "BasicStats",
-        "BasicStatsComponent",
-        "CohesionStats",
-        "CohesionStatsComponent",
-        "DiversityStatsComponent",
-        "LexicalStats",
-        "LexicalStatsComponent",
-        "MorphStats",
-        "MorphStatsComponent",
-        "PhonStats",
-        "PhonStatsComponent",
-        "ReadabilityStats",
-        "ReadabilityStatsComponent",
-        "StyleStats",
-        "StyleStatsComponent",
-        "SyntaxStats",
-        "SyntaxStatsComponent",
-        "UnadaptedReadabilityStats",
-        "UnadaptedReadabilityStatsComponent",
-    },
     "ests.datasets.freq_dict": {"USER_AGENT"},
     "ests.datasets.spanish_literature": {"USER_AGENT"},
     "ests.datasets.spanish_sonnets": {"USER_AGENT"},
@@ -227,16 +191,6 @@ def test_package_data():
     assert all((package / "resources" / name).is_file() for name in RESOURCES)
 
 
-def test_entry_points():
-    points = {
-        point.name: point for point in importlib.metadata.entry_points(group="spacy_factories")
-    }
-    assert set(points) >= FACTORIES
-    for name in FACTORIES:
-        assert points[name].load().__module__ == "ests.components"
-        assert Language.has_factory(name)
-
-
 @pytest.mark.skipif(shutil.which("uv") is None, reason="the wheel is built by uv")
 def test_wheel_contents(tmp_path):
     subprocess.run(
@@ -247,15 +201,10 @@ def test_wheel_contents(tmp_path):
     (wheel,) = tmp_path.glob("*.whl")
     with zipfile.ZipFile(wheel) as archive:
         names = set(archive.namelist())
-        (points,) = (name for name in names if name.endswith(".dist-info/entry_points.txt"))
-        declared = re.findall(
-            r"^(ests_\w+) = ests\.components:", archive.read(points).decode(), re.MULTILINE
-        )
     assert "ests/py.typed" in names
     assert {f"ests/resources/{name}" for name in RESOURCES} <= names
     # The archives of the datasets are downloaded, not installed
     assert not any(name.startswith("ests/datasets/data/") for name in names)
-    assert set(declared) == FACTORIES
 
 
 def test_citation_version():
@@ -267,18 +216,18 @@ def test_citation_version():
 
 @pytest.mark.parametrize("page", ["installation.md", "installation.es.md"])
 def test_installation_bounds(page):
-    """The installation page states the lower bounds of anyTS, anySeg, esMorph and spaCy"""
+    """The installation page states the lower bounds of anyTS, anySeg, esMorph and esSyntax"""
     requirements = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     bounds = {
         match[1]: match[2]
         for requirement in requirements["project"]["dependencies"]
-        if (match := re.match(r"(anyts|anyseg|esmorph|spacy)>=([\d.]+)", requirement))
+        if (match := re.match(r"(anyts|anyseg|esmorph|essyntax)>=([\d.]+)", requirement))
     }
     text = (ROOT / "docs" / page).read_text(encoding="utf-8")
-    assert f"`spaCy` {bounds['spacy']} " in text
     assert f"(https://sergeyshk.github.io/anyTS/) {bounds['anyts']} " in text
     assert f"(https://github.com/SergeyShk/anySeg) {bounds['anyseg']} " in text
     assert f"(https://github.com/SergeyShk/esMorph) {bounds['esmorph']} " in text
+    assert f"(https://github.com/SergeyShk/esSyntax) {bounds['essyntax']} " in text
 
 
 def _run(code: str) -> str:
@@ -292,82 +241,15 @@ def _run(code: str) -> str:
 @pytest.mark.parametrize(
     ("statement", "absent"),
     [
-        ("import ests", ("spacy", "thinc", "scipy", "pandas", "matplotlib")),
-        ("from ests.visualizers import highlight", ("spacy", "pandas", "matplotlib")),
-        ("from ests.corpus import kwic", ("spacy", "pandas", "matplotlib")),
-        (
-            "import ests\nfor cls in (ests.BasicStats, ests.ReadabilityStats, ests.DiversityStats):\n"
-            "    cls('Hola, mundo. ¿Qué tal?').get_stats()",
-            ("spacy", "thinc"),
-        ),
+        ("import ests", ("scipy", "pandas", "matplotlib")),
+        ("from ests.visualizers import highlight", ("pandas", "matplotlib")),
+        ("from ests.corpus import kwic", ("pandas", "matplotlib")),
     ],
-    ids=["ests", "highlight", "kwic", "string statistics"],
+    ids=["ests", "highlight", "kwic"],
 )
 def test_imports_are_light(statement, absent):
     loaded = _run(f"import sys\n{statement}\nprint(' '.join(sorted(sys.modules)))").split()
     assert not set(absent) & set(loaded)
-
-
-def test_only_components_import_spacy():
-    """spaCy is loaded by the documents of the user and by the components, not by importing
-    the modules of esTS"""
-    code = (
-        "import importlib, pkgutil, sys, ests\n"
-        "names = [m.name for m in pkgutil.walk_packages(ests.__path__, 'ests.')]\n"
-        "for name in names:\n"
-        "    if name != 'ests.components':\n"
-        "        importlib.import_module(name)\n"
-        "print(len(names), 'spacy' in sys.modules, 'thinc' in sys.modules)"
-    )
-    n_modules, spacy, thinc = _run(code).split()
-    assert int(n_modules) > 30
-    assert (spacy, thinc) == ("False", "False")
-
-
-def test_components_on_first_use():
-    code = (
-        "import sys, ests\n"
-        "before = 'spacy' in sys.modules\n"
-        "component = ests.StyleStatsComponent\n"
-        "print(before, 'spacy' in sys.modules, component.__module__)"
-    )
-    assert _run(code) == "False True ests.components"
-
-
-def test_factories_without_import():
-    """The factories are found by the entry points spacy_factories, without import ests"""
-    code = (
-        "import spacy\n"
-        "nlp = spacy.blank('es')\n"
-        "nlp.add_pipe('ests_basic')\n"
-        "print(nlp('el gato duerme')._.ests_basic.n_words)"
-    )
-    assert _run(code) == "3"
-
-
-@pytest.mark.parametrize(
-    "stub", ["sys.modules['spacy'] = None", "sys.modules['spacy'] = types.ModuleType('spacy')"]
-)
-def test_import_with_a_stub_of_spacy(stub):
-    """A mark of spaCy as missing and a stub of spaCy (Pyodide) do not break the import"""
-    code = (
-        f"import sys, types\n{stub}\n"
-        "import ests\n"
-        "from ests.syllables import count_syllables\n"
-        "print(count_syllables('gato'), 'ests.components' in sys.modules)"
-    )
-    assert _run(code) == "2 False"
-
-
-def test_star_import_and_help_without_spacy():
-    code = (
-        "import pydoc, sys\n"
-        "from ests import *\n"
-        "import ests\n"
-        "pydoc.render_doc(ests)\n"
-        "print('BasicStats' in dir(), 'spacy' in sys.modules, 'ests.components' in sys.modules)"
-    )
-    assert _run(code) == "True False False"
 
 
 def test_lazy_packages_export_their_names():
@@ -375,45 +257,6 @@ def test_lazy_packages_export_their_names():
         assert set(package.__all__) <= set(dir(package))
         assert all(getattr(package, name) is not None for name in package.__all__)
     assert callable(ests.visualizers.highlight) and callable(ests.corpus.kwic)
-
-
-def test_factories_with_spacy_loaded_before():
-    """Entry points read before esTS was installed do not matter: with spaCy loaded, import
-    ests registers the factories itself"""
-    code = (
-        "import catalogue\n"
-        "catalogue.AVAILABLE_ENTRY_POINTS = {}\n"
-        "import spacy, ests\n"
-        "nlp = spacy.blank('es')\n"
-        "nlp.add_pipe('ests_basic')\n"
-        "print(nlp('el gato duerme')._.ests_basic.n_words)"
-    )
-    assert _run(code) == "3"
-
-
-def test_doc_of_spacy_loaded_after():
-    """A Doc is recognized when spaCy is loaded after import ests"""
-    code = (
-        "import sys, ests\n"
-        "before = 'spacy' in sys.modules\n"
-        "import spacy\n"
-        "doc = spacy.blank('es')('El gato duerme. El perro come.')\n"
-        "print(before, ests.BasicStats(doc).n_sents, len(ests.DiversityStats(doc).words),"
-        " len(ests.StyleStats(doc).words))"
-    )
-    assert _run(code) == "False 2 6 6"
-
-
-def test_pipeline_check_without_spacy():
-    """A pipeline is checked without loading spaCy: there is no Language before it"""
-    code = (
-        "import sys, ests\n"
-        "try:\n"
-        "    ests.SyntaxStats('El gato duerme.', nlp='es_core_news_sm')\n"
-        "except ests.SourceTypeError as error:\n"
-        "    print(error, 'spacy' in sys.modules)"
-    )
-    assert _run(code) == "The pipeline must be a spaCy Language False"
 
 
 STATS_CLASSES = [
@@ -468,14 +311,9 @@ def test_docstring_attributes_exist(name, freq_dict):
 
 @pytest.mark.parametrize("name", STATS_CLASSES)
 def test_source_type_message(name):
-    """A source of a wrong type names its type, a Span asks for its Doc"""
-    import spacy
-
+    """A source of a wrong type names its type"""
     with pytest.raises(ests.SourceTypeError, match=r"^The data source cannot be of type int$"):
         getattr(ests, name)(5)
-    span = spacy.blank("es")("El gato duerme en la ventana.")[0:2]
-    with pytest.raises(ests.SourceTypeError, match=r"^The data source cannot be a Span"):
-        getattr(ests, name)(span)
 
 
 def test_demo_computes_its_examples(monkeypatch, freq_dict):
@@ -504,16 +342,12 @@ def test_demo_computes_its_examples(monkeypatch, freq_dict):
 
 
 @pytest.mark.parametrize("name", ["CohesionStats", "SyntaxStats"])
-def test_pickle_without_the_pipeline(name):
-    """A copy of a class built with a pipeline keeps its statistics but not the pipeline"""
+def test_pickle_of_a_parsed_text(name):
+    """A copy of a class of a parsed string keeps its statistics"""
     import copy
     import pickle
 
-    from ests.utils import get_nlp
-
-    stats = getattr(ests, name)(
-        "La revisión del expediente fue realizada por el comité.", nlp=get_nlp()
-    )
+    stats = getattr(ests, name)("La revisión del expediente fue realizada por el comité.")
     data = pickle.dumps(stats)
     assert len(data) < 100_000
     for clone in (pickle.loads(data), copy.deepcopy(stats)):

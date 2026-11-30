@@ -13,7 +13,6 @@ from .utils import get_document
 
 if TYPE_CHECKING:
     from anyseg import Document
-    from spacy.tokens import Doc
 
 
 class BasicStats(anyts.basic_stats.BasicStats):
@@ -57,13 +56,11 @@ class BasicStats(anyts.basic_stats.BasicStats):
                             'other': 0}}
 
     Arguments:
-        source (str|Doc|Document): Data source (a string, a Doc or a Document); for a
-            Doc the words come from the tokens and the sentences from the annotation,
-            without sentence boundaries they come from SentsExtractor
+        source (str|Document): Data source (a string or a Document)
         sents_extractor (SentsExtractor): Sentence extraction tool; if given,
-            used on the text of a Doc too
+            used on the text of a Document too
         words_extractor (WordsExtractor): Word extraction tool; if given,
-            used on the text of a Doc too
+            used on the text of a Document too
         normalize (bool): Compute the normalized statistics
         complex_syl_factor (int): Minimum number of syllables in a complex word
         long_word_letter_factor (int): Minimum number of letters in a long word
@@ -112,7 +109,7 @@ class BasicStats(anyts.basic_stats.BasicStats):
         print_stats: Printing the computed statistics of the text with descriptions
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc nor a Document, or an
+        SourceTypeError: If the source is neither a string nor a Document, or an
             extractor is of another type
         SourceError: If the source has no words
         ParameterError: If a factor is not an integer or is below one, or normalize or
@@ -121,7 +118,7 @@ class BasicStats(anyts.basic_stats.BasicStats):
 
     number_pattern = NUMBER_PATTERN
 
-    def parse(self, source: str | Doc | Document) -> Document:
+    def parse(self, source: str | Document) -> Document:
         """The document of anySeg (ests.utils.get_document)"""
         return get_document(source)
 

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from math import nan
-from typing import TYPE_CHECKING, ClassVar
+from typing import ClassVar
 
 import anyts
 import anyts.readability_stats
@@ -32,9 +32,6 @@ from .constants import (
     READING_SPEED_WPM,
 )
 from .exceptions import ParameterError
-
-if TYPE_CHECKING:
-    from spacy.tokens import Doc
 
 
 def check_preset(preset: str) -> None:
@@ -89,11 +86,11 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
         'ESO (12-16 years)'
 
     Arguments:
-        source (str|Doc|Document|BasicStats): Data source - a string, a Doc, a
+        source (str|Document|BasicStats): Data source - a string, a
             Document or a ready BasicStats object to reuse
         sents_extractor (SentsExtractor): Sentence extraction tool
         words_extractor (WordsExtractor): Word extraction tool
-        preset (str): Coefficient preset (general, classic)
+        preset (str): Coefficient preset (general, classic); default_preset by default
         filter_nums (bool): Leave out the numbers among the words; None - the class
             attribute filter_nums (True), for ready basic statistics - as in them
 
@@ -130,7 +127,7 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
         print_stats: Printing the computed readability metrics with descriptions
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc, a Document nor a
+        SourceTypeError: If the source is neither a string, a Document nor a
             BasicStats object, the basic statistics are not those of esTS, or an extractor is of another type
         SourceError: If the source has no words or no sentences
         ParameterError: If the coefficient preset is not a string or is unknown, or
@@ -140,6 +137,7 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
     basic_stats_class = BasicStats
     filter_nums = True
     presets = READABILITY_PRESETS
+    default_preset = "general"
     grade_stats = READABILITY_GRADE_STATS
     stats_desc = READABILITY_STATS_DESC
     grade_age_levels = GRADE_AGE_LEVELS
@@ -162,16 +160,6 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
     preset_stats_desc: ClassVar[Mapping[str, Mapping[str, str]]] = PRESET_STATS_DESC
     reading_speed = READING_SPEED_WPM
     reading_speed_norms = READING_SPEED_NORMS
-
-    def __init__(
-        self,
-        source: str | Doc | BasicStats,
-        sents_extractor: anyts.SentsExtractor | None = None,
-        words_extractor: anyts.WordsExtractor | None = None,
-        preset: str = "general",
-        filter_nums: bool | None = None,
-    ):
-        super().__init__(source, sents_extractor, words_extractor, preset, filter_nums)
 
     @property
     def gutierrez_polini_index(self) -> float:

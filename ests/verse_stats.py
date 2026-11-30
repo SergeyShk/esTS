@@ -11,7 +11,7 @@ from math import nan
 from typing import TYPE_CHECKING, NamedTuple
 
 from anyts.stats import Stats
-from anyts.utils import check_bool, is_doc, is_document, safe_divide, source_type_error
+from anyts.utils import check_bool, is_document, safe_divide, source_type_error
 
 from .constants import (
     ACCENTED_VOWELS,
@@ -39,7 +39,6 @@ from .utils import _check_text, get_document
 
 if TYPE_CHECKING:
     from anyseg import Document
-    from spacy.tokens import Doc
 
 ACUTE = "\u0301"
 LETTER = re.compile(r"[^\W\d_]")
@@ -169,7 +168,7 @@ class VerseStats(Stats):
         que a mayór mál pudiéra habér llegádo.
 
     Arguments:
-        source (str|Doc|Document): Data source (a string, a Doc or a Document)
+        source (str|Document): Data source (a string or a Document)
         seseo (bool): Pronounce c and z before e and i as s in the rhyme, as in
             Andalusia and in America: voz - dos, caza - casa
 
@@ -226,7 +225,7 @@ class VerseStats(Stats):
         accentuate: Getting the text with the stresses marked
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc nor a Document
+        SourceTypeError: If the source is neither a string nor a Document
         SourceError: If the source has no words
         ParameterError: If seseo is not a bool
     """
@@ -236,9 +235,9 @@ class VerseStats(Stats):
     # is a paragraph
     part_kinds = ("paragraphs",)
 
-    def __init__(self, source: str | Doc | Document, seseo: bool = False):
+    def __init__(self, source: str | Document, seseo: bool = False):
         check_bool(seseo, "seseo")
-        if is_doc(source) or is_document(source):
+        if is_document(source):
             text = source.text
         elif isinstance(source, str):
             text = source
@@ -342,7 +341,7 @@ class VerseStats(Stats):
         self.p_rhymed = safe_divide(sum(rhymes.values()), len(lines), nan)
         self.form = _form(self, labels, kinds)
 
-    def parse(self, source: str | Doc | Document) -> Document:
+    def parse(self, source: str | Document) -> Document:
         """The document of anySeg (ests.utils.get_document)"""
         return get_document(source)
 

@@ -25,7 +25,6 @@ from .utils import SEGMENTER, _annotate_text, _takes_word, get_document, get_mor
 if TYPE_CHECKING:
     from anyseg import Document
     from anyts.document import TreeWord
-    from spacy.tokens import Doc
 
 FINITE_MOODS = {
     "p_indicative": "Ind",
@@ -66,8 +65,7 @@ def is_auxiliary(token: TreeWord) -> bool:
         >>> from anyts.document import get_tree
         >>> from ests.morph_stats import is_auxiliary
         >>> from ests.utils import get_document, get_morph_analyzer
-        >>> document = get_document("La casa fue construida. Está cansada.")
-        >>> get_morph_analyzer().annotate(document)
+        >>> document = get_morph_analyzer().annotate(get_document("La casa fue construida. Está cansada."))
         >>> tree = get_tree(document)
         >>> [word.form for word in tree.words if is_auxiliary(word)]
         ['fue']
@@ -95,8 +93,8 @@ def has_enclitics(token: TreeWord) -> bool:
         and its pronouns (dale - da + le, dámelo - da + me + lo, buscarla) or
         whose first analysis as a verb in esMorph has pronouns after it
         (pasábanse, díjole); the forms in -se of the subjunctive are one word
-        (hablase). The rule reads the text of the token, so a string and a Doc
-        give the same
+        (hablase). The rule reads the text of the token, so a string and a
+        Document give the same
 
     Arguments:
         token (TreeWord): Word of the tree
@@ -108,8 +106,7 @@ def has_enclitics(token: TreeWord) -> bool:
         >>> from anyts.document import get_tree
         >>> from ests.morph_stats import has_enclitics
         >>> from ests.utils import get_document, get_morph_analyzer
-        >>> document = get_document("Dámelo, que quiero leerlo si hablase de ti.")
-        >>> get_morph_analyzer().annotate(document)
+        >>> document = get_morph_analyzer().annotate(get_document("Dámelo, que quiero leerlo si hablase de ti."))
         >>> [word.form for word in get_tree(document).words if has_enclitics(word)]
         ['Da', 'leer']
     """
@@ -150,8 +147,7 @@ def has_proclitics(token: TreeWord) -> bool:
         >>> from anyts.document import get_tree
         >>> from ests.morph_stats import has_proclitics
         >>> from ests.utils import get_document, get_morph_analyzer
-        >>> document = get_document("No se lo dijo, pero lo sabía y se ha ido.")
-        >>> get_morph_analyzer().annotate(document)
+        >>> document = get_morph_analyzer().annotate(get_document("No se lo dijo, pero lo sabía y se ha ido."))
         >>> [word.form for word in get_tree(document).words if has_proclitics(word)]
         ['dijo', 'sabía', 'ha']
     """
@@ -174,8 +170,8 @@ class MorphStats(anyts.morph_stats.MorphStats):
         Extends the MorphStats of the anyTS core with the Spanish layer: a
         string gets the analyses of esMorph in the context of its sentences,
         with the words of a contraction and of a verb with clitics apart (del -
-        de + el, dámelo - da + me + lo); a Doc must carry the lemmas next to the
-        parts of speech; get_markers gives the markers of Spanish computed from
+        de + el, dámelo - da + me + lo); a Document must carry the lemmas next
+        to the parts of speech; get_markers gives the markers of Spanish computed from
         the features. The statistics are the parts of speech
         and the features of MORPHOLOGY_FEATURES in the tags of Universal
         Dependencies (NOUN, VERB; Ind, Sub; Pres, Past); a feature with
@@ -197,7 +193,7 @@ class MorphStats(anyts.morph_stats.MorphStats):
         'Gender=Masc|Number=Sing'
 
     Arguments:
-        source (str|Doc|Document): Data source (a string, a Doc or a Document)
+        source (str|Document): Data source (a string or a Document)
 
     Attributes:
         words (tuple[str]): Tuple of extracted words
@@ -232,7 +228,7 @@ class MorphStats(anyts.morph_stats.MorphStats):
         print_markers: Printing the computed markers of Spanish with descriptions
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc nor a Document
+        SourceTypeError: If the source is neither a string nor a Document
         SourceError: If the source has no words, no annotation of the parts of
             speech or no lemmas
     """
@@ -247,33 +243,33 @@ class MorphStats(anyts.morph_stats.MorphStats):
     }
     markers_desc = MORPHOLOGY_MARKERS_DESC
 
-    def __init__(self, source: str | Doc | Document):
+    def __init__(self, source: str | Document):
         super().__init__(source)
         # analyze can be called again on the object; the markers read the words of the source
         self.lemmas, self._auxiliary, self._enclitics, self._proclitics = self._found
 
-    def parse(self, source: str | Doc | Document) -> Document:
+    def parse(self, source: str | Document) -> Document:
         """
         Getting the document of a source
 
         Description:
             A string is segmented by anySeg and analyzed by esMorph in the
-            context of its sentences; a Doc or a Document goes to get_document
+            context of its sentences; a Document goes to get_document
 
         Arguments:
-            source (str|Doc|Document): Data source
+            source (str|Document): Data source
 
         Returns:
             Document: Document of anySeg
 
         Raises:
-            SourceTypeError: If the source is neither a string, a Doc nor a Document
+            SourceTypeError: If the source is neither a string nor a Document
         """
         if isinstance(source, str):
             return _annotate_text(source)
         return get_document(source)
 
-    def analyze(self, source: str | Doc | Document) -> list[MorphWord]:
+    def analyze(self, source: str | Document) -> list[MorphWord]:
         """
         Getting the words of a source with their features
 
@@ -282,13 +278,13 @@ class MorphStats(anyts.morph_stats.MorphStats):
             the markers read with the auxiliaries (is_auxiliary)
 
         Arguments:
-            source (str|Doc|Document): Data source
+            source (str|Document): Data source
 
         Returns:
             list[MorphWord]: Words with their features
 
         Raises:
-            SourceTypeError: If the source is neither a string, a Doc nor a Document
+            SourceTypeError: If the source is neither a string nor a Document
             SourceError: If the words have no parts of speech or no lemmas
         """
         document = self._document(source)

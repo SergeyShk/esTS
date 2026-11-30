@@ -7,7 +7,6 @@ from math import isnan
 from pathlib import Path
 
 import pytest
-import spacy
 
 from ests import VerseStats, verse_stats
 from ests.constants import VERSE_STATS_DESC
@@ -653,11 +652,6 @@ def test_split_stanzas():
 def test_detect_meter():
     assert detect_meter(GARCILASO) == "endecasílabo"
     assert detect_meter(SONATINA) == "alejandrino"
-
-
-def test_doc():
-    doc = spacy.blank("es")(ROMANCE)
-    assert VerseStats(doc).get_stats() == VerseStats(ROMANCE).get_stats()
 
 
 def test_get_stats():

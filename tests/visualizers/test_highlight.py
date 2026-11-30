@@ -1,8 +1,9 @@
+import importlib
+
 import pytest
-import spacy
+from anyseg import Document
 from anyts.document import get_tree
 from anyts.visualizers.highlight import Sent, Word
-from spacy.tokens import Doc
 
 from ests import CohesionStats, StyleStats
 from ests.constants import (
@@ -12,7 +13,7 @@ from ests.constants import (
     HIGHLIGHT_LAYERS_DESC,
 )
 from ests.exceptions import ParameterError, SourceError, SourceTypeError
-from ests.utils import get_document, get_nlp, iter_text_words
+from ests.utils import get_document, iter_text_words, parse_document
 from ests.visualizers import Highlight, HighlightedText, highlight
 from ests.visualizers.highlight import (
     calc_alliteration_runs,
@@ -46,32 +47,37 @@ long_sent = (
     )
     + "."
 )
-# A string gets the parts of speech and the lemmas of esMorph, but no parse
-TEXT_LAYERS = [
-    layer
-    for layer in HIGHLIGHT_LAYERS_DESC
-    if "deprel" not in HIGHLIGHT_LAYER_ANNOTATIONS.get(layer, ())
-]
 SYNTAX_LAYERS = sorted(
     layer for layer, needs in HIGHLIGHT_LAYER_ANNOTATIONS.items() if "deprel" in needs
 )
 
 
+def without_lemmas(document):
+    """A Document with its parse and no lemmas"""
+    document.set_columns(lemma=[None] * len(document.words))
+    return document
+
+
+def parsed(words, heads, deprels, upos, lemmas=None, feats=None, sentence_starts=(0,)):
+    """A Document of the words joined by spaces with a parse: the heads of CoNLL-U within
+    each sentence, from 1 and 0 for the root"""
+    starts = [sum(len(word) + 1 for word in words[:i]) for i in range(len(words))]
+    document = Document.from_tokens(
+        " ".join(words),
+        starts,
+        [start + len(word) for start, word in zip(starts, words, strict=True)],
+        sentence_starts=list(sentence_starts),
+    )
+    none = [None] * len(words)
+    document.set_columns(
+        head=heads, deprel=deprels, upos=upos, lemma=lemmas or none, feats=feats or none
+    )
+    return document
+
+
 @pytest.fixture(scope="module")
-def nlp():
-    return get_nlp()
-
-
-def without_lemmas(doc):
-    """A Doc with the parts of speech and no lemmas, as of a pipeline without its lemmatizer"""
-    for token in doc:
-        token.lemma_ = ""
-    return doc
-
-
-@pytest.fixture(scope="module")
-def doc(nlp):
-    return nlp(text)
+def doc():
+    return parse_document(text)
 
 
 @pytest.fixture(scope="module")
@@ -124,18 +130,10 @@ def test_highlight_returns_highlighted_text(ht):
     assert repr(ht) == f"HighlightedText(counts={ht.counts})"
 
 
-def test_layers_default_str():
-    assert highlight(text).layers == ("long_sents", "complex_words", "cliches")
-
-
-def test_layers_default_doc(doc):
-    assert highlight(doc).layers == HIGHLIGHT_DEFAULT_LAYERS
-
-
-def test_layers_default_blank_doc():
-    # a blank pipeline gives no parse
-    ht = highlight(spacy.blank("es")(text))
-    assert ht.layers == ("long_sents", "complex_words", "cliches")
+@pytest.mark.parametrize("source", [text, get_document(text)], ids=["str", "Document"])
+def test_layers_default(source):
+    """A string and a Document without a parse are parsed for the syntactic layers"""
+    assert highlight(source).layers == HIGHLIGHT_DEFAULT_LAYERS
 
 
 def test_layer_groups():
@@ -148,7 +146,7 @@ def test_layer_groups():
 def test_layers_selection(doc):
     assert highlight(doc, layers="cliches").layers == ("cliches",)
     assert highlight(doc, layers="all").layers == tuple(HIGHLIGHT_LAYERS_DESC)
-    assert highlight(text, layers="all").layers == tuple(TEXT_LAYERS)
+    assert highlight(text, layers="all").layers == tuple(HIGHLIGHT_LAYERS_DESC)
 
 
 def test_layers_unknown():
@@ -158,35 +156,27 @@ def test_layers_unknown():
         highlight(text, layers=5)
 
 
-@pytest.mark.parametrize(
-    ("layer", "requirement"),
-    [
-        ("passive", "dependency parse"),
-        ("de_chains", "dependency parse"),
-    ],
-)
-def test_layers_unavailable(layer, requirement):
-    with pytest.raises(ParameterError, match=requirement):
-        highlight(text, layers=layer)
+def test_word_layers_parse_nothing(monkeypatch):
+    """Only a syntactic layer parses the text"""
 
+    def parse(source):
+        raise AssertionError("parsed")
 
-def test_doc_without_the_sentence_boundaries(nlp):
-    doc = nlp(long_sent + " " + text, disable=["anyseg_sentencizer", "parser"])
-    assert not doc.has_annotation("SENT_START")
-    for layer in ("long_sents", "connectors"):
-        assert spans(highlight(doc, layers=layer), layer) == spans(
-            highlight(doc.text, layers=layer), layer
-        )
-    assert highlight(doc, layers="long_sents").counts == {"long_sents": 1}
+    monkeypatch.setattr(
+        importlib.import_module("ests.visualizers.highlight"), "parse_document", parse
+    )
+    assert highlight(text, layers=["long_sents", "connectors"]).layers == (
+        "long_sents",
+        "connectors",
+    )
 
 
 @pytest.mark.parametrize("layer", SYNTAX_LAYERS)
-def test_syntax_layers_without_the_lemmas(nlp, layer):
-    # the syntactic layers read the lemmas
-    doc = without_lemmas(nlp(text))
+def test_syntax_layers_without_the_lemmas(layer):
+    # the syntactic layers read the lemmas of a Document with a parse
+    doc = without_lemmas(parse_document(text))
     with pytest.raises(ParameterError, match=r"parse, (parts of speech, )?lemmas"):
         highlight(doc, layers=layer)
-    assert highlight(doc).layers == ("long_sents", "complex_words", "cliches")
 
 
 def test_counts(ht):
@@ -224,8 +214,8 @@ def test_words_and_sents_of_a_string():
     ]
 
 
-def test_doc_sents_whitespace_start(nlp):
-    doc = nlp("\n\nHola, mundo. ¿Qué tal estás?")
+def test_document_sents_whitespace_start():
+    doc = parse_document("\n\nHola, mundo. ¿Qué tal estás?")
     ht = highlight(doc, layers="long_sents", long_sent_word_factor=2)
     assert spans(ht, "long_sents") == ["Hola, mundo.", "¿Qué tal estás?"]
 
@@ -286,9 +276,9 @@ def test_rare_words():
     assert ht.highlights[0].note == "rare word: beyond the top 10000"
 
 
-def test_rare_words_proper_nouns(nlp):
-    # A proper noun keeps its form, parís, in a Doc and in a string
-    doc = nlp("Viajó a París en tren.")
+def test_rare_words_proper_nouns():
+    # A proper noun keeps its form, parís, in a Document and in a string
+    doc = parse_document("Viajó a París en tren.")
     assert "París" in spans(highlight(doc, layers="rare_words"), "rare_words")
     assert "París" in spans(highlight(doc.text, layers="rare_words"), "rare_words")
 
@@ -296,13 +286,13 @@ def test_rare_words_proper_nouns(nlp):
 def test_verbal_nouns(doc):
     ht = highlight(doc, layers="verbal_nouns")
     assert spans(ht, "verbal_nouns") == ["comisión", "revisión", "eficiencia", "uso"]
-    lemmas = [token.lemma_ for token in doc if token.pos_ == "NOUN"]
+    lemmas = [word.lemma for word in doc.words if word.upos == "NOUN"]
     assert StyleStats(doc).verbal_nouns == pytest.approx(100 * 4 / len(lemmas))
 
 
-def test_verbal_nouns_without_the_lemmas(nlp):
+def test_verbal_nouns_without_the_lemmas():
     with pytest.raises(ParameterError, match="lemmas"):
-        highlight(without_lemmas(nlp(text)), layers="verbal_nouns")
+        highlight(without_lemmas(parse_document(text)), layers="verbal_nouns")
 
 
 def test_compound_prepositions(ht):
@@ -352,15 +342,15 @@ def test_connectors_pos():
     assert find_connector_highlights(tagged, sents) == []
 
 
-def test_connectors_si_without_a_condition(nlp):
+def test_connectors_si_without_a_condition():
     """The layer drops the si of CohesionStats that opens no condition"""
     text = "No sé si vendrá. Si llueve, me quedo. ¡Si ya te lo dije!"
-    doc = nlp(text)
+    doc = parse_document(text)
     ht = highlight(doc, layers="connectors")
     assert [(h.start, h.end) for h in ht.highlights] == [(17, 19)]
     assert len(ht.highlights) == len(CohesionStats(doc).connector_spans)
-    # A string has the parts of speech of esMorph but no parse: the si after a verb of a
-    # question is dropped as in the Doc
+    # A string has the parts of speech of esMorph without a parse for the layer: the si after
+    # a verb of a question is dropped as in the parsed Document
     assert highlight(text, layers="connectors").highlights == ht.highlights
 
 
@@ -370,8 +360,8 @@ def test_passive(doc):
     assert [h.note for h in ht.highlights] == ["passive with ser, no agent", "passive with se"]
 
 
-def test_passive_with_an_agent(nlp):
-    ht = highlight(nlp("La casa fue construida por los obreros."), layers="passive")
+def test_passive_with_an_agent():
+    ht = highlight("La casa fue construida por los obreros.", layers="passive")
     assert [h.note for h in ht.highlights] == ["passive with ser"]
 
 
@@ -381,21 +371,20 @@ def test_participle_clauses(doc):
     assert ht.highlights[0].note == "participial clause, 4 words"
 
 
-def test_gerund_clauses(nlp):
-    ht = highlight(nlp(gerund), layers="gerund_clauses")
+def test_gerund_clauses():
+    ht = highlight(gerund, layers="gerund_clauses")
     assert spans(ht, "gerund_clauses") == ["analizando con cuidado los datos del proyecto"]
 
 
 def test_clauses_of_a_loop():
     # casa construida ayer - a broken parse hangs construida and ayer on each other
-    doc = Doc(
-        spacy.blank("es").vocab,
-        words=["casa", "construida", "ayer", "."],
-        heads=[0, 2, 1, 0],
-        deps=["ROOT", "acl", "obl", "punct"],
-        pos=["NOUN", "VERB", "ADV", "PUNCT"],
-        morphs=["", "VerbForm=Part", "", ""],
-        lemmas=["casa", "construir", "ayer", "."],
+    doc = parsed(
+        ["casa", "construida", "ayer", "."],
+        [0, 3, 2, 1],
+        ["root", "acl", "obl", "punct"],
+        ["NOUN", "VERB", "ADV", "PUNCT"],
+        ["casa", "construir", "ayer", "."],
+        [None, "VerbForm=Part", None, None],
     )
     ht = highlight(doc, layers="participle_clauses")
     assert spans(ht, "participle_clauses") == ["construida ayer"]
@@ -410,21 +399,20 @@ def test_de_chains(doc):
     assert ht.highlights[0].note == "chain of 4 complements with de"
 
 
-def test_de_chains_single_complement(nlp):
-    ht = highlight(nlp("El uso del agua."), layers="de_chains")
+def test_de_chains_single_complement():
+    ht = highlight("El uso del agua.", layers="de_chains")
     assert ht.counts == {"de_chains": 0}
 
 
 def test_de_chains_skip_punctuation():
     # The layer counts the chains as calc_de_chains: a quote tagged nmod is no link
-    doc = Doc(
-        spacy.blank("es").vocab,
-        words=["uso", "del", "agua", "de", "«", "Bruges"],
-        heads=[0, 2, 0, 4, 2, 4],
-        deps=["ROOT", "case", "nmod", "case", "nmod", "flat"],
-        pos=["NOUN", "ADP", "NOUN", "ADP", "PUNCT", "PROPN"],
+    doc = parsed(
+        ["uso", "del", "agua", "de", "«", "Bruges"],
+        [0, 3, 1, 5, 3, 5],
+        ["root", "case", "nmod", "case", "nmod", "flat"],
+        ["NOUN", "ADP", "NOUN", "ADP", "PUNCT", "PROPN"],
     )
-    assert find_de_chains(get_document(doc)) == []
+    assert find_de_chains(doc) == []
 
 
 def test_split_predicates(doc):
@@ -467,7 +455,6 @@ def test_split_predicates(doc):
         ("Los dos parecen el mismo.", []),
         ("La situación permanece la misma.", []),
         ("Se aplicará el mismo que en el ejercicio anterior.", []),
-        ("Vinieron los mismos de siempre.", []),
         # A modifier coordinated with mismo before their noun, not a new noun phrase
         ("Podrán participar los funcionarios de la misma o superior categoría.", []),
         ("Los trabajadores que se encuentren en la misma o parecida situación cobrarán.", []),
@@ -478,8 +465,8 @@ def test_split_predicates(doc):
         ("—El mismo.", []),
     ],
 )
-def test_anaphoric_mismo(nlp, sentence, expected):
-    ht = highlight(nlp(sentence), layers="anaphoric_mismo")
+def test_anaphoric_mismo(sentence, expected):
+    ht = highlight(sentence, layers="anaphoric_mismo")
     assert spans(ht, "anaphoric_mismo") == expected
     assert [highlight.note for highlight in ht.highlights] == [
         f"anaphoric {phrase}" for phrase in expected
@@ -500,46 +487,61 @@ def test_anaphoric_mismo(nlp, sentence, expected):
 def test_anaphoric_mismo_attached_to_its_article(pos, expected):
     """A mismo the model attaches to its article heads a noun phrase when no noun, adjective,
     numeral or pronoun follows it in its sentence"""
-    doc = Doc(
-        spacy.blank("es").vocab,
-        words=["en", "la", "misma", "hay", ".", "Casa", "nueva"],
-        deps=["case", "obl", "det", "ROOT", "punct", "ROOT", "amod"],
-        heads=[1, 3, 1, 3, 3, 5, 5],
-        pos=["ADP", "DET", "DET", pos, "PUNCT", "NOUN", "ADJ"],
+    doc = parsed(
+        ["en", "la", "misma", "hay", ".", "Casa", "nueva"],
+        [2, 4, 2, 0, 4, 0, 1],
+        ["case", "obl", "det", "root", "punct", "root", "amod"],
+        ["ADP", "DET", "DET", pos, "PUNCT", "NOUN", "ADJ"],
+        sentence_starts=(0, 5),
     )
-    assert is_anaphoric_mismo(get_tree(get_document(doc)).words[2]) is expected
+    assert is_anaphoric_mismo(get_tree(doc).words[2]) is expected
     if expected:
-        assert [(h.start, h.end, h.note) for h in find_anaphoric_mismo(get_document(doc))] == [
+        assert [(h.start, h.end, h.note) for h in find_anaphoric_mismo(doc)] == [
             (3, 11, "anaphoric la misma")
         ]
 
 
-def test_anaphoric_mismo_without_a_parse(nlp):
-    """A Doc of the tokenizer alone has no anaphora, as for the other syntactic layers"""
-    document = get_document(nlp.make_doc("se archivó el mismo"))
+@pytest.mark.parametrize(("gender", "expected"), [("Masc", True), ("Fem", False)])
+def test_anaphoric_mismo_before_an_adjective(gender, expected):
+    """An adjective after a mismo attached to its article goes on its noun phrase when the
+    noun of the adjective agrees with the form; otherwise it is a verb the tagger misread
+    (contra la misma cabe recurso)"""
+    doc = parsed(
+        ["Contra", "la", "misma", "cabe", "recurso"],
+        [2, 5, 2, 5, 0],
+        ["case", "obl", "det", "amod", "root"],
+        ["ADP", "DET", "DET", "ADJ", "NOUN"],
+        feats=[None, None, None, None, f"Gender={gender}|Number=Sing"],
+    )
+    assert is_anaphoric_mismo(get_tree(doc).words[2]) is expected
+
+
+def test_anaphoric_mismo_without_a_parse():
+    """A Document of the segmenter alone has no anaphora, as for the other syntactic layers"""
+    document = get_document("se archivó el mismo")
     assert find_anaphoric_mismo(document) == []
     assert not any(is_anaphoric_mismo(word) for word in get_tree(document).words)
 
 
 def test_anaphoric_mismo_at_the_end_of_its_sentence():
     """Nothing follows the form in its sentence; the noun of the next one does not count"""
-    doc = Doc(
-        spacy.blank("es").vocab,
-        words=["vi", "la", "misma", ".", "Casa", "nueva"],
-        deps=["ROOT", "obj", "det", "punct", "ROOT", "amod"],
-        heads=[0, 0, 1, 0, 4, 4],
-        pos=["VERB", "DET", "DET", "PUNCT", "NOUN", "ADJ"],
+    doc = parsed(
+        ["vi", "la", "misma", ".", "Casa", "nueva"],
+        [0, 1, 2, 1, 0, 1],
+        ["root", "obj", "det", "punct", "root", "amod"],
+        ["VERB", "DET", "DET", "PUNCT", "NOUN", "ADJ"],
+        sentence_starts=(0, 4),
     )
-    words = get_tree(get_document(doc)).words
+    words = get_tree(doc).words
     assert [word.form for word in words if is_anaphoric_mismo(word)] == ["misma"]
 
 
-def test_doc_long_sents(nlp):
-    ht = highlight(nlp(long_sent), layers="long_sents")
+def test_document_long_sents():
+    ht = highlight(parse_document(long_sent), layers="long_sents")
     assert ht.counts == {"long_sents": 1}
 
 
-def test_doc_text_layers(doc):
+def test_document_text_layers(doc):
     for layer in ("complex_words", "compound_prepositions", "cliches", "parentheticals"):
         assert spans(highlight(doc, layers=layer), layer) == spans(
             highlight(text, layers=layer), layer

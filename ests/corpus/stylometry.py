@@ -18,7 +18,7 @@ from anyts.corpus.stylometry import (
     zeta_segments as zeta_segments,
 )
 from anyts.document import get_tree
-from anyts.utils import check_words, has_words, is_doc, is_document, is_punctuation
+from anyts.utils import check_words, has_words, is_document, is_punctuation
 
 from ..constants import FUNCTION_UD_POS
 from ..exceptions import SourceError
@@ -26,23 +26,22 @@ from ..utils import get_document, get_morph_analyzer
 
 if TYPE_CHECKING:
     from anyseg import Document
-    from spacy.tokens import Doc
 
 
-def function_words_profile(source: Sequence[str] | Doc | Document) -> dict[str, float]:
+def function_words_profile(source: Sequence[str] | Document) -> dict[str, float]:
     """
     Computing the profile of the function words - the shares of the function parts of speech
 
     Description:
         The shares of the parts of speech of FUNCTION_UD_POS among the words
-        of the text. A Doc or a Document keeps its own tags; the words of a list
-        or of an untagged Doc or Document get the parts of speech of esMorph in
+        of the text. A Document keeps its own tags; the words of a list or of an
+        untagged Document get the parts of speech of esMorph in
         context, so they go in the order of the text; punctuation helps the
         analysis and is not counted. The negation no is an adverb in Spanish UD,
         so PART is rare
 
     Arguments:
-        source (list[str]|Doc|Document): Words of the text, Doc object or Document
+        source (list[str]|Document): Words of the text or Document
 
     Returns:
         dict[str, float]: Shares by the parts of speech of FUNCTION_UD_POS
@@ -57,7 +56,7 @@ def function_words_profile(source: Sequence[str] | Doc | Document) -> dict[str, 
         >>> profile["DET"], profile["ADP"]
         (0.3333333333333333, 0.16666666666666666)
     """
-    if is_doc(source) or is_document(source):
+    if is_document(source):
         tree = get_tree(get_document(source))
         words = [word for word in tree.words if has_words(word.form)]
         if any(word.upos for word in words):

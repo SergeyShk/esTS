@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from typing import TYPE_CHECKING, ClassVar
 
 import anyts.report
@@ -14,13 +14,13 @@ from .morph_stats import MorphStats
 from .phon_stats import PhonStats
 from .readability_stats import ReadabilityStats
 from .style_stats import StyleStats
+from .syntax_stats import SyntaxStats
 from .unadapted_readability_stats import UnadaptedReadabilityStats
-from .utils import _annotate_text, get_document
+from .utils import _annotate_text, get_document, parse_document
 from .visualizers.highlight import HighlightedText
 
 if TYPE_CHECKING:
     from anyseg import Document
-    from spacy.tokens import Doc
 
 STATS_CLASSES: Mapping[str, type[Stats]] = {
     "basic": BasicStats,
@@ -32,6 +32,7 @@ STATS_CLASSES: Mapping[str, type[Stats]] = {
     "style": StyleStats,
     "phon": PhonStats,
     "cohesion": CohesionStats,
+    "syntax": SyntaxStats,
 }
 STATS_TITLES: Mapping[str, str] = {
     "basic": "Basic statistics",
@@ -43,6 +44,7 @@ STATS_TITLES: Mapping[str, str] = {
     "style": "Style metrics",
     "phon": "Phonostatistics",
     "cohesion": "Cohesion statistics",
+    "syntax": "Syntactic statistics",
     "verse": "Verse statistics",
 }
 
@@ -56,12 +58,14 @@ class Report(anyts.report.Report):
         class with their descriptions and readings by the scales (describe),
         the statistics of every sentence, the highlighted text and the plots.
         A string is segmented by anySeg and analyzed by esMorph in the context
-        of its sentences once, and every class counts its document; the
-        cohesion reads that document without a dependency parse, and the verse
-        statistics are counted only when stats_classes names them
+        of its sentences once, and every class counts its document; with the
+        syntax or the cohesion among the classes the document is parsed by
+        esSyntax too (parse_document), and the syntactic layers of the
+        highlighting read that parse. The verse statistics are counted only
+        when stats_classes names them
 
     Arguments:
-        source (str|Doc|Document): Data source
+        source (str|Document): Data source
         title (str): Title of the report; "Text statistics" by default
         stats_classes (dict[str, type[Stats]]): Classes of statistics by name;
             STATS_CLASSES by default
@@ -105,9 +109,16 @@ class Report(anyts.report.Report):
     )
     highlight_class = HighlightedText
 
-    def parse(self, source: str | Doc | Document) -> Document:
+    def parse(self, source: str | Document) -> Document:
         """The document of anySeg (ests.utils.get_document), a string with the analyses of
-        esMorph in the context of its sentences"""
-        if isinstance(source, str):
-            return _annotate_text(source)
-        return get_document(source)
+        esMorph in the context of its sentences; with a class that reads the dependency tree,
+        the parse of esMorph and esSyntax (ests.utils.parse_document)"""
+        return _parse(source, self.classes.values())
+
+
+def _parse(source: str | Document, classes: Iterable[type[Stats]]) -> Document:
+    """The document of a source for the classes, parsed by esSyntax only when one reads the
+    dependency tree: a SyntaxStats or a CohesionStats"""
+    if any(issubclass(cls, SyntaxStats | CohesionStats) for cls in classes):
+        return parse_document(source)
+    return _annotate_text(source) if isinstance(source, str) else get_document(source)

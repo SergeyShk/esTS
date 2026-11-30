@@ -21,7 +21,6 @@ from .utils import _annotate_text, get_document
 
 if TYPE_CHECKING:
     from anyseg import Document
-    from spacy.tokens import Doc
 
 TOP_LEMMAS_FILE = Path(__file__).parent / "resources" / "google_books_top10000.txt"
 
@@ -44,8 +43,8 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         list of the 10000 most frequent lemmas, the lemmas of lemma_key by the
         part of speech of every word and the content words, as in
         CohesionStats. The source needs the parts of speech: a string gets
-        those of esMorph in the context of its sentences, a Doc must carry them. Numbers (2020, 5,5,
-        3.º) are no words. The statistics by the dictionary need a downloaded
+        those of esMorph in the context of its sentences, a Document must carry them. Numbers
+        (2020, 5,5, 3.º) are no words. The statistics by the dictionary need a downloaded
         FreqDict, the bands and the lexical density do not
 
     References:
@@ -64,7 +63,7 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         {1000: 0.6666666666666666, 2000: 0.7777777777777778, 5000: 1.0, 10000: 1.0}
 
     Arguments:
-        source (str|Doc|Document): Data source (a string, a Doc or a Document)
+        source (str|Document): Data source (a string or a Document)
         freq_dict (FreqDict): Frequency dictionary; FreqDict() of the default
             directory if not given
 
@@ -111,7 +110,7 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         print_stats: Printing the computed statistics with descriptions
 
     Raises:
-        SourceTypeError: If the source is neither a string, a Doc nor a Document, or the
+        SourceTypeError: If the source is neither a string nor a Document, or the
             dictionary is of another type
         SourceError: If the source has no words or lacks the parts of speech
         DatasetNotFoundError: When a statistic by the dictionary is read and the
@@ -122,28 +121,28 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
     freq_dict_class = FreqDict
     stats_desc = LEXICAL_STATS_DESC
 
-    def parse(self, source: str | Doc | Document) -> Document:
+    def parse(self, source: str | Document) -> Document:
         """
         Getting the document of a source
 
         Description:
             A string is segmented by anySeg and analyzed by esMorph in the
-            context of its sentences; a Doc or a Document goes to get_document
+            context of its sentences; a Document goes to get_document
 
         Arguments:
-            source (str|Doc|Document): Data source
+            source (str|Document): Data source
 
         Returns:
             Document: Document of anySeg
 
         Raises:
-            SourceTypeError: If the source is neither a string, a Doc nor a Document
+            SourceTypeError: If the source is neither a string nor a Document
         """
         if isinstance(source, str):
             return _annotate_text(source)
         return get_document(source)
 
-    def analyze(self, source: str | Doc | Document) -> list[LexicalWord]:
+    def analyze(self, source: str | Document) -> list[LexicalWord]:
         """
         Getting the words of a source with their lemmas and their kind
 
@@ -155,14 +154,14 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
             words with an ending of ABBREVIATION_ENDINGS (Sr., D.ª, n.º, the initial J.)
 
         Arguments:
-            source (str|Doc|Document): Data source
+            source (str|Document): Data source
 
         Returns:
             list[LexicalWord]: Word, lemma and whether it is a content word, a proper
                 noun and an abbreviation
 
         Raises:
-            SourceTypeError: If the source is neither a string, a Doc nor a Document
+            SourceTypeError: If the source is neither a string nor a Document
             SourceError: If the words lack the parts of speech
         """
         words = [
