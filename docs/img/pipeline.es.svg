@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 818" width="900" height="818" font-family="PT Sans, Source Sans Pro, Arial, sans-serif" role="img">
 <rect width="900" height="818" rx="12" fill="white"/>
-<text x="20.0" y="30.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">1. Texto - una cadena o un documento de anySeg</text>
+<text x="20.0" y="30.0" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">1. Texto - una cadena o un documento de anySeg</text>
 <text x="20.0" y="58.0" font-size="19" fill="#263238" text-anchor="start">La gata dormía en el porche. La lluvia despertó a la gata.</text>
-<text x="20.0" y="96.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">2. anySeg divide el texto en oraciones y tokens</text>
+<text x="20.0" y="96.0" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">2. anySeg divide el texto en oraciones y tokens</text>
 <rect x="23.9" y="106.0" width="33.0" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
 <text x="40.4" y="126.0" font-size="17" fill="#263238" text-anchor="middle">La</text>
 <rect x="66.9" y="106.0" width="52.1" height="28.0" rx="8" fill="white" stroke="#ef5350" stroke-width="1.5"/>
@@ -35,7 +35,7 @@
 <text x="218.0" y="164.0" font-size="12" fill="#78909c" text-anchor="middle">oración 1</text>
 <path d="M429.7 142L429.7 148L851.8 148L851.8 142" fill="none" stroke="#78909c" stroke-width="1.5"/>
 <text x="640.8" y="164.0" font-size="12" fill="#78909c" text-anchor="middle">oración 2</text>
-<text x="20.0" y="198.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">3. esMorph da el lema, la categoría y los rasgos en el contexto de la oración</text>
+<text x="20.0" y="198.0" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">3. esMorph da el lema, la categoría y los rasgos en el contexto de la oración</text>
 <text x="40.4" y="224.0" font-size="17" fill="#263238" text-anchor="middle">La</text>
 <text x="40.4" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">el</text>
 <text x="40.4" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">det.</text>
@@ -78,7 +78,7 @@
 <text x="835.8" y="224.0" font-size="17" fill="#263238" text-anchor="middle">.</text>
 <text x="835.8" y="242.0" font-size="12" fill="#78909c" text-anchor="middle">.</text>
 <text x="835.8" y="257.0" font-size="12" fill="#c62828" text-anchor="middle">signo</text>
-<text x="20.0" y="292.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">4. esSyntax construye el árbol de dependencias - para la sintaxis, la cohesión y sus capas de resaltado</text>
+<text x="20.0" y="292.0" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">4. esSyntax construye el árbol de dependencias - para la sintaxis, la cohesión y sus capas de resaltado</text>
 <path fill="none" stroke="#ef5350" stroke-width="2" d="M82.9 484C82.9 436.0 40.4 436.0 40.4 476"/>
 <path d="M34.4 474.4L46.4 474.4L40.4 484.0Z" fill="#ef5350"/>
 <path fill="none" stroke="#ef5350" stroke-width="2" d="M150.5 484C150.5 436.0 92.9 436.0 92.9 476"/>
@@ -147,7 +147,7 @@
 <text x="727.5" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">la</text>
 <text x="780.0" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">gata</text>
 <text x="835.8" y="502.0" font-size="17" fill="#263238" font-weight="bold" text-anchor="middle">.</text>
-<text x="20.0" y="542.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">5. Clases de estadísticas sobre el núcleo anyTS con la capa del español: sílabas y acento, diccionarios, reglas</text>
+<text x="20.0" y="542.0" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">5. Clases de estadísticas sobre el núcleo anyTS con la capa del español: sílabas y acento, diccionarios, reglas</text>
 <rect x="20.0" y="556.0" width="280.0" height="46.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
 <text x="32.0" y="576.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">BasicStats</text>
 <text x="32.0" y="594.0" font-size="13" fill="#263238" text-anchor="start">palabras: 12</text>
@@ -165,7 +165,7 @@
 <text x="322.0" y="650.0" font-size="13" fill="#263238" text-anchor="start">profundidad del árbol: 2</text>
 <rect x="600.0" y="612.0" width="280.0" height="46.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
 <text x="612.0" y="632.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">CohesionStats</text>
-<text x="612.0" y="650.0" font-size="13" fill="#263238" text-anchor="start">solapamiento de sust.: 1</text>
+<text x="612.0" y="650.0" font-size="13" fill="#263238" text-anchor="start">repetición de sustantivos: 1</text>
 <rect x="20.0" y="668.0" width="280.0" height="46.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
 <text x="32.0" y="688.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">LexicalStats</text>
 <text x="32.0" y="706.0" font-size="13" fill="#263238" text-anchor="start">en el top 1000: 0.5</text>
@@ -175,7 +175,7 @@
 <rect x="600.0" y="668.0" width="280.0" height="46.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
 <text x="612.0" y="688.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">PhonStats</text>
 <text x="612.0" y="706.0" font-size="13" fill="#263238" text-anchor="start">proporción de vocales: 0.49</text>
-<text x="20.0" y="754.0" font-size="15" fill="#c62828" font-weight="bold" text-anchor="start">6. Resultado</text>
+<text x="20.0" y="754.0" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">6. Resultado</text>
 <rect x="20.0" y="768.0" width="207.5" height="36.0" rx="8" fill="white" stroke="#c62828" stroke-width="1.5"/>
 <text x="123.8" y="791.0" font-size="12.5" fill="#263238" text-anchor="middle">get_stats(), describe()</text>
 <rect x="237.5" y="768.0" width="207.5" height="36.0" rx="8" fill="white" stroke="#c62828" stroke-width="1.5"/>

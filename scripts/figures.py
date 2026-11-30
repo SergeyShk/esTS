@@ -48,12 +48,11 @@ TEXTS = {
         ),
         "sentence": "sentence {n}",
         "pos": {
-            "NOUN": "noun", "VERB": "verb", "ADP": "prep.", "ADJ": "adj.", "PRON": "pron.",
-            "PUNCT": "punct.", "ADV": "adv.", "DET": "det.",
+            "NOUN": "noun", "VERB": "verb", "ADP": "prep.", "PUNCT": "punct.", "DET": "det.",
         },
         "rel": {
-            "nsubj": "subject", "obj": "object", "obl": "adverbial", "amod": "modifier",
-            "case": "preposition", "det": "determiner", "punct": "punct.", "root": "root",
+            "nsubj": "subject", "obj": "object", "obl": "adverbial", "case": "preposition",
+            "det": "determiner", "punct": "punct.", "root": "root",
         },
         "stats": (
             ("BasicStats", "words", "n_words"),
@@ -85,12 +84,11 @@ TEXTS = {
         ),
         "sentence": "oración {n}",
         "pos": {
-            "NOUN": "sust.", "VERB": "verbo", "ADP": "prep.", "ADJ": "adj.", "PRON": "pron.",
-            "PUNCT": "signo", "ADV": "adv.", "DET": "det.",
+            "NOUN": "sust.", "VERB": "verbo", "ADP": "prep.", "PUNCT": "signo", "DET": "det.",
         },
         "rel": {
-            "nsubj": "sujeto", "obj": "objeto", "obl": "circunstancial", "amod": "modificador",
-            "case": "preposición", "det": "determinante", "punct": "signo", "root": "raíz",
+            "nsubj": "sujeto", "obj": "objeto", "obl": "circunstancial", "case": "preposición",
+            "det": "determinante", "punct": "signo", "root": "raíz",
         },
         "stats": (
             ("BasicStats", "palabras", "n_words"),
@@ -98,7 +96,7 @@ TEXTS = {
             ("DiversityStats", "TTR", "ttr"),
             ("MorphStats", "sustantivos", "nouns"),
             ("SyntaxStats", "profundidad del árbol", "tree_depth"),
-            ("CohesionStats", "solapamiento de sust.", "noun_overlap_adjacent"),
+            ("CohesionStats", "repetición de sustantivos", "noun_overlap_adjacent"),
             ("LexicalStats", "en el top 1000", "p_top1000"),
             ("StyleStats", "contenido de agua, %", "water"),
             ("PhonStats", "proporción de vocales", "p_vowels"),
@@ -148,7 +146,7 @@ def box(x: float, y: float, w: float, h: float, fill: str = SOFT, stroke: str = 
 
 
 def values() -> dict[str, float]:
-    """One value of every class on the text of the example"""
+    """One value of each class of the figure on the text of the example"""
     return {
         "n_words": BasicStats(EXAMPLE).n_words,
         "flesch_reading_easy": ReadabilityStats(EXAMPLE).flesch_reading_easy,
@@ -173,7 +171,7 @@ def layout(words: list[dict], lang: str, x0: float) -> list[float]:
         wd = max(
             width(w["form"], 17),
             width(w["lemma"], 12),
-            width(TEXTS[lang]["pos"].get(w["upos"], ""), 12),
+            width(TEXTS[lang]["pos"][w["upos"]], 12),
         )
         xs.append(x + wd / 2)
         x += wd + WORD_GAP
@@ -184,11 +182,11 @@ def draw(lang: str, words: list[dict], found: dict[str, float]) -> None:
     t = TEXTS[lang]
     steps = t["steps"]
     body = [
-        text(20, 30, steps[0], 15, DARK, True, "start"),
+        text(20, 30, steps[0], 14, DARK, True, "start"),
         text(20, 58, EXAMPLE, 19, INK, False, "start"),
     ]
     xs = layout(words, lang, 24)
-    body.append(text(20, 96, steps[1], 15, DARK, True, "start"))
+    body.append(text(20, 96, steps[1], 14, DARK, True, "start"))
     for w, x in zip(words, xs, strict=True):
         bw = width(w["form"], 17) + 8
         body.append(box(x - bw / 2, 106, bw, 28, "white", LIGHT))
@@ -201,12 +199,12 @@ def draw(lang: str, words: list[dict], found: dict[str, float]) -> None:
             f'fill="none" stroke="{MUTED}" stroke-width="1.5"/>'
         )
         body.append(text((left + right) / 2, 164, t["sentence"].format(n=n + 1), 12, MUTED))
-    body.append(text(20, 198, steps[2], 15, DARK, True, "start"))
+    body.append(text(20, 198, steps[2], 14, DARK, True, "start"))
     for w, x in zip(words, xs, strict=True):
         body.append(text(x, 224, w["form"], 17))
         body.append(text(x, 242, w["lemma"], 12, MUTED))
-        body.append(text(x, 257, t["pos"].get(w["upos"], w["upos"]), 12, DARK))
-    body.append(text(20, 292, steps[3], 15, DARK, True, "start"))
+        body.append(text(x, 257, t["pos"][w["upos"]], 12, DARK))
+    body.append(text(20, 292, steps[3], 14, DARK, True, "start"))
     spans = [abs(w["head"] - i) for i, w in enumerate(words) if w["head"] is not None]
     base = 312 + 30 + ARC_STEP * max(spans) + 30
     labels = []
@@ -231,7 +229,7 @@ def draw(lang: str, words: list[dict], found: dict[str, float]) -> None:
             f'd="M{x1:.1f} {base - 8}C{x1:.1f} {cy:.1f} {x2:.1f} {cy:.1f} {x2:.1f} {base - 16}"/>'
         )
         body.append(arrow(x2, base - 8))
-        name = t["rel"].get(w["deprel"], w["deprel"])
+        name = t["rel"][w["deprel"]]
         my = cy + 0.25 * height + 4
         labels.append(
             f'<rect x="{(x1 + x2) / 2 - width(name, 11) / 2:.1f}" y="{my - 12:.1f}" '
@@ -242,7 +240,7 @@ def draw(lang: str, words: list[dict], found: dict[str, float]) -> None:
     for w, x in zip(words, xs, strict=True):
         body.append(text(x, base + 10, w["form"], 17, INK, True))
     y = base + 50
-    body.append(text(20, y, steps[4], 15, DARK, True, "start"))
+    body.append(text(20, y, steps[4], 14, DARK, True, "start"))
     columns, cw, ch = 3, (WIDTH - 60) / 3, 46
     for k, (cls, label, key) in enumerate(t["stats"]):
         bx, by = 20 + (k % columns) * (cw + 10), y + 14 + (k // columns) * (ch + 10)
@@ -252,7 +250,7 @@ def draw(lang: str, words: list[dict], found: dict[str, float]) -> None:
             text(bx + 12, by + 38, f"{label}: {number(found[key])}", 13, INK, False, "start")
         )
     y += 14 + 3 * (ch + 10) + 30
-    body.append(text(20, y, steps[5], 15, DARK, True, "start"))
+    body.append(text(20, y, steps[5], 14, DARK, True, "start"))
     ow = (WIDTH - 70) / 4
     for k, output in enumerate(t["outputs"]):
         bx = 20 + k * (ow + 10)
