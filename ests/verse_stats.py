@@ -499,15 +499,10 @@ def _dieresis(syllable: str) -> int | None:
     return None
 
 
-def _weak_pair(first: _Unit, second: _Unit) -> bool:
-    """Whether a diphthong joins two weak vowels (ui, iu), which a dieresis splits before the
-    others"""
-    return first.text[-1:] in ("i", "u", "ü") and second.text.lstrip("h")[:1] in (
-        "i",
-        "u",
-        "í",
-        "ú",
-    )
+def _u_before_i(first: _Unit, second: _Unit) -> bool:
+    """Whether a diphthong is a u before an i (hu-ir, ru-i-na), which a dieresis splits before
+    the others"""
+    return first.text[-1] in ("u", "ü") and second.text[0] in ("i", "í")
 
 
 def _default_joins(bounds: Sequence[int]) -> set[int]:
@@ -547,7 +542,7 @@ def _fit(units: Sequence[_Unit], bounds: Sequence[int], length: int) -> _Scansio
         A longer plain reading joins the hiatuses in a word (synaeresis), the
         ones with an accented i or u last; a shorter one breaks the synalephas
         from the end of the line (hiatus), then splits the diphthongs
-        (dieresis), those of two weak vowels first (hu-id, ru-i-do, then
+        (dieresis), those of a u before an i first (hu-id, ru-i-na, then
         qui-e-ro). A change is kept if it moves the length; a length out of
         reach returns the plain reading
     """
@@ -561,7 +556,7 @@ def _fit(units: Sequence[_Unit], bounds: Sequence[int], length: int) -> _Scansio
             joins,
             key=lambda index: (
                 bounds[index] != SYNALEPHA_BOUNDARY,
-                bounds[index] == DIPHTHONG and not _weak_pair(units[index], units[index + 1]),
+                bounds[index] == DIPHTHONG and not _u_before_i(units[index], units[index + 1]),
                 -index,
             ),
         )
