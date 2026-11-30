@@ -327,7 +327,7 @@ The layer `parentheticals`: the phrases of `PARENTHETICALS`.
 | `phrases` | `list[str]` / `set[str]` | - | Phrases, words separated by spaces |
 | `layer` | `str` | - | Layer of the highlighting |
 | `label` | `str` | - | Label of the fragment in the note |
-| `is_match` | `callable` | `None` | Whether an occurrence counts in its context, given the words of the text, the phrase of the list and the bounds of the occurrence; every one if not given |
+| `is_match` | `Callable` | `None` | Whether an occurrence counts in its context, given the words of the text, the phrase of the list and the bounds of the occurrence; every one if not given |
 | `cliches` | `list[str]` / `set[str]` | `None` | List or set of clichés |
 | `sents` | `list[Sent]` | `None` | Sentences with their positions; without them the text is one sentence |
 

@@ -216,7 +216,7 @@ def is_cliche_in_context(
     Description:
         A cliché of CLICHES_BEFORE_INFINITIVE counts only before an infinitive
         among the CLICHE_INFINITIVE_WINDOW words after it in its sentence
-        (sírvase indicarme, sírvase usted declarar, but sírvase usted at table);
+        (sírvase indicarme, sírvase usted declarar, but not sírvase usted at table);
         the other phrases count always
 
     Arguments:
@@ -541,8 +541,8 @@ def calc_phrase_density(text: Sequence[str], phrases: Collection[str]) -> float:
         The number of occurrences of the phrases per 100 words, with the
         contractions and the forms of the verbs of expand_phrases; used for
         the compound prepositions (COMPOUND_PREPOSITIONS) and the clichés
-        (OFFICIALESE_CLICHES). The calc_phrase_density of the core with
-        expand_phrases
+        (OFFICIALESE_CLICHES), a cliché in its context (is_cliche_in_context).
+        The calc_phrase_density of the core with expand_phrases
 
     Arguments:
         text (list[str]): List of words
@@ -555,7 +555,9 @@ def calc_phrase_density(text: Sequence[str], phrases: Collection[str]) -> float:
         SourceTypeError: If the words are not a list of strings or the phrases are not
             a list or a set of strings
     """
-    return anyts.style_stats.calc_phrase_density(text, phrases, expand=expand_phrases)
+    return anyts.style_stats.calc_phrase_density(
+        text, phrases, expand=expand_phrases, is_match=is_cliche_in_context
+    )
 
 
 def calc_parentheticals(text: Sequence[str]) -> float:

@@ -378,7 +378,7 @@ La capa `parentheticals`: las expresiones de `PARENTHETICALS`.
 | `phrases` | `list[str]` / `set[str]` | - | Expresiones, palabras separadas por espacios |
 | `layer` | `str` | - | Capa del resaltado |
 | `label` | `str` | - | Etiqueta del fragmento en la nota |
-| `is_match` | `callable` | `None` | Si una aparición cuenta en su contexto, dadas las palabras del texto, la expresión de la lista y los límites de la aparición; todas si no se da |
+| `is_match` | `Callable` | `None` | Si una aparición cuenta en su contexto, dadas las palabras del texto, la expresión de la lista y los límites de la aparición; todas si no se da |
 | `cliches` | `list[str]` / `set[str]` | `None` | Lista o conjunto de clichés |
 | `sents` | `list[Sent]` | `None` | Oraciones con sus posiciones; sin ellas el texto es una sola oración |
 

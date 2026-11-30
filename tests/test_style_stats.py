@@ -263,6 +263,14 @@ def test_cliches_in_context(text, expected):
     assert StyleStats(text).markers()["cliches"] == expected
 
 
+def test_phrase_density_of_clichés_in_context():
+    """calc_phrase_density counts a cliché in its context, as StyleStats"""
+    assert calc_phrase_density(["sírvase", "usted", "el", "plato"], OFFICIALESE_CLICHES) == 0.0
+    assert calc_phrase_density(
+        ["sírvase", "usted", "indicarme"], OFFICIALESE_CLICHES
+    ) == pytest.approx(100 / 3)
+
+
 def test_is_cliche_in_context():
     words = ["sírvase", "usted", "indicarme"]
     assert is_cliche_in_context(words, "sírvase", 0, 1)
