@@ -499,6 +499,17 @@ def _dieresis(syllable: str) -> int | None:
     return None
 
 
+def _weak_pair(first: _Unit, second: _Unit) -> bool:
+    """Whether a diphthong joins two weak vowels (ui, iu), which a dieresis splits before the
+    others"""
+    return first.text[-1:] in ("i", "u", "ü") and second.text.lstrip("h")[:1] in (
+        "i",
+        "u",
+        "í",
+        "ú",
+    )
+
+
 def _default_joins(bounds: Sequence[int]) -> set[int]:
     """Boundaries joined in the plain reading: the diphthongs and every synalepha"""
     return {index for index, kind in enumerate(bounds) if kind in (DIPHTHONG, SYNALEPHA_BOUNDARY)}
@@ -536,7 +547,8 @@ def _fit(units: Sequence[_Unit], bounds: Sequence[int], length: int) -> _Scansio
         A longer plain reading joins the hiatuses in a word (synaeresis), the
         ones with an accented i or u last; a shorter one breaks the synalephas
         from the end of the line (hiatus), then splits the diphthongs
-        (dieresis). A change is kept if it moves the length; a length out of
+        (dieresis), those of two weak vowels first (hu-id, ru-i-do, then
+        qui-e-ro). A change is kept if it moves the length; a length out of
         reach returns the plain reading
     """
     joins = _default_joins(bounds)
@@ -545,7 +557,14 @@ def _fit(units: Sequence[_Unit], bounds: Sequence[int], length: int) -> _Scansio
         return plain
     if plain.length < length:
         # Every join is before the stressed last word, so breaking one adds a syllable
-        order = sorted(joins, key=lambda index: (bounds[index] != SYNALEPHA_BOUNDARY, -index))
+        order = sorted(
+            joins,
+            key=lambda index: (
+                bounds[index] != SYNALEPHA_BOUNDARY,
+                bounds[index] == DIPHTHONG and not _weak_pair(units[index], units[index + 1]),
+                -index,
+            ),
+        )
         if length - plain.length > len(order):
             return plain
         return _scan(units, joins.difference(order[: length - plain.length]))
