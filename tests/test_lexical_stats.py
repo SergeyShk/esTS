@@ -139,6 +139,15 @@ def test_is_number(word, expected):
     assert is_number(word, NUMBER_PATTERN) is expected
 
 
+def test_abbreviation_at_the_end_of_a_sentence(freq_dict):
+    """etc. keeps its count when the end of the sentence takes its period; a word in capitals
+    counts there only with a period inside or after another abbreviation"""
+    words = LexicalStats("Hola.", freq_dict).analyze(
+        "Compró pan, leche, etc. Luego salió. PURA. ¡Ay! Viajó a EE. UU. Volvió de EE.UU."
+    )
+    assert [word.word for word in words if word.abbreviation] == ["etc", "EE.", "UU", "EE.UU"]
+
+
 def test_document_source(ls, freq_dict):
     assert LexicalStats(parse_document(TEXT), freq_dict).get_stats() == ls.get_stats()
 
