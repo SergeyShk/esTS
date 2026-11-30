@@ -333,25 +333,6 @@
   
   
   
-  
-    <li class="md-tabs__item">
-      <a href="../../components/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Componentes de spaCy
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
     
   
   
@@ -871,33 +852,6 @@
       
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../../components/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Componentes de spaCy
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
     
   
   
@@ -917,10 +871,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -938,8 +892,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1786,10 +1740,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
@@ -1807,8 +1761,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2011,10 +1965,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -2032,8 +1986,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2152,10 +2106,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -2173,8 +2127,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2953,11 +2907,11 @@
 <p>Las principales métricas de <a href="https://en.wikipedia.org/wiki/Lexical_diversity">diversidad léxica</a> de un texto, calculadas a partir de sus palabras.</p>
 <p>Excepciones:</p>
 <ul>
-<li><code>SourceTypeError</code> - una fuente que no es ni una cadena, ni un <code>Doc</code> ni un <code>Document</code>, un extractor de otro tipo;</li>
+<li><code>SourceTypeError</code> - una fuente que no es ni una cadena ni un <code>Document</code>, un extractor de otro tipo;</li>
 <li><code>SourceError</code> - una fuente sin palabras;</li>
 <li><code>ParameterError</code> - un parámetro que <code>check_params</code> rechaza.</li>
 </ul>
-<p>La clase extiende el <code>DiversityStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/diversity_stats/">anyTS</a>: en lugar de una lista de palabras recibe un texto o un objeto <code>Doc</code> de la biblioteca <a href="https://github.com/explosion/spaCy">spaCy</a>. Las palabras de un texto las extrae el <a href="../../extractors/words/"><code>WordsExtractor</code></a> español o uno indicado, que para un <code>Doc</code> se aplica a su texto; sin extractor, las palabras de un <code>Doc</code> salen de sus tokens. Las palabras siempre se pasan a minúsculas, porque todas las métricas cuentan lexemas. La tabla de <code>print_stats</code> lleva las descripciones inglesas de las métricas del núcleo, <code>anyts.constants.DIVERSITY_STATS_DESC</code>.</p>
+<p>La clase extiende el <code>DiversityStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/diversity_stats/">anyTS</a>: en lugar de una lista de palabras recibe un texto o un <code>Document</code> de <a href="https://github.com/SergeyShk/anySeg">anySeg</a>. Las palabras de un texto las extrae el <a href="../../extractors/words/"><code>WordsExtractor</code></a> español o uno indicado, que para un <code>Document</code> se aplica a su texto; sin extractor, las palabras de un <code>Document</code> salen de sus tokens. Las palabras siempre se pasan a minúsculas, porque todas las métricas cuentan lexemas. La tabla de <code>print_stats</code> lleva las descripciones inglesas de las métricas del núcleo, <code>anyts.constants.DIVERSITY_STATS_DESC</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Código</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3022,7 +2976,7 @@ Burstiness of the frequent lexemes                                     |   nan
 <tbody>
 <tr>
 <td style="text-align: left;"><code>source</code></td>
-<td style="text-align: left;"><code>str</code> / <code>Doc</code> / <code>Document</code></td>
+<td style="text-align: left;"><code>str</code> / <code>Document</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Fuente de datos</td>
 </tr>
@@ -3030,7 +2984,7 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;"><code>words_extractor</code></td>
 <td style="text-align: left;"><code>WordsExtractor</code></td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Herramienta de extracción de palabras; para un <code>Doc</code> se aplica a su texto</td>
+<td style="text-align: left;">Herramienta de extracción de palabras; para un <code>Document</code> se aplica a su texto</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>window_len</code></td>
@@ -4579,8 +4533,8 @@ A_n = \frac{\sqrt{n + 1} \cdot r - \sqrt{n - 1}}{(\sqrt{n + 1} - 2) \cdot r + \s
 </table>
 <p>Un <code>func</code> que no es invocable lanza <code>SourceTypeError</code>; un <code>window_len</code> o un <code>step</code> que no es un entero de al menos uno y un <code>confidence</code> que no es un número en (0, 1) lanzan <code>ParameterError</code>.</p>
 </div>
-<!-- core: stats/diversity_stats.md:diversity-checks 518d85e -->
-<p>Cada función comprueba sus palabras con <code>check_words</code>: un <code>text</code> que es una cadena, un <code>Doc</code>, un iterador, un conjunto o una tabla, o cuyas palabras no son cadenas, lanza <code>SourceTypeError</code>; <code>fit_zipf_mandelbrot</code> admite también un contador.</p>
+<!-- core: stats/diversity_stats.md:diversity-checks 7b4fd23 -->
+<p>Cada función comprueba sus palabras con <code>check_words</code>: un <code>text</code> que es una cadena, un iterador, un conjunto o una tabla, o cuyas palabras no son cadenas, lanza <code>SourceTypeError</code>; <code>fit_zipf_mandelbrot</code> admite también un contador.</p>
 <h2 id="metodos">Métodos<a class="headerlink" href="#metodos" title="Permanent link">&para;</a></h2>
 <!-- core: stats/diversity_stats.md:DiversityStats-windowed da979e4 -->
 <p><code>windowed(stat, window_len=100, step=None, confidence=0.95)</code> calcula por ventanas una métrica de <code>get_stats</code> por su nombre: <code>calc_windowed</code> con la función de la métrica y los parámetros del objeto. Los demás argumentos, el resultado y los errores son los de <code>calc_windowed</code>; un nombre desconocido lanza <code>UnknownStatError</code>.</p>

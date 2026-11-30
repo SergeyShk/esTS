@@ -334,25 +334,6 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../components/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  spaCy components
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
     
     
       <li class="md-tabs__item">
@@ -873,33 +854,6 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../components/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    spaCy components
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
     
     
     
@@ -912,10 +866,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -933,8 +887,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1282,10 +1236,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -1303,8 +1257,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1587,10 +1541,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -1608,8 +1562,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1728,10 +1682,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -1749,8 +1703,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2101,10 +2055,10 @@
 <h1 id="kwic-concordance">KWIC concordance<a class="headerlink" href="#kwic-concordance" title="Permanent link">&para;</a></h1>
 <div class="signature highlight"><pre><span></span><code><span class="n">kwic</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">keyword</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">by_lemma</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ignore_case</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
-<p>A KWIC concordance (keyword in context) - every occurrence of a word or a phrase with its context on both sides. Occurrences are found among the words of the text by the word form, ignoring case or respecting it (<code>ignore_case=False</code>), or by the lemma (<code>by_lemma=True</code>); the keyword is lemmatized as a string, so with a lemmatizer a phrase may be written in any form and without one it is given by lemmas. The words are those of the <a href="https://sergeyshk.github.io/anyTS/document/">document</a> of the text - the tokens of a string by the tokenizer, of a <code>Doc</code> or of a <code>Document</code> by their own - and the keyword is split as a string: a tokenizer that splits a string as the pipeline does finds the same in both. A word has a letter or a digit, so punctuation and symbols are not words; forms are compared in the composed form of Unicode (NFC), without soft hyphens, and forms and lemmas without the final period of a word with a letter: a tokenizer by Universal Dependencies leaves the period of an abbreviation to it inside a sentence and splits it off at the end, so the keyword <code>Sr.</code> finds the word of <code>El Sr. García vino</code> and <code>EE. UU.</code> the words of <code>Viajó a EE. UU. en mayo</code>.</p>
-<p>A phrase does not cross the end of a sentence or a paragraph of the document unless the keyword has a final mark or a sentence start in the same place (<code>U.S. Army</code>). The sentences are those of a <code>Doc</code> or a <code>Document</code>, or of the sentence splitter for a string, the keyword and a <code>Doc</code> without them (by default those of <code>SentsExtractor</code>). The context is <code>window</code> words on each side as written, punctuation included; whitespace collapses into one space, and occurrences do not overlap.</p>
-<p>The function calls the <code>kwic</code> of the <a href="https://sergeyshk.github.io/anyTS/corpus/kwic/">anyTS</a> core with the hooks of Spanish. The text and the keyword are split into words the same way, by the segmenter <a href="https://github.com/SergeyShk/anySeg">anySeg</a>, and an abbreviation is lemmatized without its period, as the end of a sentence splits it off. Punctuation and symbols are words of neither: <code>¿Dónde</code> finds <code>Dónde</code>, <code>20 €</code> finds <code>20</code>. The word forms and the lemmas are lower-cased; accents are part of the word form: <code>solo</code> and <code>sólo</code> are two forms. The sentences of a string, of the keyword and of the text of a <code>Doc</code> without boundaries are those of <a href="../../extractors/sentences/"><code>SentsExtractor</code></a>: an ellipsis or an exclamation followed by a lower-case word does not end a sentence, so <code>honrado piensa</code> finds <code>honrado... piensa</code>.</p>
-<p>By lemma, a word of the text is found by the lemma of <code>ests.utils.lemmatize</code> with its part of speech - of <a href="https://github.com/SergeyShk/esMorph">esMorph</a> in the context of its sentence for a string, of the pipeline for a <code>Doc</code> - a word of a <code>Doc</code> or a <code>Document</code> without the parts of speech by its first analysis, and a word of the keyword, which has no context, by the lemmas of all its analyses, so a phrase is given by lemmas - <code>mirar a el pájaro</code> - or as it is written: <code>gatos</code> is found by <code>gato</code>. In <code>Mi amigo vino con una botella de vino</code> the first <code>vino</code> is the verb, so <code>venir</code> finds it and <code>vino</code> finds both.</p>
+<p>A KWIC concordance (keyword in context) - every occurrence of a word or a phrase with its context on both sides. Occurrences are found among the words of the text by the word form, ignoring case or respecting it (<code>ignore_case=False</code>), or by the lemma (<code>by_lemma=True</code>); the keyword is lemmatized as a string, so with a lemmatizer a phrase may be written in any form and without one it is given by lemmas. The words are those of the <a href="https://sergeyshk.github.io/anyTS/document/">document</a> of the text - the tokens of a string by the tokenizer, of a <code>Document</code> its own - and the keyword is split as a string: a tokenizer that splits a string as the document is split finds the same in both. A word has a letter or a digit, so punctuation and symbols are not words; forms are compared in the composed form of Unicode (NFC), without soft hyphens, and forms and lemmas without the final period of a word with a letter: a tokenizer by Universal Dependencies leaves the period of an abbreviation to it inside a sentence and splits it off at the end, so the keyword <code>Sr.</code> finds the word of <code>El Sr. García vino</code> and <code>EE. UU.</code> the words of <code>Viajó a EE. UU. en mayo</code>.</p>
+<p>A phrase does not cross the end of a sentence or a paragraph of the document unless the keyword has a final mark or a sentence start in the same place (<code>U.S. Army</code>). The sentences are those of a <code>Document</code>, or of the sentence splitter for a string and the keyword (by default those of <code>SentsExtractor</code>). The context is <code>window</code> words on each side as written, punctuation included; whitespace collapses into one space, and occurrences do not overlap.</p>
+<p>The function calls the <code>kwic</code> of the <a href="https://sergeyshk.github.io/anyTS/corpus/kwic/">anyTS</a> core with the hooks of Spanish. The text and the keyword are split into words the same way, by the segmenter <a href="https://github.com/SergeyShk/anySeg">anySeg</a>, and an abbreviation is lemmatized without its period, as the end of a sentence splits it off. Punctuation and symbols are words of neither: <code>¿Dónde</code> finds <code>Dónde</code>, <code>20 €</code> finds <code>20</code>. The word forms and the lemmas are lower-cased; accents are part of the word form: <code>solo</code> and <code>sólo</code> are two forms. The sentences of a string and of the keyword are those of <a href="../../extractors/sentences/"><code>SentsExtractor</code></a>: an ellipsis or an exclamation followed by a lower-case word does not end a sentence, so <code>honrado piensa</code> finds <code>honrado... piensa</code>.</p>
+<p>By lemma, a word of the text is found by the lemma of <code>ests.utils.lemmatize</code> with its part of speech - of <a href="https://github.com/SergeyShk/esMorph">esMorph</a> in the context of its sentence for a string, of its tags for a <code>Document</code> - a word of a <code>Document</code> without the parts of speech by its first analysis, and a word of the keyword, which has no context, by the lemmas of all its analyses, so a phrase is given by lemmas - <code>mirar a el pájaro</code> - or as it is written: <code>gatos</code> is found by <code>gato</code>. In <code>Mi amigo vino con una botella de vino</code> the first <code>vino</code> is the verb, so <code>venir</code> finds it and <code>vino</code> finds both.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2144,9 +2098,9 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><code>source</code></td>
-<td style="text-align: left;"><code>str</code> / <code>Doc</code> / <code>Document</code></td>
+<td style="text-align: left;"><code>str</code> / <code>Document</code></td>
 <td style="text-align: left;">-</td>
-<td style="text-align: left;">Text, Doc or Document object</td>
+<td style="text-align: left;">Text or Document object</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>keyword</code></td>
@@ -2174,7 +2128,7 @@
 </tr>
 </tbody>
 </table>
-<p>A keyword without words, a window that is not an integer or is negative and a <code>by_lemma</code> or <code>ignore_case</code> that is not a <code>bool</code> raise <code>ParameterError</code>; a source that is neither a string, a <code>Doc</code> nor a <code>Document</code>, a keyword that is not a string and a hook that is not callable raise <code>SourceTypeError</code>, and a <code>Doc</code> whose token runs over a blank line <code>SourceError</code>.</p>
+<p>A keyword without words, a window that is not an integer or is negative and a <code>by_lemma</code> or <code>ignore_case</code> that is not a <code>bool</code> raise <code>ParameterError</code>; a source that is neither a string nor a <code>Document</code>, a keyword that is not a string and a hook that is not callable raise <code>SourceTypeError</code>.</p>
 <h2 id="result">Result<a class="headerlink" href="#result" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">Concordance</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">keyword</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span>
 </code></pre></div>

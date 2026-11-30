@@ -333,25 +333,6 @@
   
   
   
-  
-    <li class="md-tabs__item">
-      <a href="../../components/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Componentes de spaCy
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
     
   
   
@@ -871,33 +852,6 @@
       
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../../components/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Componentes de spaCy
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
     
   
   
@@ -917,10 +871,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -938,8 +892,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1489,10 +1443,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
@@ -1510,8 +1464,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1714,10 +1668,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -1735,8 +1689,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1855,10 +1809,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -1876,8 +1830,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2355,15 +2309,15 @@
 <h1 id="fonoestadistica">Fonoestadística<a class="headerlink" href="#fonoestadistica" title="Permanent link">&para;</a></h1>
 <div class="signature highlight"><pre><span></span><code><span class="n">PhonStats</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">words_extractor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">window_len</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 </code></pre></div>
-<!-- core: stats/phon_stats.md:PhonStats 1a12443 -->
-<p>Las estadísticas fonéticas de un texto: sus sonidos por clase, sus grupos, secuencias y repeticiones, y sus sílabas. Un sonido es por defecto una letra de una palabra, o un sonido de su transcripción cuando una biblioteca la da. La fuente de datos es un texto, un objeto <code>Doc</code> de <a href="https://github.com/explosion/spaCy">spaCy</a> o un <code>Document</code> de <a href="https://github.com/SergeyShk/anySeg">anySeg</a>; las palabras son las de su <a href="https://sergeyshk.github.io/anyTS/document/">documento</a> en minúsculas (<code>doc_words</code>), o las de un extractor pasado explícitamente, que se aplica al texto.</p>
+<!-- core: stats/phon_stats.md:PhonStats 87eda9f -->
+<p>Las estadísticas fonéticas de un texto: sus sonidos por clase, sus grupos, secuencias y repeticiones, y sus sílabas. Un sonido es por defecto una letra de una palabra, o un sonido de su transcripción cuando una biblioteca la da. La fuente de datos es un texto o un <code>Document</code> de <a href="https://github.com/SergeyShk/anySeg">anySeg</a>; las palabras son las de su <a href="https://sergeyshk.github.io/anyTS/document/">documento</a> en minúsculas (<code>doc_words</code>), o las de un extractor pasado explícitamente, que se aplica al texto.</p>
 <p>Excepciones:</p>
 <ul>
-<li><code>SourceTypeError</code> - una fuente que no es ni una cadena, ni un <code>Doc</code>, ni un <code>Document</code>, un <code>parse</code> que no devuelve un <code>Document</code>, un <code>doc_words</code>, <code>syllabify</code> o <code>transcribe</code> que no devuelve cadenas, un extractor de otro tipo;</li>
+<li><code>SourceTypeError</code> - una fuente que no es ni una cadena ni un <code>Document</code>, un <code>parse</code> que no devuelve un <code>Document</code>, un <code>doc_words</code>, <code>syllabify</code> o <code>transcribe</code> que no devuelve cadenas, un extractor de otro tipo;</li>
 <li><code>SourceError</code> - una fuente sin palabras;</li>
 <li><code>ParameterError</code> - una ventana que no es un entero de al menos 2.</li>
 </ul>
-<p>La clase extiende el <code>PhonStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/phon_stats/">anyTS</a> con los sonidos del español. Los sonidos son los de la transcripción de las palabras (<a href="#transcribe"><code>transcribe</code></a>), no sus letras: <code>ch</code>, <code>ll</code>, <code>rr</code> y <code>qu</code> son un sonido, la <code>h</code> y la <code>u</code> de <code>que</code> y <code>gui</code> ninguno, y la <code>x</code> dos. La pronunciación es la del estándar de España: yeísmo (<code>ll</code> e <code>y</code> son un solo sonido) y distinción (<code>c</code> ante <code>e</code> e <code>i</code> y <code>z</code> son θ, distinta de <code>s</code>). Las clases de los sonidos son las constantes de <code>ests.constants</code> de la tabla siguiente. Las sílabas son las de <a href="../../syllables/#syllabify"><code>syllabify</code></a>, por las reglas ortográficas, y un hiato son dos vocales en dos sílabas vecinas de una palabra (<code>po-e-ta</code>, <code>dí-a</code>, <code>bú-ho</code>). Las palabras de una cadena las extrae el <a href="../../extractors/words/"><code>WordsExtractor</code></a> español; sin extractor, las palabras de un <code>Doc</code> salen de sus tokens. No hace falta ningún modelo entrenado. La tabla de <code>print_stats</code> lleva las descripciones inglesas del núcleo, <code>anyts.constants.PHON_STATS_DESC</code>.</p>
+<p>La clase extiende el <code>PhonStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/phon_stats/">anyTS</a> con los sonidos del español. Los sonidos son los de la transcripción de las palabras (<a href="#transcribe"><code>transcribe</code></a>), no sus letras: <code>ch</code>, <code>ll</code>, <code>rr</code> y <code>qu</code> son un sonido, la <code>h</code> y la <code>u</code> de <code>que</code> y <code>gui</code> ninguno, y la <code>x</code> dos. La pronunciación es la del estándar de España: yeísmo (<code>ll</code> e <code>y</code> son un solo sonido) y distinción (<code>c</code> ante <code>e</code> e <code>i</code> y <code>z</code> son θ, distinta de <code>s</code>). Las clases de los sonidos son las constantes de <code>ests.constants</code> de la tabla siguiente. Las sílabas son las de <a href="../../syllables/#syllabify"><code>syllabify</code></a>, por las reglas ortográficas, y un hiato son dos vocales en dos sílabas vecinas de una palabra (<code>po-e-ta</code>, <code>dí-a</code>, <code>bú-ho</code>). Las palabras de una cadena las extrae el <a href="../../extractors/words/"><code>WordsExtractor</code></a> español; sin extractor, las palabras de un <code>Document</code> salen de sus tokens. No hace falta ningún modelo entrenado. La tabla de <code>print_stats</code> lleva las descripciones inglesas del núcleo, <code>anyts.constants.PHON_STATS_DESC</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2436,7 +2390,7 @@ Mean length of a syllable (sounds)                    |   2.19
 </div>
 </div>
 <h2 id="parametros">Parámetros<a class="headerlink" href="#parametros" title="Permanent link">&para;</a></h2>
-<!-- core: stats/phon_stats.md:PhonStats-parameters e3fdd09 -->
+<!-- core: stats/phon_stats.md:PhonStats-parameters 5338ac1 -->
 <table>
 <thead>
 <tr>
@@ -2449,7 +2403,7 @@ Mean length of a syllable (sounds)                    |   2.19
 <tbody>
 <tr>
 <td style="text-align: left;"><code>source</code></td>
-<td style="text-align: left;"><code>str</code> / <code>Doc</code> / <code>Document</code></td>
+<td style="text-align: left;"><code>str</code> / <code>Document</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Fuente de datos</td>
 </tr>

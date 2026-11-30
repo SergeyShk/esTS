@@ -336,25 +336,6 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../components/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  spaCy components
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
     
     
       <li class="md-tabs__item">
@@ -947,33 +928,6 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../components/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    spaCy components
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
     
     
     
@@ -986,10 +940,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -1007,8 +961,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1351,10 +1305,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
@@ -1372,8 +1326,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1576,10 +1530,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -1597,8 +1551,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1717,10 +1671,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -1738,8 +1692,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2110,11 +2064,11 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The segmenter needs no trained model; its tokens follow the conventions of UD for Spanish (AnCora). Punctuation marks, including <code>¿</code> and <code>¡</code>, numbers like <code>1.500,50</code>, <code>3.º</code>, <code>1990-1995</code>, the contractions <code>del</code> and <code>al</code> and abbreviations like <code>Sr.</code>, <code>p.ej.</code> are single tokens; an abbreviation written with spaces is a token for each part (<code>EE.</code>, <code>UU.</code>), and one in capitals keeps its period before capitals or a digit (<code>VÉASE PÁG. 5</code>). The period of an abbreviation that ends a sentence is a token of its own: <code>etc.</code> at the end of a sentence gives the word <code>etc</code>. Words with enclitic pronouns (<code>dámelo</code>) are not split. The dashes of a dialogue glued to the words are split off: <code>--No</code>, <code>sí--dijo</code>, <code>―dijo él―.</code> give the words <code>No</code>, <code>sí</code>, <code>dijo</code>, <code>él</code>, also next to the underscores of italics (<code>--_Siguro_</code>), while a hyphen between letters (<code>franco-alemán</code>) or before a digit (<code>-5</code>) stays in its token; a suffix quoted with its hyphen (<code>-mente</code>) loses it as well, and so does the number of an item of a list (<code>Artículo 1.- El objeto</code> gives the number <code>1</code>). A byte order mark, as in a file read with <code>utf-8</code> instead of <code>utf-8-sig</code>, is no token. A <code>Doc</code> gets the same tokens from the pipeline of <a href="../../components/#load_pipeline"><code>ests.load_pipeline()</code></a>, whose tokenizer is that of anySeg.</p>
+<p>The segmenter needs no trained model; its tokens follow the conventions of UD for Spanish (AnCora). Punctuation marks, including <code>¿</code> and <code>¡</code>, numbers like <code>1.500,50</code>, <code>3.º</code>, <code>1990-1995</code>, the contractions <code>del</code> and <code>al</code> and abbreviations like <code>Sr.</code>, <code>p.ej.</code> are single tokens; an abbreviation written with spaces is a token for each part (<code>EE.</code>, <code>UU.</code>), and one in capitals keeps its period before capitals or a digit (<code>VÉASE PÁG. 5</code>). The period of an abbreviation that ends a sentence is a token of its own: <code>etc.</code> at the end of a sentence gives the word <code>etc</code>. Words with enclitic pronouns (<code>dámelo</code>) are not split. The dashes of a dialogue glued to the words are split off: <code>--No</code>, <code>sí--dijo</code>, <code>―dijo él―.</code> give the words <code>No</code>, <code>sí</code>, <code>dijo</code>, <code>él</code>, also next to the underscores of italics (<code>--_Siguro_</code>), while a hyphen between letters (<code>franco-alemán</code>) or before a digit (<code>-5</code>) stays in its token; a suffix quoted with its hyphen (<code>-mente</code>) loses it as well, and so does the number of an item of a list (<code>Artículo 1.- El objeto</code> gives the number <code>1</code>). A byte order mark, as in a file read with <code>utf-8</code> instead of <code>utf-8-sig</code>, is no token. A document of <a href="../../stats/syntax_stats/#parse_document"><code>parse_document</code></a> has the same tokens.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><a href="https://github.com/SergeyShk/esMorph">esMorph</a> works from a dictionary of Wiktionary without a trained model of spaCy. The extractor takes every word apart, without its sentence, and gives it the lemma of its first analysis: <code>Tienes</code> - <code>tener</code>, <code>NIÑOS</code> - <code>niño</code>, a verb with clitics is the verb (<code>dámelo</code> - <code>dar</code>), and a proper noun keeps its form (<code>Madrid</code>).</p>
+<p><a href="https://github.com/SergeyShk/esMorph">esMorph</a> works from a dictionary of Wiktionary. The extractor takes every word apart, without its sentence, and gives it the lemma of its first analysis: <code>Tienes</code> - <code>tener</code>, <code>NIÑOS</code> - <code>niño</code>, a verb with clitics is the verb (<code>dámelo</code> - <code>dar</code>), and a proper noun keeps its form (<code>Madrid</code>).</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
 <div class="tabbed-content">
@@ -2206,7 +2160,7 @@
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>A ready stop word list is <code>spacy.lang.es.stop_words.STOP_WORDS</code>; note that it also holds frequent verbs like <code>tener</code>.</p>
+<p>A ready stop word list is <code>ests.constants.STOPWORDS</code>, the word forms without content that the <a href="../../stats/style_stats/">style metrics</a> count as water: the closed classes of the grammar and the adverbs that point, ask, negate, affirm or focus.</p>
 </div>
 <h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
 <p><code>extract(text)</code> extracts words from a text.</p>

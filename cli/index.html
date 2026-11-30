@@ -16,7 +16,7 @@
         <link rel="prev" href="../syllables/">
       
       
-        <link rel="next" href="../components/">
+        <link rel="next" href="../stats/basic_stats/">
       
       
         
@@ -325,25 +325,6 @@
     
   
   Command line
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../components/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  spaCy components
 
       </a>
     </li>
@@ -942,33 +923,6 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../components/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    spaCy components
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
     
     
     
@@ -981,10 +935,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -1002,8 +956,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1346,10 +1300,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
@@ -1367,8 +1321,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1571,10 +1525,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -1592,8 +1546,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1712,10 +1666,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -1733,8 +1687,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2116,7 +2070,7 @@ ests<span class="w"> </span>report<span class="w"> </span>texto.txt<span class="
 <tr>
 <td style="text-align: left;"><code>-o</code>, <code>--output</code></td>
 <td style="text-align: left;">the standard output</td>
-<td style="text-align: left;">File of the output, replaced only by a result; the standard output for <code>-</code></td>
+<td style="text-align: left;">File of the output, written only by a result: without one an existing file keeps its text and a new one is not left; the standard output for <code>-</code>. A table, written as every text is counted, refuses one of its texts after the first</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>-e</code>, <code>--encoding</code></td>
@@ -2130,7 +2084,7 @@ ests<span class="w"> </span>report<span class="w"> </span>texto.txt<span class="
 <p>Its command <code>report</code> writes the <a href="https://sergeyshk.github.io/anyTS/report/">HTML report</a> of a text, from a file or from the standard input, to <code>-o</code> or to the standard output, with the classes of <code>-s</code> and the title of <code>-t</code>, <code>--title</code>; its statistics, those of its table of sentences too, are counted as by <code>stats</code>, and a class that cannot count the text is left out of it.</p>
 <p><code>run(argv=None)</code> runs the command with the arguments, those of the command line by default, and returns the exit code: 0; 1 when a file cannot be read or written, a class cannot count a text or a dataset cannot be downloaded, whose error goes to the standard error while the others are counted, and when the reader of the output stops, as <code>head</code>, without a message; 2 for wrong arguments, an unknown encoding among them, with the help of <code>argparse</code>, and without a command, with the help of the command; 130 when interrupted. <code>-V</code>, <code>--version</code> prints the versions of the library and of the core.</p>
 <p>Raises <code>ParameterError</code> when a subclass is defined with texts that <code>check_messages</code> rejects against <code>CLI_TEXTS</code>, or with <code>default_stats</code> that names a class not in <code>stats_classes</code>.</p>
-<p>In esTS anySeg splits the text and esMorph analyzes it in the context of its sentences once for all the classes, without spaCy, and the classes of <code>-s</code> are:</p>
+<p>In esTS anySeg splits the text and esMorph analyzes it in the context of its sentences once for all the classes; with <code>syntax</code> or <code>cohesion</code> among them esSyntax parses it too (<a href="../stats/syntax_stats/#parse_document"><code>parse_document</code></a>), the longest step of the count, which <code>-s</code> without both leaves out. The classes of <code>-s</code> are:</p>
 <table>
 <thead>
 <tr>
@@ -2176,12 +2130,16 @@ ests<span class="w"> </span>report<span class="w"> </span>texto.txt<span class="
 <td style="text-align: left;"><a href="../stats/cohesion_stats/"><code>CohesionStats</code></a></td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>syntax</code></td>
+<td style="text-align: left;"><a href="../stats/syntax_stats/"><code>SyntaxStats</code></a></td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>verse</code></td>
 <td style="text-align: left;"><a href="../stats/verse_stats/"><code>VerseStats</code></a>, only by its name in <code>-s</code></td>
 </tr>
 </tbody>
 </table>
-<p>The command has no syntactic statistics, as it parses no dependencies, and <code>cohesion</code> reads the analyses of esMorph without a parse: the <a href="../stats/cohesion_stats/#is_connector_blocked"><code>si</code> that opens no condition</a> is known after an opening <code>¡</code> and after a verb that takes an indirect question, with a clitic joined to the verb (<code>indíquelo si es necesario</code>) as the only complement it sees. Its words are those of anySeg and esMorph, with the contractions and the clitics split (<code>del</code> as <code>de el</code>), where <code>CohesionStats(text)</code> in Python reads the words of a spaCy <code>Doc</code>: on 30 fragments of the <a href="../datasets/spanishliterature/">corpus of literature</a> the argument overlap of the command is 10-19% higher, the share of the pronouns and their ratio to the nouns 7-9% higher, and the connectors per 1000 words and the share of the demonstratives 3% lower, while the overlap of the content words and of the nouns is the same. <code>ests download</code> downloads the <a href="../datasets/freqdict/">frequency dictionary</a> <code>freq_dict</code> for <code>lexical</code>; without it the class is not counted, and its error names this command.</p>
+<p>The command parses a text as <code>SyntaxStats(text)</code> and <code>CohesionStats(text)</code> do in Python, so its statistics are theirs. <code>ests download</code> downloads the <a href="../datasets/freqdict/">frequency dictionary</a> <code>freq_dict</code> for <code>lexical</code>; without it the class is not counted, and its error names this command.</p>
 <h2 id="Report">Report<a class="headerlink" href="#Report" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">Report</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">stats_classes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">skip_errors</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
@@ -2225,7 +2183,7 @@ ests<span class="w"> </span>report<span class="w"> </span>texto.txt<span class="
 <tbody>
 <tr>
 <td style="text-align: left;"><code>source</code></td>
-<td style="text-align: left;"><code>str</code> / <code>Doc</code> / <code>Document</code></td>
+<td style="text-align: left;"><code>str</code> / <code>Document</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Data source</td>
 </tr>
@@ -2249,7 +2207,7 @@ ests<span class="w"> </span>report<span class="w"> </span>texto.txt<span class="
 </tr>
 </tbody>
 </table>
-<p>The object keeps <code>document</code>, <code>title</code>, the statistics of every class by name, <code>stats</code>, and the errors of the classes left out, <code>errors</code>. <code>to_html()</code> returns the page, and <code>save(path)</code> writes it to a file in UTF-8, the encoding the page declares. A source a class cannot count raises the error of the class, unless <code>skip_errors</code>; a <code>skip_errors</code> that is not a <code>bool</code> and <code>stats_classes</code> that are not a dictionary of classes of statistics raise <code>ParameterError</code>.</p>
+<p>The object keeps its classes by name, <code>classes</code>, <code>document</code>, <code>title</code>, the statistics of every class by name, <code>stats</code>, and the errors of the classes left out, <code>errors</code>. <code>to_html()</code> returns the page, and <code>save(path)</code> writes it to a file in UTF-8, the encoding the page declares. A source a class cannot count raises the error of the class, unless <code>skip_errors</code>; a <code>skip_errors</code> that is not a <code>bool</code> and <code>stats_classes</code> that are not a dictionary of classes of statistics raise <code>ParameterError</code>.</p>
 <p>In esTS <code>Report</code> is in <code>ests.report</code>: its classes are <code>STATS_CLASSES</code> of the same module, the classes of the command but <code>verse</code>; a string is analyzed as by the command; the columns of the sentences are the characters, the words, the syllables, the Flesch reading ease and the water; the highlighting is <a href="../visualizers/highlight/"><code>HighlightedText</code></a> with its default layers. The texts of the report are in English, as those of <code>print_stats</code>, and the readings keep the names of the bands of their scales (<code>bastante fácil</code>).</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
 <div class="tabbed-content">
