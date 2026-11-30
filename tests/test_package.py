@@ -310,6 +310,23 @@ def test_docstring_attributes_exist(name, freq_dict):
 
 
 @pytest.mark.parametrize("name", STATS_CLASSES)
+def test_parsed_document_counts_as_its_string(name, freq_dict):
+    """A class counts the document of parse_document as the string it parses"""
+    options = {"freq_dict": freq_dict} if name == "LexicalStats" else {}
+    stats_class = getattr(ests, name)
+    for text in (
+        "El informe elaborado por la comisión fue aprobado ayer. Se revisaron los expedientes, "
+        "siendo necesario hacer una revisión del uso de los recursos.",
+        "Dámelo ya, que no se lo dije. Vino del pueblo al mar, etc. Luego se fue.\n\n"
+        "La Sra. García llegó a EE. UU. el 3.º día.",
+    ):
+        document = ests.parse_document(text)
+        assert repr(stats_class(document, **options).get_stats(flat=True)) == repr(
+            stats_class(text, **options).get_stats(flat=True)
+        )
+
+
+@pytest.mark.parametrize("name", STATS_CLASSES)
 def test_source_type_message(name):
     """A source of a wrong type names its type"""
     with pytest.raises(ests.SourceTypeError, match=r"^The data source cannot be of type int$"):

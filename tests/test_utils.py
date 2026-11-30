@@ -1,6 +1,7 @@
 import importlib
 import inspect
 import pkgutil
+import unicodedata
 
 import pytest
 from anyts.document import document_words
@@ -452,6 +453,17 @@ def test_parse_document_segments_like_a_string(text):
     assert [sentence.text for sentence in document.sentences] == split_sents(text)
     assert BasicStats(document).n_words == BasicStats(text).n_words
     assert BasicStats(document).n_sents == BasicStats(text).n_sents
+
+
+def test_parse_document_of_a_decomposed_text():
+    """A text with its accents as combining marks (NFD) is parsed as the composed one"""
+    text = "Él quería que María leyera el libro aquí. La comisión fue aprobada."
+    decomposed = parse_document(unicodedata.normalize("NFD", text))
+    columns = ("lemma", "upos", "feats", "head", "deprel")
+    composed = parse_document(text)
+    assert [decomposed.column(name) for name in columns] == [
+        composed.column(name) for name in columns
+    ]
 
 
 def test_get_syntax_parser_cached():
