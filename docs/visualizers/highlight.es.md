@@ -349,10 +349,10 @@ Excepciones:
 ### Expresiones { #phrases }
 
 ``` {.python .signature}
-find_phrase_highlights(words, phrases, layer, label)
+find_phrase_highlights(words, phrases, layer, label, *, is_match=None)
 ```
 
-Los fragmentos de las expresiones de una lista, buscadas con sus contracciones y las formas de sus verbos ([`expand_phrases`](../stats/style_stats.md#phrase_density)); la nota da la etiqueta y la expresión de la lista (`cliché: «proceder a»`).
+Los fragmentos de las expresiones de una lista, buscadas con sus contracciones y las formas de sus verbos ([`expand_phrases`](../stats/style_stats.md#phrase_density)); una aparición cuenta si `is_match` la acepta, y la nota da la etiqueta y la expresión de la lista (`cliché: «proceder a»`).
 
 ``` {.python .signature}
 find_compound_prepositions(words)
@@ -361,10 +361,10 @@ find_compound_prepositions(words)
 La capa `compound_prepositions`: las expresiones de `COMPOUND_PREPOSITIONS`.
 
 ``` {.python .signature}
-find_cliches(words, cliches=None)
+find_cliches(words, cliches=None, sents=None)
 ```
 
-La capa `cliches`: las expresiones de `cliches`, de `OFFICIALESE_CLICHES` si no se da.
+La capa `cliches`: las expresiones de `cliches`, de `OFFICIALESE_CLICHES` si no se da, en su contexto como en `StyleStats` ([`is_cliche_in_context`](../stats/style_stats.md#phrase_density)): `sírvase` solo ante un infinitivo de su oración.
 
 ``` {.python .signature}
 find_parentheticals(words)
@@ -378,7 +378,9 @@ La capa `parentheticals`: las expresiones de `PARENTHETICALS`.
 | `phrases` | `list[str]` / `set[str]` | - | Expresiones, palabras separadas por espacios |
 | `layer` | `str` | - | Capa del resaltado |
 | `label` | `str` | - | Etiqueta del fragmento en la nota |
+| `is_match` | `Callable` | `None` | Si una aparición cuenta en su contexto, dadas las palabras del texto, la expresión de la lista y los límites de la aparición; todas si no se da |
 | `cliches` | `list[str]` / `set[str]` | `None` | Lista o conjunto de clichés |
+| `sents` | `list[Sent]` | `None` | Oraciones con sus posiciones; sin ellas el texto es una sola oración |
 
 Excepciones:
 

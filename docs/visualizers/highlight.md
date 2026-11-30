@@ -298,10 +298,10 @@ Raises:
 ### Phrases { #phrases }
 
 ``` {.python .signature}
-find_phrase_highlights(words, phrases, layer, label)
+find_phrase_highlights(words, phrases, layer, label, *, is_match=None)
 ```
 
-The fragments of the phrases of a list, matched with their contractions and the forms of their verbs ([`expand_phrases`](../stats/style_stats.md#phrase_density)); the note gives the label and the phrase of the list (`cliché: «proceder a»`).
+The fragments of the phrases of a list, matched with their contractions and the forms of their verbs ([`expand_phrases`](../stats/style_stats.md#phrase_density)); an occurrence counts when `is_match` accepts it, and the note gives the label and the phrase of the list (`cliché: «proceder a»`).
 
 ``` {.python .signature}
 find_compound_prepositions(words)
@@ -310,10 +310,10 @@ find_compound_prepositions(words)
 The layer `compound_prepositions`: the phrases of `COMPOUND_PREPOSITIONS`.
 
 ``` {.python .signature}
-find_cliches(words, cliches=None)
+find_cliches(words, cliches=None, sents=None)
 ```
 
-The layer `cliches`: the phrases of `cliches`, of `OFFICIALESE_CLICHES` if not given.
+The layer `cliches`: the phrases of `cliches`, of `OFFICIALESE_CLICHES` if not given, in their context as in `StyleStats` ([`is_cliche_in_context`](../stats/style_stats.md#phrase_density)): `sírvase` only before an infinitive of its sentence.
 
 ``` {.python .signature}
 find_parentheticals(words)
@@ -327,7 +327,9 @@ The layer `parentheticals`: the phrases of `PARENTHETICALS`.
 | `phrases` | `list[str]` / `set[str]` | - | Phrases, words separated by spaces |
 | `layer` | `str` | - | Layer of the highlighting |
 | `label` | `str` | - | Label of the fragment in the note |
+| `is_match` | `Callable` | `None` | Whether an occurrence counts in its context, given the words of the text, the phrase of the list and the bounds of the occurrence; every one if not given |
 | `cliches` | `list[str]` / `set[str]` | `None` | List or set of clichés |
+| `sents` | `list[Sent]` | `None` | Sentences with their positions; without them the text is one sentence |
 
 Raises:
 

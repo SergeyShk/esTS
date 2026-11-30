@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_right
 from collections.abc import Callable, Collection, Iterable, Sequence
 from itertools import islice
 from typing import TYPE_CHECKING
@@ -46,7 +47,7 @@ from ..constants import (
 from ..datasets.freq_dict import lemma_key
 from ..lexical_stats import get_rank
 from ..phon_stats import CONSONANT_SOUNDS, transcribe
-from ..style_stats import expand_phrases, is_stopword
+from ..style_stats import expand_phrases, is_cliche_in_context, is_stopword
 from ..syllables import count_syllables
 from ..syntax_stats import (
     find_split_predicates,
@@ -255,7 +256,7 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
             "stopwords": lambda: find_stopwords(words, self._stopwords),
             "verbal_nouns": lambda: find_verbal_nouns(words),
             "compound_prepositions": lambda: find_compound_prepositions(words),
-            "cliches": lambda: find_cliches(words, self._cliches),
+            "cliches": lambda: find_cliches(words, self._cliches, sents),
             "parentheticals": lambda: find_parentheticals(words),
             "connectors": lambda: find_connector_highlights(words, sents, self.text, doc),
             "alliteration": lambda: find_alliteration(words, self._alliteration_threshold, sents),
@@ -461,7 +462,12 @@ def find_verbal_nouns(words: Iterable[Word]) -> list[Highlight]:
 
 
 def find_phrase_highlights(
-    words: Sequence[Word], phrases: Collection[str], layer: str, label: str
+    words: Sequence[Word],
+    phrases: Collection[str],
+    layer: str,
+    label: str,
+    *,
+    is_match: Callable[[Sequence[str], str, int, int], bool] | None = None,
 ) -> list[Highlight]:
     """
     Finding the phrases of a list
@@ -469,14 +475,17 @@ def find_phrase_highlights(
     Description:
         The phrases are matched with their contractions and the forms of their
         verbs (expand_phrases); a fragment covers the words from the first to the
-        last, and the note gives the phrase of the list. The
-        find_phrase_highlights of the core
+        last, and the note gives the phrase of the list. An occurrence counts when
+        is_match accepts it. The find_phrase_highlights of the core
 
     Arguments:
         words (list[Word]): Words with their positions
         phrases (list[str]|set[str]): Phrases, words separated by spaces
         layer (str): Layer of the highlighting
         label (str): Label of the fragment in the note
+        is_match (callable): Whether an occurrence counts in its context (the words of
+            the text, the phrase of the list, the bounds of the occurrence); every one
+            if not given
 
     Returns:
         list[Highlight]: Fragments of the layer
@@ -486,7 +495,7 @@ def find_phrase_highlights(
     """
     expanded = expand_phrases([word.text for word in words], phrases)
     return anyts.visualizers.highlight.find_phrase_highlights(
-        words, expanded, layer, lambda phrase: f"{label}: «{phrase}»"
+        words, expanded, layer, lambda phrase: f"{label}: «{phrase}»", is_match=is_match
     )
 
 
@@ -505,13 +514,23 @@ def find_compound_prepositions(words: Sequence[Word]) -> list[Highlight]:
     )
 
 
-def find_cliches(words: Sequence[Word], cliches: Collection[str] | None = None) -> list[Highlight]:
+def find_cliches(
+    words: Sequence[Word],
+    cliches: Collection[str] | None = None,
+    sents: Sequence[Sent] | None = None,
+) -> list[Highlight]:
     """
     Finding the clichés
+
+    Description:
+        A cliché in its context, as in StyleStats (is_cliche_in_context): the words
+        after it are those of its sentence
 
     Arguments:
         words (list[Word]): Words with their positions
         cliches (list[str]|set[str]): List or set of clichés; OFFICIALESE_CLICHES if not set
+        sents (list[Sent]): Sentences with their positions; without them the text is one
+            sentence
 
     Returns:
         list[Highlight]: Fragments of the layer cliches
@@ -519,10 +538,21 @@ def find_cliches(words: Sequence[Word], cliches: Collection[str] | None = None) 
     Raises:
         SourceTypeError: If the clichés are not a list or a set of strings
     """
-    if cliches is None:
-        return find_phrase_highlights(words, OFFICIALESE_CLICHES, "cliches", "cliché")
-    check_words(cliches, "clichés", ordered=False)
-    return find_phrase_highlights(words, cliches, "cliches", "cliché")
+    if cliches is not None:
+        check_words(cliches, "clichés", ordered=False)
+    starts = [sent.start for sent in sents or ()]
+    sentences = [bisect_right(starts, word.start) for word in words] if sents else None
+
+    def in_context(text: Sequence[str], phrase: str, start: int, end: int) -> bool:
+        return is_cliche_in_context(text, phrase, start, end, sentences)
+
+    return find_phrase_highlights(
+        words,
+        OFFICIALESE_CLICHES if cliches is None else cliches,
+        "cliches",
+        "cliché",
+        is_match=in_context,
+    )
 
 
 def find_parentheticals(words: Sequence[Word]) -> list[Highlight]:

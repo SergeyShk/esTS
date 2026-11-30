@@ -271,7 +271,7 @@ Raises:
 calc_phrase_density(text, phrases)
 ```
 
-The occurrences of the phrases of a list per 100 words, with the contractions and the forms of the verbs of `expand_phrases`. At every position the longest phrase is taken, and the phrases found do not overlap. `StyleStats` counts this way, over the word forms (`forms`), the compound prepositions of `COMPOUND_PREPOSITIONS` (`en el marco de`, `a efectos de`, `en virtud de`) and the clichés of `OFFICIALESE_CLICHES` (`dar cumplimiento`, `proceder a`, `a la mayor brevedad`) or of the parameter `cliches`.
+The occurrences of the phrases of a list per 100 words, with the contractions and the forms of the verbs of `expand_phrases`. At every position the longest phrase is taken, and the phrases found do not overlap. `StyleStats` counts this way, over the word forms (`forms`), the compound prepositions of `COMPOUND_PREPOSITIONS` (`en el marco de`, `a efectos de`, `en virtud de`) and the clichés of `OFFICIALESE_CLICHES` (`dar cumplimiento`, `proceder a`, `a la mayor brevedad`) or of the parameter `cliches`. A cliché counts in its context, by `is_cliche_in_context` below.
 
 $$
 100 \cdot \frac{\textrm{Number of phrases found}}{\textrm{Number of words}}
@@ -285,6 +285,20 @@ $$
 Raises:
 
 - `SourceTypeError` - words that are not a list of strings, phrases that are not a list or a set of strings.
+
+``` {.python .signature}
+is_cliche_in_context(text, phrase, start, end, sentences=None)
+```
+
+Whether an occurrence of a cliché counts in its context. A cliché of `CLICHES_BEFORE_INFINITIVE` - `sírvase`, `sírvanse` - counts only before an infinitive among the `CLICHE_INFINITIVE_WINDOW` (three) words after it in its sentence (`sírvase usted indicarme el camino`, but not `sírvase usted` at table); the other phrases count always. `StyleStats`, `calc_phrase_density` and the layer `cliches` of the [highlighting](../visualizers/highlight.md#phrases) check the clichés by it.
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `text` | `list[str]` | - | Words of the text |
+| `phrase` | `str` | - | Phrase of the list the occurrence matches |
+| `start` | `int` | - | Index of the first word of the occurrence |
+| `end` | `int` | - | Index after its last word |
+| `sentences` | `list[int]` | `None` | Number of the sentence of every word; without it the text is one sentence |
 
 ``` {.python .signature}
 expand_phrases(text, phrases)

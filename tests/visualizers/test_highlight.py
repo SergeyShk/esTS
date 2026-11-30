@@ -328,6 +328,13 @@ def test_cliches(ht):
     assert spans(custom, "cliches") == ["El informe", "hacer una revisión"]
 
 
+def test_cliches_in_context():
+    """The layer counts a cliché in its context, as StyleStats"""
+    text = "--Sírvase usted. --Hágame usted el favor. Sírvase usted indicarme el camino."
+    assert spans(highlight(text, layers="cliches"), "cliches") == ["Sírvase"]
+    assert len(StyleStats(text).markers()["cliches"]) == 1
+
+
 def test_cliches_of_a_set():
     words = [Word(*word) for word in iter_text_words("Se procedió a la revisión.")]
     (fragment,) = find_cliches(words, {"proceder a", "Proceder a", "PROCEDER A"})

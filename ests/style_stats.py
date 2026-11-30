@@ -14,9 +14,11 @@ from anyts.style_stats import (
     calc_zipf_naturalness as calc_zipf_naturalness,
     check_params as check_params,
 )
-from anyts.utils import check_words, in_order, is_document, is_punctuation, safe_divide
+from anyts.utils import check_words, has_words, in_order, is_document, is_punctuation, safe_divide
 
 from .constants import (
+    CLICHE_INFINITIVE_WINDOW,
+    CLICHES_BEFORE_INFINITIVE,
     COMPOUND_PREPOSITIONS,
     OFFICIALESE_CLICHES,
     PARENTHETICALS,
@@ -24,7 +26,14 @@ from .constants import (
     STYLE_STATS_DESC,
 )
 from .exceptions import SourceError, SourceTypeError
-from .utils import _annotate_text, _verb_lemmas, get_document, is_verbal_noun, lemmatize
+from .utils import (
+    _annotate_text,
+    _verb_lemmas,
+    get_document,
+    get_morph_analyzer,
+    is_verbal_noun,
+    lemmatize,
+)
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -138,6 +147,17 @@ class StyleStats(anyts.style_stats.StyleStats):
         """The document of anySeg (ests.utils.get_document)"""
         return get_document(source)
 
+    def doc_words(self, document: Document) -> tuple[str, ...]:
+        """The words of the core; the numbers of their sentences serve the clichés in context"""
+        self._form_sentences = tuple(
+            token.sentence.index for token in document.tokens if has_words(token.text)
+        )
+        return super().doc_words(document)
+
+    def is_phrase_match(self, text: Sequence[str], phrase: str, start: int, end: int) -> bool:
+        """Cliché in its context by the sentences of the words (is_cliche_in_context)"""
+        return is_cliche_in_context(text, phrase, start, end, self._form_sentences)
+
     @classmethod
     def parts_document(cls, source: str | Document, **params: Any) -> Document:
         """The document of parse, a string with the analyses of esMorph in the context of its
@@ -181,6 +201,55 @@ class StyleStats(anyts.style_stats.StyleStats):
     def is_verbal_noun(self, lemma: str) -> bool:
         """Noun derived from a verb (ests.utils.is_verbal_noun)"""
         return is_verbal_noun(lemma)
+
+
+def is_cliche_in_context(
+    text: Sequence[str],
+    phrase: str,
+    start: int,
+    end: int,
+    sentences: Sequence[int] | None = None,
+) -> bool:
+    """
+    Checking whether an occurrence of a cliché counts in its context
+
+    Description:
+        A cliché of CLICHES_BEFORE_INFINITIVE counts only before an infinitive
+        among the CLICHE_INFINITIVE_WINDOW words after it in its sentence
+        (sírvase indicarme, sírvase usted declarar, but not sírvase usted at table);
+        the other phrases count always
+
+    Arguments:
+        text (list[str]): Words of the text
+        phrase (str): Phrase of the list the occurrence matches
+        start (int): Index of the first word of the occurrence
+        end (int): Index after its last word
+        sentences (list[int]): Number of the sentence of every word; without it the text
+            is one sentence
+
+    Returns:
+        bool: Result of the check
+
+    Example:
+        >>> from ests.style_stats import is_cliche_in_context
+        >>> words = ["sírvase", "usted", "indicarme", "el", "camino"]
+        >>> is_cliche_in_context(words, "sírvase", 0, 1), is_cliche_in_context(["sírvase", "usted"], "sírvase", 0, 1)
+        (True, False)
+    """
+    if phrase not in CLICHES_BEFORE_INFINITIVE:
+        return True
+    return any(
+        _is_infinitive(text[index])
+        for index in range(end, min(end + CLICHE_INFINITIVE_WINDOW, len(text)))
+        if sentences is None or sentences[index] == sentences[start]
+    )
+
+
+def _is_infinitive(word: str) -> bool:
+    """Whether a word form has an analysis of esMorph as an infinitive"""
+    return any(
+        analysis.feats.get("VerbForm") == "Inf" for analysis in get_morph_analyzer().analyze(word)
+    )
 
 
 def noun_lemmas(doc: Document) -> list[str]:
@@ -472,8 +541,8 @@ def calc_phrase_density(text: Sequence[str], phrases: Collection[str]) -> float:
         The number of occurrences of the phrases per 100 words, with the
         contractions and the forms of the verbs of expand_phrases; used for
         the compound prepositions (COMPOUND_PREPOSITIONS) and the clichés
-        (OFFICIALESE_CLICHES). The calc_phrase_density of the core with
-        expand_phrases
+        (OFFICIALESE_CLICHES), a cliché in its context (is_cliche_in_context).
+        The calc_phrase_density of the core with expand_phrases
 
     Arguments:
         text (list[str]): List of words
@@ -486,7 +555,9 @@ def calc_phrase_density(text: Sequence[str], phrases: Collection[str]) -> float:
         SourceTypeError: If the words are not a list of strings or the phrases are not
             a list or a set of strings
     """
-    return anyts.style_stats.calc_phrase_density(text, phrases, expand=expand_phrases)
+    return anyts.style_stats.calc_phrase_density(
+        text, phrases, expand=expand_phrases, is_match=is_cliche_in_context
+    )
 
 
 def calc_parentheticals(text: Sequence[str]) -> float:

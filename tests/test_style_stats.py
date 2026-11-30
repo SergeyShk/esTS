@@ -29,6 +29,7 @@ from ests.style_stats import (
     expand_phrases,
     find_nausea_words,
     find_parentheticals,
+    is_cliche_in_context,
     is_parenthetical,
     is_stopword,
     noun_lemmas,
@@ -245,6 +246,37 @@ def test_verbal_nouns_without_the_annotation():
     assert ss.spam == StyleStats(text).spam
     with pytest.raises(SourceError, match="no lemmas"):
         _ = ss.verbal_nouns
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Sírvase usted indicarme el camino.", ("sírvase",)),
+        ("Sírvase V., pues, pasar por esta su casa.", ("sírvase",)),
+        ("Sírvanse declarar su nombre.", ("sírvanse",)),
+        ("--Sírvase usted. --Hágame usted el favor.", ()),
+        ("Le ruego que sírvase.\n\nIndicarme algo no es fácil.", ()),
+    ],
+)
+def test_cliches_in_context(text, expected):
+    """sírvase is a cliché before an infinitive of its sentence, not at table"""
+    assert StyleStats(text).markers()["cliches"] == expected
+
+
+def test_phrase_density_of_cliches_in_context():
+    """calc_phrase_density counts a cliché in its context, as StyleStats"""
+    assert calc_phrase_density(["sírvase", "usted", "el", "plato"], OFFICIALESE_CLICHES) == 0.0
+    assert calc_phrase_density(
+        ["sírvase", "usted", "indicarme"], OFFICIALESE_CLICHES
+    ) == pytest.approx(100 / 3)
+
+
+def test_is_cliche_in_context():
+    words = ["sírvase", "usted", "indicarme"]
+    assert is_cliche_in_context(words, "sírvase", 0, 1)
+    assert not is_cliche_in_context(words, "sírvase", 0, 1, [0, 0, 1])
+    assert not is_cliche_in_context(["sírvase", "usted", "el", "plato", "ahora"], "sírvase", 0, 1)
+    assert is_cliche_in_context(["dar", "curso"], "dar curso", 0, 2)
 
 
 def test_parentheticals(ss):
