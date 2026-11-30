@@ -128,7 +128,7 @@ Los pronombres clíticos (`ENCLITICS`) van tras el infinitivo, el gerundio y el 
 
 La base de `p_ser` son solo los usos copulativos, leídos de la morfología: `ser` ante un participio y `estar` ante un gerundio, con adverbios y pronombres entre ellos, son los auxiliares de la pasiva y de la perífrasis progresiva (`fue escrito`, `es financiado`, `está cantando`) y quedan fuera, mientras que `es alta`, `está cansada` y `lo importante es que vengas` cuentan. La regla no necesita análisis sintáctico, así que un texto y un `Document` sin análisis sintáctico también tienen el marcador; un participio que el etiquetador lee como adjetivo (`fue muy bien recibido`) deja su `ser` como cópula.
 
-Un diminutivo es un sustantivo, un adjetivo o un adverbio cuyo análisis de esMorph con su categoría gramatical y su lema es el diminutivo de otra palabra (`gatito` - `gato`, `poquito` - `poco`, `ahorita` - `ahora`; `ests.morph_stats.is_diminutive`), una marca que esMorph toma de Wikcionario. Una forma que el diccionario da como palabra propia no lo es (`bolsillo`, `cigarrillo`, `tomillo`, `granito`), ni tampoco un diminutivo que le falta (`pajarito`); de 100 diminutivos del corpus de literatura acierta en unos 96, y los errores son formas con significado propio (`patillas`, `trompetilla`, `en puntillos`). El marcador es raro: según la mediana, el 0,34 % de los sustantivos, adjetivos y adverbios en prosa y el 0,11 % en verso, ninguno en teatro y periodismo (300 fragmentos de `SpanishLiterature`).
+Un diminutivo es un sustantivo, un adjetivo o un adverbio cuyo análisis de esMorph con su categoría gramatical y su lema es el diminutivo de otra palabra (`gatito` - `gato`, `poquito` - `poco`, `ahorita` - `ahora`; `ests.morph_stats.is_diminutive`), una marca que esMorph toma de Wikcionario. Una forma que el diccionario da como palabra propia no lo es (`bolsillo`, `cigarrillo`, `tomillo`, `granito`), ni tampoco un diminutivo que le falta (`pajarito`); de 100 palabras que marca como diminutivos en el corpus de literatura, unas 96 lo son, y los errores son formas con significado propio (`patillas`, `trompetilla`, `en puntillos`). El marcador es raro: según la mediana, el 0,34 % de los sustantivos, adjetivos y adverbios en prosa y el 0,11 % en verso, ninguno en teatro y periodismo (300 fragmentos de `SpanishLiterature`).
 
 === "Código"
 
@@ -207,19 +207,20 @@ En esTS los marcadores son los [marcadores del español](#markers).
 === "Resultado"
 
     ```
-                       Marker                   |  Value
-    -------------------------------------------------------
-    Indicative among the finite forms           |   0.33
-    Subjunctive among the finite forms          |   0.33
-    Conditional among the finite forms          |   0.33
-    Imperative among the finite forms           |   0.00
-    Infinitive among the verb forms             |   0.00
-    Gerund among the verb forms                 |   0.00
-    Participle among the verb forms             |   0.00
-    Forms with enclitics among the verb forms   |   0.00
-    Forms after proclitics among the verb forms |   0.33
-    ser among the copulas ser and estar         |   nan
-    Adverbs in -mente among the adverbs         |   0.00
+                       Marker                       |  Value
+    ---------------------------------------------------------------
+    Indicative among the finite forms                   |   0.33
+    Subjunctive among the finite forms                  |   0.33
+    Conditional among the finite forms                  |   0.33
+    Imperative among the finite forms                   |   0.00
+    Infinitive among the verb forms                     |   0.00
+    Gerund among the verb forms                         |   0.00
+    Participle among the verb forms                     |   0.00
+    Forms with enclitics among the verb forms           |   0.00
+    Forms after proclitics among the verb forms         |   0.33
+    ser among the copulas ser and estar                 |   nan
+    Adverbs in -mente among the adverbs                 |   0.00
+    Diminutives among the nouns, adjectives and adverbs |   0.00
     ```
 
 <!-- core: stats/morph_stats.md:MorphWord 7a841ee -->
