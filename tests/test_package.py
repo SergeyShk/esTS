@@ -333,7 +333,7 @@ def test_demo_computes_its_examples(monkeypatch, freq_dict):
     for text in app.EXAMPLES.values():
         result = app.compute(text, app.DEFAULT_LAYERS)
         assert result["summary"] and not result["lexical"].empty
-    # The tokenizer of the pipeline reads a long run of marks at once
+    # A long run of marks is segmented and parsed at once
     text = "Hola, " + "!?" * 5000 + " " + "_" * 5000 + " mundo."
     start = time.perf_counter()
     result = app.compute(text, [])

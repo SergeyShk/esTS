@@ -1,12 +1,12 @@
 # Examples
 
-Jupyter notebooks in the [examples/](https://github.com/SergeyShk/esTS/tree/master/examples) directory of the repository, with the library at work on its datasets. Each opens in Google Colab with a button and installs the library - esTS 0.11 or newer - and, if it needs it, the spaCy model; the outputs of all cells are stored in the files, so the notebooks can be read without running.
+Jupyter notebooks in the [examples/](https://github.com/SergeyShk/esTS/tree/master/examples) directory of the repository, with the library at work on its datasets. Each opens in Google Colab with a button and installs the library - esTS 0.12 or newer; the outputs of all cells are stored in the files, so the notebooks can be read without running.
 
 ## Text walkthrough
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb)
 
-[01_text_walkthrough.ipynb](https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb) - a short story by Horacio Quiroga, *El almohadón de pluma*, through every tool of the library - extraction, syllables, the statistics of every class, the highlighting, the plots and the corpus measures - and the spaCy components over the 18 stories of the book into one table.
+[01_text_walkthrough.ipynb](https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb) - a short story by Horacio Quiroga, *El almohadón de pluma*, through every tool of the library - extraction, syllables, the statistics of every class, the highlighting, the plots and the corpus measures - and the same classes over the 18 stories of the book in one table.
 
 ## Prose writers
 
