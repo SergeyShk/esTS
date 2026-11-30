@@ -99,7 +99,7 @@ A feature with several values keeps the form of CoNLL-U: `usted` has `case` equa
 `get_markers()` · `print_markers()`
 { .metric-meta }
 
-The shares of the forms that mark the register of a Spanish text, each of its own base (`MORPHOLOGY_MARKERS_DESC`), so the markers of texts of different lengths can be compared directly; a marker whose base is empty - a text without verbs, without a copula, without adverbs - is `nan`. The subjunctive marks hypothesis and subordination, `estar` a state against the property of `ser`, and the adverbs in `-mente` a formal, written register.
+The shares of the forms that mark the register of a Spanish text, each of its own base (`MORPHOLOGY_MARKERS_DESC`), so the markers of texts of different lengths can be compared directly; a marker whose base is empty - a text without verbs, without a copula, without adverbs - is `nan`. The subjunctive marks hypothesis and subordination, `estar` a state against the property of `ser`, the adverbs in `-mente` a formal, written register, and the diminutives the spoken and affective one.
 
 | Marker | Share | Base |
 | :----- | :---- | :--- |
@@ -108,12 +108,15 @@ The shares of the forms that mark the register of a Spanish text, each of its ow
 | `p_enclitics`, `p_proclitics` | of the forms with enclitic pronouns and of those after proclitic ones | verb forms |
 | `p_ser` | of `ser` | copulas `ser` and `estar` |
 | `p_mente_adverbs` | of the adverbs in `-mente` | adverbs |
+| `p_diminutives` | of the diminutives | nouns, adjectives and adverbs |
 
 The first four markers share the base of the finite forms and sum to one unless the annotation leaves a finite form without a mood or gives it several (`Mood=Ind,Sub`, which counts in the share of each; esMorph gives none). The next three share the base of all the verb forms of verbs and auxiliaries: a participle that the annotation tags as an adjective (`la casa pintada`) is out of the base, the ones of the compound tenses and the passive (`he leído`, `fue escrito`) are in.
 
 The clitic pronouns (`ENCLITICS`) go after the infinitive, the gerund and the imperative (`dámelo`, `escribirle`, `diciéndole`) and before the other forms (`se lo dijo`, `me ha visto`), and the old literary language puts them after a finite form too (`pasábanse`, `díjole`), so `p_enclitics` measures that register and the orders of a dialogue. A form has enclitics when the segmenter anySeg splits its token into the verb and its pronouns (`dale` - `da` + `le`) or the first analysis of esMorph as a verb has pronouns after it (`pasábanse`) (`ests.morph_stats.has_enclitics`); the imperfect subjunctive in `-se` (`hablase`) is one word. A form comes after proclitics when the word before it is a clitic pronoun of a token of its own (`ests.morph_stats.has_proclitics`), so in a compound tense the pronouns count for the auxiliary (`se ha ido`). In the corpus of literature (characters 2,000 to 22,000 of every work) the medians of `p_enclitics` are 8.8% of the verb forms in prose, 8.2% in drama, 7.7% in journalism and 3.9% in verse, those of `p_proclitics` 18%, 19%, 13% and 12%.
 
 The base of `p_ser` is the copular uses alone, read from the morphology: `ser` before a participle and `estar` before a gerund, with adverbs and pronouns between them, are the auxiliaries of the passive and of the progressive (`fue escrito`, `es financiado`, `está cantando`) and are left out, while `es alta`, `está cansada` and `lo importante es que vengas` count. The rule needs no parse, so a text and a `Document` without a parse have the marker too; a participle that the tagger reads as an adjective (`fue muy bien recibido`) leaves its `ser` a copula.
+
+A diminutive is a noun, an adjective or an adverb whose analysis by esMorph with its part of speech and its lemma is the diminutive of another word (`gatito` - `gato`, `poquito` - `poco`, `ahorita` - `ahora`; `ests.morph_stats.is_diminutive`), a mark esMorph takes from Wiktionary. A form that the dictionary gives as a word of its own is none (`bolsillo`, `cigarrillo`, `tomillo`, `granito`), and neither is a diminutive missing from it (`pajarito`); of 100 words it marks as diminutives in the corpus of literature about 96 are, the errors being forms with a meaning of their own (`patillas`, `trompetilla`, `en puntillos`). The marker is rare: by the median, 0.34% of the nouns, adjectives and adverbs in prose and 0.11% in verse, none in drama and journalism (300 fragments of `SpanishLiterature`).
 
 === "Code"
 
@@ -134,7 +137,8 @@ The base of `p_ser` is the copular uses alone, read from the morphology: `ser` b
      'p_enclitics': 0.0,
      'p_proclitics': 0.3333333333333333,
      'p_ser': nan,
-     'p_mente_adverbs': 0.0}
+     'p_mente_adverbs': 0.0,
+     'p_diminutives': 0.0}
     ```
 
 </div>
@@ -187,19 +191,20 @@ In esTS the markers are the [markers of Spanish](#markers).
 === "Result"
 
     ```
-                       Marker                   |  Value
-    -------------------------------------------------------
-    Indicative among the finite forms           |   0.33
-    Subjunctive among the finite forms          |   0.33
-    Conditional among the finite forms          |   0.33
-    Imperative among the finite forms           |   0.00
-    Infinitive among the verb forms             |   0.00
-    Gerund among the verb forms                 |   0.00
-    Participle among the verb forms             |   0.00
-    Forms with enclitics among the verb forms   |   0.00
-    Forms after proclitics among the verb forms |   0.33
-    ser among the copulas ser and estar         |   nan
-    Adverbs in -mente among the adverbs         |   0.00
+                       Marker                       |  Value
+    ---------------------------------------------------------------
+    Indicative among the finite forms                   |   0.33
+    Subjunctive among the finite forms                  |   0.33
+    Conditional among the finite forms                  |   0.33
+    Imperative among the finite forms                   |   0.00
+    Infinitive among the verb forms                     |   0.00
+    Gerund among the verb forms                         |   0.00
+    Participle among the verb forms                     |   0.00
+    Forms with enclitics among the verb forms           |   0.00
+    Forms after proclitics among the verb forms         |   0.33
+    ser among the copulas ser and estar                 |   nan
+    Adverbs in -mente among the adverbs                 |   0.00
+    Diminutives among the nouns, adjectives and adverbs |   0.00
     ```
 
 --8<-- "stats/morph_stats.md:MorphWord"

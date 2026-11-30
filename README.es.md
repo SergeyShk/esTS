@@ -42,8 +42,8 @@ La fuente es una cadena o un documento de [anySeg](https://github.com/SergeyShk/
 * **[Estadísticas básicas](https://sergeyshk.github.io/esTS/es/stats/basic_stats/)** - recuentos de oraciones, palabras, letras, sílabas y signos de puntuación por tipo, con distribuciones, proporciones normalizadas y las entropías de las longitudes de las palabras
 * **[Métricas de legibilidad](https://sergeyshk.github.io/esTS/es/stats/readability_stats/)** - Fernández Huerta, Szigriszt-Pazos con la escala INFLESZ, Gutiérrez de Polini, Crawford, Legibilidad µ, SOL, LIX y RIX, con grado de consenso, etapas escolares de España y tiempo de lectura, y fórmulas de otros idiomas con sus propios coeficientes
 * **[Métricas de diversidad léxica](https://sergeyshk.github.io/esTS/es/stats/diversity_stats/)** - TTR y sus variantes, MATTR, MSTTR, MTLD y MAMTLD, HD-D, índices de Simpson y de Yule, entropía, la Z de Orlov, las ráfagas de los lexemas, leyes de Zipf y de Heaps
-* **[Estadísticas morfológicas](https://sergeyshk.github.io/esTS/es/stats/morph_stats/)** - categorías gramaticales y quince rasgos morfológicos de Universal Dependencies, con los marcadores del español: los modos, las formas no personales, los pronombres clíticos, `ser` frente a `estar`, los adverbios en `-mente`
-* **[Medidas de corpus](https://sergeyshk.github.io/esTS/es/corpus/keyness/)** - palabras clave frente a un corpus de referencia, colocaciones, la dispersión de una palabra por las partes de un texto, una concordancia KWIC y la estilometría de autoría: la Delta de Burrows con sus variantes, Zeta, la curva de Mendenhall, el perfil de las palabras funcionales; la comparación de dos corpus por 209 rasgos de un texto con tamaños del efecto
+* **[Estadísticas morfológicas](https://sergeyshk.github.io/esTS/es/stats/morph_stats/)** - categorías gramaticales y quince rasgos morfológicos de Universal Dependencies, con los marcadores del español: los modos, las formas no personales, los pronombres clíticos, `ser` frente a `estar`, los adverbios en `-mente`, los diminutivos
+* **[Medidas de corpus](https://sergeyshk.github.io/esTS/es/corpus/keyness/)** - palabras clave frente a un corpus de referencia, colocaciones, la dispersión de una palabra por las partes de un texto, una concordancia KWIC y la estilometría de autoría: la Delta de Burrows con sus variantes, Zeta, la curva de Mendenhall, el perfil de las palabras funcionales; la comparación de dos corpus por 210 rasgos de un texto con tamaños del efecto
 * **[Visualizaciones](https://sergeyshk.github.io/esTS/es/visualizers/zipf/)** - ley de Zipf, huella literaria, árbol de palabras, dispersión léxica y palabras clave, red de colocaciones, dendrograma, PCA y MDS por la Delta, las distancias dentro de los autores y entre ellos, la Delta móvil y Zeta, crecimiento del vocabulario, longitudes de las oraciones, el ritmo de los versos y el resaltado de los fragmentos que cuentan las estadísticas, como las oraciones largas y las pasivas
 * **[Conjuntos de datos](https://sergeyshk.github.io/esTS/es/datasets/spanishliterature/)** - literatura en español de dominio público: 150 obras de 33 autores en cuatro géneros; 4259 sonetos de los siglos XV-XX con el patrón métrico y la rima de cada verso; un diccionario de frecuencias de 86 091 lemas según Google Books Ngram
 * **[Línea de comandos](https://sergeyshk.github.io/esTS/es/cli/)** - el comando `ests`: las estadísticas de ficheros de texto como tabla, JSON o CSV, del texto entero o por oraciones, líneas y párrafos, un informe HTML de un texto en una página y la descarga del diccionario de frecuencias
@@ -338,7 +338,7 @@ Las categorías gramaticales y los rasgos morfológicos de Universal Dependencie
 
 *   la categoría gramatical y quince rasgos: caso, definitud, grado, género, modo, tipo de numeral, número, persona, polaridad, cortesía, posesivo, tipo de pronombre, reflexivo, tiempo verbal y forma verbal
 *   la distribución de las palabras por los valores de cualquier rasgo y el análisis del texto palabra por palabra
-*   los marcadores del español: los modos entre las formas personales, las formas no personales, las formas con enclíticos y tras proclíticos, `ser` frente a `estar`, los adverbios en `-mente`
+*   los marcadores del español: los modos entre las formas personales, las formas no personales, las formas con enclíticos y tras proclíticos, `ser` frente a `estar`, los adverbios en `-mente`, los diminutivos
 
 ```python
 >>> from ests import MorphStats
@@ -562,7 +562,7 @@ Las medidas de la lingüística de corpus que comparan corpus y describen el uso
 *   la dispersión de una palabra por las partes de un texto: la DP de Gries, la DP normalizada, la D de Juilland, la D2 de Carroll, la S de Rosengren y la divergencia de Kullback-Leibler
 *   una concordancia KWIC por forma o por lema
 *   estilometría: las distancias entre textos por la Delta de Burrows y sus variantes, con la atribución de un texto a autores de referencia y la Delta móvil a lo largo de un texto, los marcadores de palabras preferidas y evitadas por Zeta y sus proporciones en segmentos, el ji cuadrado de Kilgarriff, la curva de Mendenhall y el perfil de las palabras funcionales
-*   la comparación de dos corpus por 209 rasgos de un texto en ventanas del mismo tamaño: la delta de Cliff, la d de Cohen y el AUC de cada rasgo, la prueba de Mann-Whitney con la corrección de Holm y un intervalo bootstrap de la diferencia de las medianas
+*   la comparación de dos corpus por 210 rasgos de un texto en ventanas del mismo tamaño: la delta de Cliff, la d de Cohen y el AUC de cada rasgo, la prueba de Mann-Whitney con la corrección de Holm y un intervalo bootstrap de la diferencia de las medianas
 
 ```python
 >>> from ests import WordsExtractor

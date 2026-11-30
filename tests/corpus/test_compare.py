@@ -121,7 +121,7 @@ def test_text_features():
     features = text_features(text, syntax=False)
     prefixes = {key.split("_", 1)[0] for key in features}
     assert prefixes == {"basic", "readability", "diversity", "morph", "sents", "punct", "cohesion"}
-    assert len(features) == 164
+    assert len(features) == 165
     # The cohesion but the overlaps between paragraphs, which the windows cut
     assert sum(1 for key in features if key.startswith("cohesion_")) == 30
     assert not any(key.endswith("_para") for key in features)
@@ -166,7 +166,7 @@ def test_text_features_syntax():
     syntax = {key for key in features if key.startswith("syntax_")}
     assert syntax == {f"syntax_{key}" for key in SYNTAX_STATS_DESC}
     assert set(features) - set(plain) == syntax
-    assert len(features) == 209
+    assert len(features) == 210
     assert {key: features[key] for key in plain} == pytest.approx(plain, nan_ok=True)
     assert text_features("El gato es negro y está en casa.")["morph_p_ser"] == 0.5
 

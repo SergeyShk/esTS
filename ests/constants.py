@@ -267,6 +267,7 @@ MORPHOLOGY_MARKERS_DESC = {
     "p_proclitics": "Forms after proclitics among the verb forms",
     "p_ser": "ser among the copulas ser and estar",
     "p_mente_adverbs": "Adverbs in -mente among the adverbs",
+    "p_diminutives": "Diminutives among the nouns, adjectives and adverbs",
 }
 
 # The two copulas of Spanish, by lemma
