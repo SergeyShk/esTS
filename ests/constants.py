@@ -1005,7 +1005,8 @@ OFFICIALESE_CLICHES = (
     "y para que así conste",
 )
 # Clichés only in their context (ests.style_stats.is_cliche_in_context): the request before an
-# infinitive among the next words of its sentence (sírvase indicarme, but not sírvase usted at table)
+# infinitive among the next words of its sentence (sírvase indicarme, but not sírvase usted at
+# table)
 CLICHES_BEFORE_INFINITIVE = frozenset({"sírvase", "sírvanse"})
 CLICHE_INFINITIVE_WINDOW = 3
 # Parenthetical expressions, set off by commas or standing at the edge of a sentence,
