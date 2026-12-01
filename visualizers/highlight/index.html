@@ -3041,10 +3041,10 @@
 <p>The layer <code>passive</code>: every passive form of <a href="../../stats/syntax_stats/#passive"><code>is_passive</code></a> with its auxiliary <code>ser</code> (<code>fue construida</code>) or its <code>se</code> (<code>se construyó</code>); the note tells the passive with <code>se</code> from the one with <code>ser</code> and marks a passive with <code>ser</code> without an agent (<code>is_agentless</code>).</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_participle_clauses</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 </code></pre></div>
-<p>The layer <code>participle_clauses</code>: the subtree of every head of a <a href="../../stats/syntax_stats/#participle_clauses">participial clause</a>, the note with its number of words.</p>
+<p>The layer <code>participle_clauses</code>: the phrase of every head of a <a href="../../stats/syntax_stats/#participle_clauses">participial clause</a> (<code>get_phrase</code>, without the coordinated clauses), the note with its number of words.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_gerund_clauses</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 </code></pre></div>
-<p>The layer <code>gerund_clauses</code>: the subtree of every head of a <a href="../../stats/syntax_stats/#gerund_clauses">gerund clause</a>, the note with its number of words.</p>
+<p>The layer <code>gerund_clauses</code>: the phrase of every head of a <a href="../../stats/syntax_stats/#gerund_clauses">gerund clause</a> (<code>get_phrase</code>, without the coordinated clauses), the note with its number of words.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_de_chains</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 </code></pre></div>
 <p>The layer <code>de_chains</code>: the <a href="../../stats/syntax_stats/#de_chains">chains of <code>de</code></a> of two complements or more, a fragment from the head to the last complement (<code>el aumento de la eficiencia del uso de los recursos</code>), the note with the length of the chain.</p>

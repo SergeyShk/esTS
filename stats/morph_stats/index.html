@@ -2309,7 +2309,7 @@ Indicative                    |    1
 <p>A feature with several values keeps the form of CoNLL-U: <code>usted</code> has <code>case</code> equal to <code>Acc,Nom</code>. <code>print_stats</code> names the values by <code>MORPHOLOGY_STATS_DESC</code> of <code>ests.constants</code>, and such a value by the names of its parts joined with a slash - "Accusative / Nominative".</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>The statistics are as good as the annotation. esMorph analyzes a verb with clitics as the verb and its pronouns (<code>dámelo</code> - the imperative of <code>dar</code> with <code>me</code> and <code>lo</code>), but reads the imperative of <code>tú</code> that has the form of the indicative (<code>Abre la ventana</code>) as indicative: on the test set of AnCora it finds 6 of its 26 imperatives, so <code>p_imperative</code> under-reports and <code>p_indicative</code> absorbs the orders.</p>
+<p>The statistics are as good as the annotation. esMorph analyzes a verb with clitics as the verb and its pronouns (<code>dámelo</code> - the imperative of <code>dar</code> with <code>me</code> and <code>lo</code>), but reads the imperative of <code>tú</code> that has the form of the indicative (<code>Abre la ventana</code>) as indicative: on the test set of <a href="https://github.com/UniversalDependencies/UD_Spanish-AnCora">AnCora</a> it finds 6 of its 26 imperatives, so <code>p_imperative</code> under-reports and <code>p_indicative</code> absorbs the orders.</p>
 </div>
 <div class="metric-card">
 <h3 id="markers">Markers of Spanish<a class="headerlink" href="#markers" title="Permanent link">&para;</a></h3>
@@ -2423,7 +2423,7 @@ Indicative                    |    1
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>                   Marker                       |  Value
+<div class="highlight"><pre><span></span><code>                       Marker                       |  Value
 ---------------------------------------------------------------
 Indicative among the finite forms                   |   0.33
 Subjunctive among the finite forms                  |   0.33

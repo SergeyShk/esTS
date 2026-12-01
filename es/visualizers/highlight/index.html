@@ -3050,10 +3050,10 @@
 <p>La capa <code>passive</code>: cada forma pasiva de <a href="../../stats/syntax_stats/#passive"><code>is_passive</code></a> con su auxiliar <code>ser</code> (<code>fue construida</code>) o su <code>se</code> (<code>se construyó</code>); la nota distingue la pasiva con <code>se</code> de la pasiva con <code>ser</code> y marca una pasiva con <code>ser</code> sin agente (<code>is_agentless</code>).</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_participle_clauses</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 </code></pre></div>
-<p>La capa <code>participle_clauses</code>: el subárbol de cada núcleo de una <a href="../../stats/syntax_stats/#participle_clauses">construcción de participio</a>, con su número de palabras en la nota.</p>
+<p>La capa <code>participle_clauses</code>: el sintagma de cada núcleo de una <a href="../../stats/syntax_stats/#participle_clauses">construcción de participio</a> (<code>get_phrase</code>, sin las construcciones coordinadas), con su número de palabras en la nota.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_gerund_clauses</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 </code></pre></div>
-<p>La capa <code>gerund_clauses</code>: el subárbol de cada núcleo de una <a href="../../stats/syntax_stats/#gerund_clauses">construcción de gerundio</a>, con su número de palabras en la nota.</p>
+<p>La capa <code>gerund_clauses</code>: el sintagma de cada núcleo de una <a href="../../stats/syntax_stats/#gerund_clauses">construcción de gerundio</a> (<code>get_phrase</code>, sin las construcciones coordinadas), con su número de palabras en la nota.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_de_chains</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 </code></pre></div>
 <p>La capa <code>de_chains</code>: las <a href="../../stats/syntax_stats/#de_chains">cadenas de <code>de</code></a> de dos complementos o más, un fragmento del núcleo al último complemento (<code>el aumento de la eficiencia del uso de los recursos</code>), con la longitud de la cadena en la nota.</p>
