@@ -504,13 +504,13 @@ La capa `passive`: cada forma pasiva de [`is_passive`](../stats/syntax_stats.md#
 find_participle_clauses(doc)
 ```
 
-La capa `participle_clauses`: el subárbol de cada núcleo de una [construcción de participio](../stats/syntax_stats.md#participle_clauses), con su número de palabras en la nota.
+La capa `participle_clauses`: el sintagma de cada núcleo de una [construcción de participio](../stats/syntax_stats.md#participle_clauses) (`get_phrase`, sin las construcciones coordinadas), con su número de palabras en la nota.
 
 ``` {.python .signature}
 find_gerund_clauses(doc)
 ```
 
-La capa `gerund_clauses`: el subárbol de cada núcleo de una [construcción de gerundio](../stats/syntax_stats.md#gerund_clauses), con su número de palabras en la nota.
+La capa `gerund_clauses`: el sintagma de cada núcleo de una [construcción de gerundio](../stats/syntax_stats.md#gerund_clauses) (`get_phrase`, sin las construcciones coordinadas), con su número de palabras en la nota.
 
 ``` {.python .signature}
 find_de_chains(doc)

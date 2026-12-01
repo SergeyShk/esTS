@@ -348,6 +348,33 @@ def test_participle_clause():
     assert [token.form for token in tokens if is_participle_clause(token)] == ["construida"]
 
 
+def test_participle_used_as_a_noun_is_not_a_clause():
+    # acompañaban a los heridos - the participle has only a preposition and a determiner
+    doc = parsed(
+        ["Acompañaban", "a", "los", "heridos", "."],
+        [0, 3, 3, 0, 0],
+        ["ROOT", "case", "det", "obj", "punct"],
+        ["VERB", "ADP", "DET", "VERB", "PUNCT"],
+        ["acompañar", "a", "el", "herir", "."],
+        [None, None, None, "VerbForm=Part", None],
+    )
+    assert [token.form for token in tree(doc) if is_participle_clause(token)] == []
+    assert SyntaxStats(doc).n_participle_clauses == 0
+
+
+def test_coordinated_gerund_clauses_count_alone():
+    doc = parsed(
+        ["Caminaban", "apoyándose", "en", "muletas", "y", "agarrándose", "con", "la", "mano", "."],
+        [0, 0, 3, 1, 5, 1, 8, 8, 5, 0],
+        ["ROOT", "advcl", "case", "obl", "cc", "conj", "case", "det", "obl", "punct"],
+        ["VERB", "VERB", "ADP", "NOUN", "CCONJ", "VERB", "ADP", "DET", "NOUN", "PUNCT"],
+        ["caminar", "apoyar", "en", "muleta", "y", "agarrar", "con", "el", "mano", "."],
+        [None, "VerbForm=Ger", None, None, None, "VerbForm=Ger", None, None, None, None],
+    )
+    ss = SyntaxStats(doc)
+    assert (ss.n_gerund_clauses, ss.mean_gerund_clause_len) == (2, 3.5)
+
+
 def test_participle_of_a_compound_tense_is_not_a_clause():
     tokens = words("El autor ha escrito el libro")
     assert [token.form for token in tokens if is_participle_clause(token)] == []

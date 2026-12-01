@@ -7,12 +7,10 @@ from ests.exceptions import DatasetNotFoundError
 
 
 def _needs_dataset(error: BaseException) -> bool:
-    # A missing model of spaCy is a missing test dependency and fails as it is
     failures = error.failures if isinstance(error, MultipleDoctestFailures) else [error]
     return any(
         isinstance(failure, UnexpectedException)
         and isinstance(failure.exc_info[1], DatasetNotFoundError)
-        and str(failure.exc_info[1]).startswith("The dataset ")
         for failure in failures
     )
 

@@ -43,7 +43,7 @@ La clase extiende el `PhonStats` del núcleo [anyTS](https://sergeyshk.github.io
 === "Resultado"
 
     ```
-                      Statistic                       |  Value
+                          Statistic                       |  Value
     -----------------------------------------------------------------
     Share of vowels                                       |   0.46
     Share of sonorant consonants                          |   0.19

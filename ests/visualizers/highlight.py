@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 import anyts.visualizers.highlight
 from anyts.constants import ALLITERATION_MIN_WORD_LEN, ALLITERATION_THRESHOLD, AUXILIARY_DEPS
 from anyts.document import TreeWord, get_tree
-from anyts.syntax_stats import base_dep, get_children, get_words, is_root, subtree_len
+from anyts.syntax_stats import base_dep, get_children, get_phrase, get_words, is_root, phrase_len
 from anyts.utils import check_words, has_feature, in_order, is_punctuation, unchecked
 from anyts.visualizers.highlight import (
     Highlight as Highlight,
@@ -86,7 +86,8 @@ _base_dep = unchecked(base_dep)
 _get_children = unchecked(get_children)
 _get_words = unchecked(get_words)
 _is_root = unchecked(is_root)
-_subtree_len = unchecked(subtree_len)
+_get_phrase = unchecked(get_phrase)
+_phrase_len = unchecked(phrase_len)
 _has_feature = unchecked(has_feature)
 _is_connector_blocked = unchecked(is_connector_blocked)
 _find_split_predicates = unchecked(find_split_predicates)
@@ -768,33 +769,6 @@ def find_passive(doc: Document) -> list[Highlight]:
     return highlights
 
 
-def _subtree(token: TreeWord) -> list[TreeWord]:
-    """
-    Getting the tokens of the subtree of a token
-
-    Description:
-        Unlike a plain walk, it keeps the tokens it has visited, so it
-        ends on a broken parse whose heads form a loop
-
-    Arguments:
-        token (TreeWord): Word of the tree
-
-    Returns:
-        list[TreeWord]: Words of the subtree
-    """
-    tokens = []
-    stack = [token]
-    seen = {token.index}
-    while stack:
-        current = stack.pop()
-        tokens.append(current)
-        for child in current.children:
-            if child.index not in seen:
-                seen.add(child.index)
-                stack.append(child)
-    return tokens
-
-
 def find_participle_clauses(doc: Document) -> list[Highlight]:
     """
     Finding the participial clauses
@@ -808,8 +782,8 @@ def find_participle_clauses(doc: Document) -> list[Highlight]:
     highlights = []
     for token in get_tree(doc).words:
         if _is_participle_clause(token):
-            start, end = tokens_span(_subtree(token))
-            n_words = _subtree_len(token)
+            start, end = tokens_span(_get_phrase(token))
+            n_words = _phrase_len(token)
             note = f"participial clause, {plural(n_words, 'word')}"
             highlights.append(Highlight(start, end, "participle_clauses", note))
     return highlights
@@ -828,8 +802,8 @@ def find_gerund_clauses(doc: Document) -> list[Highlight]:
     highlights = []
     for token in get_tree(doc).words:
         if _is_gerund_clause(token):
-            start, end = tokens_span(_subtree(token))
-            n_words = _subtree_len(token)
+            start, end = tokens_span(_get_phrase(token))
+            n_words = _phrase_len(token)
             note = f"gerund clause, {plural(n_words, 'word')}"
             highlights.append(Highlight(start, end, "gerund_clauses", note))
     return highlights

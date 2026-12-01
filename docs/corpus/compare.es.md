@@ -157,7 +157,7 @@ Excepciones:
 - `SourceError` - un corpus sin una ventana de `min_words` palabras o más;
 - `ParameterError` - un `window` o un `min_words` que no es un entero de al menos uno, un `min_words` mayor que `window`.
 
-Los rasgos sintácticos están entre los de por defecto; una función propia se pasa en `features` del mismo modo:
+Los rasgos sintácticos están entre los rasgos por defecto, con el prefijo `syntax_`:
 
 === "Código"
 
