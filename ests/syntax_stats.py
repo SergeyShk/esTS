@@ -24,7 +24,7 @@ from anyts.syntax_stats import (
     is_prep_complement as is_prep_complement,
     is_root,
     phrase_len as phrase_len,
-    subtree_len,
+    subtree_len as subtree_len,
 )
 from anyts.utils import has_feature, is_punctuation, unchecked
 
@@ -80,7 +80,6 @@ _calc_valency = unchecked(calc_valency)
 _get_children = unchecked(get_children)
 _get_words = unchecked(get_words)
 _is_root = unchecked(is_root)
-_subtree_len = unchecked(subtree_len)
 _phrase_len = unchecked(phrase_len)
 _has_feature = unchecked(has_feature)
 _core_is_clause_head = unchecked(anyts.syntax_stats.is_clause_head)

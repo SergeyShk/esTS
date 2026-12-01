@@ -11,7 +11,7 @@ Excepciones:
 - `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`;
 - `SourceError` - una fuente sin palabras; un `Document` con análisis de dependencias pero sin las categorías gramaticales o los lemas.
 
-La clase extiende el `SyntaxStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) con la capa del español. Las relaciones y los rasgos son los de la anotación de [Universal Dependencies](https://universaldependencies.org/u/dep/) de los treebanks AnCora y GSD, con los que se entrena esSyntax, y las estadísticas valen lo que vale el análisis sintáctico: sobre los árboles de referencia del conjunto de prueba de [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) (UD 2.19), con los tokens de la referencia, las estadísticas del corpus se desvían menos de un 5 %, salvo la pasiva (`se_passives_per_sent` +46 %, `p_passive` +34 %: esSyntax toma por pasivos muchos `se` pronominales, como los de `se quedó` o `se va`), el `se` impersonal (−69 %: también toma por pasivos más de la mitad), los raros complementos directos antepuestos al verbo (`p_preverbal_objects` 0,85 % frente a 0,22 %), la longitud de las cláusulas de gerundio (−14 %), las cadenas de `de` (+6 %) y las cadenas más largas. Las cláusulas, la pasiva, las negaciones y los predicados escindidos siguen las reglas del español descritas en las tarjetas de las métricas, y esTS añade sus propias métricas de las cadenas de `de`, las cláusulas de gerundio y las oraciones con `se`. Las construcciones del estilo administrativo - la pasiva con `ser` y con `se`, las cláusulas de participio y de gerundio, las cadenas de `de`, los predicados escindidos - son aquellas contra las que advierten las guías de lenguaje claro en español. La tabla de `print_stats` toma las descripciones de `SYNTAX_STATS_DESC` de `ests.constants`.
+La clase extiende el `SyntaxStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) con la capa del español. Las relaciones y los rasgos son los de la anotación de [Universal Dependencies](https://universaldependencies.org/u/dep/) de los treebanks AnCora y GSD, con los que se entrena esSyntax, y las estadísticas valen lo que vale el análisis sintáctico: sobre los árboles de referencia del conjunto de prueba de [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) (UD 2.19), con los tokens de la referencia, las estadísticas del corpus se desvían menos de un 5 %, salvo la pasiva (`se_passives_per_sent` +46 %, `p_passive` +34 %: esSyntax toma por pasivos muchos `se` pronominales, como los de `se quedó` o `se va`), el `se` impersonal (−69 %: también toma por pasivos más de la mitad), los raros complementos directos antepuestos al verbo (`p_preverbal_objects` 0,85 % frente a 0,22 %), la longitud de las cláusulas de gerundio (−11 %), las cadenas de `de` (+6 %) y las cadenas más largas. Las cláusulas, la pasiva, las negaciones y los predicados escindidos siguen las reglas del español descritas en las tarjetas de las métricas, y esTS añade sus propias métricas de las cadenas de `de`, las cláusulas de gerundio y las oraciones con `se`. Las construcciones del estilo administrativo - la pasiva con `ser` y con `se`, las cláusulas de participio y de gerundio, las cadenas de `de`, los predicados escindidos - son aquellas contra las que advierten las guías de lenguaje claro en español. La tabla de `print_stats` toma las descripciones de `SYNTAX_STATS_DESC` de `ests.constants`.
 
 === "Código"
 
@@ -551,7 +551,7 @@ Las cláusulas que encabezan las palabras del gancho `is_participle_clause`; la 
 is_participle_clause(token)
 ```
 
-Comprueba si una palabra encabeza una cláusula de participio: un participio ([`is_participle`](#verb-forms)) que no es el núcleo de la oración, no lleva auxiliar ni cópula ([`has_auxiliary`](#verb-forms)) y tiene una dependiente además de `cc`, `conj`, `parataxis` y `punct` ([`calc_valency`](#valency)) y además de la preposición y el determinante de un participio usado como sustantivo (`al herido`). `la casa, construida por los obreros, se vendió` tiene una, mientras que `ha pintado` y `fue construida` son predicados. `SyntaxStats` cuenta las cláusulas de participio con la misma regla.
+Comprueba si una palabra encabeza una cláusula de participio: un participio ([`is_participle`](#verb-forms)) que no es el núcleo de la oración, no lleva auxiliar ni cópula ([`has_auxiliary`](#verb-forms)) y tiene alguna dependiente con una relación distinta de `cc`, `conj`, `parataxis` y `punct` ([`calc_valency`](#valency)) que no sea la preposición ni el determinante de un participio usado como sustantivo (`al herido`). `la casa, construida por los obreros, se vendió` tiene una, mientras que `ha pintado` y `fue construida` son predicados. `SyntaxStats` cuenta las cláusulas de participio con la misma regla.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -561,9 +561,8 @@ Comprueba si una palabra encabeza una cláusula de participio: un participio ([`
 
     ``` python
     from anyts.document import get_tree
-    from anyts.syntax_stats import phrase_len
     from ests import parse_document
-    from ests.syntax_stats import is_participle_clause
+    from ests.syntax_stats import is_participle_clause, phrase_len
 
     doc = parse_document("La casa, construida por los obreros en 1900, fue vendida.")
     words = get_tree(doc).words

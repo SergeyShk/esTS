@@ -11,7 +11,7 @@ Raises:
 - `SourceTypeError` - a source that is neither a string nor a `Document`;
 - `SourceError` - a source without words; a `Document` with a dependency parse but without the parts of speech or the lemmas.
 
-The class extends the `SyntaxStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) core with the Spanish layer. The relations and features are those of the [Universal Dependencies](https://universaldependencies.org/u/dep/) annotation of the treebanks AnCora and GSD, which esSyntax is trained on, and the statistics are as good as the parse: on the gold trees of the test set of [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) (UD 2.19), with the tokens of the gold standard, the statistics over the corpus move within ±5% but for the passive (`se_passives_per_sent` +46%, `p_passive` +34%: esSyntax reads many a pronominal `se`, as in `se quedó` or `se va`, as that of a passive), the impersonal `se` (−69%: it reads more than half of them as passive too), the rare objects before their verb (`p_preverbal_objects` 0.85% against 0.22%), the length of the gerund clauses (−14%), the chains of `de` (+6%) and the longest chains. The clauses, the passive, the negations and the split predicates follow the rules of Spanish given in the cards of the metrics, and esTS adds its own metrics of the chains of `de`, the gerund clauses and the sentences with `se`. The constructions of the administrative style - the passive with `ser` and with `se`, the participial and gerund clauses, the chains of `de`, the split predicates - are the ones the Spanish-language guides to plain language (*lenguaje claro*) warn about. The `print_stats` table takes the descriptions of `SYNTAX_STATS_DESC` of `ests.constants`.
+The class extends the `SyntaxStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) core with the Spanish layer. The relations and features are those of the [Universal Dependencies](https://universaldependencies.org/u/dep/) annotation of the treebanks AnCora and GSD, which esSyntax is trained on, and the statistics are as good as the parse: on the gold trees of the test set of [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) (UD 2.19), with the tokens of the gold standard, the statistics over the corpus move within ±5% but for the passive (`se_passives_per_sent` +46%, `p_passive` +34%: esSyntax reads many a pronominal `se`, as in `se quedó` or `se va`, as that of a passive), the impersonal `se` (−69%: it reads more than half of them as passive too), the rare objects before their verb (`p_preverbal_objects` 0.85% against 0.22%), the length of the gerund clauses (−11%), the chains of `de` (+6%) and the longest chains. The clauses, the passive, the negations and the split predicates follow the rules of Spanish given in the cards of the metrics, and esTS adds its own metrics of the chains of `de`, the gerund clauses and the sentences with `se`. The constructions of the administrative style - the passive with `ser` and with `se`, the participial and gerund clauses, the chains of `de`, the split predicates - are the ones the Spanish-language guides to plain language (*lenguaje claro*) warn about. The `print_stats` table takes the descriptions of `SYNTAX_STATS_DESC` of `ests.constants`.
 
 === "Code"
 
@@ -500,9 +500,8 @@ Checks whether a word heads a participial clause: a participle ([`is_participle`
 
     ``` python
     from anyts.document import get_tree
-    from anyts.syntax_stats import phrase_len
     from ests import parse_document
-    from ests.syntax_stats import is_participle_clause
+    from ests.syntax_stats import is_participle_clause, phrase_len
 
     doc = parse_document("La casa, construida por los obreros en 1900, fue vendida.")
     words = get_tree(doc).words

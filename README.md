@@ -60,7 +60,7 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
 
 ## Installation
 
-Requires Python 3.11 or newer. The language-independent part - the extractors, the basic statistics and the common readability formulas, the lexical diversity metrics, the corpus measures and the plots - comes from the [anyTS](https://github.com/SergeyShk/anyTS) core; the tokens and sentences come from the segmenter [anySeg](https://github.com/SergeyShk/anySeg), the parts of speech and lemmas from the morphological analyzer [esMorph](https://github.com/SergeyShk/esMorph), the dependency tree from the parser [esSyntax](https://github.com/SergeyShk/esSyntax). All four are installed with the package.
+Requires Python 3.11 or newer. The language-independent part - the extractors, the basic statistics and the common readability formulas, the lexical diversity metrics, the corpus measures and the plots - comes from the [anyTS](https://github.com/SergeyShk/anyTS) core; the tokens and sentences come from the segmenter [anySeg](https://github.com/SergeyShk/anySeg), the parts of speech and lemmas from the morphological analyzer [esMorph](https://github.com/SergeyShk/esMorph), and the dependency tree from the parser [esSyntax](https://github.com/SergeyShk/esSyntax). All four are installed with the package.
 
 ```bash
 pip install pyests
