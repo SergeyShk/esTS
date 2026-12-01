@@ -60,7 +60,7 @@ La fuente es una cadena o un documento de [anySeg](https://github.com/SergeyShk/
 
 ## Instalación
 
-Se requiere Python 3.11 o superior. La parte independiente del idioma - los extractores, las estadísticas básicas y las fórmulas comunes de legibilidad, las métricas de diversidad léxica, las medidas de corpus y los gráficos - viene del núcleo [anyTS](https://github.com/SergeyShk/anyTS); los tokens y las oraciones vienen del segmentador [anySeg](https://github.com/SergeyShk/anySeg), las categorías gramaticales y los lemas del analizador morfológico [esMorph](https://github.com/SergeyShk/esMorph). Los tres se instalan con el paquete.
+Se requiere Python 3.11 o superior. La parte independiente del idioma - los extractores, las estadísticas básicas y las fórmulas comunes de legibilidad, las métricas de diversidad léxica, las medidas de corpus y los gráficos - viene del núcleo [anyTS](https://github.com/SergeyShk/anyTS); los tokens y las oraciones vienen del segmentador [anySeg](https://github.com/SergeyShk/anySeg), las categorías gramaticales y los lemas del analizador morfológico [esMorph](https://github.com/SergeyShk/esMorph), y el árbol de dependencias, del analizador sintáctico [esSyntax](https://github.com/SergeyShk/esSyntax). Los cuatro se instalan con el paquete.
 
 ```bash
 pip install pyests

@@ -160,8 +160,9 @@ def values() -> dict[str, float]:
     }
 
 
-def number(value: float) -> str:
-    return str(value) if isinstance(value, int) else f"{value:.2f}".rstrip("0").rstrip(".")
+def number(value: float, lang: str) -> str:
+    shown = str(value) if isinstance(value, int) else f"{value:.2f}".rstrip("0").rstrip(".")
+    return shown.replace(".", ",") if lang == "es" else shown
 
 
 def layout(words: list[dict], lang: str, x0: float) -> list[float]:
@@ -247,7 +248,7 @@ def draw(lang: str, words: list[dict], found: dict[str, float]) -> None:
         body.append(box(bx, by, cw, ch))
         body.append(text(bx + 12, by + 20, cls, 15, DARK, True, "start"))
         body.append(
-            text(bx + 12, by + 38, f"{label}: {number(found[key])}", 13, INK, False, "start")
+            text(bx + 12, by + 38, f"{label}: {number(found[key], lang)}", 13, INK, False, "start")
         )
     y += 14 + 3 * (ch + 10) + 30
     body.append(text(20, y, steps[5], 14, DARK, True, "start"))

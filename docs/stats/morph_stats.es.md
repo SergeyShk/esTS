@@ -102,7 +102,7 @@ Cada estadística es un atributo del objeto, una tupla de los valores de un rasg
 Un rasgo con varios valores conserva la forma de CoNLL-U: `usted` tiene `case` igual a `Acc,Nom`. `print_stats` nombra los valores según `MORPHOLOGY_STATS_DESC` de `ests.constants`, y un valor así, con los nombres de sus partes unidos por una barra: «Accusative / Nominative».
 
 !!! warning "Aviso"
-    Las estadísticas valen lo que vale la anotación. esMorph analiza un verbo con clíticos como el verbo y sus pronombres (`dámelo` - el imperativo de `dar` con `me` y `lo`), pero lee como indicativo el imperativo de `tú` que tiene la forma del indicativo (`Abre la ventana`): en el conjunto de prueba de AnCora encuentra 6 de sus 26 imperativos, de modo que `p_imperative` se queda corto y `p_indicative` absorbe las órdenes.
+    Las estadísticas valen lo que vale la anotación. esMorph analiza un verbo con clíticos como el verbo y sus pronombres (`dámelo` - el imperativo de `dar` con `me` y `lo`), pero lee como indicativo el imperativo de `tú` que tiene la forma del indicativo (`Abre la ventana`): en el conjunto de prueba de [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) encuentra 6 de sus 26 imperativos, de modo que `p_imperative` se queda corto y `p_indicative` absorbe las órdenes.
 
 <div class="metric-card" markdown>
 
@@ -128,7 +128,7 @@ Los pronombres clíticos (`ENCLITICS`) van tras el infinitivo, el gerundio y el 
 
 La base de `p_ser` son solo los usos copulativos, leídos de la morfología: `ser` ante un participio y `estar` ante un gerundio, con adverbios y pronombres entre ellos, son los auxiliares de la pasiva y de la perífrasis progresiva (`fue escrito`, `es financiado`, `está cantando`) y quedan fuera, mientras que `es alta`, `está cansada` y `lo importante es que vengas` cuentan. La regla no necesita análisis sintáctico, así que un texto y un `Document` sin análisis sintáctico también tienen el marcador; un participio que el etiquetador lee como adjetivo (`fue muy bien recibido`) deja su `ser` como cópula.
 
-Un diminutivo es un sustantivo, un adjetivo o un adverbio cuyo análisis de esMorph con su categoría gramatical y su lema es el diminutivo de otra palabra (`gatito` - `gato`, `poquito` - `poco`, `ahorita` - `ahora`; `ests.morph_stats.is_diminutive`), una marca que esMorph toma de Wikcionario. Una forma que el diccionario da como palabra propia no lo es (`bolsillo`, `cigarrillo`, `tomillo`, `granito`), ni tampoco un diminutivo que le falta (`pajarito`); de 100 palabras que marca como diminutivos en el corpus de literatura, unas 96 lo son, y los errores son formas con significado propio (`patillas`, `trompetilla`, `en puntillos`). El marcador es raro: según la mediana, el 0,34 % de los sustantivos, adjetivos y adverbios en prosa y el 0,11 % en verso, ninguno en teatro y periodismo (300 fragmentos de `SpanishLiterature`).
+Un diminutivo es un sustantivo, un adjetivo o un adverbio cuyo análisis de esMorph con su categoría gramatical y su lema es el diminutivo de otra palabra (`gatito` - `gato`, `poquito` - `poco`, `ahorita` - `ahora`; `ests.morph_stats.is_diminutive`), una marca que esMorph toma del Wikcionario. Una forma que el diccionario da como palabra propia no lo es (`bolsillo`, `cigarrillo`, `tomillo`, `granito`), ni tampoco un diminutivo que le falta (`pajarito`); de 100 palabras que marca como diminutivos en el corpus de literatura, unas 96 lo son, y los errores son formas con significado propio (`patillas`, `trompetilla`, `en puntillos`). El marcador es raro: según la mediana, el 0,34 % de los sustantivos, adjetivos y adverbios en prosa y el 0,11 % en verso, ninguno en teatro y periodismo (300 fragmentos de `SpanishLiterature`).
 
 === "Código"
 
@@ -207,7 +207,7 @@ En esTS los marcadores son los [marcadores del español](#markers).
 === "Resultado"
 
     ```
-                       Marker                       |  Value
+                           Marker                       |  Value
     ---------------------------------------------------------------
     Indicative among the finite forms                   |   0.33
     Subjunctive among the finite forms                  |   0.33

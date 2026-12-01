@@ -7,7 +7,7 @@ from statistics import fmean
 from typing import TYPE_CHECKING
 
 import anyts.syntax_stats
-from anyts.constants import AUXILIARY_DEPS
+from anyts.constants import AUXILIARY_DEPS, NOMINAL_FUNCTION_DEPS, VALENCY_IGNORED_DEPS
 from anyts.document import TreeWord
 from anyts.syntax_stats import (
     base_dep,
@@ -18,10 +18,12 @@ from anyts.syntax_stats import (
     count_noun_modifiers as count_noun_modifiers,
     dependency_triples as dependency_triples,
     get_children,
+    get_phrase as get_phrase,
     get_words,
     is_predicate as is_predicate,
     is_prep_complement as is_prep_complement,
     is_root,
+    phrase_len as phrase_len,
     subtree_len,
 )
 from anyts.utils import has_feature, is_punctuation, unchecked
@@ -79,6 +81,7 @@ _get_children = unchecked(get_children)
 _get_words = unchecked(get_words)
 _is_root = unchecked(is_root)
 _subtree_len = unchecked(subtree_len)
+_phrase_len = unchecked(phrase_len)
 _has_feature = unchecked(has_feature)
 _core_is_clause_head = unchecked(anyts.syntax_stats.is_clause_head)
 _core_is_subordinate_clause_head = unchecked(anyts.syntax_stats.is_subordinate_clause_head)
@@ -228,7 +231,7 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
         words = [token for sent in self.sents for token in sent]
         de_chains = [length for sent in self.sents for length in _calc_de_chains(sent)]
         self.n_de_chains = len(de_chains)
-        gerund_clauses = [_subtree_len(token) for token in words if _is_gerund_clause(token)]
+        gerund_clauses = [_phrase_len(token) for token in words if _is_gerund_clause(token)]
         self.n_gerund_clauses = len(gerund_clauses)
         self.n_se_passives = sum(1 for token in words if token.deprel == SE_PASSIVE_DEP)
         self.n_impersonal_se = sum(1 for token in words if token.deprel == SE_IMPERSONAL_DEP)
@@ -254,6 +257,10 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
     def auxiliary_form(self, token: TreeWord) -> str:
         """Form of an auxiliary without one by its ending (predicate_form)"""
         return _auxiliary_form(token)
+
+    def is_participle_clause(self, token: TreeWord) -> bool:
+        """Head of a participial clause (is_participle_clause)"""
+        return _is_participle_clause(token)
 
     def is_passive(self, token: TreeWord) -> bool:
         """Passive with ser or with se (is_passive)"""
@@ -580,8 +587,10 @@ def is_participle_clause(token: TreeWord) -> bool:
     Checking whether a token heads a participial clause
 
     Description:
-        A participle with a valency above 0 (calc_valency) and no auxiliary:
-        ha pintado and fue construida are predicates, not clauses
+        A participle that is not the head of the sentence, has no auxiliary (ha
+        pintado and fue construida are predicates, not clauses) and has a
+        dependent besides cc, conj, parataxis and punct and besides the case and
+        det of a participle used as a noun (al herido)
 
     Arguments:
         token (TreeWord): TreeWord
@@ -591,7 +600,10 @@ def is_participle_clause(token: TreeWord) -> bool:
     """
     if not _is_participle(token) or _is_root(token) or _has_auxiliary(token):
         return False
-    return _calc_valency(token) > 0
+    return any(
+        _base_dep(child) not in VALENCY_IGNORED_DEPS | NOMINAL_FUNCTION_DEPS
+        for child in _get_children(token)
+    )
 
 
 @_takes_word

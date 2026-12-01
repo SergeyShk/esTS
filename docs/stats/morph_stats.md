@@ -90,7 +90,7 @@ Every statistic is an attribute of the object, a tuple of the values of a featur
 A feature with several values keeps the form of CoNLL-U: `usted` has `case` equal to `Acc,Nom`. `print_stats` names the values by `MORPHOLOGY_STATS_DESC` of `ests.constants`, and such a value by the names of its parts joined with a slash - "Accusative / Nominative".
 
 !!! warning "Warning"
-    The statistics are as good as the annotation. esMorph analyzes a verb with clitics as the verb and its pronouns (`dámelo` - the imperative of `dar` with `me` and `lo`), but reads the imperative of `tú` that has the form of the indicative (`Abre la ventana`) as indicative: on the test set of AnCora it finds 6 of its 26 imperatives, so `p_imperative` under-reports and `p_indicative` absorbs the orders.
+    The statistics are as good as the annotation. esMorph analyzes a verb with clitics as the verb and its pronouns (`dámelo` - the imperative of `dar` with `me` and `lo`), but reads the imperative of `tú` that has the form of the indicative (`Abre la ventana`) as indicative: on the test set of [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) it finds 6 of its 26 imperatives, so `p_imperative` under-reports and `p_indicative` absorbs the orders.
 
 <div class="metric-card" markdown>
 
@@ -191,7 +191,7 @@ In esTS the markers are the [markers of Spanish](#markers).
 === "Result"
 
     ```
-                       Marker                       |  Value
+                           Marker                       |  Value
     ---------------------------------------------------------------
     Indicative among the finite forms                   |   0.33
     Subjunctive among the finite forms                  |   0.33

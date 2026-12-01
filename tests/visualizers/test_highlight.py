@@ -402,6 +402,35 @@ def test_gerund_clauses():
     assert spans(ht, "gerund_clauses") == ["analizando con cuidado los datos del proyecto"]
 
 
+def test_coordinated_clauses_stand_alone():
+    doc = parsed(
+        ["carta", "escrita", "a", "mano", "y", "firmada", "por", "el", "ministro", "."],
+        [0, 1, 4, 2, 6, 2, 9, 9, 6, 1],
+        ["root", "acl", "case", "obl", "cc", "conj", "case", "det", "obl", "punct"],
+        ["NOUN", "VERB", "ADP", "NOUN", "CCONJ", "VERB", "ADP", "DET", "NOUN", "PUNCT"],
+        ["carta", "escribir", "a", "mano", "y", "firmar", "por", "el", "ministro", "."],
+        [None, "VerbForm=Part", None, None, None, "VerbForm=Part", None, None, None, None],
+    )
+    ht = highlight(doc, layers="participle_clauses")
+    assert spans(ht, "participle_clauses") == ["escrita a mano", "firmada por el ministro"]
+    assert [h.note for h in ht.highlights] == [
+        "participial clause, 3 words",
+        "participial clause, 4 words",
+    ]
+
+
+def test_participle_used_as_a_noun_is_not_highlighted():
+    doc = parsed(
+        ["Acompañaban", "a", "los", "heridos", "."],
+        [0, 4, 4, 1, 1],
+        ["root", "case", "det", "obj", "punct"],
+        ["VERB", "ADP", "DET", "VERB", "PUNCT"],
+        ["acompañar", "a", "el", "herir", "."],
+        [None, None, None, "VerbForm=Part", None],
+    )
+    assert highlight(doc, layers="participle_clauses").highlights == ()
+
+
 def test_clauses_of_a_loop():
     # casa construida ayer - a broken parse hangs construida and ayer on each other
     doc = parsed(

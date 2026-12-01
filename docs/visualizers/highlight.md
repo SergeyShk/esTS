@@ -453,13 +453,13 @@ The layer `passive`: every passive form of [`is_passive`](../stats/syntax_stats.
 find_participle_clauses(doc)
 ```
 
-The layer `participle_clauses`: the subtree of every head of a [participial clause](../stats/syntax_stats.md#participle_clauses), the note with its number of words.
+The layer `participle_clauses`: the phrase of every head of a [participial clause](../stats/syntax_stats.md#participle_clauses) (`get_phrase`, without the coordinated clauses), the note with its number of words.
 
 ``` {.python .signature}
 find_gerund_clauses(doc)
 ```
 
-The layer `gerund_clauses`: the subtree of every head of a [gerund clause](../stats/syntax_stats.md#gerund_clauses), the note with its number of words.
+The layer `gerund_clauses`: the phrase of every head of a [gerund clause](../stats/syntax_stats.md#gerund_clauses) (`get_phrase`, without the coordinated clauses), the note with its number of words.
 
 ``` {.python .signature}
 find_de_chains(doc)

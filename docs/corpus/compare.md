@@ -157,7 +157,7 @@ Raises:
 - `SourceError` - a corpus without a window of `min_words` words or more;
 - `ParameterError` - a `window` or `min_words` that is not an integer of at least one, `min_words` above `window`.
 
-The syntactic features are among the default ones; a function of one's own is passed in `features` the same way:
+The syntactic features are among the default ones, with the prefix `syntax_`:
 
 === "Code"
 
