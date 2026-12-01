@@ -1,2 +1,2 @@
-pyests @ git+https://github.com/SergeyShk/esTS@master
+pyests==0.12.0
 gradio>=6.31.0,<7
