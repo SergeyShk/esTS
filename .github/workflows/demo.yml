@@ -19,7 +19,7 @@ jobs:
       - name: Pin pyests to the released version
         if: github.event_name == 'release'
         run: |
-          sed -i 's|^pyests @ .*|pyests==${{ github.event.release.tag_name }}|' demo/requirements.txt
+          sed -i 's|^pyests[ =].*|pyests==${{ github.event.release.tag_name }}|' demo/requirements.txt
           # The index pip reads is refreshed later than the JSON of the release
           for attempt in $(seq 1 60); do
             curl -sf -H "Accept: application/vnd.pypi.simple.v1+json" https://pypi.org/simple/pyests/ \
