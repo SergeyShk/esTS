@@ -103,6 +103,7 @@ SPANISH = {
         "is_clause_head",
         "is_infinitive_clause",
         "is_infinitive_clause_head",
+        "is_participle_clause",
         "is_passive",
         "is_subordinate_clause_head",
         "is_subordinating_mark",

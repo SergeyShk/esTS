@@ -641,7 +641,7 @@ def test_predicate_form_of_an_auxiliary_without_a_form(auxiliary, form):
     assert predicate_form(tree(doc)[1]) == form
 
 
-def test_auxiliary_form_of_an_infinitive_read_as_a_noun():
+def test_verb_form_of_an_infinitive_read_as_a_noun():
     """The tagger can read an infinitive auxiliary as a noun without a verb form (el ser)"""
     doc = parsed(
         words=["el", "ser", "saludado"],
@@ -652,7 +652,7 @@ def test_auxiliary_form_of_an_infinitive_read_as_a_noun():
         morphs=["", "", "VerbForm=Part"],
     )
     (word,) = [word for word in tree(doc) if word.form == "ser"]
-    assert SyntaxStats(doc).auxiliary_form(word) == "Inf"
+    assert SyntaxStats(doc).verb_form(word) == "Inf"
 
 
 @pytest.mark.parametrize(
@@ -685,6 +685,23 @@ def test_auxiliary_form_of_an_infinitive_read_as_a_noun():
             "Fin",
             True,
         ),
+        # a finite predicate the model gives xcomp of a periphrasis verb, by its auxiliary or itself
+        (
+            ["hay", "que", "puede", "descasar"],
+            [0, 3, 3, 0],
+            ["ROOT", "mark", "aux", "xcomp"],
+            ["VerbForm=Fin", "", "VerbForm=Fin", "VerbForm=Inf"],
+            "Fin",
+            True,
+        ),
+        (
+            ["había", "que", "trataba"],
+            [0, 2, 0],
+            ["ROOT", "mark", "xcomp"],
+            ["VerbForm=Fin", "", "VerbForm=Fin"],
+            "Fin",
+            True,
+        ),
         # a relative clause with a finite auxiliary under acl
         (
             ["regalos", "que", "van", "a", "dar"],
@@ -702,7 +719,10 @@ def test_clause_head_by_a_built_form(words, heads, deps, morphs, form, clause):
         heads=heads,
         deps=deps,
         pos=["AUX" if dep in ("aux", "cop") else "VERB" for dep in deps],
-        lemmas=[{"Voy": "ir", "á": "á"}.get(word, word.lower()) for word in words],
+        lemmas=[
+            {"Voy": "ir", "á": "á", "hay": "haber", "había": "haber"}.get(word, word.lower())
+            for word in words
+        ],
         morphs=morphs,
     )
     assert predicate_form(tree(doc)[-1]) == form

@@ -7,7 +7,7 @@ from statistics import fmean
 from typing import TYPE_CHECKING
 
 import anyts.syntax_stats
-from anyts.constants import AUXILIARY_DEPS, NOMINAL_FUNCTION_DEPS, VALENCY_IGNORED_DEPS
+from anyts.constants import AUXILIARY_DEPS
 from anyts.document import TreeWord
 from anyts.syntax_stats import (
     base_dep,
@@ -253,13 +253,9 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
         """Subordinating conjunction of a conjunct or a parataxis (is_subordinating_mark)"""
         return _is_subordinating_mark(token)
 
-    def auxiliary_form(self, token: TreeWord) -> str:
-        """Form of an auxiliary without one by its ending (predicate_form)"""
-        return _auxiliary_form(token)
-
-    def is_participle_clause(self, token: TreeWord) -> bool:
-        """Head of a participial clause (is_participle_clause)"""
-        return _is_participle_clause(token)
+    def verb_form(self, token: TreeWord) -> str:
+        """Verb form of a word, of an auxiliary without one by its ending (verb_form)"""
+        return _verb_form(token)
 
     def is_passive(self, token: TreeWord) -> bool:
         """Passive with ser or with se (is_passive)"""
@@ -353,7 +349,7 @@ def is_clause_head(token: TreeWord) -> bool:
         bool: Result of the check
     """
     return _core_is_clause_head(
-        token, is_infinitive_periphrasis=_is_infinitive_periphrasis, auxiliary_form=_auxiliary_form
+        token, is_infinitive_periphrasis=_is_infinitive_periphrasis, verb_form=_verb_form
     )
 
 
@@ -379,7 +375,7 @@ def is_subordinate_clause_head(token: TreeWord) -> bool:
         bool: Result of the check
     """
     return _core_is_subordinate_clause_head(
-        token, _is_clause_head, _auxiliary_form, is_subordinating_mark=_is_subordinating_mark
+        token, _is_clause_head, _verb_form, is_subordinating_mark=_is_subordinating_mark
     )
 
 
@@ -403,7 +399,7 @@ def is_infinitive_clause_head(token: TreeWord) -> bool:
         bool: Result of the check
     """
     return _core_is_infinitive_clause_head(
-        token, _is_clause_head, _auxiliary_form, is_subordinating_mark=_is_subordinating_mark
+        token, _is_clause_head, _verb_form, is_subordinating_mark=_is_subordinating_mark
     )
 
 
@@ -460,7 +456,7 @@ def is_infinitive_clause(token: TreeWord) -> bool:
         bool: Result of the check
     """
     return _core_is_infinitive_clause(
-        token, _is_infinitive_periphrasis, _is_clause_head, _auxiliary_form
+        token, _is_infinitive_periphrasis, _is_clause_head, _verb_form
     )
 
 
@@ -477,7 +473,8 @@ def is_infinitive_periphrasis(token: TreeWord) -> bool:
         predicate), or the head is a verb of INFINITIVE_PERIPHRASES and the infinitive is
         linked to it by one of the words of that verb: a mark, case or cc
         before the infinitive or the word right before it, the old spelling á
-        read as a; the verbs taking no word (puede salir) need none
+        read as a; the verbs taking no word (puede salir) need none. A finite
+        predicate a parser attaches as xcomp (que se puede descasar) is no periphrasis
 
     Arguments:
         token (TreeWord): TreeWord
@@ -485,6 +482,8 @@ def is_infinitive_periphrasis(token: TreeWord) -> bool:
     Returns:
         bool: Result of the check
     """
+    if _predicate_form(token) == "Fin":
+        return False
     if _head_verb(token, RAISING_VERBS) in RAISING_VERBS and _is_raised(token):
         return True
     allowed = INFINITIVE_PERIPHRASES.get(_head_verb(token, INFINITIVE_PERIPHRASES))
@@ -589,7 +588,8 @@ def is_participle_clause(token: TreeWord) -> bool:
         A participle that is not the head of the sentence, has no auxiliary (ha
         pintado and fue construida are predicates, not clauses) and has a
         dependent besides cc, conj, parataxis and punct and besides the case and
-        det of a participle used as a noun (al herido)
+        det of a participle used as a noun (al herido): is_participle_clause of
+        the core with the hook verb_form
 
     Arguments:
         token (TreeWord): TreeWord
@@ -597,12 +597,10 @@ def is_participle_clause(token: TreeWord) -> bool:
     Returns:
         bool: Result of the check
     """
-    if not _is_participle(token) or _is_root(token) or _has_auxiliary(token):
-        return False
-    return any(
-        _base_dep(child) not in VALENCY_IGNORED_DEPS | NOMINAL_FUNCTION_DEPS
-        for child in _get_children(token)
-    )
+    return _core_is_participle_clause(token, _verb_form)
+
+
+_core_is_participle_clause = unchecked(anyts.syntax_stats.is_participle_clause)
 
 
 @_takes_word
@@ -670,7 +668,33 @@ def predicate_form(token: TreeWord) -> str:
     Returns:
         str: Fin, Inf, Ger or Part, an empty string for a word with no verb form
     """
-    return _core_predicate_form(token, _auxiliary_form)
+    return _core_predicate_form(token, _verb_form)
+
+
+@_takes_word
+def verb_form(token: TreeWord) -> str:
+    """
+    Getting the verb form of a word
+
+    Description:
+        The feature VerbForm; an auxiliary or a copula the tagger leaves without
+        one is read by its ending when it is a verb of AUXILIARY_VERBS. The core
+        reads predicates, clauses and participial clauses by this form
+        (predicate_form, is_predicate, is_clause_head, is_participle_clause)
+
+    Arguments:
+        token (TreeWord): TreeWord
+
+    Returns:
+        str: Fin, Inf, Ger or Part, an empty string for a word with no verb form
+    """
+    form = token.feats.get("VerbForm", "").split(",")[0]
+    if form or _base_dep(token) not in AUXILIARY_DEPS:
+        return form
+    return _auxiliary_form(token)
+
+
+_verb_form = unchecked(verb_form)
 
 
 def _auxiliary_form(token: TreeWord) -> str:
