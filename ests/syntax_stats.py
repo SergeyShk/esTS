@@ -20,7 +20,6 @@ from anyts.syntax_stats import (
     get_children,
     get_phrase as get_phrase,
     get_words,
-    is_predicate as is_predicate,
     is_prep_complement as is_prep_complement,
     is_root,
     phrase_len as phrase_len,
@@ -656,11 +655,11 @@ def predicate_form(token: TreeWord) -> str:
         one (había llegado is finite, de haber matado an infinitive, siendo
         elegido a gerund), and without them the form of the word itself. An
         auxiliary the tagger leaves without a form, as an infinitive read as a
-        noun (puede ser, va a poder), is read by its ending when it is a verb of
-        AUXILIARY_VERBS and skipped otherwise (the old spelling á). A participle auxiliary counts as finite: sido and estado
-        follow a form of haber, which a parser may attach to another word
-        (hubieras sido albañil). The predicate_form of the core with the
-        Spanish reading of an auxiliary without a form
+        noun (puede ser, va a poder), has its form by verb_form, and one with
+        none is skipped (the old spelling á). A participle auxiliary counts as
+        finite: sido and estado follow a form of haber, which a parser may attach
+        to another word (hubieras sido albañil). The predicate_form of the core
+        with the hook verb_form
 
     Arguments:
         token (TreeWord): TreeWord
@@ -669,6 +668,27 @@ def predicate_form(token: TreeWord) -> str:
         str: Fin, Inf, Ger or Part, an empty string for a word with no verb form
     """
     return _core_predicate_form(token, _verb_form)
+
+
+@_takes_word
+def is_predicate(token: TreeWord) -> bool:
+    """
+    Checking whether a word can be the predicate of its clause
+
+    Description:
+        A verb, a word with a subject or a copula of its own: is_predicate of the
+        core with the hook verb_form
+
+    Arguments:
+        token (TreeWord): TreeWord
+
+    Returns:
+        bool: Result of the check
+    """
+    return _core_is_predicate(token, _verb_form)
+
+
+_core_is_predicate = unchecked(anyts.syntax_stats.is_predicate)
 
 
 @_takes_word

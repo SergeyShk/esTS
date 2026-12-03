@@ -897,7 +897,15 @@ has_auxiliary(token)
 
 ## Predicate of a clause { #is_predicate }
 
---8<-- "stats/syntax_stats.md:is_predicate"
+``` {.python .signature}
+is_predicate(token)
+```
+
+Checks whether a word can be the predicate of its clause: a verb (`VERB`, `AUX`), a word with a subject of its own (`nsubj`, `csubj` and their subtypes) or with a copula (`cop`), so the nominal predicate of a clause without a subject (`es alto`) passes and a parenthetical adverb (`por ejemplo`) does not. It is the [`is_predicate`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#is_predicate) of the anyTS core with the hook `verb_form`.
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `token` | `TreeWord` | - | Word of the tree |
 
 ## Chains of modifiers { #calc_modifier_chains }
 

@@ -1018,19 +1018,15 @@ has_auxiliary(token)
 
 ## Predicado de una cláusula { #is_predicate }
 
-<!-- core: stats/syntax_stats.md:is_predicate a6b6613 -->
 ``` {.python .signature}
-is_predicate(word, verb_form=None)
+is_predicate(token)
 ```
 
-Comprueba si una palabra puede ser el predicado de su cláusula: un verbo (`VERB`, `AUX`), una palabra en forma personal según el gancho de la lengua `verb_form` (una forma corta del ruso), una palabra con sujeto propio (`nsubj`, `csubj` y sus subtipos, `anyts.constants.SUBJECT_DEPS`) o con cópula (`cop`), de modo que el predicado nominal de `he is tall` y de una lengua que omite el sujeto pasa y un adverbio parentético (`of course`) no.
+Comprueba si una palabra puede ser el predicado de su cláusula: un verbo (`VERB`, `AUX`), una palabra con sujeto propio (`nsubj`, `csubj` y sus subtipos) o con cópula (`cop`), de modo que el predicado nominal de una cláusula sin sujeto (`es alto`) pasa y un adverbio parentético (`por ejemplo`) no. Es el [`is_predicate`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#is_predicate) del núcleo anyTS con el gancho `verb_form`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `word` | `TreeWord` | - | Palabra del árbol |
-| `verb_form` | `Callable[[TreeWord], str]` | `None` | Forma verbal que una lengua lee en una palabra; por defecto, el rasgo `VerbForm` |
-
-Un gancho que no es invocable lanza `SourceTypeError`.
+| `token` | `TreeWord` | - | Palabra del árbol |
 
 ## Cadenas de modificadores { #calc_modifier_chains }
 
