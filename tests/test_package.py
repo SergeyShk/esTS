@@ -222,7 +222,7 @@ def test_installation_bounds(page):
     bounds = {
         match[1]: match[2]
         for requirement in requirements["project"]["dependencies"]
-        if (match := re.match(r"(anyts|anyseg|esmorph|essyntax)>=([\d.]+)", requirement))
+        if (match := re.match(r"(anyts|anyseg|esmorph|essyntax)>=([\d.]+(?:dev\d+)?)", requirement))
     }
     text = (ROOT / "docs" / page).read_text(encoding="utf-8")
     assert f"(https://sergeyshk.github.io/anyTS/) {bounds['anyts']} " in text
