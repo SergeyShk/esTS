@@ -103,7 +103,9 @@ SPANISH = {
         "is_clause_head",
         "is_infinitive_clause",
         "is_infinitive_clause_head",
+        "is_participle_clause",
         "is_passive",
+        "is_predicate",
         "is_subordinate_clause_head",
         "is_subordinating_mark",
         "predicate_form",
@@ -221,7 +223,9 @@ def test_installation_bounds(page):
     bounds = {
         match[1]: match[2]
         for requirement in requirements["project"]["dependencies"]
-        if (match := re.match(r"(anyts|anyseg|esmorph|essyntax)>=([\d.]+)", requirement))
+        if (
+            match := re.match(r"(anyts|anyseg|esmorph|essyntax)>=([\d.]+(?:dev\d+)?)", requirement)
+        )
     }
     text = (ROOT / "docs" / page).read_text(encoding="utf-8")
     assert f"(https://sergeyshk.github.io/anyTS/) {bounds['anyts']} " in text

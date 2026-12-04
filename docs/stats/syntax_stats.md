@@ -284,7 +284,7 @@ Checks whether an infinitive under `xcomp` heads a clause of its own: a predicat
 is_infinitive_periphrasis(token)
 ```
 
-Checks whether an infinitive makes one predicate with its head: an infinitive under `xcomp` of a verb of `RAISING_VERBS`, `parecer` (`parece dormir`), or under `csubj` after it when the verb has no `xcomp` of its own (`parece dormir` read as a subject, while `desnudar parecía tolerable` and `parecía fácil fabricar bombas` have their predicate), or a periphrasis. In a periphrasis the head is a verb of `INFINITIVE_PERIPHRASES` (NGLE, ch. 28) and the infinitive is linked to it by one of the words of that verb - a `mark`, `case` or `cc` before the infinitive, or the word right before it, the old spelling `á` read as `a`. The verbs are `poder`, `soler` and `deber` with no word (`puede salir`, `suele salir`), `deber de`, `tener que`, `haber que`, `haber de`, `ir a`, `venir a`, `pasar a`, `volver a`, `tornar a`, `empezar a` and `por`, `comenzar a` and `por`, `principiar a`, `poner a`, `echar a`, `romper a`, `llegar a`, `alcanzar a`, `acabar de` and `por`, `terminar de` and `por`, `dejar de`, `cesar de`, `parar de`, `estar para` and `por`. The lemma of the head is that of the tagger, or of `ests.utils.lemmatize` when the tagger gives none of these verbs (it can read a verb as a noun or give it the lemma of another verb: `vayas` - `vaya`, `venga` - `vengar`).
+Checks whether an infinitive makes one predicate with its head: an infinitive under `xcomp` of a verb of `RAISING_VERBS`, `parecer` (`parece dormir`), or under `csubj` after it when the verb has no `xcomp` of its own (`parece dormir` read as a subject, while `desnudar parecía tolerable` and `parecía fácil fabricar bombas` have their predicate), or a periphrasis. In a periphrasis the head is a verb of `INFINITIVE_PERIPHRASES` (NGLE, ch. 28) and the infinitive is linked to it by one of the words of that verb - a `mark`, `case` or `cc` before the infinitive, or the word right before it, the old spelling `á` read as `a`. The verbs are `poder`, `soler` and `deber` with no word (`puede salir`, `suele salir`), `deber de`, `tener que`, `haber que`, `haber de`, `ir a`, `venir a`, `pasar a`, `volver a`, `tornar a`, `empezar a` and `por`, `comenzar a` and `por`, `principiar a`, `poner a`, `echar a`, `romper a`, `llegar a`, `alcanzar a`, `acabar de` and `por`, `terminar de` and `por`, `dejar de`, `cesar de`, `parar de`, `estar para` and `por`. The lemma of the head is that of the tagger, or of `ests.utils.lemmatize` when the tagger gives none of these verbs (it can read a verb as a noun or give it the lemma of another verb: `vayas` - `vaya`, `venga` - `vengar`). A finite predicate, which a parser may attach as `xcomp` (`hay que por el mal olor se puede descasar`), is no periphrasis.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -849,7 +849,13 @@ The parse that `SyntaxStats`, the cohesion of a string and the syntactic layers 
 predicate_form(token)
 ```
 
-The verb form of a predicate by the forms (`VerbForm`) of its auxiliaries and copulas (`aux`, `cop`): a finite auxiliary makes the predicate finite (`había llegado`, `estaba cantando`); otherwise the first auxiliary decides (`de haber matado` is an infinitive, `siendo elegido` a gerund), and without auxiliaries the word itself. A participle auxiliary counts as finite: `sido` and `estado` follow a form of `haber`, which a parser may attach to another word (`hubieras sido albañil`). An auxiliary the tagger leaves without a form, as an infinitive read as a noun (`el ser saludado`), is read by its ending when it is a verb of `AUXILIARY_VERBS` - an infinitive in `-r` and a gerund in `-ndo`, enclitics after them (`ENCLITICS`), a finite form otherwise - and skipped when it is not (the old spelling `á`). It is the `predicate_form` of the anyTS core with the Spanish reading of an auxiliary without a form. The form is `'Fin'`, `'Inf'`, `'Ger'` or `'Part'`, an empty string for a word with no verb form.
+The verb form of a predicate by the forms (`VerbForm`) of its auxiliaries and copulas (`aux`, `cop`): a finite auxiliary makes the predicate finite (`había llegado`, `estaba cantando`); otherwise the first auxiliary decides (`de haber matado` is an infinitive, `siendo elegido` a gerund), and without auxiliaries the word itself. A participle auxiliary counts as finite: `sido` and `estado` follow a form of `haber`, which a parser may attach to another word (`hubieras sido albañil`); an auxiliary with no form by `verb_form` is skipped. It is the `predicate_form` of the anyTS core with the hook `verb_form`. The form is `'Fin'`, `'Inf'`, `'Ger'` or `'Part'`, an empty string for a word with no verb form.
+
+``` {.python .signature}
+verb_form(token)
+```
+
+The verb form of a word by which the anyTS core reads predicates, clauses and participial clauses: the feature `VerbForm`. An auxiliary or a copula the tagger leaves without it, as an infinitive read as a noun (`el ser saludado`), is read by its ending when it is a verb of `AUXILIARY_VERBS` - an infinitive in `-r` and a gerund in `-ndo`, enclitics after them (`ENCLITICS`), a finite form otherwise - and gets none when it is not (the old spelling `á`). It is the hook `verb_form` of `SyntaxStats`.
 
 ``` {.python .signature}
 is_participle(token)
@@ -891,7 +897,15 @@ has_auxiliary(token)
 
 ## Predicate of a clause { #is_predicate }
 
---8<-- "stats/syntax_stats.md:is_predicate"
+``` {.python .signature}
+is_predicate(token)
+```
+
+Checks whether a word can be the predicate of its clause: a verb (`VERB`, an `AUX` with a verb form by `verb_form`), a word with a subject of its own (`nsubj`, `csubj` and their subtypes) or with a copula (`cop`), so the nominal predicate of a clause without a subject (`es alto`) passes and a parenthetical adverb (`por ejemplo`) does not. It is the [`is_predicate`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#is_predicate) of the anyTS core with the hook `verb_form`.
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `token` | `TreeWord` | - | Word of the tree |
 
 ## Chains of modifiers { #calc_modifier_chains }
 

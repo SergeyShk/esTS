@@ -320,7 +320,7 @@ Comprueba si un infinitivo bajo `xcomp` encabeza una cláusula propia: un predic
 is_infinitive_periphrasis(token)
 ```
 
-Comprueba si un infinitivo forma un solo predicado con su núcleo: un infinitivo bajo `xcomp` de un verbo de `RAISING_VERBS`, `parecer` (`parece dormir`), o bajo `csubj` tras él cuando el verbo no tiene un `xcomp` propio (`parece dormir` leído como sujeto, mientras que `desnudar parecía tolerable` y `parecía fácil fabricar bombas` tienen su predicado), o una perífrasis. En una perífrasis el núcleo es un verbo de `INFINITIVE_PERIPHRASES` (NGLE, cap. 28) y el infinitivo se une a él por uno de los nexos de ese verbo - un `mark`, `case` o `cc` antes del infinitivo, o la palabra justo anterior, con la grafía antigua `á` leída como `a`. Los verbos son `poder`, `soler` y `deber` sin nexo (`puede salir`, `suele salir`), `deber de`, `tener que`, `haber que`, `haber de`, `ir a`, `venir a`, `pasar a`, `volver a`, `tornar a`, `empezar a` y `por`, `comenzar a` y `por`, `principiar a`, `poner a`, `echar a`, `romper a`, `llegar a`, `alcanzar a`, `acabar de` y `por`, `terminar de` y `por`, `dejar de`, `cesar de`, `parar de`, `estar para` y `por`. El lema del núcleo es el del etiquetador, o el de `ests.utils.lemmatize` cuando el del etiquetador no es ninguno de esos verbos (puede leer un verbo como sustantivo o darle el lema de otro verbo: `vayas` - `vaya`, `venga` - `vengar`).
+Comprueba si un infinitivo forma un solo predicado con su núcleo: un infinitivo bajo `xcomp` de un verbo de `RAISING_VERBS`, `parecer` (`parece dormir`), o bajo `csubj` tras él cuando el verbo no tiene un `xcomp` propio (`parece dormir` leído como sujeto, mientras que `desnudar parecía tolerable` y `parecía fácil fabricar bombas` tienen su predicado), o una perífrasis. En una perífrasis el núcleo es un verbo de `INFINITIVE_PERIPHRASES` (NGLE, cap. 28) y el infinitivo se une a él por uno de los nexos de ese verbo - un `mark`, `case` o `cc` antes del infinitivo, o la palabra justo anterior, con la grafía antigua `á` leída como `a`. Los verbos son `poder`, `soler` y `deber` sin nexo (`puede salir`, `suele salir`), `deber de`, `tener que`, `haber que`, `haber de`, `ir a`, `venir a`, `pasar a`, `volver a`, `tornar a`, `empezar a` y `por`, `comenzar a` y `por`, `principiar a`, `poner a`, `echar a`, `romper a`, `llegar a`, `alcanzar a`, `acabar de` y `por`, `terminar de` y `por`, `dejar de`, `cesar de`, `parar de`, `estar para` y `por`. El lema del núcleo es el del etiquetador, o el de `ests.utils.lemmatize` cuando el del etiquetador no es ninguno de esos verbos (puede leer un verbo como sustantivo o darle el lema de otro verbo: `vayas` - `vaya`, `venga` - `vengar`). Un predicado en forma personal, que un analizador puede colgar como `xcomp` (`hay que por el mal olor se puede descasar`), no es una perífrasis.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -970,7 +970,13 @@ Las palabras del sintagma de una palabra en el orden del texto: su subárbol (`g
 predicate_form(token)
 ```
 
-La forma verbal de un predicado por las formas (`VerbForm`) de sus auxiliares y cópulas (`aux`, `cop`): un auxiliar en forma personal hace el predicado personal (`había llegado`, `estaba cantando`); si no, decide el primer auxiliar (`de haber matado` es un infinitivo, `siendo elegido` un gerundio), y sin auxiliares la propia palabra. Un auxiliar en participio cuenta como forma personal: `sido` y `estado` siguen a una forma de `haber`, que un analizador puede colgar de otra palabra (`hubieras sido albañil`). Un auxiliar que el etiquetador deja sin forma, como un infinitivo leído como sustantivo (`el ser saludado`), se lee por su terminación cuando es un verbo de `AUXILIARY_VERBS` - un infinitivo en `-r` y un gerundio en `-ndo`, con enclíticos detrás (`ENCLITICS`), una forma personal en otro caso - y se omite cuando no lo es (la grafía antigua `á`). Es el `predicate_form` del núcleo anyTS con la lectura española de un auxiliar sin forma. La forma es `'Fin'`, `'Inf'`, `'Ger'` o `'Part'`, una cadena vacía para una palabra sin forma verbal.
+La forma verbal de un predicado por las formas (`VerbForm`) de sus auxiliares y cópulas (`aux`, `cop`): un auxiliar en forma personal hace el predicado personal (`había llegado`, `estaba cantando`); si no, decide el primer auxiliar (`de haber matado` es un infinitivo, `siendo elegido` un gerundio), y sin auxiliares la propia palabra. Un auxiliar en participio cuenta como forma personal: `sido` y `estado` siguen a una forma de `haber`, que un analizador puede colgar de otra palabra (`hubieras sido albañil`); un auxiliar sin forma según `verb_form` se omite. Es el `predicate_form` del núcleo anyTS con el gancho `verb_form`. La forma es `'Fin'`, `'Inf'`, `'Ger'` o `'Part'`, una cadena vacía para una palabra sin forma verbal.
+
+``` {.python .signature}
+verb_form(token)
+```
+
+La forma verbal de una palabra por la que el núcleo anyTS lee predicados, cláusulas y cláusulas de participio: el rasgo `VerbForm`. Un auxiliar o una cópula que el etiquetador deja sin él, como un infinitivo leído como sustantivo (`el ser saludado`), se lee por su terminación cuando es un verbo de `AUXILIARY_VERBS` - un infinitivo en `-r` y un gerundio en `-ndo`, con enclíticos detrás (`ENCLITICS`), una forma personal en otro caso - y queda sin forma cuando no lo es (la grafía antigua `á`). Es el gancho `verb_form` de `SyntaxStats`.
 
 ``` {.python .signature}
 is_participle(token)
@@ -1012,16 +1018,15 @@ has_auxiliary(token)
 
 ## Predicado de una cláusula { #is_predicate }
 
-<!-- core: stats/syntax_stats.md:is_predicate b131dac -->
 ``` {.python .signature}
-is_predicate(word)
+is_predicate(token)
 ```
 
-Comprueba si una palabra puede ser el predicado de su cláusula: un verbo (`VERB`, `AUX`), una palabra con sujeto propio (`nsubj`, `csubj` y sus subtipos, `anyts.constants.SUBJECT_DEPS`) o con cópula (`cop`), de modo que el predicado nominal de `he is tall` y de una lengua que omite el sujeto pasa y un adverbio parentético (`of course`) no.
+Comprueba si una palabra puede ser el predicado de su cláusula: un verbo (`VERB`, un `AUX` con forma verbal según `verb_form`), una palabra con sujeto propio (`nsubj`, `csubj` y sus subtipos) o con cópula (`cop`), de modo que el predicado nominal de una cláusula sin sujeto (`es alto`) pasa y un adverbio parentético (`por ejemplo`) no. Es el [`is_predicate`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#is_predicate) del núcleo anyTS con el gancho `verb_form`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `word` | `TreeWord` | - | Palabra del árbol |
+| `token` | `TreeWord` | - | Palabra del árbol |
 
 ## Cadenas de modificadores { #calc_modifier_chains }
 
