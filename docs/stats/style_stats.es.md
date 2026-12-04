@@ -4,10 +4,10 @@
 StyleStats(source, words_extractor=None, stopwords=None, top_n=10, cliches=None, nausea_stopwords=None)
 ```
 
-<!-- core: stats/style_stats.md:StyleStats 104a73b -->
+<!-- core: stats/style_stats.md:StyleStats 652f83d -->
 Las métricas de estilo de un texto: las métricas SEO de Advego y Text.ru y los marcadores del estilo burocrático. Los servicios no publican sus fórmulas, así que se toman las definiciones comunes. La fuente de datos es un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg).
 
-Las métricas SEO se cuentan sobre las palabras del [documento](https://sergeyshk.github.io/anyTS/document/) de la fuente en minúsculas (`doc_words`), o sobre las de un extractor pasado explícitamente, que se aplica al texto. Los marcadores se cuentan sobre las palabras del documento (`forms`), sea cual sea el extractor.
+Las métricas SEO se cuentan sobre las palabras del [documento](https://sergeyshk.github.io/anyTS/document/) de la fuente normalizadas por `fold_form` (`doc_words`), o sobre las de un extractor pasado explícitamente, que se aplica al texto. Los marcadores se cuentan sobre las palabras del documento (`forms`), sea cual sea el extractor.
 
 Excepciones:
 
@@ -74,11 +74,11 @@ Comprueba el número de las palabras más frecuentes: uno que no es un entero de
 
 ## Atributos
 
-<!-- core: stats/style_stats.md:StyleStats-attributes 42b352a -->
+<!-- core: stats/style_stats.md:StyleStats-attributes d200904 -->
 | Atributo | Tipo | Descripción |
 | :------- | :--- | :---------- |
 | `words` | `tuple[str]` | Palabras de las métricas SEO |
-| `forms` | `tuple[str]` | Formas en minúsculas, de los marcadores |
+| `forms` | `tuple[str]` | Formas normalizadas por `fold_form`, de los marcadores |
 
 Las métricas son propiedades que se calculan en cada acceso.
 
@@ -507,9 +507,9 @@ Excepciones:
 `keyword_density(*keywords)` · [Text.ru](https://text.ru/seo)
 { .metric-meta }
 
-<!-- core: stats/style_stats.md:calc_keyword_density 3092629 -->
+<!-- core: stats/style_stats.md:calc_keyword_density dbe7d7f -->
 ``` {.python .signature}
-calc_keyword_density(text, keywords, normalize=str.lower)
+calc_keyword_density(text, keywords, normalize=fold_form)
 ```
 
 Las apariciones de cada palabra clave por cada 100 palabras. Una palabra clave de varias palabras separadas por espacios es una secuencia de palabras cuyas apariciones pueden solaparse. Las palabras y las palabras clave se comparan por sus formas normalizadas, y las palabras clave de un conjunto van en orden alfabético.
@@ -518,7 +518,7 @@ Las apariciones de cada palabra clave por cada 100 palabras. Una palabra clave d
 | :-------- | :--- | :------ | :---------- |
 | `text` | `list[str]` | - | Lista de palabras |
 | `keywords` | `list[str]` | - | Palabras o frases clave |
-| `normalize` | `Callable[[str], str]` | `str.lower` | Forma normalizada de una palabra y de una palabra clave |
+| `normalize` | `Callable[[str], str]` | `fold_form` | Forma normalizada de una palabra y de una palabra clave |
 
 Para comparar por lemas, extraiga las palabras lematizadas y pase lemas.
 

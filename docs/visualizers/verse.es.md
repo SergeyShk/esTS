@@ -1,8 +1,8 @@
 # Ritmo de los versos
 
-<!-- core: visualizers/verse.md:rhythm_plot 0905b0d -->
+<!-- core: visualizers/verse.md:rhythm_plot e1c2b89 -->
 ``` {.python .signature}
-rhythm_plot(patterns, stressed, ax=None, labels=None)
+rhythm_plot(patterns, stressed, ax=None, labels=None, *, messages=None)
 ```
 
 Una fila por verso y una celda por sílaba de su patrón, numeradas desde 1: las sílabas acentuadas en un color, las demás en otro, nada más allá del final de un verso, de modo que las columnas de un metro y los versos que lo rompen se ven de un vistazo.
@@ -13,6 +13,7 @@ Una fila por verso y una celda por sílaba de su patrón, numeradas desde 1: las
 | `stressed` | `str` | - | Carácter de una sílaba acentuada en los patrones |
 | `ax` | `Axes` | `None` | Ejes para el gráfico |
 | `labels` | `dict[str, str]` | `None` | Etiquetas sobre las de por defecto: `title`, `xlabel`, `ylabel`, `stressed`, `unstressed` (la leyenda) |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Unos patrones que no son una lista de cadenas lanzan `SourceTypeError`, la falta de versos `SourceError`; un `stressed` que no es un solo carácter, unas etiquetas que `merge_labels` rechaza y un `ax` que no es un `Axes` de matplotlib lanzan `ParameterError`.
 

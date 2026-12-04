@@ -1,7 +1,7 @@
 # Huella literaria
 
 ``` {.python .signature}
-fingerprinting(texts, segment_len=10, metric=None, x_size=800, y_size=600, cmap='viridis', ax=None, labels=None)
+fingerprinting(texts, segment_len=10, metric=None, x_size=800, y_size=600, cmap='viridis', ax=None, labels=None, *, messages=None)
 ```
 
 <!-- core: visualizers/fingerprinting.md:fingerprinting 3fb4965 -->
@@ -52,7 +52,7 @@ Los quince primeros bloques son de Galdós, los quince últimos de Unamuno. El �
 
 ## Parámetros
 
-<!-- core: visualizers/fingerprinting.md:fingerprinting-parameters 4116a43 -->
+<!-- core: visualizers/fingerprinting.md:fingerprinting-parameters 75e11dd -->
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
 | `texts` | `list[list[str]]` | - | Lista de listas de palabras |
@@ -63,5 +63,6 @@ Los quince primeros bloques son de Galdós, los quince últimos de Unamuno. El �
 | `cmap` | `str` | `'viridis'` | Mapa de colores |
 | `ax` | `Axes` | `None` | Ejes de matplotlib para el gráfico; si no se dan, se crea una figura de 15×10 |
 | `labels` | `dict[str, str]` | `None` | Etiquetas sobre las de por defecto: `title` |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 La función devuelve los `Axes` con la visualización, con una relación de aspecto igual para que los cuadrados sigan siendo cuadrados; la figura es `ax.figure`. Unos textos que no son una lista de listas de cadenas y un `metric` que no es invocable lanzan `SourceTypeError`, una lista sin textos o un texto sin palabras `SourceError`. Un `segment_len` o un `y_size` que no es un entero mayor que cero, un `x_size` que no es un entero mayor que 25, un `cmap` desconocido, unas etiquetas que `merge_labels` rechaza y un `ax` que no es un `Axes` de matplotlib lanzan `ParameterError`.

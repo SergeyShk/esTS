@@ -6,9 +6,9 @@ Las funciones son las del núcleo [anyTS](https://sergeyshk.github.io/anyTS/visu
 
 ## Dispersión léxica { #dispersion_plot }
 
-<!-- core: visualizers/corpus.md:dispersion_plot d906327 -->
+<!-- core: visualizers/corpus.md:dispersion_plot 485f001 -->
 ``` {.python .signature}
-dispersion_plot(words, targets, ax=None, labels=None)
+dispersion_plot(words, targets, ax=None, labels=None, *, messages=None)
 ```
 
 Una fila por cada palabra de `targets` y una marca en la posición de cada una de sus apariciones en el texto. Las palabras se comparan tal cual: las mayúsculas y minúsculas y la lematización corresponden a la extracción de las palabras.
@@ -19,6 +19,7 @@ Una fila por cada palabra de `targets` y una marca en la posición de cada una d
 | `targets` | `list[str]` | - | Palabras cuyas apariciones se muestran |
 | `ax` | `Axes` | `None` | Ejes para el gráfico |
 | `labels` | `dict[str, str]` | `None` | Etiquetas sobre las de por defecto: `title`, `xlabel` |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Unas palabras o unos objetivos que no son una lista de cadenas lanzan `SourceTypeError`, la falta de palabras o de objetivos `SourceError`; unas etiquetas que `merge_labels` rechaza y un `ax` que no es un `Axes` de matplotlib lanzan `ParameterError`.
 
@@ -26,9 +27,9 @@ Las palabras las extrae [`WordsExtractor`](../extractors/words.md): en minúscul
 
 ## Diagrama de palabras clave { #keyness_plot }
 
-<!-- core: visualizers/corpus.md:keyness_plot f2f89b3 -->
+<!-- core: visualizers/corpus.md:keyness_plot 6e04339 -->
 ``` {.python .signature}
-keyness_plot(positive, negative=(), top_n=20, labels=None, field='score', log=False, ax=None)
+keyness_plot(positive, negative=(), top_n=20, labels=None, field='score', log=False, ax=None, *, messages=None)
 ```
 
 Barras horizontales divergentes: las palabras de `positive` a la derecha, las de `negative` (el resultado de `keyness` con `positive=False`) a la izquierda, `top_n` por lado. La longitud de una barra es el valor absoluto del campo `field` (`score`, `g2`, `log_ratio`), así que el lado lo fija la lista, no el signo de la medida; las palabras con un valor indefinido o infinito se omiten. Para la razón de momios (de 0 a infinito, uno - momios iguales) `log=True` representa el valor absoluto de $\log_2$ del valor, simétrico en torno a uno.
@@ -42,14 +43,15 @@ Barras horizontales divergentes: las palabras de `positive` a la derecha, las de
 | `field` | `str` | `'score'` | Campo de `Keyword` cuyos valores se representan |
 | `log` | `bool` | `False` | Representar $\log_2$ del valor, para la razón de momios |
 | `ax` | `Axes` | `None` | Ejes para el gráfico |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Unas palabras clave que no son una lista lanzan `SourceTypeError`, y la falta de palabras clave con un valor finito `SourceError`. Un `field` desconocido, un `top_n` que no es un entero de al menos uno, unas etiquetas que `merge_labels` rechaza o una leyenda que no es un par, y un `ax` que no es un `Axes` de matplotlib lanzan `ParameterError`.
 
 ## Red de colocaciones { #collocation_network }
 
-<!-- core: visualizers/corpus.md:collocation_network 5af4d04 -->
+<!-- core: visualizers/corpus.md:collocation_network cd84697 -->
 ``` {.python .signature}
-collocation_network(collocations, top_n=None)
+collocation_network(collocations, top_n=None, *, messages=None)
 ```
 
 Un grafo no dirigido con la disposición `neato`: los nodos son las palabras, con el tamaño de la letra según la frecuencia, y las aristas son los pares, con el grosor y la etiqueta según la medida. Un par de una palabra consigo misma (una palabra repetida dentro de la ventana) sería un bucle y se deja fuera antes de `top_n`. Para dibujarlo hacen falta los ejecutables de [Graphviz](https://graphviz.org/download/); Jupyter muestra el grafo, y `graph.render("network")` guarda un archivo png.
@@ -58,6 +60,7 @@ Un grafo no dirigido con la disposición `neato`: los nodos son las palabras, co
 | :-------- | :--- | :------ | :---------- |
 | `collocations` | `list[Collocation]` | - | Colocaciones |
 | `top_n` | `int` | `None` | Número de pares desde el principio de la lista; `None` - todos |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Unas colocaciones que no son una lista lanzan `SourceTypeError`, la falta de un par de dos palabras distintas `SourceError`, y un `top_n` que no es un entero de al menos uno `ParameterError`.
 
