@@ -1022,7 +1022,7 @@ has_auxiliary(token)
 is_predicate(token)
 ```
 
-Comprueba si una palabra puede ser el predicado de su cláusula: un verbo (`VERB`, `AUX`), una palabra con sujeto propio (`nsubj`, `csubj` y sus subtipos) o con cópula (`cop`), de modo que el predicado nominal de una cláusula sin sujeto (`es alto`) pasa y un adverbio parentético (`por ejemplo`) no. Es el [`is_predicate`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#is_predicate) del núcleo anyTS con el gancho `verb_form`.
+Comprueba si una palabra puede ser el predicado de su cláusula: un verbo (`VERB`, un `AUX` con forma verbal según `verb_form`), una palabra con sujeto propio (`nsubj`, `csubj` y sus subtipos) o con cópula (`cop`), de modo que el predicado nominal de una cláusula sin sujeto (`es alto`) pasa y un adverbio parentético (`por ejemplo`) no. Es el [`is_predicate`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#is_predicate) del núcleo anyTS con el gancho `verb_form`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |

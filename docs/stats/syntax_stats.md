@@ -901,7 +901,7 @@ has_auxiliary(token)
 is_predicate(token)
 ```
 
-Checks whether a word can be the predicate of its clause: a verb (`VERB`, `AUX`), a word with a subject of its own (`nsubj`, `csubj` and their subtypes) or with a copula (`cop`), so the nominal predicate of a clause without a subject (`es alto`) passes and a parenthetical adverb (`por ejemplo`) does not. It is the [`is_predicate`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#is_predicate) of the anyTS core with the hook `verb_form`.
+Checks whether a word can be the predicate of its clause: a verb (`VERB`, an `AUX` with a verb form by `verb_form`), a word with a subject of its own (`nsubj`, `csubj` and their subtypes) or with a copula (`cop`), so the nominal predicate of a clause without a subject (`es alto`) passes and a parenthetical adverb (`por ejemplo`) does not. It is the [`is_predicate`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#is_predicate) of the anyTS core with the hook `verb_form`.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
