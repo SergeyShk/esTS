@@ -165,9 +165,10 @@ def test_text_in_nfd():
     """A text in NFD gives the lexemes of the text in NFC (fold_form)"""
     nfd = unicodedata.normalize("NFD", TEXT)
     for extractor in (None, WordsExtractor()):
-        stats = DiversityStats(nfd, words_extractor=extractor).get_stats()
-        expected = DiversityStats(TEXT, words_extractor=extractor).get_stats()
-        assert stats == pytest.approx(expected, nan_ok=True)
+        nfd_stats = DiversityStats(nfd, words_extractor=extractor)
+        nfc_stats = DiversityStats(TEXT, words_extractor=extractor)
+        assert nfd_stats.words == nfc_stats.words
+        assert nfd_stats.get_stats() == pytest.approx(nfc_stats.get_stats(), nan_ok=True)
 
 
 def test_get_stats(ds):

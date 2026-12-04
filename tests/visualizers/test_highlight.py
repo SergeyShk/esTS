@@ -298,7 +298,7 @@ def test_text_in_nfd():
             for h in ht.highlights
         ]
 
-    sample = text + " Después, el niño leyó el análisis según lo previsto."
+    sample = text + " Después, el niño leyó el análisis del felinólogo según lo previsto."
     nfd = unicodedata.normalize("NFD", sample)
     assert fragments(nfd) == fragments(sample)
     stopwords = ["Después", "según", "niño"]

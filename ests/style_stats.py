@@ -94,7 +94,7 @@ class StyleStats(anyts.style_stats.StyleStats):
 
     Attributes:
         words (tuple[str]): Tuple of the extracted words
-        forms (tuple[str]): Tuple of the unfiltered word forms in lower case
+        forms (tuple[str]): Tuple of the unfiltered word forms folded by fold_form
         classic_nausea (float): Classic nausea
         academic_nausea (float): Academic nausea in percent
         water (float): Water content in percent
