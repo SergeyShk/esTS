@@ -1,3 +1,4 @@
+import unicodedata
 from math import isnan, log2, log10
 
 import pytest
@@ -72,6 +73,14 @@ def test_proper_nouns(freq_dict):
     assert ls.lemmas[5] == "francia"
     assert ls.n_content_words == 6
     assert (ls.p_proper_nouns, ls.p_abbreviations) == (pytest.approx(3 / 10), 0)
+
+
+def test_text_in_nfd(freq_dict):
+    """A text in NFD reaches the dictionary and the ranks in NFC (fold_form)"""
+    text = "París es la capital de Francia y Ana vive allí desde hace un año"
+    ls = LexicalStats(unicodedata.normalize("NFD", text), freq_dict)
+    assert ls.get_stats() == pytest.approx(LexicalStats(text, freq_dict).get_stats(), nan_ok=True)
+    assert get_rank(unicodedata.normalize("NFD", "año")) == get_rank("año")
 
 
 def test_proper_noun_falls_back_to_the_lemma(freq_dict):

@@ -1,4 +1,5 @@
 import importlib
+import unicodedata
 
 import pytest
 from anyseg import Document
@@ -285,6 +286,23 @@ def test_stopwords(ht):
 def test_stopwords_list():
     ht = highlight(text, layers="stopwords", stopwords=["INFORME", "cobro"])
     assert spans(ht, "stopwords") == ["informe", "cobro"]
+
+
+def test_text_in_nfd():
+    """A text in NFD gets the fragments of the text in NFC (fold_form)"""
+
+    def fragments(source, **params):
+        ht = highlight(source, layers="all", **params)
+        return [
+            (h.layer, unicodedata.normalize("NFC", ht.text[h.start : h.end]), h.note)
+            for h in ht.highlights
+        ]
+
+    sample = text + " Después, el niño leyó el análisis según lo previsto."
+    nfd = unicodedata.normalize("NFD", sample)
+    assert fragments(nfd) == fragments(sample)
+    stopwords = ["Después", "según", "niño"]
+    assert fragments(nfd, stopwords=stopwords) == fragments(sample, stopwords=stopwords)
 
 
 def test_rare_words():

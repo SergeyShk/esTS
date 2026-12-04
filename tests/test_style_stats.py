@@ -1,6 +1,7 @@
 import os
 import subprocess
 import sys
+import unicodedata
 from math import isnan
 
 import numpy as np
@@ -129,6 +130,18 @@ def test_is_stopword(word, expected):
     assert is_stopword(word) is expected
 
 
+def test_text_in_nfd():
+    """A text in NFD matches the lists in NFC (fold_form): the stopwords of the words of an
+    extractor and the nouns of the markers"""
+    sample = text + " ¿Dónde está él? Aquí."
+    nfd = unicodedata.normalize("NFD", sample)
+    for extractor in (None, WordsExtractor()):
+        stats = StyleStats(nfd, words_extractor=extractor).get_stats()
+        assert stats == StyleStats(sample, words_extractor=extractor).get_stats()
+    assert StyleStats(nfd).markers() == StyleStats(sample).markers()
+    assert is_stopword(unicodedata.normalize("NFD", "Dónde"))
+
+
 def test_stopwords_are_lower_case():
     assert all(word == word.lower() for word in STOPWORDS)
 
@@ -225,6 +238,9 @@ def test_verbal_nouns(ss):
     with pytest.raises(SourceTypeError):
         noun_lemmas(text)
     assert calc_verbal_nouns(["uso", "viaje", "Aprendizaje"]) == 100.0
+    # A lemma in NFD matches the suffixes and the lemmas in NFC (fold_form)
+    nfd = [unicodedata.normalize("NFD", lemma) for lemma in ("revisión", "envío")]
+    assert calc_verbal_nouns(nfd) == 100.0
     assert isnan(calc_verbal_nouns([]))
     # revisión x2, nombramiento, comisión, votación, uso among the 14 nouns, decir of es decir
     # among them

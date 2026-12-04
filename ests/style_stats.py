@@ -14,7 +14,15 @@ from anyts.style_stats import (
     calc_zipf_naturalness as calc_zipf_naturalness,
     check_params as check_params,
 )
-from anyts.utils import check_words, has_words, in_order, is_document, is_punctuation, safe_divide
+from anyts.utils import (
+    check_words,
+    fold_form,
+    has_words,
+    in_order,
+    is_document,
+    is_punctuation,
+    safe_divide,
+)
 
 from .constants import (
     CLICHE_INFINITIVE_WINDOW,
@@ -187,7 +195,7 @@ class StyleStats(anyts.style_stats.StyleStats):
             in the context of its sentences when they are first read
 
         Returns:
-            list[tuple[str, str]]: Nouns in lower case with their lemmas
+            list[tuple[str, str]]: Nouns folded by fold_form with their lemmas
 
         Raises:
             SourceError: If a Document lacks the parts of speech or the lemmas
@@ -272,14 +280,14 @@ def noun_lemmas(doc: Document) -> list[str]:
 
 
 def _doc_nouns(doc: Document, messages: Mapping[str, str] = MESSAGES) -> list[tuple[str, str]]:
-    """The words of a Document tagged NOUN, in lower case, with their lemmas"""
+    """The words of a Document tagged NOUN, folded by fold_form, with their lemmas"""
     document = get_document(doc)
     words = [word for word in get_tree(document).words if not is_punctuation(word.form)]
     if not any(word.upos for word in words) and (words or not any(document.column("upos"))):
         raise SourceError(messages["no_pos"])
     if not any(document.column("lemma")):
         raise SourceError(messages["no_lemmas"])
-    return [(word.form.lower(), word.lemma or "") for word in words if word.upos == "NOUN"]
+    return [(fold_form(word.form), word.lemma or "") for word in words if word.upos == "NOUN"]
 
 
 def is_stopword(word: str) -> bool:
@@ -306,7 +314,7 @@ def is_stopword(word: str) -> bool:
     """
     if not isinstance(word, str):
         raise SourceTypeError(f"The word must be a string, not {type(word).__name__}")
-    return word.lower() in STOPWORD_FORMS
+    return fold_form(word) in STOPWORD_FORMS
 
 
 def is_parenthetical(word: str) -> bool:
@@ -328,7 +336,7 @@ def is_parenthetical(word: str) -> bool:
     """
     if not isinstance(word, str):
         raise SourceTypeError(f"The word must be a string, not {type(word).__name__}")
-    return word.lower() in PARENTHETICAL_WORDS
+    return fold_form(word) in PARENTHETICAL_WORDS
 
 
 def calc_verbal_nouns(nouns: Sequence[str]) -> float:

@@ -14,7 +14,7 @@ from anyts.cohesion_stats import (
     calc_forward_overlap as calc_forward_overlap,
 )
 from anyts.constants import CONTENT_UD_POS
-from anyts.utils import unchecked
+from anyts.utils import fold_form, unchecked
 
 from .constants import (
     COHESION_STATS_DESC,
@@ -449,7 +449,7 @@ def _has_question_complement(verb: TreeWord, lemmas: Collection[str], end: int) 
     Returns:
         bool: Result of the check
     """
-    form = _token_text(verb).lower()
+    form = fold_form(_token_text(verb))
     for clitic in CONNECTOR_OBJECT_CLITICS:
         stem = form.removesuffix(clitic)
         if stem != form and len(stem) > 2 and lemmatize(_without_accent(stem)) in lemmas:
@@ -497,7 +497,7 @@ def token_info(token: TreeWord) -> WordInfo:
     mood = feats.get("Mood")
     demonstrative = "Dem" in pron_type
     return WordInfo(
-        lemma=(token.lemma or "").lower(),
+        lemma=fold_form(token.lemma or ""),
         noun=token.upos in ("NOUN", "PROPN"),
         pronoun=token.upos == "PRON" or _is_pronominal_det(token, pron_type),
         demonstrative=demonstrative,

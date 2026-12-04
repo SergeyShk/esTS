@@ -10,7 +10,7 @@ import anyts.lexical_stats
 from anyts.constants import FREQUENCY_BANDS as FREQUENCY_BANDS
 from anyts.document import get_tree
 from anyts.lexical_stats import LexicalWord
-from anyts.utils import check_word, has_words, is_number, unchecked
+from anyts.utils import check_word, fold_form, has_words, is_number, unchecked
 
 from .cohesion_stats import _token_info
 from .constants import ABBREVIATION_ENDINGS, LEXICAL_STATS_DESC
@@ -300,7 +300,7 @@ def get_rank(lemma: str) -> int | None:
         (1, 3122, None)
     """
     check_word(lemma, "lemma")
-    return load_top_lemmas().get(lemma.lower())
+    return load_top_lemmas().get(fold_form(lemma))
 
 
 def calc_surprisal(lemmas: Sequence[str], freq_dict: FreqDict) -> float:

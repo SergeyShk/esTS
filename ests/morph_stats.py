@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, ClassVar
 import anyts.morph_stats
 from anyts.document import get_tree
 from anyts.morph_stats import MorphWord as MorphWord
-from anyts.utils import has_words, safe_divide, unchecked
+from anyts.utils import fold_form, has_words, safe_divide, unchecked
 
 from .constants import (
     COPULA_AUXILIARY_FORMS,
@@ -114,7 +114,7 @@ def has_enclitics(token: TreeWord) -> bool:
     """
     if token.upos not in VERBAL_POS:
         return False
-    return _verb_with_pronouns(token.tree.text[token.start : token.end].lower())
+    return _verb_with_pronouns(fold_form(token.tree.text[token.start : token.end]))
 
 
 @lru_cache(maxsize=65536)
@@ -154,7 +154,9 @@ def is_diminutive(token: TreeWord) -> bool:
     """
     if token.upos not in DIMINUTIVE_POS:
         return False
-    return _diminutive_of(token.form.lower(), token.upos, (token.lemma or "").lower()) is not None
+    return (
+        _diminutive_of(fold_form(token.form), token.upos, fold_form(token.lemma or "")) is not None
+    )
 
 
 @lru_cache(maxsize=65536)
@@ -200,7 +202,7 @@ def has_proclitics(token: TreeWord) -> bool:
     return (
         previous.sentence == token.sentence
         and previous.upos == "PRON"
-        and previous.form.lower() in ENCLITICS
+        and fold_form(previous.form) in ENCLITICS
         and token.tree.text[previous.start : previous.end].lower() == previous.form.lower()
     )
 

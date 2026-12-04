@@ -1,4 +1,5 @@
 import pickle
+import unicodedata
 from math import isnan
 
 import pytest
@@ -213,6 +214,16 @@ def test_negative_concord():
         "No",
         "nadie",
     ]
+
+
+def test_text_in_nfd():
+    """A text in NFD reads the old spelling á and the negations as in NFC (fold_form)"""
+    text = "Volvió á salir. Jamás llegó ningún análisis."
+    nfd = unicodedata.normalize("NFD", text)
+    stats = SyntaxStats(nfd).get_stats()
+    assert stats == pytest.approx(SyntaxStats(text).get_stats(), nan_ok=True)
+    negations = [token.form for token in words(nfd) if is_negation(token)]
+    assert negations == [unicodedata.normalize("NFD", word) for word in ("Jamás", "ningún")]
 
 
 def test_negation_conjunction():

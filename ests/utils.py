@@ -15,6 +15,7 @@ from anyts.utils import (
     check_word,
     count_words_by_spans as count_words_by_spans,
     find_phrases as find_phrases,
+    fold_form,
     is_punctuation,
 )
 
@@ -348,5 +349,5 @@ def is_verbal_noun(lemma: str) -> bool:
         (True, True, False)
     """
     check_word(lemma, "lemma")
-    lemma = lemma.lower()
+    lemma = fold_form(lemma)
     return lemma.endswith(VERBAL_NOUN_SUFFIXES) or lemma in VERBAL_NOUN_LEMMAS

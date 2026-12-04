@@ -1,3 +1,4 @@
+import unicodedata
 from math import isnan
 from typing import ClassVar
 
@@ -100,6 +101,14 @@ def test_document_source(ms):
     """A Document of parse_document has the analyses of esMorph, as a string"""
     assert MorphStats(parse_document(TEXT)).tags == ms.tags
     assert MorphStats("No sé qué quieres").pron_type == (None, None, "Int", None)
+
+
+def test_text_in_nfd():
+    """A text in NFD gives the statistics of the text in NFC (fold_form)"""
+    text = "Dámelo, que el cafecito está frío; se lo dijo ayer y pasábase la mañana leyéndolo."
+    nfd = MorphStats(unicodedata.normalize("NFD", text))
+    assert nfd.get_stats() == MorphStats(text).get_stats()
+    assert nfd.get_markers() == pytest.approx(MorphStats(text).get_markers(), nan_ok=True)
 
 
 @pytest.mark.parametrize("source", [1, ["El", "gato"], None])

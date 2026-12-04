@@ -25,7 +25,7 @@ from anyts.syntax_stats import (
     phrase_len as phrase_len,
     subtree_len as subtree_len,
 )
-from anyts.utils import has_feature, is_punctuation, unchecked
+from anyts.utils import fold_form, has_feature, is_punctuation, unchecked
 
 from .constants import (
     AGENT_PREPOSITION,
@@ -318,7 +318,7 @@ def is_negation(token: TreeWord) -> bool:
     """
     if token.upos in ("CCONJ", "SCONJ"):
         return False
-    return _has_feature(token, "Polarity", "Neg") or token.form.lower() in NEGATION_WORDS
+    return _has_feature(token, "Polarity", "Neg") or fold_form(token.form) in NEGATION_WORDS
 
 
 @_takes_word
@@ -533,7 +533,7 @@ def _head_verb(token: TreeWord, verbs: Collection[str]) -> str:
 
 def _linking_word(token: TreeWord) -> str:
     """Text of a word that may link an infinitive, the old spelling á read as a"""
-    return token.form.lower().replace("á", "a")
+    return fold_form(token.form).replace("á", "a")
 
 
 @_takes_word

@@ -1,3 +1,4 @@
+import unicodedata
 from math import e, isnan, log10
 
 import pytest
@@ -158,6 +159,15 @@ def test_windowed_riddle():
         3,
     )
     assert ds.windowed("ttr", window_len=5, step=2).n_windows == 6
+
+
+def test_text_in_nfd():
+    """A text in NFD gives the lexemes of the text in NFC (fold_form)"""
+    nfd = unicodedata.normalize("NFD", TEXT)
+    for extractor in (None, WordsExtractor()):
+        stats = DiversityStats(nfd, words_extractor=extractor).get_stats()
+        expected = DiversityStats(TEXT, words_extractor=extractor).get_stats()
+        assert stats == pytest.approx(expected, nan_ok=True)
 
 
 def test_get_stats(ds):

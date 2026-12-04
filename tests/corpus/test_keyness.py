@@ -1,3 +1,5 @@
+import unicodedata
+
 import pytest
 
 from ests import WordsExtractor
@@ -97,6 +99,12 @@ def test_keyness_freq_dict_context(freq_dict):
     texts = [["Luego", "vino", "a", "casa"], ["Bebimos", "vino", "de", "Rioja"]]
     by_texts = {k.word: k.freq_target for k in keyness(texts, freq_dict)}
     assert (by_texts["venir"], by_texts["vino"]) == (1, 1)
+
+
+def test_keyness_against_the_frequency_dictionary_in_nfd(freq_dict):
+    """The words of a text in NFD are those of the dictionary in NFC (fold_form)"""
+    text = "El niño leyó el análisis de Tomás. Pasó un año."
+    assert keyness(unicodedata.normalize("NFD", text), freq_dict) == keyness(text, freq_dict)
 
 
 def test_keyness_of_a_text():

@@ -58,7 +58,7 @@ from anyts.diversity_stats import (
     vocabulary_growth as vocabulary_growth,
 )
 from anyts.document import document_words
-from anyts.utils import is_document, source_type_error
+from anyts.utils import fold_form, is_document, source_type_error
 
 from .exceptions import SourceTypeError
 from .extractors import WordsExtractor
@@ -188,7 +188,7 @@ class DiversityStats(anyts.DiversityStats):
         else:
             raise source_type_error(self.messages, source)
         super().__init__(
-            [word.lower() for word in words],
+            [fold_form(word) for word in words],
             window_len,
             mtld_threshold,
             mtld_min_len,

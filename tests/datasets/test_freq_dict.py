@@ -1,5 +1,6 @@
 import hashlib
 import shutil
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -202,6 +203,14 @@ def test_lemma_key_proper(dictionary):
     assert lemma_key("Tomás") == "tomar"
     assert lemma_key("Tomás", proper=True) == "tomás"
     assert dictionary.lookup(lemma_key("Tomás", proper=True)).pos == ("PROPN",)
+
+
+def test_word_in_nfd(dictionary):
+    # A word in NFD reaches the keys of the dictionary in NFC (fold_form)
+    tomas = unicodedata.normalize("NFD", "Tomás")
+    assert lemma_key(tomas, proper=True) == lemma_key("Tomás", proper=True)
+    assert dictionary.lookup(unicodedata.normalize("NFD", "año")) == dictionary.lookup("año")
+    assert unicodedata.normalize("NFD", "año") in dictionary
 
 
 def test_lookup_by_key(dictionary):
