@@ -4,10 +4,12 @@ import json
 import re
 import runpy
 import sys
-from importlib.metadata import entry_points
+from importlib.metadata import entry_points, version
 
+import anyts
 import pytest
 
+import ests
 from ests.cli import Command
 from ests.datasets import FreqDict
 from ests.report import STATS_CLASSES
@@ -107,10 +109,15 @@ def test_datasets():
     assert command.run(["download", "freq"]) == 2
 
 
-def test_version_and_file_errors(capsys, tmp_path):
-    """--version names the versions of esTS and of the core"""
+def test_version_and_file_errors(capsys, tmp_path, monkeypatch):
+    """--version names the versions of esTS, of the core, of anySeg and of the suppliers"""
+    # argparse wraps the version to the width of the terminal, 80 columns without one
+    monkeypatch.setenv("COLUMNS", "200")
     assert Command().run(["--version"]) == 0
-    assert re.fullmatch(r"ests \S+ \(anyTS \S+\)\n", capsys.readouterr().out)
+    assert capsys.readouterr().out == (
+        f"ests {ests.__version__} (anyTS {anyts.__version__}, anySeg {version('anyseg')}, "
+        f"esMorph {version('esmorph')}, esSyntax {version('essyntax')})\n"
+    )
     missing = str(tmp_path / "no.txt")
     assert Command().run(["stats", missing, str(tmp_path)]) == 1
     assert capsys.readouterr().err.splitlines() == [
