@@ -1,6 +1,6 @@
 # Colocaciones
 
-<!-- core: corpus/collocations.md:collocations d886046 -->
+<!-- core: corpus/collocations.md:collocations 43369c2 -->
 ``` {.python .signature}
 collocations(words, window=5, measure='logdice', min_freq=2, node=None, top_n=None, side=None, *, messages=None)
 ```
@@ -9,7 +9,7 @@ Extracción de colocaciones: pares de palabras que aparecen juntas más a menudo
 
 Los pares son ordenados, como en NLTK: la palabra de la derecha aparece como mucho `window` palabras después de la de la izquierda, y cada par de posiciones se cuenta una vez; `window=1` da bigramas. Las medidas toman la frecuencia del par dividida por la ventana (Church y Hanks 1990, como en NLTK), lo que mantiene la frecuencia esperada independiente de la ventana y Dice y la sensibilidad mínima en uno como máximo; `freq_pair` queda sin dividir. Así, con `window > 1` un par siempre contiguo recibe un logDice de $14 - \log_2 window$ (13 con una ventana de 2), no 14 como en Sketch Engine con su coocurrencia sin dividir; para 14 hace falta un par a todas las distancias dentro de la ventana. `node` conserva los pares con la palabra dada a cualquiera de los dos lados, y `side`, a uno de ellos: `"left"` los colocativos antes del nodo, `"right"` los de después.
 
-Las palabras se comparan tal cual: las mayúsculas y minúsculas, la lematización y las palabras vacías corresponden al extractor de palabras; los lemas convienen a las expresiones fijas, las formas a las construcciones gramaticales.
+Las palabras se comparan tal cual: las mayúsculas y minúsculas, la lematización y las palabras vacías corresponden al extractor de palabras; los lemas convienen a las expresiones fijas, las formas a las construcciones gramaticales. Un corpus de varios textos se da como una lista de sus listas de palabras, para que un par nunca cruce el límite entre dos textos.
 
 `ests.corpus` reexporta la función del núcleo [anyTS](https://sergeyshk.github.io/anyTS/corpus/collocations/). Las palabras se extraen con [`WordsExtractor`](../extractors/words.md); para las expresiones fijas del español como `punto de vista` o `llevar a cabo` conviene usar sus lemas (`use_lexemes=True`).
 
@@ -40,10 +40,10 @@ Las palabras se comparan tal cual: las mayúsculas y minúsculas, la lematizaci�
 
 ## Parámetros
 
-<!-- core: corpus/collocations.md:collocations-parameters bae1d7c -->
+<!-- core: corpus/collocations.md:collocations-parameters 947d2a4 -->
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
-| `words` | `list[str]` | - | Palabras del texto en orden |
+| `words` | `list[str]` / `list[list[str]]` | - | Palabras del texto en orden, o una lista de los textos |
 | `window` | `int` | `5` | Mayor distancia entre las palabras de un par |
 | `measure` | `str` | `'logdice'` | Medida de `anyts.constants.COLLOCATION_MEASURES` |
 | `min_freq` | `int` | `2` | Frecuencia mínima de un par |
@@ -52,7 +52,7 @@ Las palabras se comparan tal cual: las mayúsculas y minúsculas, la lematizaci�
 | `side` | `str` | `None` | Con un nodo, el lado de sus colocativos: `"left"` o `"right"`; `None` - los dos |
 | `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
-Unas palabras que no son una lista de cadenas lanzan `SourceTypeError`, y la falta de palabras, `SourceError`. Una medida desconocida, un `window` o un `top_n` que no es un entero de al menos uno, un `min_freq` que no es un entero, un `node` que no es una cadena y un `side` distinto de `"left"` y `"right"` o sin un nodo lanzan `ParameterError`.
+Unas palabras que no son una lista de cadenas ni una lista de tales listas lanzan `SourceTypeError`, como también unas palabras la mayoría de las cuales, en el texto o en uno de los textos, contiene un espacio - textos en lugar de sus palabras; la falta de palabras lanza `SourceError`. Una medida desconocida, un `window` o un `top_n` que no es un entero de al menos uno, un `min_freq` que no es un entero, un `node` que no es una cadena y un `side` distinto de `"left"` y `"right"` o sin un nodo lanzan `ParameterError`.
 
 ## Resultado
 
@@ -74,7 +74,7 @@ Una lista de tuplas con nombre `Collocation` por orden descendente de la medida 
 
 ## Medidas
 
-<!-- core: corpus/collocations.md:collocations-measures e3fd7a0 -->
+<!-- core: corpus/collocations.md:collocations-measures c1565b5 -->
 Las medidas de `measure` por clave, con sus nombres y descripciones en `anyts.constants.COLLOCATION_MEASURES`:
 
 | Clave | Qué mide | Rango | Un valor mayor indica |
@@ -84,7 +84,7 @@ Las medidas de `measure` por clave, con sus nombres y descripciones en `anyts.co
 | [`t_score`](#t_score) | Diferencia entre la frecuencia observada y la esperada del par | Cualquier número | Una asociación más segura |
 | [`dice`](#dice) | Proporción del par en las apariciones de las dos palabras | 0-1 | Una asociación más fuerte |
 | [`logdice`](#logdice) | Coeficiente de Dice en escala logarítmica | 14 o menos | Una asociación más fuerte |
-| [`log_likelihood`](#log_likelihood) | Significación de la asociación | 0 o más, `nan` cuando una palabra ocupa todo el texto o una celda es negativa | Una desviación más significativa respecto de la independencia, tanto para los pares que se atraen como para los que se evitan |
+| [`log_likelihood`](#log_likelihood) | Significación de la asociación | Cualquier número, negativo para un par más raro que bajo independencia; `nan` cuando una palabra ocupa todo el texto o una celda es negativa | Una atracción más significativa |
 | [`npmi`](#npmi) | MI normalizada por la información del par | De −1 a 1 | Una asociación más fuerte |
 | [`min_sensitivity`](#min_sensitivity) | Menor proporción del par en las apariciones de una u otra palabra | 0-1 | Una asociación más fuerte |
 
@@ -208,12 +208,12 @@ $$
 `log_likelihood` · Dunning (1993)
 { .metric-meta }
 
-<!-- core: corpus/collocations.md:calc_log_likelihood 0ed2f9e -->
+<!-- core: corpus/collocations.md:calc_log_likelihood 03448f3 -->
 ``` {.python .signature}
 calc_log_likelihood(freq_a, freq_b, freq_ab, n)
 ```
 
-$G^2$ sobre la tabla de contingencia 2×2 de las dos palabras: las frecuencias observadas $O$ - $f_{ab}$, $f_a - f_{ab}$, $f_b - f_{ab}$ y $N - f_a - f_b + f_{ab}$ - frente a las esperadas $E$ bajo independencia. Una palabra que ocupa todo el texto, o una celda negativa, como la de una palabra emparejada consigo misma en una ventana mayor que uno, da `nan`.
+$G^2$ sobre la tabla de contingencia 2×2 de las dos palabras: las frecuencias observadas $O$ - $f_{ab}$, $f_a - f_{ab}$, $f_b - f_{ab}$ y $N - f_a - f_b + f_{ab}$ - frente a las esperadas $E$ bajo independencia. El signo es negativo cuando el par es más raro que bajo independencia ($f_{ab} < f_a f_b / N$), como en keyness, así que los pares que se evitan van al final. Una palabra que ocupa todo el texto, o una celda negativa, como la de una palabra emparejada consigo misma en una ventana mayor que uno, da `nan`.
 
 $$
 G^2 = 2 \sum O \ln \frac{O}{E}
