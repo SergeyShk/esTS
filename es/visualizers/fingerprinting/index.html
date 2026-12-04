@@ -2009,7 +2009,7 @@
 
 
 <h1 id="huella-literaria">Huella literaria<a class="headerlink" href="#huella-literaria" title="Permanent link">&para;</a></h1>
-<div class="signature highlight"><pre><span></span><code><span class="n">fingerprinting</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">segment_len</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">x_size</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span> <span class="n">y_size</span><span class="o">=</span><span class="mi">600</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">fingerprinting</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">segment_len</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">x_size</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span> <span class="n">y_size</span><span class="o">=</span><span class="mi">600</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <!-- core: visualizers/fingerprinting.md:fingerprinting 3fb4965 -->
 <p>Visualización de la huella literaria (literature fingerprinting, <a href="https://www.uni-konstanz.de/mmsp/pubsys/publishedFiles/KeOe07.pdf">Keim y Oelke 2007</a>).</p>
@@ -2049,7 +2049,7 @@
 <p><img alt="ests" class="center" src="../../../img/fingerprinting.png" /></p>
 <p>Los quince primeros bloques son de Galdós, los quince últimos de Unamuno. El índice de Simpson - la probabilidad de que dos palabras tomadas al azar sean la misma - es más bajo en Galdós, así que sus bloques son más oscuros y los de Unamuno, que repite más sus palabras, más verdes.</p>
 <h2 id="parametros">Parámetros<a class="headerlink" href="#parametros" title="Permanent link">&para;</a></h2>
-<!-- core: visualizers/fingerprinting.md:fingerprinting-parameters 4116a43 -->
+<!-- core: visualizers/fingerprinting.md:fingerprinting-parameters 75e11dd -->
 <table>
 <thead>
 <tr>
@@ -2107,6 +2107,12 @@
 <td style="text-align: left;"><code>dict[str, str]</code></td>
 <td style="text-align: left;"><code>None</code></td>
 <td style="text-align: left;">Etiquetas sobre las de por defecto: <code>title</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
 </tr>
 </tbody>
 </table>
