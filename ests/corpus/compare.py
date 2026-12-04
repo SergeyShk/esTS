@@ -323,8 +323,8 @@ def compare_corpora(
         the two-sided Mann-Whitney U test and Holm's correction for the number
         of features. Undefined and infinite values are dropped; with fewer
         than two values on a side the statistics are nan. The rows are sorted
-        by descending absolute Cliff's delta, the features without statistics
-        last
+        by descending absolute Cliff's delta, the features with p_holm below
+        0.05 first and those without statistics last
         The test and the effect sizes take the windows as independent, while
         the windows of one text are not: with few texts the p-values are too
         small. The bootstrap resamples whole texts, so its interval accounts

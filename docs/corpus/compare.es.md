@@ -178,12 +178,12 @@ Los rasgos sintácticos están entre los rasgos por defecto, con el prefijo `syn
 
 ## Comparación de tablas de rasgos { #compare_features }
 
-<!-- core: corpus/compare.md:compare_features 7ae32fb -->
+<!-- core: corpus/compare.md:compare_features d0c6e39 -->
 ``` {.python .signature}
 compare_features(table_a, table_b, labels=('A', 'B'), n_bootstrap=1000, seed=0, *, messages=None)
 ```
 
-Compara dos corpus rasgo por rasgo. Cada corpus es una tabla de los rasgos de sus ventanas, partes de los textos de un tamaño parecido, así que los rasgos no dependen de la longitud de los textos. El resultado tiene una fila por columna, por el valor absoluto descendente de la delta de Cliff, con los rasgos sin estadísticas al final. El bootstrap remuestrea textos enteros según el nivel `text` del índice; sin él cada fila es un texto aparte. Cada rasgo tiene un generador propio, a partir de la semilla y del nombre del rasgo, así que su intervalo no cambia con las demás columnas. Una columna que falta en una de las tablas da `nan`.
+Compara dos corpus rasgo por rasgo. Cada corpus es una tabla de los rasgos de sus ventanas, partes de los textos de un tamaño parecido, así que los rasgos no dependen de la longitud de los textos. El resultado tiene una fila por columna, por el valor absoluto descendente de la delta de Cliff: primero los rasgos que difieren tras la corrección de Holm (`p_holm` por debajo de 0,05), para que un rasgo raro con una delta grande por azar no vaya delante de ellos, después los demás, y los rasgos sin estadísticas al final. El bootstrap remuestrea textos enteros según el nivel `text` del índice; sin él cada fila es un texto aparte. Cada rasgo tiene un generador propio, a partir de la semilla y del nombre del rasgo, así que su intervalo no cambia con las demás columnas. Una columna que falta en una de las tablas da `nan`.
 
 <!-- core: corpus/compare.md:compare_features-parameters ded2441 -->
 | Parámetro | Tipo | Por defecto | Descripción |
