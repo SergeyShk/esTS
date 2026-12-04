@@ -4,8 +4,8 @@
 PhonStats(source, words_extractor=None, window_len=3)
 ```
 
-<!-- core: stats/phon_stats.md:PhonStats 87eda9f -->
-Las estadísticas fonéticas de un texto: sus sonidos por clase, sus grupos, secuencias y repeticiones, y sus sílabas. Un sonido es por defecto una letra de una palabra, o un sonido de su transcripción cuando una biblioteca la da. La fuente de datos es un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg); las palabras son las de su [documento](https://sergeyshk.github.io/anyTS/document/) en minúsculas (`doc_words`), o las de un extractor pasado explícitamente, que se aplica al texto.
+<!-- core: stats/phon_stats.md:PhonStats 5f7c663 -->
+Las estadísticas fonéticas de un texto: sus sonidos por clase, sus grupos, secuencias y repeticiones, y sus sílabas. Un sonido es por defecto una letra de una palabra, o un sonido de su transcripción cuando una biblioteca la da. La fuente de datos es un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg); las palabras son las de su [documento](https://sergeyshk.github.io/anyTS/document/) normalizadas por `fold_form` (`doc_words`), o las de un extractor pasado explícitamente, que se aplica al texto.
 
 Excepciones:
 
@@ -82,10 +82,10 @@ Comprueba la ventana de la aliteración y la asonancia: una que no es un entero 
 
 ## Atributos
 
-<!-- core: stats/phon_stats.md:PhonStats-attributes a595894 -->
+<!-- core: stats/phon_stats.md:PhonStats-attributes a8aa78c -->
 | Atributo | Tipo | Descripción |
 | :------- | :--- | :---------- |
-| `words` | `tuple[str]` | Palabras en minúsculas |
+| `words` | `tuple[str]` | Palabras normalizadas por `fold_form` |
 | `window_len` | `int` | Ventana de la aliteración y la asonancia |
 | `syllables`, `sounds` | `tuple` | Sílabas (`syllabify`) y sonidos (`transcribe`) de cada palabra |
 | `n_vowels`, `n_sonorants`, `n_voiced`, `n_voiceless`, `n_consonants` | `int` | Números de los sonidos por clase |

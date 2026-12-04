@@ -1,4 +1,5 @@
 import pickle
+import unicodedata
 from math import isnan
 
 import pytest
@@ -494,6 +495,14 @@ def test_overlaps_with_the_next_two_sentences():
 def test_si_without_a_condition(text, expected):
     """si of an indirect question, of an exclamation and of a comparison is no conditional"""
     assert [connector.text for connector in CohesionStats(text).connector_spans] == expected
+
+
+def test_si_in_nfd():
+    """A verb in NFD before si is read as in NFC (fold_form): its object clitic is a complement"""
+    text = "Señálelo si puede. Señálenos si hay errores."
+    cs = CohesionStats(unicodedata.normalize("NFD", text))
+    assert [connector.text for connector in cs.connector_spans] == ["si"]
+    assert cs.get_stats() == pytest.approx(CohesionStats(text).get_stats(), nan_ok=True)
 
 
 def test_si_with_an_object_after_it():

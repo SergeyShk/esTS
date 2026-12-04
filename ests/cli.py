@@ -55,6 +55,7 @@ class Command(anyts.cli.Command):
     }
     report_class = Report
     version = __version__
+    suppliers: ClassVar[Mapping[str, str]] = {"esMorph": "esmorph", "esSyntax": "essyntax"}
 
     def parse(self, text: str) -> Document:
         """The document of anySeg with the analyses of esMorph in the context of its sentences;

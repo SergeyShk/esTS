@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any, NamedTuple
 
 from anyts.datasets import Dataset, check_limit, fetch_archive, other_versions, to_path
-from anyts.utils import check_word
+from anyts.utils import check_word, fold_form
 
 from ..constants import DEFAULT_DATA_DIR, USER_AGENT
 from ..exceptions import DatasetNotFoundError, ParameterError, SourceTypeError
@@ -92,7 +92,7 @@ def lemma_key(word: str, proper: bool = False, pos: str = "") -> str:
         ('tomar', 'tomás')
     """
     check_word(word)
-    form = word.lower()
+    form = fold_form(word)
     if proper:
         return form
     if pos in ("VERB", "AUX") and (verbs := _verb_lemmas(form)):
@@ -379,7 +379,7 @@ class FreqDict(Dataset):
         """
         if not isinstance(lemma, str):
             raise SourceTypeError(f"The lemma must be a string, not {type(lemma).__name__}")
-        return self.entries.get(lemma.lower())
+        return self.entries.get(fold_form(lemma))
 
     def ipm(self, lemma: str) -> float:
         """
@@ -408,7 +408,7 @@ class FreqDict(Dataset):
         return len(self.entries)
 
     def __contains__(self, lemma: object) -> bool:
-        return isinstance(lemma, str) and lemma.lower() in self.entries
+        return isinstance(lemma, str) and fold_form(lemma) in self.entries
 
 
 @cache

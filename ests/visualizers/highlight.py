@@ -10,7 +10,14 @@ import anyts.visualizers.highlight
 from anyts.constants import ALLITERATION_MIN_WORD_LEN, ALLITERATION_THRESHOLD, AUXILIARY_DEPS
 from anyts.document import TreeWord, get_tree
 from anyts.syntax_stats import base_dep, get_children, get_phrase, get_words, is_root, phrase_len
-from anyts.utils import check_words, has_feature, in_order, is_punctuation, unchecked
+from anyts.utils import (
+    check_words,
+    fold_form,
+    has_feature,
+    in_order,
+    is_punctuation,
+    unchecked,
+)
 from anyts.visualizers.highlight import (
     Highlight as Highlight,
     Sent as Sent,
@@ -409,8 +416,8 @@ def find_stopwords(
     if stopwords is None:
         return find_words(words, lambda word: is_stopword(word.text), "stopwords", "stopword")
     check_words(stopwords, "stopwords", ordered=False)
-    chosen = {word.lower() for word in stopwords}
-    return find_words(words, lambda word: word.text.lower() in chosen, "stopwords", "stopword")
+    chosen = {fold_form(word) for word in stopwords}
+    return find_words(words, lambda word: fold_form(word.text) in chosen, "stopwords", "stopword")
 
 
 def find_rare_words(words: Iterable[Word]) -> list[Highlight]:
@@ -432,7 +439,7 @@ def find_rare_words(words: Iterable[Word]) -> list[Highlight]:
     return find_words(
         words,
         lambda word: (
-            SPANISH_WORD.fullmatch(word.text) is not None
+            SPANISH_WORD.fullmatch(fold_form(word.text)) is not None
             and not is_stopword(word.text)
             and get_rank(lemma_key(word.text, word.pos == "PROPN", word.pos or "")) is None
         ),

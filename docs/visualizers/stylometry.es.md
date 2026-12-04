@@ -6,9 +6,9 @@ Las funciones son las del núcleo [anyTS](https://sergeyshk.github.io/anyTS/visu
 
 ## Dendrograma { #dendrogram_plot }
 
-<!-- core: visualizers/stylometry.md:dendrogram_plot e3f6319 -->
+<!-- core: visualizers/stylometry.md:dendrogram_plot 17a4b7b -->
 ``` {.python .signature}
-dendrogram_plot(distances, method='ward', ax=None, labels=None)
+dendrogram_plot(distances, method='ward', ax=None, labels=None, *, messages=None)
 ```
 
 Agrupamiento jerárquico con `scipy.cluster.hierarchy` sobre la matriz de distancias entre textos, por defecto con el método de Ward, como en [Evert et al. (2015)](https://aclanthology.org/W15-0709.pdf); las hojas se etiquetan con el índice de la matriz. Las columnas se toman en el orden de las filas.
@@ -19,14 +19,15 @@ Agrupamiento jerárquico con `scipy.cluster.hierarchy` sobre la matriz de distan
 | `method` | `str` | `'ward'` | Método de `scipy.cluster.hierarchy.linkage` para unir los grupos: `single`, `complete`, `average`, `weighted`, `centroid`, `median` o `ward` |
 | `ax` | `Axes` | `None` | Ejes para el gráfico |
 | `labels` | `dict[str, str]` | `None` | Etiquetas sobre las de por defecto: `title`, `xlabel` |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Textos distintos en las columnas y en las filas, menos de dos textos, una distancia infinita o negativa, la asimetría o una distancia en la diagonal lanzan `SourceError` antes de crear una figura. Unas distancias que no son un `DataFrame` de números lanzan `SourceTypeError`; un `method` desconocido, unas etiquetas que `merge_labels` rechaza y un `ax` que no es un `Axes` de matplotlib lanzan `ParameterError`.
 
 ## Componentes principales { #pca_plot }
 
-<!-- core: visualizers/stylometry.md:pca_plot b21b905 -->
+<!-- core: visualizers/stylometry.md:pca_plot 8c006b9 -->
 ``` {.python .signature}
-pca_plot(corpus, n_mfw=100, culling=0.0, ax=None, labels=None)
+pca_plot(corpus, n_mfw=100, culling=0.0, ax=None, labels=None, *, messages=None)
 ```
 
 Análisis de componentes principales de las puntuaciones z de las frecuencias relativas de las unidades más frecuentes (`frequency_table`, `z_scores`): los textos en el plano de las dos primeras componentes con sus nombres, y la proporción de la varianza explicada en las etiquetas de los ejes.
@@ -38,14 +39,15 @@ Análisis de componentes principales de las puntuaciones z de las frecuencias re
 | `culling` | `float` | `0.0` | Menor proporción de textos en la que aparece una unidad |
 | `ax` | `Axes` | `None` | Ejes para el gráfico |
 | `labels` | `dict[str, str]` | `None` | Etiquetas sobre las de por defecto: `title`, `xlabel` y `ylabel` (cadenas de formato con la proporción explicada `share`) |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 El corpus, `n_mfw` y `culling` lanzan los errores de `frequency_table`, y menos de tres textos lanzan `SourceError`; unas etiquetas que `merge_labels` rechaza y un `ax` que no es un `Axes` de matplotlib lanzan `ParameterError`.
 
 ## Escalamiento multidimensional { #mds_plot }
 
-<!-- core: visualizers/stylometry.md:mds_plot fee8015 -->
+<!-- core: visualizers/stylometry.md:mds_plot eaa1895 -->
 ``` {.python .signature}
-mds_plot(distances, ax=None, labels=None)
+mds_plot(distances, ax=None, labels=None, *, messages=None)
 ```
 
 Escalamiento multidimensional clásico (Torgerson 1952) de cualquier matriz de distancias: los dos vectores propios principales de las distancias al cuadrado con doble centrado, así que las distancias entre los puntos aproximan las de la matriz. Las columnas se toman en el orden de las filas.
@@ -55,14 +57,15 @@ Escalamiento multidimensional clásico (Torgerson 1952) de cualquier matriz de d
 | `distances` | `DataFrame` | - | Matriz simétrica de distancias con los nombres de los textos en las filas y en las columnas, en cualquier orden |
 | `ax` | `Axes` | `None` | Ejes para el gráfico |
 | `labels` | `dict[str, str]` | `None` | Etiquetas sobre las de por defecto: `title`, `xlabel`, `ylabel` |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Textos distintos en las columnas y en las filas, menos de dos textos, una distancia infinita o negativa, la asimetría o una distancia en la diagonal lanzan `SourceError` antes de crear una figura. Unas distancias que no son un `DataFrame` de números lanzan `SourceTypeError`; unas etiquetas que `merge_labels` rechaza y un `ax` que no es un `Axes` de matplotlib lanzan `ParameterError`.
 
 ## Distancias dentro de un autor y entre autores { #delta_histogram_plot }
 
-<!-- core: visualizers/stylometry.md:delta_histogram_plot 9012f2b -->
+<!-- core: visualizers/stylometry.md:delta_histogram_plot 965b719 -->
 ``` {.python .signature}
-delta_histogram_plot(distances, authors, bins=20, ax=None, labels=None)
+delta_histogram_plot(distances, authors, bins=20, ax=None, labels=None, *, messages=None)
 ```
 
 Los histogramas de las distancias de los pares de textos de un mismo autor y de los pares de autores distintos, como densidades sobre unos intervalos comunes, así que los grupos de tamaños distintos son comparables. Cuanto menos se solapan los histogramas, mejor distinguen las distancias a los autores: una comprobación del número de unidades y de la variante de Delta en textos de autores conocidos. Las columnas se toman en el orden de las filas.
@@ -74,14 +77,15 @@ Los histogramas de las distancias de los pares de textos de un mismo autor y de 
 | `bins` | `int` | `20` | Número de intervalos, como máximo 1000 |
 | `ax` | `Axes` | `None` | Ejes para el gráfico |
 | `labels` | `dict[str, str]` | `None` | Etiquetas sobre las de por defecto: `title`, `xlabel`, `ylabel` y las de la leyenda `within`, `between` |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 La matriz lanza los errores de `dendrogram_plot`; unos autores que no son un mapeo lanzan `SourceTypeError`, y un texto sin autor, ningún par de textos de un mismo autor o todos los textos de un mismo autor, `SourceError`. Un `bins` que no es un entero de 1 a 1000, unas etiquetas que `merge_labels` rechaza y un `ax` que no es un `Axes` de matplotlib lanzan `ParameterError`.
 
 ## Delta móvil { #rolling_delta_plot }
 
-<!-- core: visualizers/stylometry.md:rolling_delta_plot 750ad6a -->
+<!-- core: visualizers/stylometry.md:rolling_delta_plot 8753d6b -->
 ``` {.python .signature}
-rolling_delta_plot(distances, ax=None, labels=None)
+rolling_delta_plot(distances, ax=None, labels=None, *, messages=None)
 ```
 
 Las distancias de `rolling_delta` como una línea por cada texto de referencia sobre los centros de las ventanas: la línea más baja es la referencia más cercana de una parte del texto, y donde las líneas se cruzan, cambia el estilo.
@@ -91,14 +95,15 @@ Las distancias de `rolling_delta` como una línea por cada texto de referencia s
 | `distances` | `DataFrame` | - | Distancias de `rolling_delta`: las ventanas por la posición de su centro en las filas, los textos de referencia en las columnas |
 | `ax` | `Axes` | `None` | Ejes para el gráfico |
 | `labels` | `dict[str, str]` | `None` | Etiquetas sobre las de por defecto: `title`, `xlabel`, `ylabel` |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Unas distancias que no son un `DataFrame` de números con números en el índice lanzan `SourceTypeError`; la falta de ventanas o de textos de referencia, una posición no finita y una distancia infinita o negativa lanzan `SourceError` antes de crear una figura. Unas etiquetas que `merge_labels` rechaza y un `ax` que no es un `Axes` de matplotlib lanzan `ParameterError`.
 
 ## Diagrama de dispersión de Zeta { #zeta_scatter_plot }
 
-<!-- core: visualizers/stylometry.md:zeta_scatter_plot 3bb8600 -->
+<!-- core: visualizers/stylometry.md:zeta_scatter_plot 301b520 -->
 ``` {.python .signature}
-zeta_scatter_plot(segments, ax=None, labels=None)
+zeta_scatter_plot(segments, ax=None, labels=None, *, messages=None)
 ```
 
 Los segmentos de `zeta_segments` en el plano de las proporciones de las palabras evitadas (eje horizontal) y de las preferidas (eje vertical), con un color por corpus, como en `oppose` de stylo.
@@ -108,14 +113,15 @@ Los segmentos de `zeta_segments` en el plano de las proporciones de las palabras
 | `segments` | `DataFrame` | - | Segmentos de `zeta_segments` con las columnas `corpus`, `preferred` y `avoided` |
 | `ax` | `Axes` | `None` | Ejes para el gráfico |
 | `labels` | `dict[str, str]` | `None` | Etiquetas sobre las de por defecto: `title`, `xlabel`, `ylabel` |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Unos segmentos que no son un `DataFrame` o unas proporciones que no son números lanzan `SourceTypeError`; una columna ausente o repetida, la falta de segmentos y una proporción no finita lanzan `SourceError` antes de crear una figura. Los segmentos sin nombre de corpus (`NaN`) se dibujan como un corpus propio. Unas etiquetas que `merge_labels` rechaza y un `ax` que no es un `Axes` de matplotlib lanzan `ParameterError`.
 
 ## Curvas de Mendenhall { #mendenhall_plot }
 
-<!-- core: visualizers/stylometry.md:mendenhall_plot 921690d -->
+<!-- core: visualizers/stylometry.md:mendenhall_plot 955f8e8 -->
 ``` {.python .signature}
-mendenhall_plot(corpus, ax=None, labels=None)
+mendenhall_plot(corpus, ax=None, labels=None, *, messages=None)
 ```
 
 Las proporciones de las palabras por longitud en caracteres (`mendenhall_curve`) de cada texto en un mismo gráfico; una longitud que ninguna palabra tiene se dibuja en cero.
@@ -125,6 +131,7 @@ Las proporciones de las palabras por longitud en caracteres (`mendenhall_curve`)
 | `corpus` | `dict[str, list[str]]` | - | Palabras de los textos por los nombres de los textos |
 | `ax` | `Axes` | `None` | Ejes para el gráfico |
 | `labels` | `dict[str, str]` | `None` | Etiquetas sobre las de por defecto: `title`, `xlabel`, `ylabel` |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un corpus que no es un mapeo de listas de cadenas lanza `SourceTypeError`, la falta de textos o un texto sin palabras `SourceError`; unas etiquetas que `merge_labels` rechaza y un `ax` que no es un `Axes` de matplotlib lanzan `ParameterError`.
 

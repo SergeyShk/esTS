@@ -16,7 +16,7 @@ from anyts.corpus.keyness import (
     calc_p_value as calc_p_value,
     check_keyness_params as check_keyness_params,
 )
-from anyts.utils import has_words
+from anyts.utils import fold_form, has_words
 
 from ..datasets.freq_dict import CORPUS_SIZE, WORD_PATTERN, FreqDict, lemma_key
 from ..exceptions import ParameterError
@@ -194,4 +194,4 @@ def _frequency_reference(
 
 def _is_dictionary_word(word: str) -> bool:
     """Whether a word is made of the letters of the forms the frequency dictionary counts"""
-    return WORD_PATTERN.fullmatch(word.lower()) is not None
+    return WORD_PATTERN.fullmatch(fold_form(word)) is not None

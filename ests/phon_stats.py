@@ -97,7 +97,7 @@ class PhonStats(anyts.phon_stats.PhonStats):
         window_len (int): Window in words for the alliteration and the assonance
 
     Attributes:
-        words (tuple[str]): Tuple of the extracted words in lower case
+        words (tuple[str]): Tuple of the extracted words folded by fold_form
         window_len (int): Window in words for the alliteration and the assonance
         syllables (tuple[tuple[str, ...], ...]): Tuple of the syllables of every word
         sounds (tuple[tuple[str, ...], ...]): Tuple of the sounds of every word

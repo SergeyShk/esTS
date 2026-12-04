@@ -4,8 +4,8 @@
 sentence_lengths_plot(source, window=10, inset=True, ax=None, labels=None, sents_extractor=None, words_extractor=None)
 ```
 
-<!-- core: visualizers/sentences.md:sentence_lengths_plot 36b6cdc -->
-La curva de las longitudes de las oraciones, el ritmo de un texto: la longitud de cada oración en palabras, en orden, la media móvil sobre `window` oraciones y un recuadro con el histograma de las longitudes. Oraciones cortas y largas que se alternan son un signo editorial de un texto vivo; una curva plana, de uno monótono. La función recibe los ejes `ax` y devuelve `Axes`.
+<!-- core: visualizers/sentences.md:sentence_lengths_plot 18f03c2 -->
+La curva de las longitudes de las oraciones, el ritmo de un texto: la longitud de cada oración en palabras, en orden, la media móvil sobre `window` oraciones y un recuadro con el histograma de las longitudes, un número entero de longitudes por barra. Oraciones cortas y largas que se alternan son un signo editorial de un texto vivo; una curva plana, de uno monótono. La función recibe los ejes `ax` y devuelve `Axes`.
 
 Las funciones son las del núcleo [anyTS](https://sergeyshk.github.io/anyTS/visualizers/sentences/); por defecto esTS lee las oraciones del documento de una cadena o un `Document` (el segmentador [anySeg](https://github.com/SergeyShk/anySeg)) y sus palabras con una letra o una cifra; con el parámetro `sents_extractor` o `words_extractor` una cadena se divide con los extractores, los del español [`SentsExtractor`](../extractors/sentences.md) y [`WordsExtractor`](../extractors/words.md) para el que no se indica, mientras que un `Document` conserva las suyas. Las etiquetas por defecto son las inglesas de `VISUALIZER_LABELS` en `anyts.constants`; `labels` sustituye cualquiera de ellas.
 
@@ -29,7 +29,6 @@ sentence_lengths_plot(chapter, window=10)
 
 ## Parámetros
 
-<!-- core: visualizers/sentences.md:sentence_lengths_plot-parameters 37ed42c -->
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
 | `source` | `str` / `Document` / `Iterable[int]` | - | Texto u objeto Document o longitudes de las oraciones (una lista, un array de numpy, una Series) |

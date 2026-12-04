@@ -58,7 +58,7 @@ from anyts.diversity_stats import (
     vocabulary_growth as vocabulary_growth,
 )
 from anyts.document import document_words
-from anyts.utils import is_document, source_type_error
+from anyts.utils import fold_form, is_document, source_type_error
 
 from .exceptions import SourceTypeError
 from .extractors import WordsExtractor
@@ -107,7 +107,7 @@ class DiversityStats(anyts.DiversityStats):
         log_base (float): Logarithm base for the Summer, Maas and Dugast metrics
 
     Attributes:
-        words (tuple[str]): Tuple of extracted words in lower case
+        words (tuple[str]): Tuple of extracted words folded by fold_form
         window_len (int): Window size for MATTR and segment size for MSTTR
         mtld_threshold (float): TTR threshold for MTLD, MA-MTLD and MTLD-W
         mtld_min_len (int): Minimum factor length for MTLD, MA-MTLD and MTLD-W
@@ -188,7 +188,7 @@ class DiversityStats(anyts.DiversityStats):
         else:
             raise source_type_error(self.messages, source)
         super().__init__(
-            [word.lower() for word in words],
+            [fold_form(word) for word in words],
             window_len,
             mtld_threshold,
             mtld_min_len,
