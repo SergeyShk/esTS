@@ -8,6 +8,7 @@ import sys
 import pytest
 
 import ests.visualizers
+from ests import BasicStats
 from ests.cli import Command
 from ests.exceptions import MissingDependencyError
 from ests.report import Report
@@ -45,7 +46,7 @@ def test_plot_without_viz(no_viz, name):
 
 
 def test_report_without_plots(no_viz):
-    report = Report(TEXT)
+    report = Report(TEXT, stats_classes={"basic": BasicStats})
     page = report.to_html()
     assert "<svg" not in page and report.texts["plots"] not in page
 
@@ -54,7 +55,7 @@ def test_command_without_viz(no_viz, tmp_path):
     source, page = tmp_path / "text.txt", tmp_path / "text.html"
     source.write_text(TEXT, encoding="utf-8")
     assert Command().run(["stats", "-s", "basic", str(source)]) == 0
-    assert Command().run(["report", str(source), "-o", str(page)]) == 0
+    assert Command().run(["report", "-s", "basic", str(source), "-o", str(page)]) == 0
     assert "<svg" not in page.read_text(encoding="utf-8")
 
 

@@ -72,7 +72,7 @@ O con [uv](https://docs.astral.sh/uv/):
 uv add pyests
 ```
 
-La distribución en PyPI se llama `pyests` y el paquete que instala es `ests`. No hay que descargar aparte ningún modelo entrenado: la morfología y el análisis de dependencias vienen con esMorph y esSyntax.
+Los gráficos necesitan matplotlib y graphviz del extra `viz`: `pip install "pyests[viz]"`. La distribución en PyPI se llama `pyests` y el paquete que instala es `ests`. No hay que descargar aparte ningún modelo entrenado: la morfología y el análisis de dependencias vienen con esMorph y esSyntax.
 
 Las estadísticas según el diccionario de frecuencias lo necesitan descargado una vez con `ests download` o `FreqDict().download()`. Los conjuntos de datos van al directorio `ests_data` junto al paquete instalado, o al que se pasa en `data_dir` o se define en `ESTS_DATA_DIR` antes de importar el paquete.
 
