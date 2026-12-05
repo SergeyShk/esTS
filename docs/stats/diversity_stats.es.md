@@ -13,7 +13,7 @@ Excepciones:
 - `SourceError` - una fuente sin palabras;
 - `ParameterError` - un parámetro que `check_params` rechaza.
 
-La clase extiende el `DiversityStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/diversity_stats/): en lugar de una lista de palabras recibe un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg). Las palabras de un texto las extrae el [`WordsExtractor`](../extractors/words.md) español o uno indicado, que para un `Document` se aplica a su texto; sin extractor, las palabras de un `Document` salen de sus tokens. Las palabras siempre se pasan a minúsculas, porque todas las métricas cuentan lexemas. La tabla de `print_stats` lleva las descripciones inglesas de las métricas del núcleo, `anyts.constants.DIVERSITY_STATS_DESC`.
+La clase extiende el `DiversityStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/diversity_stats/): en lugar de una lista de palabras recibe un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg). Las palabras de un texto las extrae el [`WordsExtractor`](../extractors/words.md) español o uno indicado, que para un `Document` se aplica a su texto; sin extractor, las palabras de un `Document` salen de sus tokens. Las palabras siempre se normalizan con `fold_form`, porque todas las métricas cuentan lexemas. La tabla de `print_stats` lleva las descripciones inglesas de las métricas del núcleo, `anyts.constants.DIVERSITY_STATS_DESC`.
 
 === "Código"
 
