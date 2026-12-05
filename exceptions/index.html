@@ -2082,6 +2082,11 @@
 <td style="text-align: left;"><code>RuntimeError</code></td>
 <td style="text-align: left;">The file could not be downloaded or its directory created, or it failed the checksum twice</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>MissingDependencyError</code></td>
+<td style="text-align: left;"><code>ImportError</code></td>
+<td style="text-align: left;">A plot needs matplotlib or graphviz of the extra <code>viz</code>, which is not installed</td>
+</tr>
 </tbody>
 </table>
 <p>The classes are available from <code>ests</code> and from <code>ests.exceptions</code>. They are the classes of the <a href="https://sergeyshk.github.io/anyTS/exceptions/">anyTS</a> core under the same names, <code>EstsError</code> being its <code>anyts.exceptions.AnyTSError</code>: aliases, not subclasses, so <code>except EstsError</code> catches the errors raised by the code of the core too, and a traceback shows <code>anyts.exceptions.SourceTypeError</code>.</p>

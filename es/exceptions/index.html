@@ -2082,6 +2082,11 @@
 <td style="text-align: left;"><code>RuntimeError</code></td>
 <td style="text-align: left;">El archivo no se pudo descargar o no se pudo crear su directorio, o no superó dos veces la suma de verificación</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>MissingDependencyError</code></td>
+<td style="text-align: left;"><code>ImportError</code></td>
+<td style="text-align: left;">Un gráfico necesita matplotlib o graphviz del extra <code>viz</code>, que no está instalado</td>
+</tr>
 </tbody>
 </table>
 <p>Las clases están disponibles desde <code>ests</code> y desde <code>ests.exceptions</code>. Son las clases del núcleo <a href="https://sergeyshk.github.io/anyTS/exceptions/">anyTS</a> con los mismos nombres, y <code>EstsError</code> es su <code>anyts.exceptions.AnyTSError</code>: alias, no subclases, así que <code>except EstsError</code> captura también los errores que lanza el código del núcleo, y una traza muestra <code>anyts.exceptions.SourceTypeError</code>.</p>

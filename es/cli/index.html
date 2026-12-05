@@ -2142,7 +2142,7 @@ ests<span class="w"> </span>report<span class="w"> </span>texto.txt<span class="
 </table>
 <p>El comando analiza un texto igual que <code>SyntaxStats(text)</code> y <code>CohesionStats(text)</code> en Python, así que sus estadísticas son las mismas. <code>ests download</code> descarga el <a href="../datasets/freqdict/">diccionario de frecuencias</a> <code>freq_dict</code> para <code>lexical</code>; sin él la clase no se cuenta, y su error nombra este comando.</p>
 <h2 id="Report">Informe<a class="headerlink" href="#Report" title="Permanent link">&para;</a></h2>
-<!-- core: report.md:Report 588e77b -->
+<!-- core: report.md:Report cb99e0f -->
 <div class="signature highlight"><pre><span></span><code><span class="n">Report</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">stats_classes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">skip_errors</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <p>El informe HTML de las estadísticas de un texto. El texto se analiza una vez (<code>parse</code>), cada clase lo cuenta a él y a sus oraciones con <code>compute</code>, y sus secciones siguen <code>sections</code>, cada una un método <code>section_&lt;nombre&gt;</code> que da un fragmento de HTML:</p>
@@ -2168,7 +2168,7 @@ ests<span class="w"> </span>report<span class="w"> </span>texto.txt<span class="
 </tr>
 <tr>
 <td style="text-align: left;"><code>plots</code></td>
-<td style="text-align: left;">Los gráficos de <code>plots</code> en SVG con sus pies: las longitudes de las oraciones (<code>sentence_lengths_plot</code>) por defecto, sin una marca en cada oración para un texto de más de 300; ninguno para un texto sin oraciones</td>
+<td style="text-align: left;">Los gráficos de <code>plots</code> en SVG con sus pies: las longitudes de las oraciones (<code>sentence_lengths_plot</code>) por defecto, sin una marca en cada oración para un texto de más de 300; ninguno para un texto sin oraciones o sin matplotlib (el extra <code>viz</code>)</td>
 </tr>
 </tbody>
 </table>
