@@ -72,7 +72,7 @@ Or with [uv](https://docs.astral.sh/uv/):
 uv add pyests
 ```
 
-The distribution on PyPI is `pyests`, the package it installs is `ests`. No trained model is downloaded apart: the morphology and the dependency parse come with esMorph and esSyntax.
+The plots need matplotlib and graphviz of the extra `viz`: `pip install "pyests[viz]"`. The distribution on PyPI is `pyests`, the package it installs is `ests`. No trained model is downloaded apart: the morphology and the dependency parse come with esMorph and esSyntax.
 
 The statistics by the frequency dictionary need it downloaded once with `ests download` or `FreqDict().download()`. The datasets go to the directory `ests_data` next to the installed package, or to the one passed in `data_dir` or set in `ESTS_DATA_DIR` before the package is imported.
 

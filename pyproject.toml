@@ -1,6 +1,6 @@
 [project]
 name = "pyests"
-version = "1.0.0.dev4"
+version = "1.0.0.dev5"
 description = "Spanish Texts Statistics"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -41,11 +41,9 @@ classifiers = [
 ]
 dependencies = [
     "anyseg>=0.5,<0.6",
-    "anyts>=1.0.0.dev6,<1.1",
+    "anyts>=1.0.0.dev8,<1.1",
     "esmorph>=0.7,<0.8",
     "essyntax>=0.2,<0.3",
-    "graphviz>=0.20.3",
-    "matplotlib>=3.8",
     "numpy>=1.26",
     "pandas>=2.1",
     "scipy>=1.11",
@@ -72,6 +70,9 @@ exclude = ["ests/datasets/data"]
 include = ["/ests", "/README.md", "/README.es.md", "/LICENSE.txt"]
 exclude = ["ests/datasets/data"]
 
+[project.optional-dependencies]
+viz = ["anyts[viz]"]
+
 [[tool.uv.index]]
 name = "testpypi"
 url = "https://test.pypi.org/simple/"
@@ -83,10 +84,11 @@ anyts = { index = "testpypi" }
 
 [dependency-groups]
 test = [
+    "pyests[viz]",
     "pytest>=8.3",
     "pytest-cov>=6.0",
 ]
-lint = ["mypy>=1.14", "pre-commit>=4.0", "ruff>=0.9"]
+lint = ["mypy>=1.14", "pre-commit>=4.0", "pyests[viz]", "ruff>=0.9"]
 docs = [
     "mkdocs>=1.6,<2",
     "mkdocs-material>=9.5",
