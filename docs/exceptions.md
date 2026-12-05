@@ -14,6 +14,7 @@ All library exceptions inherit the base class `EstsError` and a built-in Python 
 | `DatasetNotFoundError` | `OSError` | A dataset is not downloaded; the message gives the command that fixes it |
 | `DataFileError` | `ValueError` | The archive of a dataset is not ZIP or TAR, cannot be extracted, is empty or has paths outside its directory, or its target directory cannot be created; a line of a dataset file cannot be read |
 | `DownloadError` | `RuntimeError` | The file could not be downloaded or its directory created, or it failed the checksum twice |
+| `MissingDependencyError` | `ImportError` | A plot needs matplotlib or graphviz of the extra `viz`, which is not installed |
 
 The classes are available from `ests` and from `ests.exceptions`. They are the classes of the [anyTS](https://sergeyshk.github.io/anyTS/exceptions/) core under the same names, `EstsError` being its `anyts.exceptions.AnyTSError`: aliases, not subclasses, so `except EstsError` catches the errors raised by the code of the core too, and a traceback shows `anyts.exceptions.SourceTypeError`.
 

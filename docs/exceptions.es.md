@@ -14,6 +14,7 @@ Todas las excepciones de la biblioteca heredan de la clase base `EstsError` y de
 | `DatasetNotFoundError` | `OSError` | Un conjunto de datos no está descargado; el mensaje da el comando que lo resuelve |
 | `DataFileError` | `ValueError` | El archivo de un conjunto de datos no es ZIP ni TAR, no se puede extraer, está vacío o tiene rutas fuera de su directorio, o su directorio de destino no se puede crear; una línea de un fichero de un conjunto de datos no se puede leer |
 | `DownloadError` | `RuntimeError` | El archivo no se pudo descargar o no se pudo crear su directorio, o no superó dos veces la suma de verificación |
+| `MissingDependencyError` | `ImportError` | Un gráfico necesita matplotlib o graphviz del extra `viz`, que no está instalado |
 
 Las clases están disponibles desde `ests` y desde `ests.exceptions`. Son las clases del núcleo [anyTS](https://sergeyshk.github.io/anyTS/exceptions/) con los mismos nombres, y `EstsError` es su `anyts.exceptions.AnyTSError`: alias, no subclases, así que `except EstsError` captura también los errores que lanza el código del núcleo, y una traza muestra `anyts.exceptions.SourceTypeError`.
 
