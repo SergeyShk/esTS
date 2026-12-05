@@ -109,10 +109,8 @@ def test_datasets():
     assert command.run(["download", "freq"]) == 2
 
 
-def test_version_and_file_errors(capsys, tmp_path, monkeypatch):
+def test_version_and_file_errors(capsys, tmp_path):
     """--version names the versions of esTS, of the core, of anySeg and of the suppliers"""
-    # argparse wraps the version to the width of the terminal, 80 columns without one
-    monkeypatch.setenv("COLUMNS", "200")
     assert Command().run(["--version"]) == 0
     assert capsys.readouterr().out == (
         f"ests {ests.__version__} (anyTS {anyts.__version__}, anySeg {version('anyseg')}, "

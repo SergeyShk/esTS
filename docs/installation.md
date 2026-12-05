@@ -3,7 +3,7 @@
 ## Requirements
 
 *   `python` 3.11 or newer
-*   [`anyts`](https://sergeyshk.github.io/anyTS/) 1.0.0.dev5 or newer within 1.0, the language-independent core: the extractors, the basic statistics and the common readability formulas, the lexical diversity metrics, the corpus measures, the plots and the machinery of the highlighting come from it with the hooks of Spanish: the tokens and sentences of anySeg, the lemmas of esMorph, the syllables of esTS
+*   [`anyts`](https://sergeyshk.github.io/anyTS/) 1.0.0.dev6 or newer within 1.0, the language-independent core: the extractors, the basic statistics and the common readability formulas, the lexical diversity metrics, the corpus measures, the plots and the machinery of the highlighting come from it with the hooks of Spanish: the tokens and sentences of anySeg, the lemmas of esMorph, the syllables of esTS
 *   [`anyseg`](https://github.com/SergeyShk/anySeg) 0.5 or newer within 0.5, the segmenter into tokens and sentences
 *   [`esmorph`](https://github.com/SergeyShk/esMorph) 0.7 or newer within 0.7, the morphological analyzer: the lemmas, the parts of speech and the features of a text; its dictionary, built from the English and the Spanish Wiktionary with the context model of the UD treebanks AnCora and GSD, is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 *   [`essyntax`](https://github.com/SergeyShk/esSyntax) 0.2 or newer within 0.2, the dependency parser of the syntactic and the cohesion statistics; its model, trained on the UD treebanks AnCora and GSD, is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

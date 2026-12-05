@@ -12,7 +12,7 @@ Raises:
 - `SourceError` - a source without words;
 - `ParameterError` - a parameter that `check_params` rejects.
 
-The class extends the `DiversityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/diversity_stats/) core: instead of a list of words it takes a text or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg). The words of a text are extracted by the Spanish [`WordsExtractor`](../extractors/words.md) or by a given one, which for a `Document` is applied to its text; without an extractor the words of a `Document` come from its tokens. The words are always lower-cased, since every metric counts lexemes. The `print_stats` table has the English descriptions of the metrics of the core, `anyts.constants.DIVERSITY_STATS_DESC`.
+The class extends the `DiversityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/diversity_stats/) core: instead of a list of words it takes a text or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg). The words of a text are extracted by the Spanish [`WordsExtractor`](../extractors/words.md) or by a given one, which for a `Document` is applied to its text; without an extractor the words of a `Document` come from its tokens. The words are always folded by `fold_form`, since every metric counts lexemes. The `print_stats` table has the English descriptions of the metrics of the core, `anyts.constants.DIVERSITY_STATS_DESC`.
 
 === "Code"
 

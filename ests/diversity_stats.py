@@ -96,8 +96,7 @@ class DiversityStats(anyts.DiversityStats):
         WindowStats(mean=0.9333, std=0.1155, lower=0.6465, upper=1.2202, n_windows=3)
 
     Arguments:
-        source (str|Document): Data source (a string or a Document); words are
-            always lower-cased
+        source (str|Document): Data source (a string or a Document)
         words_extractor (WordsExtractor): Word extraction tool; for a Document it is
             applied to its text, without it the words come from the tokens
         window_len (int): Window size for MATTR and segment size for MSTTR
