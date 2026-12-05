@@ -5,13 +5,13 @@ from typing import TYPE_CHECKING, Any
 
 import anyts.visualizers
 from anyts.utils import is_document
-from matplotlib.axes import Axes
 
 from ..extractors import SentsExtractor, WordsExtractor
 from ..utils import get_document
 
 if TYPE_CHECKING:
     from anyseg import Document
+    from matplotlib.axes import Axes
 
 
 def sentence_lengths_plot(

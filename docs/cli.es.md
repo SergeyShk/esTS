@@ -59,7 +59,7 @@ El comando analiza un texto igual que `SyntaxStats(text)` y `CohesionStats(text)
 
 ## Informe { #Report }
 
-<!-- core: report.md:Report 588e77b -->
+<!-- core: report.md:Report cb99e0f -->
 ``` {.python .signature}
 Report(source, title=None, stats_classes=None, *, skip_errors=False)
 ```
@@ -71,7 +71,7 @@ El informe HTML de las estadísticas de un texto. El texto se analiza una vez (`
 | `statistics` | Una tabla por clase de `stats_classes` bajo su título (`titles`): la descripción de cada estadística de `stats_desc`, como `print_stats`, su valor - un número real con dos decimales, uno menor que 0,1 con dos cifras significativas, una distribución como sus pares desde el más frecuente, con los valores descritos por `value_desc`, un valor indefinido como el texto `undefined` - y su lectura (`describe`); las clases que `skip_errors` dejó fuera se nombran arriba |
 | `sentences` | El texto de cada oración con palabras, numerada como en el gráfico de sus longitudes, con las estadísticas de `sentence_columns` ([`by_parts`](https://sergeyshk.github.io/anyTS/stats/stats/#by_parts)); ninguna sin ellas. Un texto de más de `max_sentences` oraciones así tiene las de los valores más altos de la primera estadística, en su orden |
 | `highlight` | El texto resaltado por `highlight_class` con sus capas por defecto, sus estilos en la cabecera de la página; nada sin ella |
-| `plots` | Los gráficos de `plots` en SVG con sus pies: las longitudes de las oraciones (`sentence_lengths_plot`) por defecto, sin una marca en cada oración para un texto de más de 300; ninguno para un texto sin oraciones |
+| `plots` | Los gráficos de `plots` en SVG con sus pies: las longitudes de las oraciones (`sentence_lengths_plot`) por defecto, sin una marca en cada oración para un texto de más de 300; ninguno para un texto sin oraciones o sin matplotlib (el extra `viz`) |
 
 La página es la misma para el mismo texto, y ningún texto de la fuente o de las estadísticas se convierte en marcado.
 

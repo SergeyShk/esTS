@@ -3,17 +3,17 @@
 ## Requisitos
 
 *   `python` 3.11 o superior
-*   [`anyts`](https://sergeyshk.github.io/anyTS/) 1.0.0.dev6 o superior dentro de 1.0, el núcleo independiente del idioma: los extractores, las estadísticas básicas y las fórmulas comunes de legibilidad, las métricas de diversidad léxica, las medidas de corpus, los gráficos y el mecanismo del resaltado vienen de él con los ganchos del español: los tokens y las oraciones de anySeg, los lemas de esMorph, las sílabas de esTS
+*   [`anyts`](https://sergeyshk.github.io/anyTS/) 1.0.0.dev8 o superior dentro de 1.0, el núcleo independiente del idioma: los extractores, las estadísticas básicas y las fórmulas comunes de legibilidad, las métricas de diversidad léxica, las medidas de corpus, los gráficos y el mecanismo del resaltado vienen de él con los ganchos del español: los tokens y las oraciones de anySeg, los lemas de esMorph, las sílabas de esTS
 *   [`anyseg`](https://github.com/SergeyShk/anySeg) 0.5 o superior dentro de 0.5, el segmentador en tokens y oraciones
 *   [`esmorph`](https://github.com/SergeyShk/esMorph) 0.7 o superior dentro de 0.7, el analizador morfológico: los lemas, las categorías gramaticales y los rasgos de un texto; su diccionario, construido a partir del Wiktionary inglés y del Wikcionario español con el modelo de contexto de los treebanks de UD AnCora y GSD, se distribuye con la licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 *   [`essyntax`](https://github.com/SergeyShk/esSyntax) 0.2 o superior dentro de 0.2, el analizador de dependencias de las estadísticas sintácticas y de cohesión; su modelo, entrenado con los treebanks de UD AnCora y GSD, se distribuye con la licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 *   `numpy`, `scipy`, `pandas`
-*   `matplotlib` y `graphviz` para las [visualizaciones](visualizers/zipf.md)
+*   `matplotlib` y `graphviz` para los [gráficos](visualizers/zipf.md), el extra `viz`
 
-Las dependencias se instalan con el paquete. anySeg, esMorph y esSyntax están escritos en Rust y vienen como wheels para Linux, macOS y Windows en x86-64 y arm64; en otras plataformas pip los compila desde el código fuente, para lo que hace falta [Rust](https://rustup.rs/). No hay que descargar aparte ningún modelo entrenado: la morfología y el análisis de dependencias vienen con esMorph y esSyntax. `import ests` no carga matplotlib ni pandas: los gráficos y las funciones de corpus los cargan al usarse por primera vez.
+Las dependencias se instalan con el paquete, las de los gráficos con el extra `viz`. anySeg, esMorph y esSyntax están escritos en Rust y vienen como wheels para Linux, macOS y Windows en x86-64 y arm64; en otras plataformas pip los compila desde el código fuente, para lo que hace falta [Rust](https://rustup.rs/). No hay que descargar aparte ningún modelo entrenado: la morfología y el análisis de dependencias vienen con esMorph y esSyntax. Sin `viz` funcionan las estadísticas, las funciones de corpus, el resaltado y el comando `ests`, el informe sale sin gráficos y un gráfico lanza `MissingDependencyError`. `import ests` no carga pandas: las funciones de corpus lo cargan al usarse por primera vez.
 
 !!! warning "Graphviz"
-    El paquete `graphviz` de las dependencias es solo un envoltorio: para dibujar el [árbol de palabras](visualizers/word_tree.md) y la [red de colocaciones](visualizers/corpus.md#collocation_network) hacen falta los ejecutables de [Graphviz](https://graphviz.org/download/), que se instalan aparte (`brew install graphviz`, `apt install graphviz`, `conda install graphviz`); sin ellos `render()` y la visualización del grafo en Jupyter fallan con `ExecutableNotFound`. Nada más los necesita. La red de colocaciones usa el motor de disposición `neato`, que las versiones nuevas de Ubuntu distribuyen aparte (`apt install libgvplugin-neato-layout8`).
+    El paquete `graphviz` del extra `viz` es solo un envoltorio: para dibujar el [árbol de palabras](visualizers/word_tree.md) y la [red de colocaciones](visualizers/corpus.md#collocation_network) hacen falta los ejecutables de [Graphviz](https://graphviz.org/download/), que se instalan aparte (`brew install graphviz`, `apt install graphviz`, `conda install graphviz`); sin ellos `render()` y la visualización del grafo en Jupyter fallan con `ExecutableNotFound`. Nada más los necesita. La red de colocaciones usa el motor de disposición `neato`, que las versiones nuevas de Ubuntu distribuyen aparte (`apt install libgvplugin-neato-layout8`).
 
 ## Desde PyPI
 
@@ -21,6 +21,7 @@ La distribución en PyPI se llama `pyests` y el paquete que instala es `ests`:
 
 ``` bash
 pip install pyests
+pip install "pyests[viz]"  # con los gráficos
 ```
 
 ## Desde el repositorio
