@@ -1,7 +1,7 @@
 # Estadísticas del verso
 
 ``` {.python .signature}
-VerseStats(source, seseo=False)
+VerseStats(source, *, seseo=False)
 ```
 
 Las estadísticas del verso de un texto: la escansión de los versos, el metro y el número de sílabas métricas, los acentos rítmicos y el perfil acentual, los tipos del endecasílabo, las terminaciones de los versos, la rima, su esquema y las estrofas. La fuente de datos es un texto con sus saltos de línea o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg); las estadísticas se calculan al crear el objeto, y no hacen falta ni un modelo entrenado ni un diccionario.
@@ -233,7 +233,7 @@ Un verso con la 6.ª sílaba acentuada toma su tipo de su primer acento; `4-6-10
 { .metric-meta }
 
 ``` {.python .signature}
-rhyme_scheme(text, seseo=False)
+rhyme_scheme(text, *, seseo=False)
 ```
 
 El esquema de rima de un poema: los esquemas de las estrofas separados por espacios. El objeto guarda los esquemas por estrofa en `rhyme_schemes`, la proporción de los versos con rima en `p_rhymed` y la distribución de los versos con rima por el tipo de la rima, `consonante` o `asonante`, en `c_rhymes`.

@@ -1,7 +1,7 @@
 # Sonetos en español
 
 ``` {.python .signature}
-SpanishSonnets(data_dir=DEFAULT_DATASET_DIR)
+SpanishSonnets(*, data_dir=DEFAULT_DATASET_DIR)
 ```
 
 Una colección de sonetos en español del [Diachronic Spanish Sonnet Corpus](https://github.com/pruizf/disco) (DISCO 5.0): 4259 sonetos de 1167 autores de España, Hispanoamérica y Filipinas, del siglo XV a principios del XX, 60 209 versos. Cada verso lleva su patrón métrico y la etiqueta de su rima, así que la colección sirve para estudiar la métrica y la rima y para contrastar una escansión con la anotación del corpus.

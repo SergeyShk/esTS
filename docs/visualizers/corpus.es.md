@@ -6,9 +6,9 @@ Las funciones son las del núcleo [anyTS](https://sergeyshk.github.io/anyTS/visu
 
 ## Dispersión léxica { #dispersion_plot }
 
-<!-- core: visualizers/corpus.md:dispersion_plot 485f001 -->
+<!-- core: visualizers/corpus.md:dispersion_plot 87372cb -->
 ``` {.python .signature}
-dispersion_plot(words, targets, ax=None, labels=None, *, messages=None)
+dispersion_plot(words, targets, *, ax=None, labels=None, messages=None)
 ```
 
 Una fila por cada palabra de `targets` y una marca en la posición de cada una de sus apariciones en el texto. Las palabras se comparan tal cual: las mayúsculas y minúsculas y la lematización corresponden a la extracción de las palabras.
@@ -27,9 +27,9 @@ Las palabras las extrae [`WordsExtractor`](../extractors/words.md): en minúscul
 
 ## Diagrama de palabras clave { #keyness_plot }
 
-<!-- core: visualizers/corpus.md:keyness_plot 6e04339 -->
+<!-- core: visualizers/corpus.md:keyness_plot 962250f -->
 ``` {.python .signature}
-keyness_plot(positive, negative=(), top_n=20, labels=None, field='score', log=False, ax=None, *, messages=None)
+keyness_plot(positive, negative=(), *, top_n=20, labels=None, field='score', log=False, ax=None, messages=None)
 ```
 
 Barras horizontales divergentes: las palabras de `positive` a la derecha, las de `negative` (el resultado de `keyness` con `positive=False`) a la izquierda, `top_n` por lado. La longitud de una barra es el valor absoluto del campo `field` (`score`, `g2`, `log_ratio`), así que el lado lo fija la lista, no el signo de la medida; las palabras con un valor indefinido o infinito se omiten. Para la razón de momios (de 0 a infinito, uno - momios iguales) `log=True` representa el valor absoluto de $\log_2$ del valor, simétrico en torno a uno.
@@ -49,9 +49,9 @@ Unas palabras clave que no son una lista lanzan `SourceTypeError`, y la falta de
 
 ## Red de colocaciones { #collocation_network }
 
-<!-- core: visualizers/corpus.md:collocation_network cd84697 -->
+<!-- core: visualizers/corpus.md:collocation_network 5927e4f -->
 ``` {.python .signature}
-collocation_network(collocations, top_n=None, *, messages=None)
+collocation_network(collocations, *, top_n=None, messages=None)
 ```
 
 Un grafo no dirigido con la disposición `neato`: los nodos son las palabras, con el tamaño de la letra según la frecuencia, y las aristas son los pares, con el grosor y la etiqueta según la medida. Un par de una palabra consigo misma (una palabra repetida dentro de la ventana) sería un bucle y se deja fuera antes de `top_n`. Para dibujarlo hacen falta los ejecutables de [Graphviz](https://graphviz.org/download/); Jupyter muestra el grafo, y `graph.render("network")` guarda un archivo png.

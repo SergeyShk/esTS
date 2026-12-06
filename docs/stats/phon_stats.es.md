@@ -1,7 +1,7 @@
 # Fonoestadística
 
 ``` {.python .signature}
-PhonStats(source, words_extractor=None, window_len=3)
+PhonStats(source, *, words_extractor=None, window_len=3)
 ```
 
 <!-- core: stats/phon_stats.md:PhonStats 5f7c663 -->
@@ -165,7 +165,7 @@ Excepciones:
 
 ## Métricas
 
-<!-- core: stats/phon_stats.md:PhonStats-metrics e7c1f06 -->
+<!-- core: stats/phon_stats.md:PhonStats-metrics e40c75c -->
 Cada métrica es un atributo del objeto, calculado al crearlo, y `get_stats` las da todas.
 
 | Métrica | Qué mide | Rango | Un valor mayor indica |
@@ -406,11 +406,11 @@ Un texto de p, t, k, s y θ suena más duro que un texto de vocales y de m, n, l
 { .metric-meta }
 
 ``` {.python .signature}
-calc_alliteration(text, window_len=3)
+calc_alliteration(text, *, window_len=3)
 ```
 
 ``` {.python .signature}
-calc_assonance(text, window_len=3)
+calc_assonance(text, *, window_len=3)
 ```
 
 Los índices de aliteración y de asonancia de una lista de palabras: el índice de repetición `calc_repetition_index` de `anyts.phon_stats` sobre los sonidos consonánticos y sobre los vocálicos de la transcripción de las palabras. Cuentan los sonidos, no las letras: `casa` y `queso` repiten k, `cena` y `casa` no; cuentan todas las vocales, tónicas o no.
@@ -425,9 +425,9 @@ Excepciones:
 - `SourceTypeError` - unas palabras que no son una lista de cadenas;
 - `ParameterError` - una ventana que no es un entero de al menos 2.
 
-<!-- core: stats/phon_stats.md:calc_repetition_index ea6ed82 -->
+<!-- core: stats/phon_stats.md:calc_repetition_index 089a182 -->
 ``` {.python .signature}
-calc_repetition_index(words, window_len, features=None)
+calc_repetition_index(words, window_len, *, features=None)
 ```
 
 El índice de repetición: el número de ventanas de `window_len` palabras vecinas donde un rasgo (una letra o un sonido) aparece en dos palabras o más, sumado sobre los rasgos, dividido por el número esperado si las palabras estuvieran en orden aleatorio. Una ventana de palabras barajadas es una muestra sin reposición, así que, para un rasgo presente en \(K\) de las \(N\) palabras, una ventana de \(w\) palabras lo contiene en dos palabras o más con la probabilidad hipergeométrica

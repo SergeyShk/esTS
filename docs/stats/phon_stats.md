@@ -1,7 +1,7 @@
 # Phonostatistics
 
 ``` {.python .signature}
-PhonStats(source, words_extractor=None, window_len=3)
+PhonStats(source, *, words_extractor=None, window_len=3)
 ```
 
 --8<-- "stats/phon_stats.md:PhonStats"
@@ -341,11 +341,11 @@ A text of p, t, k, s and θ sounds harder than a text of vowels and m, n, l, r.
 { .metric-meta }
 
 ``` {.python .signature}
-calc_alliteration(text, window_len=3)
+calc_alliteration(text, *, window_len=3)
 ```
 
 ``` {.python .signature}
-calc_assonance(text, window_len=3)
+calc_assonance(text, *, window_len=3)
 ```
 
 The alliteration and assonance indices of a list of words: the repetition index `calc_repetition_index` of `anyts.phon_stats` over the consonant and over the vowel sounds of the transcription of the words. The sounds count, not the letters: `casa` and `queso` repeat k, `cena` and `casa` do not; every vowel counts, stressed or not.

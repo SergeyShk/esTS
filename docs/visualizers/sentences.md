@@ -1,7 +1,7 @@
 # Sentence lengths
 
 ``` {.python .signature}
-sentence_lengths_plot(source, window=10, inset=True, ax=None, labels=None, sents_extractor=None, words_extractor=None)
+sentence_lengths_plot(source, *, window=10, inset=True, ax=None, labels=None, sents_extractor=None, words_extractor=None)
 ```
 
 --8<-- "visualizers/sentences.md:sentence_lengths_plot"
@@ -43,7 +43,7 @@ The source and the extractors raise the errors of `sentence_lengths`, and no sen
 ## Lengths of the sentences { #sentence_lengths }
 
 ``` {.python .signature}
-sentence_lengths(source, sents_extractor=None, words_extractor=None)
+sentence_lengths(source, *, sents_extractor=None, words_extractor=None)
 ```
 
 The lengths of the sentences in words, in order: the sentences of the document of a string or a `Document` and their words with a letter or a digit, or, with an extractor, the sentences of the sentence extractor and their words of the word extractor on a string; a `Document` keeps its own. Sentences without words are skipped. Ready lengths (non-negative integers in a sequence or an iterator) are used as they are. The arguments are those of `sentence_lengths_plot`.

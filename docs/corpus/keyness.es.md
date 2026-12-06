@@ -1,7 +1,7 @@
 # Palabras clave
 
 ``` {.python .signature}
-keyness(target, reference, measure='log_likelihood', min_freq=1, positive=True, top_n=None, n=1, *, messages=None)
+keyness(target, reference, *, measure='log_likelihood', min_freq=1, positive=True, top_n=None, n=1, messages=None)
 ```
 
 <!-- core: corpus/keyness.md:keyness 4394918 -->
@@ -58,9 +58,9 @@ Los parámetros y el corpus objetivo los comprueba `check_keyness_params`; un `n
 
 `target` también puede ser un texto, que se divide en las palabras de `WordsExtractor`; `reference` no, así que un texto de referencia se pasa como sus palabras (`WordsExtractor().extract(text)`). `reference` también puede ser `FreqDict`, frente al cual `target` son formas. Un diccionario de frecuencias que no está descargado lanza `DatasetNotFoundError`. `keyness` comprueba sus parámetros y el corpus objetivo con `check_keyness_params` antes de leer `FreqDict`, así que un argumento erróneo falla antes de cargar el diccionario; el diccionario guarda palabras, así que un `n` mayor que 1 con él también lanza `ParameterError` antes de leerlo.
 
-<!-- core: corpus/keyness.md:check_keyness_params f41ebfd -->
+<!-- core: corpus/keyness.md:check_keyness_params 6c64a0e -->
 ``` {.python .signature}
-check_keyness_params(measure='log_likelihood', min_freq=1, top_n=None, target=None, n=1, positive=True, *, messages=None)
+check_keyness_params(*, measure='log_likelihood', min_freq=1, top_n=None, target=None, n=1, positive=True, messages=None)
 ```
 
 Comprueba los parámetros de `keyness` antes de leer un diccionario de frecuencias: lanza `ParameterError` salvo que la medida sea una de `KEYNESS_MEASURES`, la frecuencia mínima un entero, el número de palabras clave `None` o un entero de al menos uno, la longitud de los N-gramas `n` un entero de al menos uno y `positive` un `bool`. Con `target` lanza además `SourceTypeError` salvo que el corpus objetivo sea una lista de cadenas, una lista de tales listas o un mapeo de cadenas a frecuencias enteras, o si la mayoría de sus palabras o de las palabras de uno de sus textos contienen un espacio, y `SourceError` para una frecuencia negativa, nan o infinita.

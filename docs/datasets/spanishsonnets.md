@@ -1,7 +1,7 @@
 # Spanish sonnets
 
 ``` {.python .signature}
-SpanishSonnets(data_dir=DEFAULT_DATASET_DIR)
+SpanishSonnets(*, data_dir=DEFAULT_DATASET_DIR)
 ```
 
 A collection of Spanish sonnets from the [Diachronic Spanish Sonnet Corpus](https://github.com/pruizf/disco) (DISCO 5.0): 4,259 sonnets by 1,167 authors from Spain, Latin America and the Philippines, from the 15th century to the early 20th, 60,209 lines. Every line has its metrical pattern and the label of its rhyme, so the collection suits the study of meter and rhyme and the checking of a scansion against the annotation of the corpus.

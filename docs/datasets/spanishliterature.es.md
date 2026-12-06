@@ -1,7 +1,7 @@
 # Literatura en español
 
 ``` {.python .signature}
-SpanishLiterature(data_dir=DEFAULT_DATASET_DIR)
+SpanishLiterature(*, data_dir=DEFAULT_DATASET_DIR)
 ```
 
 Una colección de literatura en español de dominio público: 150 obras de 33 autores de España, Hispanoamérica y Filipinas, de Cervantes a los años veinte, 65 millones de caracteres (unos 11 millones de palabras) en cuatro géneros:

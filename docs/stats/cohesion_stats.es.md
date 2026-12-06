@@ -1,7 +1,7 @@
 # Estadísticas de cohesión
 
 ``` {.python .signature}
-CohesionStats(source, sents_extractor=None, connectors=None, blank_lines=False)
+CohesionStats(source, *, sents_extractor=None, connectors=None, blank_lines=False)
 ```
 
 Las estadísticas de cohesión de un texto a la manera de [Coh-Metrix](https://doi.org/10.1017/CBO9780511894664) y de su adaptación española [Coh-Metrix-Esp](https://aclanthology.org/L16-1745/): la repetición entre las oraciones, la información dada, la cohesión temporal y los conectores de un diccionario. Las oraciones se comparan por lemas. Las palabras de un conector de varias palabras (*por lo tanto*, *es decir*) cuentan solo como el conector: no son sustantivos, pronombres ni palabras con contenido, tampoco sus anáforas (*eso* de *por eso*), y no dan tiempo, modo ni aspecto. La fuente de datos es un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg), y tiene que estar anotada: una cadena la analiza [`parse_document`](syntax_stats.md#parse_document) - los análisis de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de la oración y el árbol de dependencias de [esSyntax](https://github.com/SergeyShk/esSyntax) -, y un `Document` se lee tal cual y debe llevar las categorías gramaticales y los lemas; su análisis de dependencias, si lo tiene, sirve a la regla de [`si`](#is_connector_blocked). Los conectores siguen las etiquetas del documento.
@@ -201,9 +201,9 @@ $$
 <!-- core: stats/cohesion_stats.md:CohesionStats-forward_overlap 7779dcb -->
 La repetición contigua de TAACO, por los lemas de los sustantivos, de los argumentos y de las palabras con contenido: la proporción de los lemas distintos de una oración repetidos en una de las dos oraciones siguientes (`adjacent_overlap_2_*_sent`), y de un párrafo repetidos en el párrafo siguiente (`adjacent_overlap_*_para`), sobre todas las oraciones o párrafos que los tienen (`calc_forward_overlap`). A diferencia de la repetición binaria, un par de segmentos cuenta por la proporción de los lemas que comparten. Un párrafo es una línea del texto, como en TAACO, o una parte entre líneas en blanco con `blank_lines`, para un texto con líneas cortadas dentro de sus párrafos; una palabra que lleva `paragraph_start` abre uno, también dentro de una oración, como cuando un parser une un título a la oración siguiente. Un párrafo sin palabras con contenido, como el número de un capítulo, se une al siguiente, o al anterior si es el último.
 
-<!-- core: stats/cohesion_stats.md:calc_forward_overlap c36162e -->
+<!-- core: stats/cohesion_stats.md:calc_forward_overlap 51a7fa7 -->
 ``` {.python .signature}
-calc_forward_overlap(sets, span=1)
+calc_forward_overlap(sets, *, span=1)
 ```
 
 La proporción de los elementos de un segmento repetidos en los siguientes: los elementos distintos de cada segmento seguido de `span` segmentos que están en alguno de ellos, entre los elementos distintos de esos segmentos; `nan` con no más segmentos que `span` o con segmentos sin elementos.
@@ -470,7 +470,7 @@ Unas palabras que no son una lista de cadenas, unas categorías gramaticales que
 ## Búsqueda de conectores { #find_connectors }
 
 ``` {.python .signature}
-find_connectors(words, connectors=None, sent_index=0, pos=None, breaks=None, blocked=None)
+find_connectors(words, *, connectors=None, sent_index=0, pos=None, breaks=None, blocked=None)
 ```
 
 Busca los conectores de una oración con el método `find` de `SpanishConnectorMatcher` en el diccionario `connectors`, el de `load_connectors` por defecto; los demás parámetros y las excepciones son los del buscador y de `find`. Sin `breaks`, las posiciones de las palabras ante las que hay un signo de puntuación ([`find_marks`](https://sergeyshk.github.io/anyTS/utils/words/#find_marks) de una cadena), las palabras se leen como contiguas; `blocked`, las posiciones de las palabras de [`is_connector_blocked`](#is_connector_blocked), descarta los `si` que descarta `CohesionStats`. Con un diccionario propio la función construye un buscador en cada llamada, así que para muchas oraciones construya `SpanishConnectorMatcher(connectors)` una vez y llame a su `find`.

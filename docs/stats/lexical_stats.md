@@ -1,7 +1,7 @@
 # Lexical sophistication statistics
 
 ``` {.python .signature}
-LexicalStats(source, freq_dict=None)
+LexicalStats(source, *, freq_dict=None)
 ```
 
 --8<-- "stats/lexical_stats.md:LexicalStats"

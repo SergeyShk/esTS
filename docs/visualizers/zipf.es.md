@@ -1,8 +1,8 @@
 # Ley de Zipf
 
-<!-- core: visualizers/zipf.md:zipf 0cd7807 -->
+<!-- core: visualizers/zipf.md:zipf 9fc6b43 -->
 ``` {.python .signature}
-zipf(counter, top_n=None, n_labels=10, log=True, show_theory=False, alpha=1.5, show_fit=False, ax=None, labels=None, *, messages=None)
+zipf(counter, *, top_n=None, n_labels=10, log=True, show_theory=False, alpha=1.5, show_fit=False, ax=None, labels=None, messages=None)
 ```
 
 El gráfico de la [ley de Zipf](https://es.wikipedia.org/wiki/Ley_de_Zipf) a partir de un contador de frecuencias de palabras.
@@ -39,7 +39,7 @@ En ejes logarítmicos las frecuencias de los lemas caen a lo largo de una recta;
 
 ## Parámetros
 
-<!-- core: visualizers/zipf.md:zipf-parameters 44c4301 -->
+<!-- core: visualizers/zipf.md:zipf-parameters dc6cb50 -->
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
 | `counter` | `Counter` | - | Contador de frecuencias de palabras |
@@ -59,9 +59,9 @@ El ajuste de Zipf-Mandelbrot se describe en [`fit_zipf_mandelbrot`](../stats/div
 
 ## Ley teórica { #zipf_theory }
 
-<!-- core: visualizers/zipf.md:zipf_theory e656fc0 -->
+<!-- core: visualizers/zipf.md:zipf_theory 36f38a0 -->
 ``` {.python .signature}
-zipf_theory(size, n_ranks, alpha=1.5, ax=None, labels=None, *, messages=None)
+zipf_theory(size, n_ranks, *, alpha=1.5, ax=None, labels=None, messages=None)
 ```
 
 La curva teórica sola, $f(r) = size \cdot r^{-\alpha}$ para los rangos de 1 a `n_ranks`.

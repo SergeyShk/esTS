@@ -1,7 +1,7 @@
 # Resaltado del texto
 
 ``` {.python .signature}
-HighlightedText(source, layers=None, long_sent_word_factor=30, complex_syl_factor=4, stopwords=None, cliches=None, alliteration_threshold=0.001)
+HighlightedText(source, *, layers=None, long_sent_word_factor=30, complex_syl_factor=4, stopwords=None, cliches=None, alliteration_threshold=0.001)
 ```
 
 <!-- core: visualizers/highlight.md:HighlightedText 2615626 -->
@@ -14,7 +14,7 @@ Excepciones:
 - `ParameterError` - unas capas que no son un nombre ni una lista de nombres, una capa desconocida o una que necesita una anotación que le falta a la fuente.
 
 ``` {.python .signature}
-highlight(source, layers=None, long_sent_word_factor=30, complex_syl_factor=4, stopwords=None, cliches=None, alliteration_threshold=0.001)
+highlight(source, *, layers=None, long_sent_word_factor=30, complex_syl_factor=4, stopwords=None, cliches=None, alliteration_threshold=0.001)
 ```
 
 La función `highlight` devuelve un objeto `HighlightedText` de esTS con las capas de las estadísticas de la biblioteca:
@@ -305,7 +305,7 @@ find_rare_words(words)
 La capa `rare_words`: las palabras cuya clave ([`lemma_key`](../datasets/freqdict.md#lemma_key)) queda fuera de los 10 000 lemas más frecuentes ([`get_rank`](../stats/lexical_stats.md#bands)), como las cuenta `p_beyond_top10000` de `LexicalStats`: por el lema con la categoría gramatical de la palabra, y una palabra etiquetada `PROPN` conserva su forma. Solo se miran las palabras de dos letras españolas o más que no son palabras vacías.
 
 ``` {.python .signature}
-find_stopwords(words, stopwords=None)
+find_stopwords(words, *, stopwords=None)
 ```
 
 La capa `stopwords`: las palabras de `stopwords` sin distinguir mayúsculas y minúsculas o, sin la lista, las palabras vacías de [`is_stopword`](../stats/style_stats.md#academic_nausea).
@@ -361,7 +361,7 @@ find_compound_prepositions(words)
 La capa `compound_prepositions`: las expresiones de `COMPOUND_PREPOSITIONS`.
 
 ``` {.python .signature}
-find_cliches(words, cliches=None, sents=None)
+find_cliches(words, *, cliches=None, sents=None)
 ```
 
 La capa `cliches`: las expresiones de `cliches`, de `OFFICIALESE_CLICHES` si no se da, en su contexto como en `StyleStats` ([`is_cliche_in_context`](../stats/style_stats.md#phrase_density)): `sírvase` solo ante un infinitivo de su oración.
@@ -408,7 +408,7 @@ Excepciones:
 ### Conectores { #connectors }
 
 ``` {.python .signature}
-find_connector_highlights(words, sents, text=None, doc=None)
+find_connector_highlights(words, sents, *, text=None, doc=None)
 ```
 
 La capa `connectors`: los conectores de [`CohesionStats`](../stats/cohesion_stats.md#connectors) dentro de cada oración, encontrados por su buscador [`SpanishConnectorMatcher`](../stats/cohesion_stats.md#ConnectorMatcher), un conector de una palabra comprobado por su categoría gramatical cuando las palabras la tienen; la nota da el conector, su clase y su tipo. Con el texto, las reglas del buscador no leen ninguna palabra a través de un signo de puntuación entre dos palabras, así que `así, que` no es conector; con el documento, ningún conector empieza en un `si` que no abre ninguna condición, como en `CohesionStats` ([`is_connector_blocked`](../stats/cohesion_stats.md#is_connector_blocked): `no sé si vendrá`). `HighlightedText` pasa el texto de su fuente y su documento, analizado para esta capa; tampoco son conectores el `si` tras `¡` ni los que descartan las reglas del buscador (`¡Si ya te lo dije!`, `como si fuera`).
@@ -450,13 +450,13 @@ get_stem_sounds(word)
 Los sonidos de la raíz de una forma: el comienzo común de las [transcripciones](../stats/phon_stats.md#transcribe) de la forma y de su lema (`cantaban` - k a n t a, `cogió` - k o x). Cuando es más corto que dos sonidos, como en las formas supletivas (`fue` - `ser`), la raíz es la forma entera.
 
 ``` {.python .signature}
-calc_alliteration_runs(text, threshold=0.001)
+calc_alliteration_runs(text, *, threshold=0.001)
 ```
 
 Las secuencias de [`calc_alliteration_runs`](https://sergeyshk.github.io/anyTS/visualizers/highlight/#calc_alliteration_runs) del núcleo sobre las raíces de `get_stem_sounds` y los sonidos consonánticos de `ALLITERATION_FREQUENCIES`, con sus frecuencias de `SOUND_FREQUENCIES`; las palabras de menos de tres letras, las palabras vacías y las palabras sin vocales no cortan ni continúan una secuencia. Una secuencia es una terna del índice de su primera palabra, el índice siguiente a su última palabra y su sonido.
 
 ``` {.python .signature}
-find_alliteration(words, threshold=0.001, sents=None)
+find_alliteration(words, *, threshold=0.001, sents=None)
 ```
 
 La capa `alliteration`: las secuencias de `calc_alliteration_runs` dentro de cada oración, en todo el texto sin las oraciones; la nota da el sonido y las letras que lo escriben (`alliteration on /b/ (b, v)`).

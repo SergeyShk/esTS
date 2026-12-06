@@ -7,9 +7,9 @@ Las funciones son las del núcleo [anyTS](https://sergeyshk.github.io/anyTS/corp
 
 ## Delta de Burrows { #delta }
 
-<!-- core: corpus/stylometry.md:frequency_table c4445f8 -->
+<!-- core: corpus/stylometry.md:frequency_table c44a4c0 -->
 ``` {.python .signature}
-frequency_table(corpus, n_mfw=100, culling=0.0, *, messages=None)
+frequency_table(corpus, *, n_mfw=100, culling=0.0, messages=None)
 ```
 
 Construye la tabla de frecuencias relativas de un corpus, un diccionario «nombre de un texto → unidades»: las filas son los textos, las columnas las `n_mfw` unidades más frecuentes por frecuencia relativa media descendente (alfabéticamente si empatan); `culling` conserva las unidades que aparecen al menos en la proporción de textos dada, como en stylo.
@@ -35,9 +35,9 @@ Estandariza las columnas de una tabla de frecuencias con la desviación típica 
 | `table` | `DataFrame` | - | Tabla de frecuencias relativas (`frequency_table`) |
 | `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
-<!-- core: corpus/stylometry.md:delta 5b85ad4 -->
+<!-- core: corpus/stylometry.md:delta df1ca45 -->
 ``` {.python .signature}
-delta(corpus, n_mfw=100, variant='burrows', culling=0.0, *, messages=None)
+delta(corpus, *, n_mfw=100, variant='burrows', culling=0.0, messages=None)
 ```
 
 Calcula a partir de las puntuaciones z una matriz simétrica de distancias (un `DataFrame` con los nombres de los textos); hacen falta al menos tres textos: con dos, las puntuaciones z degeneran en ±1/√2 y las distancias no dependen de las frecuencias.
@@ -63,9 +63,9 @@ La Delta coseno es la que mejor agrupa los textos por autor en los experimentos 
 
 El corpus, `n_mfw` y `culling` lanzan los errores de `frequency_table`; menos de tres textos lanzan `SourceError`, y una variante desconocida, `ParameterError`.
 
-<!-- core: corpus/stylometry.md:delta_profiles 46d29ab -->
+<!-- core: corpus/stylometry.md:delta_profiles 87d870e -->
 ``` {.python .signature}
-delta_profiles(reference, samples, n_mfw=100, variant='burrows', culling=0.0, statistics=None, *, messages=None)
+delta_profiles(reference, samples, *, n_mfw=100, variant='burrows', culling=0.0, statistics=None, messages=None)
 ```
 
 Distancias de Delta para la atribución de autoría. Las unidades más frecuentes, el filtrado y las estadísticas de las puntuaciones z se toman de los textos de referencia (los perfiles de los autores) o de un conjunto aparte `statistics`, como las ventanas de entrenamiento cuando los perfiles son demasiado pocos para estimar la dispersión de las frecuencias; los textos a examinar `samples` reciben las mismas unidades y el mismo escalado. El resultado son las distancias de los textos examinados (filas) a los de referencia (columnas); la referencia más cercana es el autor presunto. A diferencia de `delta`, un texto examinado no influye ni en las unidades ni en el escalado, así que su resultado no depende de los demás textos examinados.
@@ -131,9 +131,9 @@ Los corpus, `n_mfw` y `culling` lanzan los errores de `frequency_table`; menos d
 
 ## Delta móvil { #rolling_delta }
 
-<!-- core: corpus/stylometry.md:rolling_delta ba4892e -->
+<!-- core: corpus/stylometry.md:rolling_delta 7b927de -->
 ``` {.python .signature}
-rolling_delta(reference, text, window=5000, step=1000, n_mfw=100, variant='burrows', culling=0.0, statistics=None, *, messages=None)
+rolling_delta(reference, text, *, window=5000, step=1000, n_mfw=100, variant='burrows', culling=0.0, statistics=None, messages=None)
 ```
 
 La Delta a lo largo de un texto, a la manera de `rolling.delta` de stylo: los textos de referencia y el texto a examinar se cortan en ventanas de `window` unidades cada `step` unidades, y el resto más corto que una ventana se descarta. Las unidades más frecuentes, el filtrado y las estadísticas de las puntuaciones z se toman de las ventanas de los textos de referencia o de un conjunto aparte `statistics`, y cada ventana del texto se compara por la variante de Delta con el centroide de las ventanas de cada texto de referencia. El resultado son las distancias de las ventanas (filas, por la posición de su centro en unidades) a las referencias (columnas); donde la referencia más cercana cambia a lo largo del texto, cambia también el estilo: otro autor de una parte de un texto escrito en colaboración, un pasaje tomado de otro texto. A diferencia de stylo, que suma las diferencias de las frecuencias brutas, las distancias son las de `delta_profiles` sobre puntuaciones z.
@@ -182,9 +182,9 @@ Un corpus que no es un mapeo de listas de cadenas y unas unidades del texto que 
 
 ## Zeta { #zeta }
 
-<!-- core: corpus/stylometry.md:zeta f12bd98 -->
+<!-- core: corpus/stylometry.md:zeta 23d4d6d -->
 ``` {.python .signature}
-zeta(target, comparison, segment_size=2000, top_n=None, *, messages=None)
+zeta(target, comparison, *, segment_size=2000, top_n=None, messages=None)
 ```
 
 Marcadores de palabras preferidas y evitadas según Burrows (2007) y Craig y Kinney (2009). Cada texto de ambos corpus se divide en segmentos de unas `segment_size` palabras (la longitud dividida por el tamaño, redondeada al entero más próximo con las mitades hacia arriba, al menos un segmento); $DP$ es la proporción de segmentos de un corpus con la palabra. Zeta es $DP_{target} - DP_{comparison}$, de −1 a 1 (`zeta.craig` en stylo; la Zeta clásica de Craig, $DP_{target} + (1 - DP_{comparison})$, es mayor en uno); la Zeta logarítmica es $\log_2 \frac{DP_{target}}{DP_{comparison}}$ ([Schöch et al. 2018](https://zeta-project.eu/en/keyness-measures/burrows-zeta-logarithmic-zeta/)), con una proporción nula sustituida por medio segmento. La lista va de las palabras que prefiere el corpus objetivo a las que evita.
@@ -215,9 +215,9 @@ El resultado es una lista de tuplas con nombre `ZetaScore(word, share_target, sh
     ZetaScore(word='suelo', share_target=0.0, share_comparison=0.5, zeta=-0.5, log_zeta=-2.0)
     ```
 
-<!-- core: corpus/stylometry.md:zeta_segments 33ac85a -->
+<!-- core: corpus/stylometry.md:zeta_segments 7b2ba38 -->
 ``` {.python .signature}
-zeta_segments(corpora, preferred, avoided, segment_size=2000, *, messages=None)
+zeta_segments(corpora, preferred, avoided, *, segment_size=2000, messages=None)
 ```
 
 Las proporciones de los marcadores de Zeta en los segmentos de los corpus, tal como `oppose` de stylo sitúa los segmentos: cada texto se divide en segmentos como en `zeta`, y un segmento recibe las proporciones de las palabras de las listas `preferred` y `avoided` presentes en él. Con los marcadores de un corpus objetivo frente a un corpus de comparación, los segmentos del objetivo quedan arriba a la izquierda del plano de las dos proporciones y los de la comparación abajo a la derecha; los segmentos de un texto de autoría disputada muestran a qué grupo se acerca (`zeta_scatter_plot`).
@@ -262,9 +262,9 @@ El resultado es un `DataFrame` de los segmentos en el orden de los corpus y de s
 
 ## Ji cuadrado de Kilgarriff { #kilgarriff_chi2 }
 
-<!-- core: corpus/stylometry.md:kilgarriff_chi2 83f2fa3 -->
+<!-- core: corpus/stylometry.md:kilgarriff_chi2 5f76cd1 -->
 ``` {.python .signature}
-kilgarriff_chi2(words_a, words_b, n_mfw=500, *, messages=None)
+kilgarriff_chi2(words_a, words_b, *, n_mfw=500, messages=None)
 ```
 
 La distancia entre dos corpus según [Kilgarriff (2001)](https://www.sketchengine.eu/wp-content/uploads/comparing_corpora_2001.pdf): para las `n_mfw` palabras más frecuentes del corpus conjunto las frecuencias esperadas en los corpus son proporcionales a sus tamaños, $\chi^2 = \sum (O - E)^2 / E$ sobre las palabras y ambos corpus. Cuanto mayor es el valor, más difieren los corpus; crece con el tamaño de los corpus, así que solo son comparables los pares de tamaños iguales.

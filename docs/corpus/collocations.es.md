@@ -1,8 +1,8 @@
 # Colocaciones
 
-<!-- core: corpus/collocations.md:collocations 43369c2 -->
+<!-- core: corpus/collocations.md:collocations 9049027 -->
 ``` {.python .signature}
-collocations(words, window=5, measure='logdice', min_freq=2, node=None, top_n=None, side=None, *, messages=None)
+collocations(words, *, window=5, measure='logdice', min_freq=2, node=None, top_n=None, side=None, messages=None)
 ```
 
 Extracción de colocaciones: pares de palabras que aparecen juntas más a menudo de lo que daría la independencia - expresiones fijas, terminología, la combinatoria de una palabra. Las medidas de asociación son las de [Sketch Engine](https://www.sketchengine.eu/wp-content/uploads/ske-statistics.pdf) y de [`nltk.metrics.association`](https://www.nltk.org/api/nltk.metrics.association.html).
@@ -40,7 +40,7 @@ Las palabras se comparan tal cual: las mayúsculas y minúsculas, la lematizaci�
 
 ## Parámetros
 
-<!-- core: corpus/collocations.md:collocations-parameters 947d2a4 -->
+<!-- core: corpus/collocations.md:collocations-parameters c88ae93 -->
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
 | `words` | `list[str]` / `list[list[str]]` | - | Palabras del texto en orden, o una lista de los textos |
@@ -52,7 +52,7 @@ Las palabras se comparan tal cual: las mayúsculas y minúsculas, la lematizaci�
 | `side` | `str` | `None` | Con un nodo, el lado de sus colocativos: `"left"` o `"right"`; `None` - los dos |
 | `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
-Unas palabras que no son una lista de cadenas ni una lista de tales listas lanzan `SourceTypeError`, como también unas palabras la mayoría de las cuales, en el texto o en uno de los textos, contiene un espacio - textos en lugar de sus palabras; la falta de palabras lanza `SourceError`. Una medida desconocida, un `window` o un `top_n` que no es un entero de al menos uno, un `min_freq` que no es un entero, un `node` que no es una cadena y un `side` distinto de `"left"` y `"right"` o sin un nodo lanzan `ParameterError`.
+Unas palabras que no son una lista de cadenas ni una lista de tales listas lanzan `SourceTypeError`, como también unas palabras la mayoría de las cuales, en el texto o en uno de los textos, contiene un espacio - textos en lugar de sus palabras -, y un `node` que no es una cadena; la falta de palabras lanza `SourceError`. Una medida desconocida, un `window` o un `top_n` que no es un entero de al menos uno, un `min_freq` que no es un entero y un `side` distinto de `"left"` y `"right"` o sin un nodo lanzan `ParameterError`.
 
 ## Resultado
 

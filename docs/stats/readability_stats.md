@@ -1,7 +1,7 @@
 # Readability metrics
 
 ``` {.python .signature}
-ReadabilityStats(source, sents_extractor=None, words_extractor=None, preset=None, filter_nums=None)
+ReadabilityStats(source, *, sents_extractor=None, words_extractor=None, preset=None, filter_nums=None)
 ```
 
 --8<-- "stats/readability_stats.md:ReadabilityStats"
@@ -101,7 +101,7 @@ The other formulas of the core with their English coefficients - `flesch_kincaid
 { .metric-meta }
 
 ``` {.python .signature}
-calc_flesch_reading_ease(n_syllables, n_words, n_sents, a=1.0, b=62.3, c=206.835)
+calc_flesch_reading_ease(n_syllables, n_words, n_sents, *, a=1.0, b=62.3, c=206.835)
 ```
 
 --8<-- "stats/readability_stats.md:calc_flesch_reading_ease"
@@ -128,7 +128,7 @@ The scale of `describe_level` and `describe` follows the preset: the attribute `
 | `(−∞, 40)` | muy difícil | scientific and technical texts |
 
 ``` {.python .signature}
-flesch_reading_ease_to_level(flesch_reading_ease, scale='inflesz')
+flesch_reading_ease_to_level(flesch_reading_ease, *, scale='inflesz')
 ```
 
 The band of a scale of `READING_EASE_SCALES` for the reading ease: `inflesz` (above), `szigriszt` (Szigriszt-Pazos, 1993, integer bands: `muy difícil` 0-15, `árido` 16-35, `bastante difícil` 36-50, `normal` 51-65, `bastante fácil` 66-75, `fácil` 76-85, `muy fácil` 86-100) and `fernandez_huerta` (Fernández Huerta, 1959: `muy difícil` below 30, `difícil` 30-50, `bastante difícil` 50-60, `normal` 60-70, `bastante fácil` 70-80, `fácil` 80-90, `muy fácil` above 90). The `describe_level` method reads the reading ease of the object by any of them with its `scale` parameter.
@@ -305,7 +305,7 @@ Source: Muñoz Baquedano, M. Legibilidad y variabilidad de los textos. *Boletín
 { .metric-meta }
 
 ``` {.python .signature}
-calc_sol_grade(n_complex, n_sents, a=0.74, b=-2.51)
+calc_sol_grade(n_complex, n_sents, *, a=0.74, b=-2.51)
 ```
 
 The years of schooling needed to read a Spanish text: the conversion of Contreras et al. of its [SMOG index](#smog_index) `S`, computed with the original coefficients, into the grade of the English scale. The higher the value, the harder the text. `ReadabilityStats` passes the number of words of three or more syllables.
@@ -384,7 +384,7 @@ The grade formulas of esTS (`ests.constants.READABILITY_GRADE_STATS`) are Crawfo
     Crawford was fitted on primary school readers and saturates for adult texts; SOL was fitted on health education materials. The consensus grade of a technical text mostly reflects the reading ease band.
 
 ``` {.python .signature}
-calc_consensus_grade(grades, flesch_reading_ease=None, preset='general')
+calc_consensus_grade(grades, *, flesch_reading_ease=None, preset='general')
 ```
 
 The median of the values of the grade formulas rounded half up, together with the reading ease converted into years of schooling by `flesch_reading_ease_to_grade` with the scale of the preset, not rounded.
@@ -405,7 +405,7 @@ Raises:
 - `SourceTypeError` - grades that are not a list.
 
 ``` {.python .signature}
-flesch_reading_ease_to_grade(flesch_reading_ease, preset='general')
+flesch_reading_ease_to_grade(flesch_reading_ease, *, preset='general')
 ```
 
 Conversion of the Flesch reading ease into years of schooling for the consensus grade by the bands of the scale of the preset, `ests.constants.READING_EASE_GRADES`: the grade of the first band whose lower bound the value reaches, or 13 below the last bound; values above 100 belong to the first band. With the `general` preset, through the text types of the INFLESZ bands and the school stages of Spain:
@@ -455,7 +455,7 @@ Raises:
 { .metric-meta }
 
 ``` {.python .signature}
-calc_reading_time(n_words, wpm=278)
+calc_reading_time(n_words, *, wpm=278)
 ```
 
 --8<-- "stats/readability_stats.md:calc_reading_time"
@@ -494,7 +494,7 @@ Sources: Brysbaert, M. How many words do we read per minute? A review and meta-a
 { .metric-meta }
 
 ``` {.python .signature}
-calc_smog_index(n_complex, n_sents, a=1.043, b=30, c=3.1291)
+calc_smog_index(n_complex, n_sents, *, a=1.043, b=30, c=3.1291)
 ```
 
 --8<-- "stats/readability_stats.md:calc_smog_index"

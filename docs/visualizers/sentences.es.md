@@ -1,7 +1,7 @@
 # Longitudes de las oraciones
 
 ``` {.python .signature}
-sentence_lengths_plot(source, window=10, inset=True, ax=None, labels=None, sents_extractor=None, words_extractor=None)
+sentence_lengths_plot(source, *, window=10, inset=True, ax=None, labels=None, sents_extractor=None, words_extractor=None)
 ```
 
 <!-- core: visualizers/sentences.md:sentence_lengths_plot 18f03c2 -->
@@ -44,7 +44,7 @@ La fuente y los extractores lanzan los errores de `sentence_lengths`, y la falta
 ## Longitudes de las oraciones { #sentence_lengths }
 
 ``` {.python .signature}
-sentence_lengths(source, sents_extractor=None, words_extractor=None)
+sentence_lengths(source, *, sents_extractor=None, words_extractor=None)
 ```
 
 Las longitudes de las oraciones en palabras, en orden: las oraciones del documento de una cadena o un `Document` y sus palabras con una letra o una cifra, o, con un extractor, las oraciones del extractor de oraciones y sus palabras del extractor de palabras en una cadena; un `Document` conserva las suyas. Las oraciones sin palabras se omiten. Las longitudes ya hechas (enteros no negativos en una secuencia o un iterador) se usan tal cual. Los argumentos son los de `sentence_lengths_plot`.

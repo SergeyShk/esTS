@@ -1,7 +1,7 @@
 # Extracción de palabras
 
 ``` {.python .signature}
-WordsExtractor(tokenizer=None, filter_punct=True, filter_nums=False, use_lexemes=False, stopwords=None, lowercase=False, ngram_range=(1, 1), min_len=0, max_len=0)
+WordsExtractor(*, tokenizer=None, filter_punct=True, filter_nums=False, use_lexemes=False, stopwords=None, lowercase=False, ngram_range=(1, 1), min_len=0, max_len=0)
 ```
 
 <!-- core: extractors/words.md:WordsExtractor ee077d8 -->
@@ -75,12 +75,12 @@ La clase extiende el `WordsExtractor` del núcleo [anyTS](https://sergeyshk.gith
 
 Un texto que no es una cadena y un tokenizador que no es invocable o no devuelve cadenas lanzan `SourceTypeError`.
 
-<!-- core: extractors/words.md:WordsExtractor-get_most_common 7c47d0f -->
-`get_most_common(top_n=10)` devuelve las palabras más frecuentes del texto como una lista de pares (palabra, frecuencia), la más frecuente primero.
+<!-- core: extractors/words.md:WordsExtractor-get_most_common 3c53226 -->
+`get_most_common(*, top_n=10)` devuelve las palabras más frecuentes del texto como una lista de pares (palabra, frecuencia), la más frecuente primero.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
-| `n` | `int` | `10` | Número de palabras más frecuentes |
+| `top_n` | `int` | `10` | Número de palabras más frecuentes |
 
 Un número que no es un entero de al menos uno lanza `ParameterError`.
 
@@ -90,7 +90,7 @@ Un número que no es un entero de al menos uno lanza `ParameterError`.
 === "Código"
 
     ``` python
-    we.get_most_common(3)
+    we.get_most_common(top_n=3)
     ```
 
 === "Resultado"

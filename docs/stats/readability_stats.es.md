@@ -1,7 +1,7 @@
 # Métricas de legibilidad
 
 ``` {.python .signature}
-ReadabilityStats(source, sents_extractor=None, words_extractor=None, preset=None, filter_nums=None)
+ReadabilityStats(source, *, sents_extractor=None, words_extractor=None, preset=None, filter_nums=None)
 ```
 
 <!-- core: stats/readability_stats.md:ReadabilityStats cb513c1 -->
@@ -110,7 +110,7 @@ Las demás fórmulas del núcleo con sus coeficientes ingleses - `flesch_kincaid
 { .metric-meta }
 
 ``` {.python .signature}
-calc_flesch_reading_ease(n_syllables, n_words, n_sents, a=1.0, b=62.3, c=206.835)
+calc_flesch_reading_ease(n_syllables, n_words, n_sents, *, a=1.0, b=62.3, c=206.835)
 ```
 
 <!-- core: stats/readability_stats.md:calc_flesch_reading_ease b94d937 -->
@@ -142,7 +142,7 @@ La escala de `describe_level` y `describe` sigue el preajuste: el atributo `pres
 | `(−∞, 40)` | muy difícil | textos científicos y técnicos |
 
 ``` {.python .signature}
-flesch_reading_ease_to_level(flesch_reading_ease, scale='inflesz')
+flesch_reading_ease_to_level(flesch_reading_ease, *, scale='inflesz')
 ```
 
 El nivel de una escala de `READING_EASE_SCALES` para la facilidad de lectura: `inflesz` (arriba), `szigriszt` (Szigriszt-Pazos, 1993, niveles enteros: `muy difícil` 0-15, `árido` 16-35, `bastante difícil` 36-50, `normal` 51-65, `bastante fácil` 66-75, `fácil` 76-85, `muy fácil` 86-100) y `fernandez_huerta` (Fernández Huerta, 1959: `muy difícil` por debajo de 30, `difícil` 30-50, `bastante difícil` 50-60, `normal` 60-70, `bastante fácil` 70-80, `fácil` 80-90, `muy fácil` por encima de 90). El método `describe_level` lee la facilidad de lectura del objeto con cualquiera de ellas mediante su parámetro `scale`.
@@ -336,7 +336,7 @@ Fuente: Muñoz Baquedano, M. Legibilidad y variabilidad de los textos. *Boletín
 { .metric-meta }
 
 ``` {.python .signature}
-calc_sol_grade(n_complex, n_sents, a=0.74, b=-2.51)
+calc_sol_grade(n_complex, n_sents, *, a=0.74, b=-2.51)
 ```
 
 Los años de escolaridad necesarios para leer un texto en español: la conversión de Contreras et al. de su [índice SMOG](#smog_index) `S`, calculado con los coeficientes originales, en el grado de la escala inglesa. Cuanto mayor es el valor, más difícil es el texto. `ReadabilityStats` pasa el número de palabras de tres o más sílabas.
@@ -469,7 +469,7 @@ Las fórmulas de grado de esTS (`ests.constants.READABILITY_GRADE_STATS`) son Cr
     Crawford se ajustó con lecturas de primaria y se satura en los textos para adultos; SOL se ajustó con materiales de educación sanitaria. El grado de consenso de un texto técnico refleja sobre todo el nivel de la facilidad de lectura.
 
 ``` {.python .signature}
-calc_consensus_grade(grades, flesch_reading_ease=None, preset='general')
+calc_consensus_grade(grades, *, flesch_reading_ease=None, preset='general')
 ```
 
 La mediana de los valores de las fórmulas de grado redondeados al entero más próximo (las mitades hacia arriba), junto con la facilidad de lectura convertida en años de escolaridad con `flesch_reading_ease_to_grade` según la escala del preajuste, sin redondear.
@@ -490,7 +490,7 @@ Excepciones:
 - `SourceTypeError` - unos grados que no son una lista.
 
 ``` {.python .signature}
-flesch_reading_ease_to_grade(flesch_reading_ease, preset='general')
+flesch_reading_ease_to_grade(flesch_reading_ease, *, preset='general')
 ```
 
 Conversión de la facilidad de lectura de Flesch en años de escolaridad para el grado de consenso según los niveles de la escala del preajuste, `ests.constants.READING_EASE_GRADES`: el grado del primer nivel cuyo límite inferior alcanza el valor, o 13 por debajo del último límite; los valores por encima de 100 corresponden al primer nivel. Con el preajuste `general`, a través de los tipos de texto de los niveles INFLESZ y las etapas escolares de España:
@@ -540,7 +540,7 @@ Excepciones:
 { .metric-meta }
 
 ``` {.python .signature}
-calc_reading_time(n_words, wpm=278)
+calc_reading_time(n_words, *, wpm=278)
 ```
 
 <!-- core: stats/readability_stats.md:calc_reading_time a9233be -->
@@ -586,7 +586,7 @@ Fuentes: Brysbaert, M. How many words do we read per minute? A review and meta-a
 { .metric-meta }
 
 ``` {.python .signature}
-calc_smog_index(n_complex, n_sents, a=1.043, b=30, c=3.1291)
+calc_smog_index(n_complex, n_sents, *, a=1.043, b=30, c=3.1291)
 ```
 
 <!-- core: stats/readability_stats.md:calc_smog_index 8eac9a0 -->
@@ -612,13 +612,13 @@ El índice está ajustado para el inglés y queda fuera de `get_stats`; para el 
 
 ## Métodos
 
-<!-- core: stats/readability_stats.md:ReadabilityStats-describe_grade 01276a5 -->
-`describe_grade(stat)` devuelve la etapa escolar y la edad del lector para el grado de consenso o la fórmula de grado `stat`, `consensus_grade` por defecto; otra métrica lanza `ParameterError`.
+<!-- core: stats/readability_stats.md:ReadabilityStats-describe_grade a9e32a9 -->
+`describe_grade(stat)` devuelve la etapa escolar y la edad del lector para el grado de consenso o la fórmula de grado `stat`, `consensus_grade` por defecto; un nombre que no es una estadística de la clase lanza `UnknownStatError`, y otra métrica, `ParameterError`.
 
 Las fórmulas de grado de esTS son `crawford_grade` y `sol_grade`.
 
-<!-- core: stats/readability_stats.md:ReadabilityStats-describe_level d50eec4 -->
-`describe_level(stat)` devuelve el nivel de la escala de interpretación (`level_scale`) de la métrica `stat`, `flesch_reading_ease` por defecto; una métrica sin escala de niveles y un valor no definido (nan) lanzan `ParameterError`.
+<!-- core: stats/readability_stats.md:ReadabilityStats-describe_level 58204fe -->
+`describe_level(stat)` devuelve el nivel de la escala de interpretación (`level_scale`) de la métrica `stat`, `flesch_reading_ease` por defecto; un nombre que no es una estadística de la clase lanza `UnknownStatError`, y una métrica sin escala de niveles y un valor no definido (nan), `ParameterError`.
 
 En esTS las métricas con escala de niveles son `flesch_reading_ease`, `mu_index` y `lix`, y `describe_level(stat, scale)` acepta además una escala `scale` de `READING_EASE_SCALES` para la facilidad de lectura - `inflesz`, `szigriszt` o `fernandez_huerta` - en lugar de la escala del preajuste, `None` por defecto; una escala indicada para otra métrica y una escala desconocida lanzan `ParameterError`. `level_scale(stat)` devuelve la escala de una métrica como límites inferiores y sus niveles - para la facilidad de lectura, la escala del preajuste - o `None` para una métrica sin escala de niveles, RIX incluido.
 

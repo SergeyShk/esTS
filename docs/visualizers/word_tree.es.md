@@ -1,8 +1,8 @@
 # Árbol de palabras
 
-<!-- core: visualizers/word_tree.md:wordtree 80b6340 -->
+<!-- core: visualizers/word_tree.md:wordtree 9ca3115 -->
 ``` {.python .signature}
-wordtree(texts, keyword, max_n=5, max_per_n=8, *, messages=None, **kwargs)
+wordtree(texts, keyword, *, max_n=5, max_per_n=8, messages=None, **kwargs)
 ```
 
 La construcción de un [árbol de palabras](https://www.weblyzard.com/word-tree/) de los contextos de una palabra clave: en cada lista de palabras, como una oración, se cuentan los N-gramas de hasta `max_n` palabras que empiezan o terminan en la palabra clave. Cada nivel conserva los `max_per_n` N-gramas más frecuentes que continúan uno más corto ya conservado, alfabéticamente si empatan; se unen en dos árboles, tras la palabra clave y ante ella, con el tamaño de la letra según la frecuencia ([Wattenberg y Viégas 2008](https://www.cg.tuwien.ac.at/courses/InfoVis/HallOfFame/2011/Gruppe05/Homepage/Paper/wordtree-paper-wattenberg.pdf)). Para dibujarlo hacen falta los ejecutables de [Graphviz](https://graphviz.org/download/).

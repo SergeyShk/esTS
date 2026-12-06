@@ -1,8 +1,8 @@
 # Dispersión de las palabras
 
-<!-- core: corpus/dispersion.md:dispersion f58d196 -->
+<!-- core: corpus/dispersion.md:dispersion 31538da -->
 ``` {.python .signature}
-dispersion(words, parts=10, word=None, min_freq=1, *, messages=None)
+dispersion(words, *, parts=10, word=None, min_freq=1, messages=None)
 ```
 
 La dispersión de una palabra es lo uniformemente que se reparte por las partes de un texto o de un corpus. La frecuencia no distingue una palabra que aparece una vez en cada capítulo de otra reunida en un solo capítulo; las medidas de dispersión ([Gries 2008](https://www.stgries.info/research/2008_STG_Dispersion_IJCL.pdf), [2020](https://www.stgries.info/research/2020_STG_Dispersion_PHCL.pdf)) la complementan.
@@ -67,7 +67,7 @@ Los párrafos de un texto los da [`split_paragraphs`](../extractors/sentences.md
 
 ## Parámetros
 
-<!-- core: corpus/dispersion.md:dispersion-parameters 815cffd -->
+<!-- core: corpus/dispersion.md:dispersion-parameters 24f8ecc -->
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
 | `words` | `list[str]` | - | Palabras del texto en orden |
@@ -76,7 +76,7 @@ Los párrafos de un texto los da [`split_paragraphs`](../extractors/sentences.md
 | `min_freq` | `int` | `1` | Frecuencia mínima de una palabra |
 | `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
-Unas palabras que no son una lista de cadenas lanzan `SourceTypeError`, y la falta de palabras, `SourceError`. Un `parts` que no es ni un entero de 2 al número de palabras ni dos o más enteros positivos que lo sumen, un `word` que no es una cadena y un `min_freq` que no es un entero lanzan `ParameterError`.
+Unas palabras que no son una lista de cadenas y un `word` que no es una cadena lanzan `SourceTypeError`, y la falta de palabras, `SourceError`. Un `parts` que no es ni un entero de 2 al número de palabras ni dos o más enteros positivos que lo sumen y un `min_freq` que no es un entero lanzan `ParameterError`.
 
 ## Resultado
 
