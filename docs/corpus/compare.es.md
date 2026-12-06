@@ -338,9 +338,9 @@ Excepciones:
     ``` python
     from ests.corpus import split_windows
 
-    split_windows("Uno dos tres cuatro cinco", 2, min_words=1)
-    split_windows("El gato duerme mucho. ¿Dónde está el perro?", 4)
-    split_windows('Dijo "adiós" y se fue ya', 2)
+    split_windows("Uno dos tres cuatro cinco", window=2, min_words=1)
+    split_windows("El gato duerme mucho. ¿Dónde está el perro?", window=4)
+    split_windows('Dijo "adiós" y se fue ya', window=2)
     ```
 
 === "Resultado"

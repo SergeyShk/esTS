@@ -381,7 +381,7 @@ Raises:
 
     text = "Sin embargo, el plan no se aprobó."
     words = [Word(*word) for word in iter_text_words(text)]
-    find_connector_highlights(words, [Sent(0, len(text), len(words))], text)
+    find_connector_highlights(words, [Sent(0, len(text), len(words))], text=text)
     ```
 
 === "Result"

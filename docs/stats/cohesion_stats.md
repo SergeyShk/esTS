@@ -402,7 +402,7 @@ SpanishConnectorMatcher(connectors)
 
     ``` python
     matcher.is_subordinator(matcher.find(["Ya", "que", "estás", "aquí"])[0])
-    matcher.is_subordinator(matcher.find(["Porque", "llovía"])[0], "SCONJ")
+    matcher.is_subordinator(matcher.find(["Porque", "llovía"])[0], pos="SCONJ")
     ```
 
 === "Result"

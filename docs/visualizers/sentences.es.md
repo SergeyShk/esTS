@@ -21,7 +21,7 @@ sl.download()
 text = next(
     record["text"] for record in sl.get_records(author="unamuno") if record["title"] == "Niebla"
 )
-chapter = split_windows(text, 2000)[1]
+chapter = split_windows(text, window=2000)[1]
 sentence_lengths_plot(chapter, window=10)
 ```
 

@@ -161,7 +161,7 @@ Excepciones:
     ``` python
     from ests.readability_stats import flesch_reading_ease_to_level
 
-    flesch_reading_ease_to_level(53.5), flesch_reading_ease_to_level(53.5, "szigriszt")
+    flesch_reading_ease_to_level(53.5), flesch_reading_ease_to_level(53.5, scale="szigriszt")
     ```
 
 === "Resultado"
@@ -519,8 +519,8 @@ Excepciones:
     ``` python
     from ests.readability_stats import calc_consensus_grade, flesch_reading_ease_to_grade
 
-    flesch_reading_ease_to_grade(53.545), flesch_reading_ease_to_grade(53.545, "classic")
-    calc_consensus_grade([5.813, 9.258], 53.545)
+    flesch_reading_ease_to_grade(53.545), flesch_reading_ease_to_grade(53.545, preset="classic")
+    calc_consensus_grade([5.813, 9.258], flesch_reading_ease=53.545)
     ```
 
 === "Resultado"

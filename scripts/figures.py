@@ -56,7 +56,7 @@ TEXTS = {
         },
         "stats": (
             ("BasicStats", "words", "n_words"),
-            ("ReadabilityStats", "reading ease", "flesch_reading_easy"),
+            ("ReadabilityStats", "reading ease", "flesch_reading_ease"),
             ("DiversityStats", "TTR", "ttr"),
             ("MorphStats", "nouns", "nouns"),
             ("SyntaxStats", "tree depth", "tree_depth"),
@@ -92,7 +92,7 @@ TEXTS = {
         },
         "stats": (
             ("BasicStats", "palabras", "n_words"),
-            ("ReadabilityStats", "facilidad de lectura", "flesch_reading_easy"),
+            ("ReadabilityStats", "facilidad de lectura", "flesch_reading_ease"),
             ("DiversityStats", "TTR", "ttr"),
             ("MorphStats", "sustantivos", "nouns"),
             ("SyntaxStats", "profundidad del árbol", "tree_depth"),
@@ -149,7 +149,7 @@ def values() -> dict[str, float]:
     """One value of each class of the figure on the text of the example"""
     return {
         "n_words": BasicStats(EXAMPLE).n_words,
-        "flesch_reading_easy": ReadabilityStats(EXAMPLE).flesch_reading_easy,
+        "flesch_reading_ease": ReadabilityStats(EXAMPLE).flesch_reading_ease,
         "ttr": DiversityStats(EXAMPLE).ttr,
         "tree_depth": SyntaxStats(EXAMPLE).tree_depth,
         "noun_overlap_adjacent": CohesionStats(EXAMPLE).noun_overlap_adjacent,

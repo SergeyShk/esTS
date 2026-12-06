@@ -41,7 +41,7 @@ novels = {
 
 we = WordsExtractor(lowercase=True)
 texts = [
-    we.extract(window) for title in titles for window in split_windows(novels[title], 1000)[:5]
+    we.extract(window) for title in titles for window in split_windows(novels[title], window=1000)[:5]
 ]
 fingerprinting(texts, segment_len=100, metric=calc_simpson_index, x_size=1000, y_size=330)
 ```

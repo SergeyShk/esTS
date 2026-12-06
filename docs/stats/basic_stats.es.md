@@ -178,7 +178,7 @@ Las partes de una clase son sus `part_kinds`: `CohesionStats`, cuyos enlaces van
 
     text = "El gato duerme en la ventana. Un perro ladra fuerte en el patio.\n\nUn pájaro canta."
     BasicStats.by_parts(text)[["start", "end", "n_words", "n_syllables"]]
-    BasicStats.by_parts(text, "paragraphs")[["start", "end", "n_sents", "n_words"]]
+    BasicStats.by_parts(text, kind="paragraphs")[["start", "end", "n_sents", "n_words"]]
     ```
 
 === "Resultado"
