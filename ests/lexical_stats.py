@@ -218,15 +218,17 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         """
         words = [
             word
-            for word in get_tree(self._document(source)).words
-            if has_words(word.form) and not is_number(word.form, NUMBER_PATTERN)
+            for word in get_tree(self.document_of(source)).words
+            if has_words(word.form) and not is_number(word.form, pattern=NUMBER_PATTERN)
         ]
         if words and not any(word.upos for word in words):
             raise SourceError(self.messages["no_pos"])
         return [
             LexicalWord(
                 word.form,
-                lemma_key(_without_period(word.form), word.upos == "PROPN", word.upos or ""),
+                lemma_key(
+                    _without_period(word.form), proper=word.upos == "PROPN", pos=word.upos or ""
+                ),
                 _token_info(word).content,
                 word.upos == "PROPN",
                 _is_abbreviation(word),
@@ -248,7 +250,7 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         """
         return tuple(
             lemma_key(_without_period(word)) if proper and lemma not in self.freq_dict else lemma
-            for word, lemma, proper in zip(self.words, self.lemmas, self._proper, strict=True)
+            for word, lemma, proper in zip(self.words, self.lemmas, self.proper, strict=True)
         )
 
     def rank(self, lemma: str) -> int | None:

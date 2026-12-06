@@ -235,14 +235,14 @@ class VerseStats(Stats):
     # is a paragraph
     part_kinds = ("paragraphs",)
 
-    def __init__(self, source: str | Document, seseo: bool = False):
+    def __init__(self, source: str | Document, *, seseo: bool = False):
         check_bool(seseo, "seseo")
         if is_document(source):
             text = source.text
         elif isinstance(source, str):
             text = source
         else:
-            raise source_type_error(self.messages, source)
+            raise source_type_error(source, messages=self.messages)
         if not LETTER.search(text):
             raise SourceError("The data source has no words")
         lines = _parse_lines(text)
@@ -295,7 +295,7 @@ class VerseStats(Stats):
         self.patterns = tuple(_pattern(scansion) for scansion in scansions)
         self.c_feet = dict(sorted(Counter(scansion.length for scansion in scansions).items()))
         self.mean_line_len = safe_divide(
-            sum(scansion.length for scansion in scansions), len(scansions), nan
+            sum(scansion.length for scansion in scansions), len(scansions), default=nan
         )
 
         metrical = [scansion for scansion in scansions if scansion.length == self.n_feet]
@@ -323,9 +323,9 @@ class VerseStats(Stats):
         )
         self.c_clausulas = {name: clausulas[name] for name in VERSE_CLAUSULAS if clausulas[name]}
         n_clausulas = sum(clausulas.values())
-        self.p_masculine = safe_divide(clausulas[VERSE_CLAUSULAS[0]], n_clausulas, nan)
-        self.p_feminine = safe_divide(clausulas[VERSE_CLAUSULAS[1]], n_clausulas, nan)
-        self.p_dactylic = safe_divide(clausulas[VERSE_CLAUSULAS[2]], n_clausulas, nan)
+        self.p_masculine = safe_divide(clausulas[VERSE_CLAUSULAS[0]], n_clausulas, default=nan)
+        self.p_feminine = safe_divide(clausulas[VERSE_CLAUSULAS[1]], n_clausulas, default=nan)
+        self.p_dactylic = safe_divide(clausulas[VERSE_CLAUSULAS[2]], n_clausulas, default=nan)
 
         vowels = Counter(
             _nucleus(unit.text) for line in lines for unit in line.units if unit.stressed
@@ -338,7 +338,7 @@ class VerseStats(Stats):
         )
         rhymes = Counter(kind for kind in kinds if kind is not None)
         self.c_rhymes = {kind: rhymes[kind] for kind in VERSE_RHYMES if rhymes[kind]}
-        self.p_rhymed = safe_divide(sum(rhymes.values()), len(lines), nan)
+        self.p_rhymed = safe_divide(sum(rhymes.values()), len(lines), default=nan)
         self.form = _form(self, labels, kinds)
 
     def parse(self, source: str | Document) -> Document:
@@ -1234,7 +1234,7 @@ def detect_meter(text: str) -> str | None:
     return VerseStats(text).meter
 
 
-def rhyme_scheme(text: str, seseo: bool = False) -> str:
+def rhyme_scheme(text: str, *, seseo: bool = False) -> str:
     """
     Detecting the rhyme scheme of a poem
 

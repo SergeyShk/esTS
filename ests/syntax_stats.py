@@ -374,7 +374,10 @@ def is_subordinate_clause_head(token: TreeWord) -> bool:
         bool: Result of the check
     """
     return _core_is_subordinate_clause_head(
-        token, _is_clause_head, _verb_form, is_subordinating_mark=_is_subordinating_mark
+        token,
+        is_clause_head=_is_clause_head,
+        verb_form=_verb_form,
+        is_subordinating_mark=_is_subordinating_mark,
     )
 
 
@@ -398,7 +401,10 @@ def is_infinitive_clause_head(token: TreeWord) -> bool:
         bool: Result of the check
     """
     return _core_is_infinitive_clause_head(
-        token, _is_clause_head, _verb_form, is_subordinating_mark=_is_subordinating_mark
+        token,
+        is_clause_head=_is_clause_head,
+        verb_form=_verb_form,
+        is_subordinating_mark=_is_subordinating_mark,
     )
 
 
@@ -419,7 +425,7 @@ def is_subordinating_mark(token: TreeWord) -> bool:
     Returns:
         bool: Result of the check
     """
-    if not _core_is_subordinating_mark(token, SUBORDINATING_MARKS):
+    if not _core_is_subordinating_mark(token, subordinating_marks=SUBORDINATING_MARKS):
         return False
     if token.form.lower() != "que":
         return True
@@ -455,7 +461,10 @@ def is_infinitive_clause(token: TreeWord) -> bool:
         bool: Result of the check
     """
     return _core_is_infinitive_clause(
-        token, _is_infinitive_periphrasis, _is_clause_head, _verb_form
+        token,
+        is_infinitive_periphrasis=_is_infinitive_periphrasis,
+        is_clause_head=_is_clause_head,
+        verb_form=_verb_form,
     )
 
 
@@ -596,7 +605,7 @@ def is_participle_clause(token: TreeWord) -> bool:
     Returns:
         bool: Result of the check
     """
-    return _core_is_participle_clause(token, _verb_form)
+    return _core_is_participle_clause(token, verb_form=_verb_form)
 
 
 _core_is_participle_clause = unchecked(anyts.syntax_stats.is_participle_clause)
@@ -667,7 +676,7 @@ def predicate_form(token: TreeWord) -> str:
     Returns:
         str: Fin, Inf, Ger or Part, an empty string for a word with no verb form
     """
-    return _core_predicate_form(token, _verb_form)
+    return _core_predicate_form(token, verb_form=_verb_form)
 
 
 @_takes_word
@@ -685,7 +694,7 @@ def is_predicate(token: TreeWord) -> bool:
     Returns:
         bool: Result of the check
     """
-    return _core_is_predicate(token, _verb_form)
+    return _core_is_predicate(token, verb_form=_verb_form)
 
 
 _core_is_predicate = unchecked(anyts.syntax_stats.is_predicate)

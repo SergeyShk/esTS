@@ -154,19 +154,22 @@ def test_classic_nausea(ss):
 
 def test_academic_nausea():
     # The stopwords en, en, un are left out of the most frequent words, not of the text
-    assert calc_academic_nausea(riddle, 1) == pytest.approx(100 * 2 / 12)
-    assert calc_academic_nausea(riddle, 3) == pytest.approx(100 * 5 / 12)
-    assert calc_academic_nausea(riddle, 100) == pytest.approx(100 * 9 / 12)
-    assert calc_academic_nausea(riddle, 100, stopwords=[]) == 100.0
+    assert calc_academic_nausea(riddle, top_n=1) == pytest.approx(100 * 2 / 12)
+    assert calc_academic_nausea(riddle, top_n=3) == pytest.approx(100 * 5 / 12)
+    assert calc_academic_nausea(riddle, top_n=100) == pytest.approx(100 * 9 / 12)
+    assert calc_academic_nausea(riddle, top_n=100, stopwords=[]) == 100.0
     assert StyleStats(riddle_text, top_n=3).academic_nausea == pytest.approx(100 * 5 / 12)
-    assert calc_academic_nausea([], 3) == 0.0
+    assert calc_academic_nausea([], top_n=3) == 0.0
 
 
 def test_find_nausea_words():
-    assert find_nausea_words(riddle, 3) == {"tres": 2, "tristes": 2, "tigres": 1}
+    assert find_nausea_words(riddle, top_n=3) == {"tres": 2, "tristes": 2, "tigres": 1}
     # A list of stopwords is compared in any case and replaces is_stopword
-    assert find_nausea_words(riddle, 2, stopwords=["TRES", "Tristes"]) == {"en": 2, "tigres": 1}
-    assert find_nausea_words([], 3) == {}
+    assert find_nausea_words(riddle, top_n=2, stopwords=["TRES", "Tristes"]) == {
+        "en": 2,
+        "tigres": 1,
+    }
+    assert find_nausea_words([], top_n=3) == {}
 
 
 def test_nausea_words():
@@ -290,7 +293,7 @@ def test_phrase_density_of_cliches_in_context():
 def test_is_cliche_in_context():
     words = ["sírvase", "usted", "indicarme"]
     assert is_cliche_in_context(words, "sírvase", 0, 1)
-    assert not is_cliche_in_context(words, "sírvase", 0, 1, [0, 0, 1])
+    assert not is_cliche_in_context(words, "sírvase", 0, 1, sentences=[0, 0, 1])
     assert not is_cliche_in_context(["sírvase", "usted", "el", "plato", "ahora"], "sírvase", 0, 1)
     assert is_cliche_in_context(["dar", "curso"], "dar curso", 0, 2)
 
@@ -454,7 +457,7 @@ def test_print_stats(ss, capsys):
 def test_sets_of_words():
     """Stopwords, clichés, keywords and phrases may be sets, the order of a list not counting"""
     words = ["sin", "embargo", "el", "gato", "duerme", "sin", "embargo"]
-    assert calc_water(words, {"el"}) == calc_water(words, ["el"])
+    assert calc_water(words, stopwords={"el"}) == calc_water(words, stopwords=["el"])
     assert calc_keyword_density(words, {"gato"}) == calc_keyword_density(words, ["gato"])
     phrases = frozenset({"sin embargo"})
     assert calc_phrase_density(words, phrases) == calc_phrase_density(words, ["sin embargo"])

@@ -104,7 +104,7 @@ def test_connectors_by_place():
 )
 def test_subordinators(words, pos, expected):
     matcher = CohesionStats.connector_matcher()
-    assert matcher.is_subordinator(matcher.find(words)[0], pos) is expected
+    assert matcher.is_subordinator(matcher.find(words)[0], pos=pos) is expected
 
 
 @pytest.mark.parametrize(

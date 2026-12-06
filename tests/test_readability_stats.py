@@ -20,7 +20,7 @@ from ests.exceptions import ParameterError, SourceTypeError, UnknownStatError
 from ests.readability_stats import (
     calc_consensus_grade,
     calc_crawford_grade,
-    calc_flesch_reading_easy,
+    calc_flesch_reading_ease,
     calc_gutierrez_polini_index,
     calc_lix,
     calc_mu_index,
@@ -28,8 +28,8 @@ from ests.readability_stats import (
     calc_rix,
     calc_smog_index,
     calc_sol_grade,
-    flesch_reading_easy_to_grade,
-    flesch_reading_easy_to_level,
+    flesch_reading_ease_to_grade,
+    flesch_reading_ease_to_level,
     grade_to_age,
     mu_to_level,
 )
@@ -107,19 +107,19 @@ def test_default_preset(rs):
 
 def test_coefficients_copy():
     rs = ReadabilityStats(TEXT)
-    rs.coefficients["flesch_reading_easy"] = (1.02, 60.0, 206.84)
-    assert rs.flesch_reading_easy == pytest.approx(22.942553191489367)
-    assert READABILITY_PRESETS["general"]["flesch_reading_easy"] == (1.0, 62.3, 206.835)
-    assert ReadabilityStats(TEXT).flesch_reading_easy == pytest.approx(18.66585106382979)
+    rs.coefficients["flesch_reading_ease"] = (1.02, 60.0, 206.84)
+    assert rs.flesch_reading_ease == pytest.approx(22.942553191489367)
+    assert READABILITY_PRESETS["general"]["flesch_reading_ease"] == (1.0, 62.3, 206.835)
+    assert ReadabilityStats(TEXT).flesch_reading_ease == pytest.approx(18.66585106382979)
 
 
 @pytest.mark.parametrize(
-    ("preset", "flesch_reading_easy"),
+    ("preset", "flesch_reading_ease"),
     [("general", 18.66585106382979), ("classic", 22.942553191489367)],
 )
-def test_presets(preset, flesch_reading_easy):
+def test_presets(preset, flesch_reading_ease):
     rs = ReadabilityStats(TEXT, preset=preset)
-    assert rs.flesch_reading_easy == pytest.approx(flesch_reading_easy)
+    assert rs.flesch_reading_ease == pytest.approx(flesch_reading_ease)
     assert rs.crawford_grade == pytest.approx(7.260021276595744)
 
 
@@ -127,16 +127,16 @@ def test_reading_ease_named_by_preset(capsys):
     """print_stats names the formula of the reading ease of the preset"""
     ReadabilityStats(TEXT, preset="classic").print_stats()
     assert "Flesch reading ease (Fernández Huerta)" in capsys.readouterr().out
-    assert ReadabilityStats(TEXT).stats_desc["flesch_reading_easy"].endswith("(Szigriszt-Pazos)")
+    assert ReadabilityStats(TEXT).stats_desc["flesch_reading_ease"].endswith("(Szigriszt-Pazos)")
 
 
 class TestQuoteByHand:
     """The docstring example: 10 words, 1 sentence, 23 syllables, 60 letters, 5 words of
     three or more syllables and 5 words of seven or more letters, checked by hand"""
 
-    def test_flesch_reading_easy(self, quote):
-        assert quote.flesch_reading_easy == pytest.approx(206.835 - 62.3 * 2.3 - 10)
-        assert ReadabilityStats(QUOTE, preset="classic").flesch_reading_easy == pytest.approx(
+    def test_flesch_reading_ease(self, quote):
+        assert quote.flesch_reading_ease == pytest.approx(206.835 - 62.3 * 2.3 - 10)
+        assert ReadabilityStats(QUOTE, preset="classic").flesch_reading_ease == pytest.approx(
             206.84 - 60 * 2.3 - 1.02 * 10
         )
 
@@ -178,10 +178,10 @@ class TestQuoteByHand:
         assert quote.describe_grade("crawford_grade") == "primary school, grades 4-6 (9-12 years)"
 
 
-def test_flesch_reading_easy(rs):
-    assert rs.flesch_reading_easy == pytest.approx(18.66585106382979)
-    assert calc_flesch_reading_easy(23, 10, 1) == pytest.approx(53.545)
-    assert calc_flesch_reading_easy(23, 10, 1, 1.02, 60, 206.84) == pytest.approx(58.64)
+def test_flesch_reading_ease(rs):
+    assert rs.flesch_reading_ease == pytest.approx(18.66585106382979)
+    assert calc_flesch_reading_ease(23, 10, 1) == pytest.approx(53.545)
+    assert calc_flesch_reading_ease(23, 10, 1, a=1.02, b=60, c=206.84) == pytest.approx(58.64)
 
 
 def test_gutierrez_polini_index(rs):
@@ -248,7 +248,9 @@ def test_rix(rs):
 def test_consensus_grade(rs):
     assert rs.consensus_grade == 13.0
     grades = [getattr(rs, stat) for stat in READABILITY_GRADE_STATS]
-    assert rs.consensus_grade == calc_consensus_grade(grades, rs.flesch_reading_easy, rs.preset)
+    assert rs.consensus_grade == calc_consensus_grade(
+        grades, flesch_reading_ease=rs.flesch_reading_ease, preset=rs.preset
+    )
 
 
 @pytest.mark.parametrize(("preset", "grade"), [("general", 8.0), ("classic", 8.5)])
@@ -259,9 +261,11 @@ def test_reading_ease_to_grade(preset, grade):
 @pytest.mark.parametrize("preset", ["general", "classic"])
 def test_reading_ease_by_the_preset(preset):
     rs = ReadabilityStats(TEXT, preset=preset)
-    assert rs.level_scale("flesch_reading_easy") == READING_EASE_SCALES[PRESET_SCALES[preset]]
+    assert rs.level_scale("flesch_reading_ease") == READING_EASE_SCALES[PRESET_SCALES[preset]]
     for value in (-50, 0, 40, 65, 100, 130):
-        assert rs.reading_ease_to_grade(value) == flesch_reading_easy_to_grade(value, preset)
+        assert rs.reading_ease_to_grade(value) == flesch_reading_ease_to_grade(
+            value, preset=preset
+        )
 
 
 def test_subclass_presets():
@@ -280,23 +284,23 @@ def test_subclass_presets():
 
 
 def test_calc_consensus_grade():
-    assert calc_consensus_grade([5.813, 9.258], 53.545) == 9.0
+    assert calc_consensus_grade([5.813, 9.258], flesch_reading_ease=53.545) == 9.0
     # the same reading ease is grade 11 on the INFLESZ bands and 10 on those of Flesch
-    assert calc_consensus_grade([12.0], 53.545) == 11.5
-    assert calc_consensus_grade([12.0], 53.545, "classic") == 11.0
+    assert calc_consensus_grade([12.0], flesch_reading_ease=53.545) == 11.5
+    assert calc_consensus_grade([12.0], flesch_reading_ease=53.545, preset="classic") == 11.0
     with pytest.raises(ValueError):
-        calc_consensus_grade([1.0], 50.0, "unknown")
+        calc_consensus_grade([1.0], flesch_reading_ease=50.0, preset="unknown")
     assert calc_consensus_grade([2.5, 2.5, 3.4]) == 3.0
     assert calc_consensus_grade([7.0]) == 7.0
-    assert calc_consensus_grade([], 60) == 8.0
-    assert calc_consensus_grade([8, 8, 9, 9], 60) == 8.0
+    assert calc_consensus_grade([], flesch_reading_ease=60) == 8.0
+    assert calc_consensus_grade([8, 8, 9, 9], flesch_reading_ease=60) == 8.0
     assert calc_consensus_grade([8.5]) == 9.0
     with pytest.raises(ValueError):
         calc_consensus_grade([])
 
 
 @pytest.mark.parametrize(
-    ("flesch_reading_easy", "grade"),
+    ("flesch_reading_ease", "grade"),
     [
         (120, 3),
         (80, 3),
@@ -310,13 +314,13 @@ def test_calc_consensus_grade():
         (-50, 13),
     ],
 )
-def test_flesch_reading_easy_to_grade(flesch_reading_easy, grade):
-    assert flesch_reading_easy_to_grade(flesch_reading_easy) == grade
-    assert flesch_reading_easy_to_grade(flesch_reading_easy, "general") == grade
+def test_flesch_reading_ease_to_grade(flesch_reading_ease, grade):
+    assert flesch_reading_ease_to_grade(flesch_reading_ease) == grade
+    assert flesch_reading_ease_to_grade(flesch_reading_ease, preset="general") == grade
 
 
 @pytest.mark.parametrize(
-    ("flesch_reading_easy", "grade"),
+    ("flesch_reading_ease", "grade"),
     [
         (120, 5),
         (90, 5),
@@ -331,14 +335,14 @@ def test_flesch_reading_easy_to_grade(flesch_reading_easy, grade):
         (-50, 13),
     ],
 )
-def test_flesch_reading_easy_to_grade_classic(flesch_reading_easy, grade):
+def test_flesch_reading_ease_to_grade_classic(flesch_reading_ease, grade):
     """The bands of Fernández Huerta are those of Flesch, with his own grades"""
-    assert flesch_reading_easy_to_grade(flesch_reading_easy, "classic") == grade
+    assert flesch_reading_ease_to_grade(flesch_reading_ease, preset="classic") == grade
 
 
-def test_flesch_reading_easy_to_grade_preset_error():
+def test_flesch_reading_ease_to_grade_preset_error():
     with pytest.raises(ValueError):
-        flesch_reading_easy_to_grade(50.0, "unknown")
+        flesch_reading_ease_to_grade(50.0, preset="unknown")
 
 
 @pytest.mark.parametrize(
@@ -377,13 +381,13 @@ def test_flesch_reading_easy_to_grade_preset_error():
         (29.9, "fernandez_huerta", "muy difícil"),
     ],
 )
-def test_flesch_reading_easy_to_level(value, scale, level):
-    assert flesch_reading_easy_to_level(value, scale) == level
+def test_flesch_reading_ease_to_level(value, scale, level):
+    assert flesch_reading_ease_to_level(value, scale=scale) == level
 
 
-def test_flesch_reading_easy_to_level_error():
+def test_flesch_reading_ease_to_level_error():
     with pytest.raises(ValueError):
-        flesch_reading_easy_to_level(50, "unknown")
+        flesch_reading_ease_to_level(50, scale="unknown")
 
 
 @pytest.mark.parametrize(
@@ -410,7 +414,7 @@ def test_level_of_an_undefined_value():
     with pytest.raises(ParameterError, match="finite"):
         mu_to_level(float("nan"))
     with pytest.raises(ParameterError, match="finite"):
-        flesch_reading_easy_to_level(float("nan"))
+        flesch_reading_ease_to_level(float("nan"))
 
 
 @pytest.mark.parametrize(
@@ -463,7 +467,7 @@ def test_describe_level(rs):
     # A name or a scale that is not a string is no metric and no scale
     for stat in (["lix"], np.array(["lix"]), None):
         assert rs.level_scale(stat) is None
-        with pytest.raises(ParameterError, match="no scale of bands"):
+        with pytest.raises(UnknownStatError):
             rs.describe_level(stat)
     with pytest.raises(ParameterError, match="Unknown scale"):
         rs.describe_level(scale=[])
@@ -475,7 +479,7 @@ def test_describe_level(rs):
         (
             "general",
             {
-                "flesch_reading_easy": "algo difícil",
+                "flesch_reading_ease": "algo difícil",
                 "gutierrez_polini_index": None,
                 "crawford_grade": "primary school, grades 4-6 (9-12 years)",
                 "mu_index": "difícil",
@@ -486,14 +490,14 @@ def test_describe_level(rs):
                 "reading_time": None,
             },
         ),
-        ("classic", {"flesch_reading_easy": "bastante difícil"}),
+        ("classic", {"flesch_reading_ease": "bastante difícil"}),
     ],
 )
 def test_describe(preset, expected):
     rs = ReadabilityStats(QUOTE, preset=preset)
     for stat, reading in expected.items():
         assert rs.describe(stat) == reading
-    assert rs.describe("flesch_reading_easy") == rs.describe_level()
+    assert rs.describe("flesch_reading_ease") == rs.describe_level()
     for stat in (
         "flesch_kincaid_grade",
         "coleman_liau_index",
@@ -525,9 +529,9 @@ def test_describe_unknown_metric(rs):
 
 def test_reading_time(rs):
     assert rs.reading_time == pytest.approx(94 / 278)
-    assert calc_reading_time(278, 139) == 2.0
+    assert calc_reading_time(278, wpm=139) == 2.0
     with pytest.raises(ValueError):
-        calc_reading_time(100, 0)
+        calc_reading_time(100, wpm=0)
 
 
 def test_reading_time_by_speed(rs):
@@ -569,7 +573,7 @@ def test_print_stats(capsys, rs):
         lambda: calc_gutierrez_polini_index(10, 5, 0),
         lambda: calc_crawford_grade(10, 0, 2),
         lambda: calc_sol_grade(3, 0),
-        lambda: calc_flesch_reading_easy(10, 5, 0),
+        lambda: calc_flesch_reading_ease(10, 5, 0),
     ],
 )
 def test_formulas_without_words_or_sentences(value):

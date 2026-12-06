@@ -66,13 +66,13 @@ Un preajuste fija los coeficientes `a`, `b`, `c` de la facilidad de lectura de F
 | `general` | Szigriszt-Pazos (1993), fórmula de perspicuidad | `206.835 − 1.0·ASL − 62.3·ASW` | INFLESZ (Barrio-Cantalejo et al., 2008) |
 | `classic` | Fernández Huerta (1959) | `206.84 − 1.02·ASL − 60·ASW` | los siete niveles del autor |
 
-La fórmula de Fernández Huerta toma la longitud media de la oración, con la corrección de Law (2011). La tabla de todos los coeficientes es `ests.constants.READABILITY_PRESETS`, y la escala de cada preajuste está en `PRESET_SCALES`. La descripción de `flesch_reading_easy` en `print_stats` y en el informe nombra la fórmula del preajuste (`preset_stats_desc` del núcleo, aquí `PRESET_STATS_DESC`; una clase cuyo `stats_desc` deja fuera la facilidad de lectura conserva su `stats_desc`, y `preset_stats_desc = {}` conserva unas descripciones propias).
+La fórmula de Fernández Huerta toma la longitud media de la oración, con la corrección de Law (2011). La tabla de todos los coeficientes es `ests.constants.READABILITY_PRESETS`, y la escala de cada preajuste está en `PRESET_SCALES`. La descripción de `flesch_reading_ease` en `print_stats` y en el informe nombra la fórmula del preajuste (`preset_stats_desc` del núcleo, aquí `PRESET_STATS_DESC`; una clase cuyo `stats_desc` deja fuera la facilidad de lectura conserva su `stats_desc`, y `preset_stats_desc = {}` conserva unas descripciones propias).
 
 === "Código"
 
     ``` python
     classic = ReadabilityStats(rs.bs, preset="classic")
-    rs.flesch_reading_easy, classic.flesch_reading_easy
+    rs.flesch_reading_ease, classic.flesch_reading_ease
     rs.describe_level(), classic.describe_level()
     ```
 
@@ -89,7 +89,7 @@ Una fórmula se calcula con la función de su tarjeta sobre los recuentos de `bs
 
 | Métrica | Qué mide | Rango | Un valor mayor indica |
 | :------ | :------- | :---- | :-------------------- |
-| [`flesch_reading_easy`](#flesch_reading_easy) | Facilidad de lectura según la longitud de la oración y las sílabas por palabra | En principio 0-100, por encima de 100 para los textos más simples y por debajo de 0 para los más difíciles | Un texto más fácil |
+| [`flesch_reading_ease`](#flesch_reading_ease) | Facilidad de lectura según la longitud de la oración y las sílabas por palabra | En principio 0-100, por encima de 100 para los textos más simples y por debajo de 0 para los más difíciles | Un texto más fácil |
 | [`gutierrez_polini_index`](#gutierrez_polini_index) | Comprensibilidad según las letras por palabra y la longitud de la oración | Por debajo de 95,2, la prosa corriente 30-50 | Un texto más fácil |
 | [`crawford_grade`](#crawford_grade) | Grado según las oraciones y las sílabas por cada 100 palabras | Años de escolaridad, por debajo de 0 para los textos más simples; fórmula ajustada con los cursos 1-6 | Un texto más difícil |
 | [`mu_index`](#mu_index) | Longitud media de la palabra en letras frente a su varianza | Por encima de 0, `nan` con menos de dos palabras o sin variabilidad | Un texto más fácil |
@@ -104,16 +104,16 @@ Las demás fórmulas del núcleo con sus coeficientes ingleses - `flesch_kincaid
 
 <div class="metric-card" markdown>
 
-### Facilidad de lectura de Flesch { #flesch_reading_easy }
+### Facilidad de lectura de Flesch { #flesch_reading_ease }
 
-`flesch_reading_easy` · Szigriszt-Pazos, 1993 · Fernández Huerta, 1959
+`flesch_reading_ease` · Szigriszt-Pazos, 1993 · Fernández Huerta, 1959
 { .metric-meta }
 
 ``` {.python .signature}
-calc_flesch_reading_easy(n_syllables, n_words, n_sents, a=1.0, b=62.3, c=206.835)
+calc_flesch_reading_ease(n_syllables, n_words, n_sents, a=1.0, b=62.3, c=206.835)
 ```
 
-<!-- core: stats/readability_stats.md:calc_flesch_reading_easy b94d937 -->
+<!-- core: stats/readability_stats.md:calc_flesch_reading_ease b94d937 -->
 La facilidad de lectura de un texto según la longitud media de la oración en palabras y la longitud media de la palabra en sílabas.
 
 $$
@@ -142,14 +142,14 @@ La escala de `describe_level` y `describe` sigue el preajuste: el atributo `pres
 | `(−∞, 40)` | muy difícil | textos científicos y técnicos |
 
 ``` {.python .signature}
-flesch_reading_easy_to_level(flesch_reading_easy, scale='inflesz')
+flesch_reading_ease_to_level(flesch_reading_ease, scale='inflesz')
 ```
 
 El nivel de una escala de `READING_EASE_SCALES` para la facilidad de lectura: `inflesz` (arriba), `szigriszt` (Szigriszt-Pazos, 1993, niveles enteros: `muy difícil` 0-15, `árido` 16-35, `bastante difícil` 36-50, `normal` 51-65, `bastante fácil` 66-75, `fácil` 76-85, `muy fácil` 86-100) y `fernandez_huerta` (Fernández Huerta, 1959: `muy difícil` por debajo de 30, `difícil` 30-50, `bastante difícil` 50-60, `normal` 60-70, `bastante fácil` 70-80, `fácil` 80-90, `muy fácil` por encima de 90). El método `describe_level` lee la facilidad de lectura del objeto con cualquiera de ellas mediante su parámetro `scale`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `flesch_reading_easy` | `float` | - | Valor de la facilidad de lectura |
+| `flesch_reading_ease` | `float` | - | Valor de la facilidad de lectura |
 | `scale` | `str` | `'inflesz'` | Nombre de la escala: `inflesz`, `szigriszt` o `fernandez_huerta` |
 
 Excepciones:
@@ -159,9 +159,9 @@ Excepciones:
 === "Código"
 
     ``` python
-    from ests.readability_stats import flesch_reading_easy_to_level
+    from ests.readability_stats import flesch_reading_ease_to_level
 
-    flesch_reading_easy_to_level(53.5), flesch_reading_easy_to_level(53.5, "szigriszt")
+    flesch_reading_ease_to_level(53.5), flesch_reading_ease_to_level(53.5, "szigriszt")
     ```
 
 === "Resultado"
@@ -463,16 +463,16 @@ En esTS RIX no tiene escala de niveles, así que `describe_level("rix")` lanza `
 <!-- core: stats/readability_stats.md:ReadabilityStats-consensus c4a6ea5 -->
 El atributo `consensus_grade` es la mediana de los valores de las fórmulas de grado (`grade_stats`) redondeados al entero más próximo (las mitades hacia arriba), junto con la facilidad de lectura en años de escolaridad (`reading_ease_to_grade`), sin redondear. Una biblioteca alinea los límites de `reading_ease_grades`, y de cada escala de `preset_reading_ease_grades`, con su escala de la facilidad de lectura, para que el grado de consenso y `describe` lean el valor igual.
 
-Las fórmulas de grado de esTS (`ests.constants.READABILITY_GRADE_STATS`) son Crawford y SOL. esTS convierte la facilidad de lectura en años de escolaridad según la escala del preajuste: el atributo `preset_reading_ease_grades` del núcleo da para cada preajuste los límites de `READING_EASE_GRADES` y 13 por debajo de ellos, la escala de `flesch_reading_easy_to_grade`, así que los `reading_ease_grades` del núcleo no se usan.
+Las fórmulas de grado de esTS (`ests.constants.READABILITY_GRADE_STATS`) son Crawford y SOL. esTS convierte la facilidad de lectura en años de escolaridad según la escala del preajuste: el atributo `preset_reading_ease_grades` del núcleo da para cada preajuste los límites de `READING_EASE_GRADES` y 13 por debajo de ellos, la escala de `flesch_reading_ease_to_grade`, así que los `reading_ease_grades` del núcleo no se usan.
 
 !!! warning "Aviso"
     Crawford se ajustó con lecturas de primaria y se satura en los textos para adultos; SOL se ajustó con materiales de educación sanitaria. El grado de consenso de un texto técnico refleja sobre todo el nivel de la facilidad de lectura.
 
 ``` {.python .signature}
-calc_consensus_grade(grades, flesch_reading_easy=None, preset='general')
+calc_consensus_grade(grades, flesch_reading_ease=None, preset='general')
 ```
 
-La mediana de los valores de las fórmulas de grado redondeados al entero más próximo (las mitades hacia arriba), junto con la facilidad de lectura convertida en años de escolaridad con `flesch_reading_easy_to_grade` según la escala del preajuste, sin redondear.
+La mediana de los valores de las fórmulas de grado redondeados al entero más próximo (las mitades hacia arriba), junto con la facilidad de lectura convertida en años de escolaridad con `flesch_reading_ease_to_grade` según la escala del preajuste, sin redondear.
 
 $$
 \textrm{mediana}\left(\lfloor g_1 + 0.5 \rfloor, \ldots, \lfloor g_k + 0.5 \rfloor, \textrm{grado}(\textrm{facilidad de lectura})\right)
@@ -481,7 +481,7 @@ $$
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `grades` | `list[float]` | - | Valores de las fórmulas de grado |
-| `flesch_reading_easy` | `float` | `None` | Valor de la facilidad de lectura |
+| `flesch_reading_ease` | `float` | `None` | Valor de la facilidad de lectura |
 | `preset` | `str` | `'general'` | Preajuste de coeficientes de la facilidad de lectura |
 
 Excepciones:
@@ -490,7 +490,7 @@ Excepciones:
 - `SourceTypeError` - unos grados que no son una lista.
 
 ``` {.python .signature}
-flesch_reading_easy_to_grade(flesch_reading_easy, preset='general')
+flesch_reading_ease_to_grade(flesch_reading_ease, preset='general')
 ```
 
 Conversión de la facilidad de lectura de Flesch en años de escolaridad para el grado de consenso según los niveles de la escala del preajuste, `ests.constants.READING_EASE_GRADES`: el grado del primer nivel cuyo límite inferior alcanza el valor, o 13 por debajo del último límite; los valores por encima de 100 corresponden al primer nivel. Con el preajuste `general`, a través de los tipos de texto de los niveles INFLESZ y las etapas escolares de España:
@@ -507,7 +507,7 @@ Con el preajuste `classic`, a través de la tabla de interpretación de Flesch q
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `flesch_reading_easy` | `float` | - | Valor de la facilidad de lectura |
+| `flesch_reading_ease` | `float` | - | Valor de la facilidad de lectura |
 | `preset` | `str` | `'general'` | Preajuste de coeficientes cuya escala se lee |
 
 Excepciones:
@@ -517,9 +517,9 @@ Excepciones:
 === "Código"
 
     ``` python
-    from ests.readability_stats import calc_consensus_grade, flesch_reading_easy_to_grade
+    from ests.readability_stats import calc_consensus_grade, flesch_reading_ease_to_grade
 
-    flesch_reading_easy_to_grade(53.545), flesch_reading_easy_to_grade(53.545, "classic")
+    flesch_reading_ease_to_grade(53.545), flesch_reading_ease_to_grade(53.545, "classic")
     calc_consensus_grade([5.813, 9.258], 53.545)
     ```
 
@@ -618,9 +618,9 @@ El índice está ajustado para el inglés y queda fuera de `get_stats`; para el 
 Las fórmulas de grado de esTS son `crawford_grade` y `sol_grade`.
 
 <!-- core: stats/readability_stats.md:ReadabilityStats-describe_level d50eec4 -->
-`describe_level(stat)` devuelve el nivel de la escala de interpretación (`level_scale`) de la métrica `stat`, `flesch_reading_easy` por defecto; una métrica sin escala de niveles y un valor no definido (nan) lanzan `ParameterError`.
+`describe_level(stat)` devuelve el nivel de la escala de interpretación (`level_scale`) de la métrica `stat`, `flesch_reading_ease` por defecto; una métrica sin escala de niveles y un valor no definido (nan) lanzan `ParameterError`.
 
-En esTS las métricas con escala de niveles son `flesch_reading_easy`, `mu_index` y `lix`, y `describe_level(stat, scale)` acepta además una escala `scale` de `READING_EASE_SCALES` para la facilidad de lectura - `inflesz`, `szigriszt` o `fernandez_huerta` - en lugar de la escala del preajuste, `None` por defecto; una escala indicada para otra métrica y una escala desconocida lanzan `ParameterError`. `level_scale(stat)` devuelve la escala de una métrica como límites inferiores y sus niveles - para la facilidad de lectura, la escala del preajuste - o `None` para una métrica sin escala de niveles, RIX incluido.
+En esTS las métricas con escala de niveles son `flesch_reading_ease`, `mu_index` y `lix`, y `describe_level(stat, scale)` acepta además una escala `scale` de `READING_EASE_SCALES` para la facilidad de lectura - `inflesz`, `szigriszt` o `fernandez_huerta` - en lugar de la escala del preajuste, `None` por defecto; una escala indicada para otra métrica y una escala desconocida lanzan `ParameterError`. `level_scale(stat)` devuelve la escala de una métrica como límites inferiores y sus niveles - para la facilidad de lectura, la escala del preajuste - o `None` para una métrica sin escala de niveles, RIX incluido.
 
 <!-- core: stats/readability_stats.md:ReadabilityStats-describe 3fed408 -->
 `describe(stat)` devuelve la lectura de cualquier métrica según su escala: para el grado de consenso y una fórmula de grado, la etapa escolar y la edad del lector (`describe_grade`); para una métrica con escala de niveles (`level_scale`), su nivel; para otra métrica de `grade_scales`, la etapa y la edad de los años de escolaridad que da su escala; y `None` para una métrica sin escala o con un valor no definido (nan). Un nombre que no está en `stats_desc` ni es una propiedad pública de la clase lanza `UnknownStatError`.
@@ -646,7 +646,7 @@ Las normas de esTS dan las velocidades en voz alta y en silencio, así que el m�
     ``` python
     rs.describe_grade(), rs.describe_grade("crawford_grade")
     rs.describe_level(scale="szigriszt"), rs.describe_level("mu_index")
-    rs.level_scale("flesch_reading_easy")
+    rs.level_scale("flesch_reading_ease")
     rs.reading_time_by_speed(200), rs.reading_time_by_norm("grade_4")
     {stat: rs.describe(stat) for stat in rs.get_stats()}
     rs.get_stats()
@@ -663,7 +663,7 @@ Las normas de esTS dan las velocidades en voz alta y en silencio, así que el m�
      (40, 'algo difícil'),
      (0, 'muy difícil'))
     (0.05, (0.09615384615384616, 0.08))
-    {'flesch_reading_easy': 'algo difícil',
+    {'flesch_reading_ease': 'algo difícil',
      'gutierrez_polini_index': None,
      'crawford_grade': 'primary school, grades 4-6 (9-12 years)',
      'mu_index': 'difícil',
@@ -672,7 +672,7 @@ Las normas de esTS dan las velocidades en voz alta y en silencio, así que el m�
      'rix': 'ESO (12-16 years)',
      'consensus_grade': 'ESO (12-16 years)',
      'reading_time': None}
-    {'flesch_reading_easy': 53.545000000000016,
+    {'flesch_reading_ease': 53.545000000000016,
      'gutierrez_polini_index': 33.5,
      'crawford_grade': 5.812999999999999,
      'mu_index': 50.943396226415096,

@@ -246,11 +246,14 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
     def __init__(
         self,
         source: str | Document,
+        *,
         sents_extractor: anyts.SentsExtractor | None = None,
         connectors: Mapping[str, tuple[str, str]] | None = None,
         blank_lines: bool = False,
     ):
-        super().__init__(source, sents_extractor, connectors, blank_lines)
+        super().__init__(
+            source, sents_extractor=sents_extractor, connectors=connectors, blank_lines=blank_lines
+        )
 
     @classmethod
     def load_connectors(cls) -> Mapping[str, tuple[str, str]]:
@@ -308,6 +311,7 @@ def load_connectors() -> Mapping[str, tuple[str, str]]:
 
 def find_connectors(
     words: Sequence[str],
+    *,
     connectors: Mapping[str, tuple[str, str]] | None = None,
     sent_index: int = 0,
     pos: Sequence[str | None] | None = None,
@@ -362,7 +366,7 @@ def find_connectors(
         if connectors is None
         else SpanishConnectorMatcher(connectors)
     )
-    return matcher.find(words, sent_index, pos, breaks, blocked)
+    return matcher.find(words, sent_index=sent_index, pos=pos, breaks=breaks, blocked=blocked)
 
 
 @_takes_word

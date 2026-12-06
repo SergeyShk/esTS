@@ -57,13 +57,13 @@ A preset sets the coefficients `a`, `b`, `c` of the Flesch reading ease `c − a
 | `general` | Szigriszt-Pazos (1993), fórmula de perspicuidad | `206.835 − 1.0·ASL − 62.3·ASW` | INFLESZ (Barrio-Cantalejo et al., 2008) |
 | `classic` | Fernández Huerta (1959) | `206.84 − 1.02·ASL − 60·ASW` | the seven bands of the author |
 
-The formula of Fernández Huerta takes the mean sentence length, with the correction of Law (2011). The table of all coefficients is `ests.constants.READABILITY_PRESETS`, and the scale of each preset is in `PRESET_SCALES`. The description of `flesch_reading_easy` in `print_stats` and in the report names the formula of the preset (`preset_stats_desc` of the core, here `PRESET_STATS_DESC`; a class whose `stats_desc` leaves the reading ease out keeps its `stats_desc`, and `preset_stats_desc = {}` keeps descriptions of one's own).
+The formula of Fernández Huerta takes the mean sentence length, with the correction of Law (2011). The table of all coefficients is `ests.constants.READABILITY_PRESETS`, and the scale of each preset is in `PRESET_SCALES`. The description of `flesch_reading_ease` in `print_stats` and in the report names the formula of the preset (`preset_stats_desc` of the core, here `PRESET_STATS_DESC`; a class whose `stats_desc` leaves the reading ease out keeps its `stats_desc`, and `preset_stats_desc = {}` keeps descriptions of one's own).
 
 === "Code"
 
     ``` python
     classic = ReadabilityStats(rs.bs, preset="classic")
-    rs.flesch_reading_easy, classic.flesch_reading_easy
+    rs.flesch_reading_ease, classic.flesch_reading_ease
     rs.describe_level(), classic.describe_level()
     ```
 
@@ -80,7 +80,7 @@ A formula is computed by the function of its card on the counts of `bs`. The rea
 
 | Metric | Measures | Range | Higher means |
 | :----- | :------- | :---- | :----------- |
-| [`flesch_reading_easy`](#flesch_reading_easy) | Ease of reading by the sentence length and the syllables per word | Nominally 0-100, above 100 for the simplest texts and below 0 for the hardest | An easier text |
+| [`flesch_reading_ease`](#flesch_reading_ease) | Ease of reading by the sentence length and the syllables per word | Nominally 0-100, above 100 for the simplest texts and below 0 for the hardest | An easier text |
 | [`gutierrez_polini_index`](#gutierrez_polini_index) | Comprehensibility by the letters per word and the sentence length | Below 95.2, ordinary prose 30-50 | An easier text |
 | [`crawford_grade`](#crawford_grade) | Grade by the sentences and the syllables per 100 words | Years of schooling, below 0 for the simplest texts; fitted on grades 1-6 | A harder text |
 | [`mu_index`](#mu_index) | Mean word length in letters against its variance | Above 0, `nan` with fewer than two words or without variability | An easier text |
@@ -95,16 +95,16 @@ The other formulas of the core with their English coefficients - `flesch_kincaid
 
 <div class="metric-card" markdown>
 
-### Flesch reading ease { #flesch_reading_easy }
+### Flesch reading ease { #flesch_reading_ease }
 
-`flesch_reading_easy` · Szigriszt-Pazos, 1993 · Fernández Huerta, 1959
+`flesch_reading_ease` · Szigriszt-Pazos, 1993 · Fernández Huerta, 1959
 { .metric-meta }
 
 ``` {.python .signature}
-calc_flesch_reading_easy(n_syllables, n_words, n_sents, a=1.0, b=62.3, c=206.835)
+calc_flesch_reading_ease(n_syllables, n_words, n_sents, a=1.0, b=62.3, c=206.835)
 ```
 
---8<-- "stats/readability_stats.md:calc_flesch_reading_easy"
+--8<-- "stats/readability_stats.md:calc_flesch_reading_ease"
 
 The default coefficients are those of the *fórmula de perspicuidad* of Szigriszt-Pazos (1993). The coefficients of Fernández Huerta (1959) are given by the `classic` [preset](#presets), with the correction of Law (2011): the last term takes the mean sentence length, not the number of sentences per 100 words that Fernández Huerta printed.
 
@@ -128,14 +128,14 @@ The scale of `describe_level` and `describe` follows the preset: the attribute `
 | `(−∞, 40)` | muy difícil | scientific and technical texts |
 
 ``` {.python .signature}
-flesch_reading_easy_to_level(flesch_reading_easy, scale='inflesz')
+flesch_reading_ease_to_level(flesch_reading_ease, scale='inflesz')
 ```
 
 The band of a scale of `READING_EASE_SCALES` for the reading ease: `inflesz` (above), `szigriszt` (Szigriszt-Pazos, 1993, integer bands: `muy difícil` 0-15, `árido` 16-35, `bastante difícil` 36-50, `normal` 51-65, `bastante fácil` 66-75, `fácil` 76-85, `muy fácil` 86-100) and `fernandez_huerta` (Fernández Huerta, 1959: `muy difícil` below 30, `difícil` 30-50, `bastante difícil` 50-60, `normal` 60-70, `bastante fácil` 70-80, `fácil` 80-90, `muy fácil` above 90). The `describe_level` method reads the reading ease of the object by any of them with its `scale` parameter.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `flesch_reading_easy` | `float` | - | Value of the reading ease |
+| `flesch_reading_ease` | `float` | - | Value of the reading ease |
 | `scale` | `str` | `'inflesz'` | Name of the scale: `inflesz`, `szigriszt` or `fernandez_huerta` |
 
 Raises:
@@ -145,9 +145,9 @@ Raises:
 === "Code"
 
     ``` python
-    from ests.readability_stats import flesch_reading_easy_to_level
+    from ests.readability_stats import flesch_reading_ease_to_level
 
-    flesch_reading_easy_to_level(53.5), flesch_reading_easy_to_level(53.5, "szigriszt")
+    flesch_reading_ease_to_level(53.5), flesch_reading_ease_to_level(53.5, "szigriszt")
     ```
 
 === "Result"
@@ -378,16 +378,16 @@ In esTS RIX has no scale of bands, so `describe_level("rix")` raises `ParameterE
 
 --8<-- "stats/readability_stats.md:ReadabilityStats-consensus"
 
-The grade formulas of esTS (`ests.constants.READABILITY_GRADE_STATS`) are Crawford and SOL. esTS converts the reading ease into years of schooling by the scale of the preset: the attribute `preset_reading_ease_grades` of the core gives for each preset the bounds of `READING_EASE_GRADES` and 13 below them, the scale of `flesch_reading_easy_to_grade`, so the `reading_ease_grades` of the core are not used.
+The grade formulas of esTS (`ests.constants.READABILITY_GRADE_STATS`) are Crawford and SOL. esTS converts the reading ease into years of schooling by the scale of the preset: the attribute `preset_reading_ease_grades` of the core gives for each preset the bounds of `READING_EASE_GRADES` and 13 below them, the scale of `flesch_reading_ease_to_grade`, so the `reading_ease_grades` of the core are not used.
 
 !!! warning "Warning"
     Crawford was fitted on primary school readers and saturates for adult texts; SOL was fitted on health education materials. The consensus grade of a technical text mostly reflects the reading ease band.
 
 ``` {.python .signature}
-calc_consensus_grade(grades, flesch_reading_easy=None, preset='general')
+calc_consensus_grade(grades, flesch_reading_ease=None, preset='general')
 ```
 
-The median of the values of the grade formulas rounded half up, together with the reading ease converted into years of schooling by `flesch_reading_easy_to_grade` with the scale of the preset, not rounded.
+The median of the values of the grade formulas rounded half up, together with the reading ease converted into years of schooling by `flesch_reading_ease_to_grade` with the scale of the preset, not rounded.
 
 $$
 \textrm{median}\left(\lfloor g_1 + 0.5 \rfloor, \ldots, \lfloor g_k + 0.5 \rfloor, \textrm{grade}(\textrm{reading ease})\right)
@@ -396,7 +396,7 @@ $$
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
 | `grades` | `list[float]` | - | Values of the grade formulas |
-| `flesch_reading_easy` | `float` | `None` | Value of the reading ease |
+| `flesch_reading_ease` | `float` | `None` | Value of the reading ease |
 | `preset` | `str` | `'general'` | Coefficient preset of the reading ease |
 
 Raises:
@@ -405,7 +405,7 @@ Raises:
 - `SourceTypeError` - grades that are not a list.
 
 ``` {.python .signature}
-flesch_reading_easy_to_grade(flesch_reading_easy, preset='general')
+flesch_reading_ease_to_grade(flesch_reading_ease, preset='general')
 ```
 
 Conversion of the Flesch reading ease into years of schooling for the consensus grade by the bands of the scale of the preset, `ests.constants.READING_EASE_GRADES`: the grade of the first band whose lower bound the value reaches, or 13 below the last bound; values above 100 belong to the first band. With the `general` preset, through the text types of the INFLESZ bands and the school stages of Spain:
@@ -422,7 +422,7 @@ With the `classic` preset, through the interpretation table of Flesch kept by Fe
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `flesch_reading_easy` | `float` | - | Value of the reading ease |
+| `flesch_reading_ease` | `float` | - | Value of the reading ease |
 | `preset` | `str` | `'general'` | Coefficient preset whose scale is read |
 
 Raises:
@@ -432,9 +432,9 @@ Raises:
 === "Code"
 
     ``` python
-    from ests.readability_stats import calc_consensus_grade, flesch_reading_easy_to_grade
+    from ests.readability_stats import calc_consensus_grade, flesch_reading_ease_to_grade
 
-    flesch_reading_easy_to_grade(53.545), flesch_reading_easy_to_grade(53.545, "classic")
+    flesch_reading_ease_to_grade(53.545), flesch_reading_ease_to_grade(53.545, "classic")
     calc_consensus_grade([5.813, 9.258], 53.545)
     ```
 
@@ -519,7 +519,7 @@ The grade formulas of esTS are `crawford_grade` and `sol_grade`.
 
 --8<-- "stats/readability_stats.md:ReadabilityStats-describe_level"
 
-In esTS the metrics with a scale of bands are `flesch_reading_easy`, `mu_index` and `lix`, and `describe_level(stat, scale)` also takes a `scale` of `READING_EASE_SCALES` for the reading ease - `inflesz`, `szigriszt` or `fernandez_huerta` - in place of the scale of the preset, `None` by default; a scale given for another metric and an unknown scale raise `ParameterError`. `level_scale(stat)` returns the scale of a metric as lower bounds and their bands - for the reading ease the scale of the preset - or `None` for a metric without a scale of bands, RIX included.
+In esTS the metrics with a scale of bands are `flesch_reading_ease`, `mu_index` and `lix`, and `describe_level(stat, scale)` also takes a `scale` of `READING_EASE_SCALES` for the reading ease - `inflesz`, `szigriszt` or `fernandez_huerta` - in place of the scale of the preset, `None` by default; a scale given for another metric and an unknown scale raise `ParameterError`. `level_scale(stat)` returns the scale of a metric as lower bounds and their bands - for the reading ease the scale of the preset - or `None` for a metric without a scale of bands, RIX included.
 
 --8<-- "stats/readability_stats.md:ReadabilityStats-describe"
 
@@ -540,7 +540,7 @@ The norms of esTS give the speeds aloud and silently, so the method returns the 
     ``` python
     rs.describe_grade(), rs.describe_grade("crawford_grade")
     rs.describe_level(scale="szigriszt"), rs.describe_level("mu_index")
-    rs.level_scale("flesch_reading_easy")
+    rs.level_scale("flesch_reading_ease")
     rs.reading_time_by_speed(200), rs.reading_time_by_norm("grade_4")
     {stat: rs.describe(stat) for stat in rs.get_stats()}
     rs.get_stats()
@@ -557,7 +557,7 @@ The norms of esTS give the speeds aloud and silently, so the method returns the 
      (40, 'algo difícil'),
      (0, 'muy difícil'))
     (0.05, (0.09615384615384616, 0.08))
-    {'flesch_reading_easy': 'algo difícil',
+    {'flesch_reading_ease': 'algo difícil',
      'gutierrez_polini_index': None,
      'crawford_grade': 'primary school, grades 4-6 (9-12 years)',
      'mu_index': 'difícil',
@@ -566,7 +566,7 @@ The norms of esTS give the speeds aloud and silently, so the method returns the 
      'rix': 'ESO (12-16 years)',
      'consensus_grade': 'ESO (12-16 years)',
      'reading_time': None}
-    {'flesch_reading_easy': 53.545000000000016,
+    {'flesch_reading_ease': 53.545000000000016,
      'gutierrez_polini_index': 33.5,
      'crawford_grade': 5.812999999999999,
      'mu_index': 50.943396226415096,

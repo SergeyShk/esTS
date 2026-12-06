@@ -20,7 +20,7 @@ text = next(
 )
 counts = Counter(WordsExtractor(use_lexemes=True, lowercase=True, filter_nums=True).extract(text))
 
-ax = zipf(counts, num_labels=10, show_theory=True, alpha=1.0, show_fit=True)
+ax = zipf(counts, n_labels=10, show_theory=True, alpha=1.0, show_fit=True)
 ax.figure.savefig("zipf.png")
 ```
 

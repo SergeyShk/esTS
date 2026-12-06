@@ -197,7 +197,7 @@ Marcadores de palabras preferidas y evitadas según Burrows (2007) y Craig y Kin
 | `top_n` | `int` | `None` | Número de palabras desde el principio de la lista; `None` - todas |
 | `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
-El resultado es una lista de tuplas con nombre `ZetaScore(word, dp_target, dp_comparison, zeta, log_zeta)` por Zeta descendente, por Zeta logarítmica descendente y alfabéticamente si empatan. Un corpus que no es ni una lista de cadenas ni una lista de tales listas lanza `SourceTypeError`, y un corpus sin palabras, `SourceError`; un `segment_size` o un `top_n` que no es un entero de al menos uno lanza `ParameterError`.
+El resultado es una lista de tuplas con nombre `ZetaScore(word, share_target, share_comparison, zeta, log_zeta)` por Zeta descendente, por Zeta logarítmica descendente y alfabéticamente si empatan. Un corpus que no es ni una lista de cadenas ni una lista de tales listas lanza `SourceTypeError`, y un corpus sin palabras, `SourceError`; un `segment_size` o un `top_n` que no es un entero de al menos uno lanza `ParameterError`.
 
 === "Código"
 
@@ -211,8 +211,8 @@ El resultado es una lista de tuplas con nombre `ZetaScore(word, dp_target, dp_co
 === "Resultado"
 
     ```
-    [ZetaScore(word='gato', dp_target=0.5, dp_comparison=0.0, zeta=0.5, log_zeta=2.0), ZetaScore(word='la', dp_target=0.5, dp_comparison=0.0, zeta=0.5, log_zeta=2.0)]
-    ZetaScore(word='suelo', dp_target=0.0, dp_comparison=0.5, zeta=-0.5, log_zeta=-2.0)
+    [ZetaScore(word='gato', share_target=0.5, share_comparison=0.0, zeta=0.5, log_zeta=2.0), ZetaScore(word='la', share_target=0.5, share_comparison=0.0, zeta=0.5, log_zeta=2.0)]
+    ZetaScore(word='suelo', share_target=0.0, share_comparison=0.5, zeta=-0.5, log_zeta=-2.0)
     ```
 
 <!-- core: corpus/stylometry.md:zeta_segments 33ac85a -->

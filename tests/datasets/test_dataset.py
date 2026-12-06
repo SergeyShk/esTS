@@ -35,5 +35,5 @@ def test_download_as_ests(dataset, tmp_path, monkeypatch):
 
     monkeypatch.setattr(anyts.datasets.urllib.request, "urlopen", urlopen)
     with pytest.raises(DownloadError):
-        dataset(tmp_path).download(force=True)
+        dataset(data_dir=tmp_path).download(force=True)
     assert agents == ["esTS"]

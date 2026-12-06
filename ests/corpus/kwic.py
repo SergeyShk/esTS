@@ -19,6 +19,7 @@ if TYPE_CHECKING:
 def kwic(
     source: str | Document,
     keyword: str,
+    *,
     window: int = 5,
     by_lemma: bool = False,
     ignore_case: bool = True,
@@ -72,9 +73,9 @@ def kwic(
     return anyts.corpus.kwic(
         source,
         keyword,
-        window,
-        by_lemma,
-        ignore_case,
+        window=window,
+        by_lemma=by_lemma,
+        ignore_case=ignore_case,
         tokenize=iter_text_words,
         lemmatize=_lemmas,
         sentenize=iter_text_sents,

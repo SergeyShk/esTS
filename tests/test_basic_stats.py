@@ -136,7 +136,7 @@ def test_c_punctuations(bs):
         "dash": 0,
         "hyphen": 0,
         "angle_quotes": 0,
-        "straight_quotes": 0,
+        "quotes": 0,
         "parentheses": 2,
         "other": 0,
     }
@@ -160,7 +160,7 @@ def test_count_punctuations():
         "dash": 3,
         "hyphen": 0,
         "angle_quotes": 2,
-        "straight_quotes": 6,
+        "quotes": 6,
         "parentheses": 2,
         "other": 0,
     }
@@ -186,10 +186,10 @@ def test_count_punctuations_inverted_marks():
 def test_count_punctuations_other_marks():
     """Every mark that is_punctuation removes from the words lands in a type"""
     counts = count_punctuations("Dijo ‹así› y «así» § 5 € 20° ‰ † „así“")
-    assert (counts["angle_quotes"], counts["straight_quotes"], counts["other"]) == (2, 1, 8)
+    assert (counts["angle_quotes"], counts["quotes"], counts["other"]) == (2, 1, 8)
     for char in "‹›§€°‰†„":
         assert count_punctuations(f"a {char} b")["other"] == 1
-    assert count_punctuations("Dijo: ‘Ya está’")["straight_quotes"] == 2
+    assert count_punctuations("Dijo: ‘Ya está’")["quotes"] == 2
 
 
 def test_count_punctuations_spaced_hyphen_as_dash():

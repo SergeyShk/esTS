@@ -43,7 +43,9 @@ Features = Callable[[str], Mapping[str, float]]
 WINDOW_UNSTABLE_DIVERSITY = frozenset({"orlov_z", "mamtld", "mtldw"})
 
 
-def split_windows(text: str, window: int | None = 1000, min_words: int | None = None) -> list[str]:
+def split_windows(
+    text: str, *, window: int | None = 1000, min_words: int | None = None
+) -> list[str]:
     """
     Splitting a text into windows of words
 
@@ -78,15 +80,15 @@ def split_windows(text: str, window: int | None = 1000, min_words: int | None = 
 
     Example:
         >>> from ests.corpus import split_windows
-        >>> split_windows("El gato duerme mucho. ¿Dónde está el perro?", 4)
+        >>> split_windows("El gato duerme mucho. ¿Dónde está el perro?", window=4)
         ['El gato duerme mucho.', '¿Dónde está el perro?']
-        >>> split_windows('Dijo "adiós" y se fue ya', 2)
+        >>> split_windows('Dijo "adiós" y se fue ya', window=2)
         ['Dijo "adiós"', 'y se', 'fue ya']
     """
     return anyts.corpus.compare.split_windows(
         text,
-        window,
-        min_words,
+        window=window,
+        min_words=min_words,
         tokenize=iter_text_words,
         opening_marks=OPENING_MARKS,
         symmetric_marks=SYMMETRIC_MARKS,
@@ -95,10 +97,10 @@ def split_windows(text: str, window: int | None = 1000, min_words: int | None = 
 
 def _check_windows(window: int | None, min_words: int | None) -> None:
     """Checking the size of a window and the smallest number of words in it before the texts"""
-    split_windows("", window, min_words)
+    split_windows("", window=window, min_words=min_words)
 
 
-def text_features(text: str, syntax: bool = True) -> dict[str, float]:
+def text_features(text: str, *, syntax: bool = True) -> dict[str, float]:
     """
     Computing the features of a text for the comparison of corpora
 
@@ -154,7 +156,7 @@ def text_features(text: str, syntax: bool = True) -> dict[str, float]:
     spans = [(start, stop) for start, stop, _ in iter_text_sents(text)]
     words = FixedWordsExtractor([word for _, _, word in positions])
     sents = FixedSentsExtractor([text[start:stop] for start, stop in spans])
-    basic = BasicStats(text, sents, words, normalize=True)
+    basic = BasicStats(text, sents_extractor=sents, words_extractor=words, normalize=True)
     features: dict[str, float] = {}
     for key in (
         "p_long_words",
@@ -170,7 +172,9 @@ def text_features(text: str, syntax: bool = True) -> dict[str, float]:
     features["basic_letters_per_word"] = basic.n_letters / basic.n_words
     features["basic_syllables_per_word"] = basic.n_syllables / basic.n_words
     # The formulas, as ReadabilityStats, leave out the numbers, the basic features count them
-    unnumbered = BasicStats(text, sents, words, normalize=True, filter_nums=True)
+    unnumbered = BasicStats(
+        text, sents_extractor=sents, words_extractor=words, normalize=True, filter_nums=True
+    )
     for key, score in ReadabilityStats(unnumbered).get_stats().items():
         if key != "reading_time":
             features[f"readability_{key}"] = float(score)
@@ -184,7 +188,7 @@ def text_features(text: str, syntax: bool = True) -> dict[str, float]:
     )
     features.update(
         (f"punct_{key}", float(value))
-        for key, value in punctuation_profile(text, basic.n_words).items()
+        for key, value in punctuation_profile(text, n_words=basic.n_words).items()
     )
     features.update(
         (f"cohesion_{key}", float(value))
@@ -226,6 +230,7 @@ def _morph_features(morph: MorphStats) -> dict[str, float]:
 
 def corpus_features(
     texts: Sequence[str],
+    *,
     window: int | None = 1000,
     features: Features = text_features,
     min_words: int | None = None,
@@ -272,7 +277,9 @@ def corpus_features(
     _check_windows(window, min_words)
     rows = {}
     for text_index, text in enumerate(texts):
-        for window_index, chunk in enumerate(split_windows(text, window, min_words)):
+        for window_index, chunk in enumerate(
+            split_windows(text, window=window, min_words=min_words)
+        ):
             rows[text_index, window_index] = _feature_row(features(chunk))
     if not rows:
         raise SourceError("The data source has no window of enough words")
@@ -303,6 +310,7 @@ def _feature_row(found: object) -> dict[str, float]:
 def compare_corpora(
     a: Sequence[str],
     b: Sequence[str],
+    *,
     window: int | None = 1000,
     features: Features | None = None,
     labels: tuple[str, str] = ("A", "B"),
@@ -367,11 +375,11 @@ def compare_corpora(
         >>> result.loc["chars", ["mean_A", "mean_B", "cliff_delta"]].tolist()
         [14.0, 33.0, -1.0]
     """
-    check_comparison_params(labels, n_bootstrap, seed)
+    check_comparison_params(labels=labels, n_bootstrap=n_bootstrap, seed=seed)
     check_words(a, "texts")
     check_words(b, "texts")
     _check_windows(window, min_words)
     feature_function = text_features if features is None else features
-    table_a = corpus_features(a, window, feature_function, min_words)
-    table_b = corpus_features(b, window, feature_function, min_words)
-    return compare_features(table_a, table_b, labels, n_bootstrap, seed)
+    table_a = corpus_features(a, window=window, features=feature_function, min_words=min_words)
+    table_b = corpus_features(b, window=window, features=feature_function, min_words=min_words)
+    return compare_features(table_a, table_b, labels=labels, n_bootstrap=n_bootstrap, seed=seed)

@@ -58,7 +58,7 @@ La clase extiende el `CharNgramsExtractor` del núcleo [anyTS](https://sergeyshk
 Un texto que no es una cadena lanza `SourceTypeError`, y también, con `within_words`, un tokenizador que no es invocable o no devuelve cadenas.
 
 <!-- core: extractors/char_ngrams.md:CharNgramsExtractor-get_most_common 660dfe8 -->
-`get_most_common(n=10)` devuelve los N-gramas más frecuentes del texto como una lista de pares (N-grama, frecuencia), el más frecuente primero.
+`get_most_common(top_n=10)` devuelve los N-gramas más frecuentes del texto como una lista de pares (N-grama, frecuencia), el más frecuente primero.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |

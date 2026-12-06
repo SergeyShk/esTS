@@ -1,7 +1,7 @@
 # Lexical diversity metrics
 
 ``` {.python .signature}
-DiversityStats(source, words_extractor=None, window_len=50, mtld_threshold=0.72, mtld_min_len=10, hdd_sample_size=42, log_base=10)
+DiversityStats(source, words_extractor=None, mattr_window_len=50, mtld_threshold=0.72, mtld_min_len=10, hdd_sample_size=42, log_base=10)
 ```
 
 --8<-- "stats/diversity_stats.md:DiversityStats"

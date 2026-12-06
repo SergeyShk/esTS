@@ -130,7 +130,7 @@ class SpanishLiterature(Dataset):
         SourceTypeError: If the directory of the data is not a string or a Path
     """
 
-    def __init__(self, data_dir: str | Path = DEFAULT_DATASET_DIR) -> None:
+    def __init__(self, *, data_dir: str | Path = DEFAULT_DATASET_DIR) -> None:
         super().__init__(NAME, meta=META)
         self.data_dir = to_path(data_dir).resolve()
         self.genres = GENRES
@@ -178,7 +178,7 @@ class SpanishLiterature(Dataset):
             raise DatasetNotFoundError(msg)
         return True
 
-    def download(self, force: bool = False) -> None:
+    def download(self, *, force: bool = False) -> None:
         """
         Downloading the dataset from the network and extracting the files
 
@@ -194,12 +194,18 @@ class SpanishLiterature(Dataset):
             DownloadError: If the archive cannot be downloaded or fails the checksum
         """
         fetch_archive(
-            DOWNLOAD_URL, self._filepath, ARCHIVE_SHA256, self._missing(), force, USER_AGENT
+            DOWNLOAD_URL,
+            self._filepath,
+            ARCHIVE_SHA256,
+            self._missing(),
+            force=force,
+            user_agent=USER_AGENT,
         )
         self.check_data()
 
     def get_texts(
         self,
+        *,
         genre: str | None = None,
         author: str | None = None,
         country: str | None = None,
@@ -234,6 +240,7 @@ class SpanishLiterature(Dataset):
 
     def get_records(
         self,
+        *,
         genre: str | None = None,
         author: str | None = None,
         country: str | None = None,

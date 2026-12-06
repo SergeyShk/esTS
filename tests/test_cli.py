@@ -24,7 +24,7 @@ TEXT = (
 @pytest.fixture
 def dictionary(freq_dict, monkeypatch):
     """The dictionary of the tests, which FreqDict() of the classes of the command reads"""
-    monkeypatch.setattr(FreqDict.__init__, "__defaults__", (freq_dict.data_dir,))
+    monkeypatch.setattr(FreqDict.__init__, "__kwdefaults__", {"data_dir": freq_dict.data_dir})
 
 
 @pytest.fixture
@@ -95,7 +95,7 @@ def test_report_of_verse(capsys, text_file, dictionary):
 
 def test_missing_dictionary(capsys, text_file, tmp_path, monkeypatch):
     """A class without the downloaded dictionary is left out with the command that downloads it"""
-    monkeypatch.setattr(FreqDict.__init__, "__defaults__", (tmp_path,))
+    monkeypatch.setattr(FreqDict.__init__, "__kwdefaults__", {"data_dir": tmp_path})
     assert Command().run(["stats", "-s", "basic,lexical", "-f", "json", text_file]) == 1
     out, err = capsys.readouterr()
     assert list(json.loads(out)[text_file]) == ["basic"]

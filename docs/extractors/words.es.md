@@ -76,7 +76,7 @@ La clase extiende el `WordsExtractor` del núcleo [anyTS](https://sergeyshk.gith
 Un texto que no es una cadena y un tokenizador que no es invocable o no devuelve cadenas lanzan `SourceTypeError`.
 
 <!-- core: extractors/words.md:WordsExtractor-get_most_common 7c47d0f -->
-`get_most_common(n=10)` devuelve las palabras más frecuentes del texto como una lista de pares (palabra, frecuencia), la más frecuente primero.
+`get_most_common(top_n=10)` devuelve las palabras más frecuentes del texto como una lista de pares (palabra, frecuencia), la más frecuente primero.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
