@@ -219,7 +219,7 @@ class FreqDict(Dataset):
         Description:
             The archive is verified against its SHA-256 checksum and downloaded
             again once if it fails, and removed once the file is in place; a
-            dictionary in place is not downloaded again without force
+            missing file is downloaded again
 
         Arguments:
             force (bool): Download the dictionary even if it is already downloaded

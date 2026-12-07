@@ -67,6 +67,7 @@ def test_download(tmp_path):
     assert dictionary.filepath == str(
         tmp_path / f"{module.NAME}_v{module.VERSION}" / "freq_dict.tsv"
     )
+    assert not (tmp_path / module.ARCHIVE).exists()
     assert len(dictionary) == 86091
 
 
@@ -78,7 +79,10 @@ def test_download_extracts_again(tmp_path):
         tmp_path / f"{module.NAME}_v{module.VERSION}" / "freq_dict.tsv"
     )
     assert dictionary.ipm("gato") == 25.37
+    assert not (tmp_path / module.ARCHIVE).exists()
     Path(dictionary.filepath).unlink()
+    # The archive is removed after the extraction: the bundled one keeps the test off the network
+    shutil.copy(BUNDLED_ARCHIVE, tmp_path / module.ARCHIVE)
     dictionary.download()
     # A new download reads the dictionary anew
     assert load_entries.cache_info().currsize == 0

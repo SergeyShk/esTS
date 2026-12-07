@@ -59,6 +59,7 @@ def test_download(tmp_path):
     dataset = SpanishSonnets(data_dir=tmp_path)
     dataset.download()
     assert dataset.filepath == str(tmp_path / ROOT / module.FILENAME)
+    assert not (tmp_path / module.ARCHIVE).exists()
     assert sum(1 for _ in dataset.get_records(period="18th")) == 321
 
 
@@ -67,8 +68,11 @@ def test_download_extracts_again(tmp_path):
     dataset = SpanishSonnets(data_dir=tmp_path)
     dataset.download()
     assert dataset.filepath == str(tmp_path / ROOT / module.FILENAME)
+    assert not (tmp_path / module.ARCHIVE).exists()
     Path(dataset.filepath).unlink()
     assert dataset.filepath is None
+    # The archive is removed after the extraction: the bundled one keeps the test off the network
+    shutil.copy(BUNDLED_ARCHIVE, tmp_path / module.ARCHIVE)
     dataset.download()
     assert dataset.check_data()
     readme = (tmp_path / ROOT / "README.txt").read_text(encoding="utf-8")

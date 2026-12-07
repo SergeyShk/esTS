@@ -183,8 +183,8 @@ class SpanishLiterature(Dataset):
 
         Description:
             The archive is verified against its SHA-256 checksum and downloaded
-            again once if it fails, and removed once the files are in place; a
-            complete dataset is not downloaded again without force
+            again once if it fails, and removed once the files are in place;
+            missing files are downloaded again
 
         Arguments:
             force (bool): Download the dataset even if it is already downloaded
