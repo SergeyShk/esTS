@@ -214,13 +214,13 @@ Raises:
 | `meta` | `dict[str, str]` | Reference information: the source, the description, the author and the licence |
 | `info` | `dict[str, str]` | The name and the reference information in one dictionary |
 | `data_dir` | `Path` | Absolute path to the dataset directory |
-| `filepath` | `str` | Path to the archive of the dataset, `None` before the download |
+| `filepath` | `str` | Path to the directory of the texts, `None` before the download |
 
 The dataset iterates over its records as `get_records()` without filters: `for record in sl` goes over the works one at a time.
 
 ## Methods
 
-`download(force=False)` downloads the archive, verifies its SHA-256 checksum and extracts the files. A corrupted archive is downloaded again, missing files are extracted again; a repeated call downloads nothing.
+`download(force=False)` downloads the archive, verifies its SHA-256 checksum, extracts the files and deletes the archive. A corrupted archive is downloaded again, missing files are downloaded again; a repeated call downloads nothing.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -230,12 +230,13 @@ An archive that cannot be downloaded or fails the checksum twice raises `Downloa
 
 `check_data()` checks that the list of works and the file of every work are in place and returns `True`; a dataset that is not downloaded or misses a file raises `DatasetNotFoundError` with the commands to download it. The other methods check it themselves.
 
-`get_texts(genre=None, author=None, country=None, year_from=None, year_to=None, min_len=None, max_len=None, limit=None)` extracts the texts (without headers) from the dataset.
+`get_texts(genre=None, author=None, title=None, country=None, year_from=None, year_to=None, min_len=None, max_len=None, limit=None)` extracts the texts (without headers) from the dataset.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
 | `genre` | `str` | `None` | Genre: `prose`, `poems`, `drama` or `publicism` |
-| `author` | `str` | `None` | Author: a substring of the name, regardless of case and accents |
+| `author` | `str` | `None` | Author: a substring of the name or the name with initials, regardless of case and accents |
+| `title` | `str` | `None` | Title: a substring, regardless of case and accents |
 | `country` | `str` | `None` | Country: a substring of the name in Spanish, regardless of case and accents |
 | `year_from` | `int` | `None` | Earliest year of the first publication |
 | `year_to` | `int` | `None` | Latest year of the first publication |
@@ -243,7 +244,7 @@ An archive that cannot be downloaded or fails the checksum twice raises `Downloa
 | `max_len` | `int` | `None` | Maximum text length (in characters) |
 | `limit` | `int` | `None` | Number of texts |
 
-The filters are combined; `author="galdos"` finds Benito Pérez Galdós, `country="mexico"` finds `México`. An unknown genre, an `author` or a `country` that is not a string, a year that is not an integer, an earliest year after the latest one, a length bound that is not an integer of at least one, a minimum length above the maximum one and a `limit` that is not a non-negative integer raise `ParameterError`.
+The filters are combined; `author="galdos"` and `author="B. Pérez Galdós"` find Benito Pérez Galdós, `country="mexico"` finds `México`. An unknown genre, an `author`, a `title` or a `country` that is not a string, a year that is not an integer, an earliest year after the latest one, a length bound that is not an integer of at least one, a minimum length above the maximum one and a `limit` that is not a non-negative integer raise `ParameterError`.
 
 === "Code"
 

@@ -10,6 +10,7 @@ from anyts.datasets import (
     check_limit,
     fetch_archive,
     length_filters,
+    name_filter,
     substring_filter,
     to_path,
 )
@@ -141,11 +142,9 @@ class SpanishLiterature(Dataset):
     @property
     def filepath(self) -> str | None:
         """
-        Path to the archive of the dataset
+        Path to the directory of the texts of the dataset; None before the download
         """
-        if self._filepath.is_file():
-            return str(self._filepath)
-        return None
+        return None if self._missing() else str(self._dirpath)
 
     def _rows(self) -> list[dict[str, str]]:
         """Rows of the list of works"""
@@ -184,8 +183,8 @@ class SpanishLiterature(Dataset):
 
         Description:
             The archive is verified against its SHA-256 checksum and downloaded
-            again once if it fails; missing files are extracted again from the
-            archive
+            again once if it fails, and removed once the files are in place; a
+            complete dataset is not downloaded again without force
 
         Arguments:
             force (bool): Download the dataset even if it is already downloaded
@@ -208,6 +207,7 @@ class SpanishLiterature(Dataset):
         *,
         genre: str | None = None,
         author: str | None = None,
+        title: str | None = None,
         country: str | None = None,
         year_from: int | None = None,
         year_to: int | None = None,
@@ -220,7 +220,9 @@ class SpanishLiterature(Dataset):
 
         Arguments:
             genre (str): Genre from GENRES - prose, poems, drama or publicism
-            author (str): Author (a substring of the name, regardless of case and accents)
+            author (str): Author (a substring of the name or the name with initials,
+                regardless of case and accents)
+            title (str): Title (a substring, regardless of case and accents)
             country (str): Country (a substring of the name, regardless of case and accents)
             year_from (int): Earliest year of the first publication
             year_to (int): Latest year of the first publication
@@ -232,7 +234,7 @@ class SpanishLiterature(Dataset):
             iterator[str]: Texts
         """
         fields, lengths = self._get_filters(
-            genre, author, country, year_from, year_to, min_len, max_len
+            genre, author, title, country, year_from, year_to, min_len, max_len
         )
         check_limit(limit)
         for record in islice(self._filtered_iter(fields, lengths), limit):
@@ -243,6 +245,7 @@ class SpanishLiterature(Dataset):
         *,
         genre: str | None = None,
         author: str | None = None,
+        title: str | None = None,
         country: str | None = None,
         year_from: int | None = None,
         year_to: int | None = None,
@@ -255,7 +258,9 @@ class SpanishLiterature(Dataset):
 
         Arguments:
             genre (str): Genre from GENRES - prose, poems, drama or publicism
-            author (str): Author (a substring of the name, regardless of case and accents)
+            author (str): Author (a substring of the name or the name with initials,
+                regardless of case and accents)
+            title (str): Title (a substring, regardless of case and accents)
             country (str): Country (a substring of the name, regardless of case and accents)
             year_from (int): Earliest year of the first publication
             year_to (int): Latest year of the first publication
@@ -267,14 +272,15 @@ class SpanishLiterature(Dataset):
             iterator[dict[str, object]]: Records
 
         Raises:
-            ParameterError: If the genre is unknown, the author or the country is not a string
-                or a year is not an integer, or the earliest year is greater than the latest
+            ParameterError: If the genre is unknown, the author, the title or the country is not
+                a string or a year is not an integer, or the earliest year is greater than
+                the latest
             ParameterError: If a length is not an integer, not greater than 0 or the minimum is
                 greater than the maximum
             ParameterError: If the number of records is not an integer or is negative
         """
         fields, lengths = self._get_filters(
-            genre, author, country, year_from, year_to, min_len, max_len
+            genre, author, title, country, year_from, year_to, min_len, max_len
         )
         check_limit(limit)
         yield from islice(self._filtered_iter(fields, lengths), limit)
@@ -331,6 +337,7 @@ class SpanishLiterature(Dataset):
     def _get_filters(
         genre: str | None,
         author: str | None,
+        title: str | None,
         country: str | None,
         year_from: int | None,
         year_to: int | None,
@@ -342,7 +349,9 @@ class SpanishLiterature(Dataset):
 
         Arguments:
             genre (str): Genre from GENRES
-            author (str): Author (a substring of the name, regardless of case and accents)
+            author (str): Author (a substring of the name or the name with initials,
+                regardless of case and accents)
+            title (str): Title (a substring, regardless of case and accents)
             country (str): Country (a substring of the name, regardless of case and accents)
             year_from (int): Earliest year of the first publication
             year_to (int): Latest year of the first publication
@@ -353,8 +362,8 @@ class SpanishLiterature(Dataset):
             tuple[Filters, Filters]: Predicates on the fields and on the length of the text
 
         Raises:
-            ParameterError: If the genre is unknown, or the author or the country is not
-                a string
+            ParameterError: If the genre is unknown, or the author, the title or the country
+                is not a string
             ParameterError: If a year is not an integer or the earliest year is greater
                 than the latest one
             ParameterError: If a length of the text is not greater than 0
@@ -369,7 +378,9 @@ class SpanishLiterature(Dataset):
                 raise ParameterError(f"Unknown genre {genre}, expected one of {GENRES}")
             filters.append(lambda record: record["genre"] == genre)
         if author is not None:
-            filters.append(substring_filter("author", author))
+            filters.append(name_filter("author", author))
+        if title is not None:
+            filters.append(substring_filter("title", title))
         if country is not None:
             filters.append(substring_filter("country", country))
         if year_from is not None and year_to is not None and year_from > year_to:

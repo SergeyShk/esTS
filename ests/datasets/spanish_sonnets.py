@@ -11,6 +11,7 @@ from anyts.datasets import (
     check_limit,
     fetch_archive,
     length_filters,
+    name_filter,
     substring_filter,
     to_path,
 )
@@ -156,8 +157,8 @@ class SpanishSonnets(Dataset):
 
         Description:
             The archive is verified against its SHA-256 checksum and downloaded
-            again once if it fails; a missing file is extracted again from the
-            archive
+            again once if it fails, and removed once the file is in place; a
+            dataset in place is not downloaded again without force
 
         Arguments:
             force (bool): Download the dataset even if it is already downloaded
@@ -181,6 +182,7 @@ class SpanishSonnets(Dataset):
         *,
         period: str | None = None,
         author: str | None = None,
+        title: str | None = None,
         country: str | None = None,
         gender: str | None = None,
         min_len: int | None = None,
@@ -192,7 +194,9 @@ class SpanishSonnets(Dataset):
 
         Arguments:
             period (str): Period from PERIODS
-            author (str): Author (a substring of the name, regardless of case and accents)
+            author (str): Author (a substring of the name or the name with initials,
+                regardless of case and accents)
+            title (str): Title (a substring, regardless of case and accents)
             country (str): Country of birth (a substring of the name in Spanish,
                 regardless of case and accents)
             gender (str): Gender of the author, F or M
@@ -206,6 +210,7 @@ class SpanishSonnets(Dataset):
         for record in self.get_records(
             period=period,
             author=author,
+            title=title,
             country=country,
             gender=gender,
             min_len=min_len,
@@ -219,6 +224,7 @@ class SpanishSonnets(Dataset):
         *,
         period: str | None = None,
         author: str | None = None,
+        title: str | None = None,
         country: str | None = None,
         gender: str | None = None,
         min_len: int | None = None,
@@ -238,7 +244,9 @@ class SpanishSonnets(Dataset):
 
         Arguments:
             period (str): Period from PERIODS
-            author (str): Author (a substring of the name, regardless of case and accents)
+            author (str): Author (a substring of the name or the name with initials,
+                regardless of case and accents)
+            title (str): Title (a substring, regardless of case and accents)
             country (str): Country of birth (a substring of the name in Spanish,
                 regardless of case and accents)
             gender (str): Gender of the author, F or M
@@ -250,13 +258,13 @@ class SpanishSonnets(Dataset):
             iterator[dict[str, object]]: Records
 
         Raises:
-            ParameterError: If the period or the gender is unknown, or the author or
-                the country is not a string
+            ParameterError: If the period or the gender is unknown, or the author, the title
+                or the country is not a string
             ParameterError: If a length is not an integer, not greater than 0 or
                 the minimum is greater than the maximum
             ParameterError: If the number of records is not an integer or is negative
         """
-        filters = self._get_filters(period, author, country, gender, min_len, max_len)
+        filters = self._get_filters(period, author, title, country, gender, min_len, max_len)
         check_limit(limit)
         records = (record for record in self if all(filter_(record) for filter_ in filters))
         yield from islice(records, limit)
@@ -291,6 +299,7 @@ class SpanishSonnets(Dataset):
     def _get_filters(
         period: str | None,
         author: str | None,
+        title: str | None,
         country: str | None,
         gender: str | None,
         min_len: int | None,
@@ -301,7 +310,8 @@ class SpanishSonnets(Dataset):
 
         Arguments:
             period (str): Period from PERIODS
-            author (str): Author (a substring of the name)
+            author (str): Author (a substring of the name or the name with initials)
+            title (str): Title (a substring)
             country (str): Country of birth (a substring of the name)
             gender (str): Gender of the author, F or M
             min_len (int): Minimum length of the text (in characters)
@@ -311,8 +321,8 @@ class SpanishSonnets(Dataset):
             Filters: Predicates on the records
 
         Raises:
-            ParameterError: If the period or the gender is unknown, or the author or
-                the country is not a string
+            ParameterError: If the period or the gender is unknown, or the author, the title
+                or the country is not a string
         """
         filters: Filters = []
         if period is not None:
@@ -324,7 +334,9 @@ class SpanishSonnets(Dataset):
                 raise ParameterError(f"Unknown gender {gender}, expected one of {GENDERS}")
             filters.append(lambda record: record["gender"] == gender)
         if author is not None:
-            filters.append(substring_filter("author", author))
+            filters.append(name_filter("author", author))
+        if title is not None:
+            filters.append(substring_filter("title", title))
         if country is not None:
             filters.append(substring_filter("country", country))
         filters.extend(length_filters(min_len, max_len))

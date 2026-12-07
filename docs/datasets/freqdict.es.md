@@ -73,7 +73,7 @@ El diccionario se recorre por sus registros como `get_records()` sin filtros: `f
 
 ## Métodos
 
-`download(force=False)` descarga el archivo, verifica su suma de comprobación SHA-256 y extrae el fichero. Un archivo dañado se descarga de nuevo, un fichero que falta se extrae otra vez; después de la llamada el diccionario se vuelve a leer.
+`download(force=False)` descarga el archivo, verifica su suma de comprobación SHA-256, extrae el fichero y borra el archivo. Un archivo dañado se descarga de nuevo, un fichero que falta se descarga otra vez; después de la llamada el diccionario se vuelve a leer.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |

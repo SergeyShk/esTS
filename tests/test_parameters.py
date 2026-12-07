@@ -81,7 +81,7 @@ INTEGERS = {
     "punctuation_profile(negative n_words)": lambda: punctuation_profile(TEXT, n_words=-1),
     "find_connectors(pos)": lambda: find_connectors(["pero", "no"], pos=["CCONJ"]),
     "SpanishLiterature(year_from)": lambda: SpanishLiterature._get_filters(
-        None, None, None, 1850.5, None, None, None
+        None, None, None, None, 1850.5, None, None, None
     ),
     "ReadabilityStats(preset)": lambda: ReadabilityStats(TEXT, preset=["general"]),
     "text_features(syntax)": lambda: text_features(TEXT, syntax="x"),
@@ -89,7 +89,7 @@ INTEGERS = {
         60, preset=["general"]
     ),
     "SpanishLiterature(author)": lambda: SpanishLiterature._get_filters(
-        None, 5, None, None, None, None, None
+        None, 5, None, None, None, None, None, None
     ),
 }
 

@@ -215,6 +215,9 @@ def test_authors(dataset, records):
         ({"period": "15th-17th", "gender": "F"}, 54),
         ({"author": "avellaneda", "gender": "F"}, 14),
         ({"author": "garcilaso"}, 0),
+        ({"author": "R. Darío"}, 140),
+        ({"author": "J. S. Chocano"}, 130),
+        ({"title": "AMOR"}, 85),
     ],
 )
 def test_filters(dataset, filters, expected):
