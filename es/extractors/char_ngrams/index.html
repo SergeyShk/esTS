@@ -2031,7 +2031,7 @@
 
 
 <h1 id="extraccion-de-n-gramas-de-caracteres">Extracción de N-gramas de caracteres<a class="headerlink" href="#extraccion-de-n-gramas-de-caracteres" title="Permanent link">&para;</a></h1>
-<div class="signature highlight"><pre><span></span><code><span class="n">CharNgramsExtractor</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">lowercase</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">within_words</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tokenizer</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">CharNgramsExtractor</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">lowercase</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">within_words</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tokenizer</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <!-- core: extractors/char_ngrams.md:CharNgramsExtractor af76148 -->
 <p>Clase para extraer N-gramas de caracteres de un texto: secuencias de N caracteres tomadas con una ventana deslizante sobre la cadena. Los N-gramas de caracteres son un rasgo clásico de la estilometría y la atribución de autoría (Stamatatos 2009) y pueden sustituir a las palabras en medidas como la Delta de Burrows.</p>
@@ -2122,8 +2122,8 @@
 </tbody>
 </table>
 <p>Un texto que no es una cadena lanza <code>SourceTypeError</code>, y también, con <code>within_words</code>, un tokenizador que no es invocable o no devuelve cadenas.</p>
-<!-- core: extractors/char_ngrams.md:CharNgramsExtractor-get_most_common 660dfe8 -->
-<p><code>get_most_common(n=10)</code> devuelve los N-gramas más frecuentes del texto como una lista de pares (N-grama, frecuencia), el más frecuente primero.</p>
+<!-- core: extractors/char_ngrams.md:CharNgramsExtractor-get_most_common d12a6ff -->
+<p><code>get_most_common(*, top_n=10)</code> devuelve los N-gramas más frecuentes del texto como una lista de pares (N-grama, frecuencia), el más frecuente primero.</p>
 <table>
 <thead>
 <tr>
@@ -2135,7 +2135,7 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>n</code></td>
+<td style="text-align: left;"><code>top_n</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;"><code>10</code></td>
 <td style="text-align: left;">Número de N-gramas más frecuentes</td>
@@ -2150,7 +2150,7 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Código</label><label for="__tabbed_2_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">ce</span><span class="o">.</span><span class="n">get_most_common</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">ce</span><span class="o">.</span><span class="n">get_most_common</span><span class="p">(</span><span class="n">top_n</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">

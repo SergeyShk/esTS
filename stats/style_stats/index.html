@@ -2285,7 +2285,7 @@
 
 
 <h1 id="style-metrics">Style metrics<a class="headerlink" href="#style-metrics" title="Permanent link">&para;</a></h1>
-<div class="signature highlight"><pre><span></span><code><span class="n">StyleStats</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">words_extractor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">cliches</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nausea_stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">StyleStats</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">words_extractor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">cliches</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nausea_stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The style metrics of a text: the SEO metrics of Advego and Text.ru and the markers of the officialese style. The services publish no formulas, so the common definitions are taken. The data source is a text or a <code>Document</code> of <a href="https://github.com/SergeyShk/anySeg">anySeg</a>.</p>
 <p>The SEO metrics are counted on the words of the <a href="https://sergeyshk.github.io/anyTS/document/">document</a> of the source folded by <code>fold_form</code> (<code>doc_words</code>), or on those of an extractor passed explicitly, used on the text. The markers are counted on the words of the document (<code>forms</code>), whatever the extractor.</p>
@@ -2506,7 +2506,7 @@ Officialese clichés (per 100 words)       |   8.93
 <div class="metric-card">
 <h3 id="academic_nausea">Academic nausea<a class="headerlink" href="#academic_nausea" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>academic_nausea</code> · <code>nausea_words()</code> · <a href="https://advego.com/text/seo/">Advego</a></p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_academic_nausea</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_academic_nausea</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The share of the occurrences of the <code>top_n</code> most frequent significant words among all the words, in percent. The exact formula of Advego is not published. With the stopwords the top ten of almost any text would be <code>de</code>, <code>la</code>, <code>que</code>, <code>el</code>, and its nausea above the norm. The norm of Advego is 5-15%, for texts of several hundred words: in a short text the top ten is a large share of the words whatever the style.</p>
 <div class="arithmatex">\[
@@ -2547,7 +2547,7 @@ Officialese clichés (per 100 words)       |   8.93
 <li><code>SourceTypeError</code> - words that are not a list of strings, stopwords that are not a list or a set of strings;</li>
 <li><code>ParameterError</code> - a <code>top_n</code> that is not an integer of at least one.</li>
 </ul>
-<div class="signature highlight"><pre><span></span><code><span class="n">find_nausea_words</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">find_nausea_words</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The <code>top_n</code> most frequent words without the stopwords, those the academic nausea counts, with their occurrences: the most frequent first, words of equal frequency in the order of the text. A stopword is a word of <code>stopwords</code>, in any case, or, without the list, a word of <code>is_stopword</code>. The parameters and the errors are those of <code>calc_academic_nausea</code>.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_stopword</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
@@ -2595,7 +2595,7 @@ Officialese clichés (per 100 words)       |   8.93
 <div class="metric-card">
 <h3 id="water">Water content<a class="headerlink" href="#water" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>water</code> · <a href="https://text.ru/seo">Text.ru</a></p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_water</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_water</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The share of the words without content, in percent: the words of <code>stopwords</code>, in any case, or, without the list, the stopwords of <code>is_stopword</code>. The norms of Text.ru: up to 15% natural, 15-30% excessive, above 30% high.</p>
 <div class="arithmatex">\[
@@ -2666,7 +2666,7 @@ Officialese clichés (per 100 words)       |   8.93
 <div class="metric-card">
 <h3 id="zipf_naturalness">Naturalness by Zipf's law<a class="headerlink" href="#zipf_naturalness" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>zipf_naturalness</code> · pr-cy, megaindex</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_zipf_naturalness</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="n">MESSAGES</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_zipf_naturalness</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="n">MESSAGES</span><span class="p">)</span>
 </code></pre></div>
 <p>The agreement of the frequencies of the most frequent words with the ideal distribution <span class="arithmatex">\(f_r = f_1 / r\)</span>, where <span class="arithmatex">\(r\)</span> is the rank. The first rank is ideal by construction, and above <span class="arithmatex">\(f_1\)</span> the ideal frequency falls below one, so the ranks run from 2 to <span class="arithmatex">\(R = \min(\textrm{top\_n}, V, f_1)\)</span>. Negative values are cut to 0. Without ranks to compare - all the words hapaxes, one lexeme or <code>top_n</code> below 2 - the value is <code>nan</code>.</p>
 <div class="arithmatex">\[
@@ -2815,7 +2815,7 @@ Officialese clichés (per 100 words)       |   8.93
 <ul>
 <li><code>SourceTypeError</code> - words that are not a list of strings, phrases that are not a list or a set of strings.</li>
 </ul>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_cliche_in_context</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">phrase</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">sentences</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_cliche_in_context</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">phrase</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">sentences</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Whether an occurrence of a cliché counts in its context. A cliché of <code>CLICHES_BEFORE_INFINITIVE</code> - <code>sírvase</code>, <code>sírvanse</code> - counts only before an infinitive among the <code>CLICHE_INFINITIVE_WINDOW</code> (three) words after it in its sentence (<code>sírvase usted indicarme el camino</code>, but not <code>sírvase usted</code> at table); the other phrases count always. <code>StyleStats</code>, <code>calc_phrase_density</code> and the layer <code>cliches</code> of the <a href="../../visualizers/highlight/#phrases">highlighting</a> check the clichés by it.</p>
 <table>
@@ -3081,7 +3081,7 @@ True
 <div class="metric-card">
 <h3 id="keyword_density">Keyword density<a class="headerlink" href="#keyword_density" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>keyword_density(*keywords)</code> · <a href="https://text.ru/seo">Text.ru</a></p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_keyword_density</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">keywords</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="n">fold_form</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_keyword_density</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">keywords</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="n">fold_form</span><span class="p">)</span>
 </code></pre></div>
 <p>The occurrences of every keyword per 100 words. A keyword of several words separated by spaces is a sequence of words whose occurrences may overlap. The words and the keywords are compared by their normalized forms, and the keywords of a set come in sorted order.</p>
 <table>

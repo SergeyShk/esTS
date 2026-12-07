@@ -2197,7 +2197,7 @@
 
 
 <h1 id="lexical-sophistication-statistics">Lexical sophistication statistics<a class="headerlink" href="#lexical-sophistication-statistics" title="Permanent link">&para;</a></h1>
-<div class="signature highlight"><pre><span></span><code><span class="n">LexicalStats</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">freq_dict</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">LexicalStats</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">freq_dict</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Lexical sophistication in the manner of TAALES (Kyle, Crossley and Berger, 2018) - how rare the words of a text are: statistics by a frequency dictionary and its unigram model, the shares of the frequency bands of a list of the most frequent lemmas, the lexical density and the shares of the proper nouns and of the abbreviations. The statistics by the dictionary are computed when first read, so the bands and the shares need no dictionary data. The data source is a text or a <code>Document</code> of <a href="https://github.com/SergeyShk/anySeg">anySeg</a>, read through its <a href="https://sergeyshk.github.io/anyTS/document/">document</a>: by default its words of Universal Dependencies without numbers, with their lemmas, parts of speech and features.</p>
 <p>Raises:</p>
@@ -2287,6 +2287,11 @@ Share of abbreviations                           |   0.00
 <td style="text-align: left;"><code>words</code>, <code>lemmas</code></td>
 <td style="text-align: left;"><code>tuple[str]</code></td>
 <td style="text-align: left;">Words and their lemmas; the bands are counted by the lemmas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>content</code>, <code>proper</code></td>
+<td style="text-align: left;"><code>tuple[bool]</code></td>
+<td style="text-align: left;">Whether every word is a content word and a proper noun</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>keys</code></td>

@@ -2141,7 +2141,7 @@
 
 
 <h1 id="comparacion-de-corpus">Comparación de corpus<a class="headerlink" href="#comparacion-de-corpus" title="Permanent link">&para;</a></h1>
-<div class="signature highlight"><pre><span></span><code><span class="n">compare_corpora</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">),</span> <span class="n">n_bootstrap</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">min_words</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">compare_corpora</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">),</span> <span class="n">n_bootstrap</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">min_words</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Compara dos corpus de textos en español por todos los rasgos de un texto a la vez: qué estadísticas distinguen los corpus y en qué medida. Para palabras sueltas hace lo mismo <a href="../keyness/"><code>keyness</code></a>, para las distancias entre textos, <a href="../stylometry/#delta"><code>delta</code></a>.</p>
 <p>Los textos se cortan seguidos en ventanas de exactamente <code>window</code> palabras con <a href="#split_windows"><code>split_windows</code></a>, así que las ventanas de todos los textos tienen la misma longitud; el resto incompleto al final de un texto y un texto más corto que una ventana se descartan salvo que <code>min_words</code> admita ventanas más cortas. Los rasgos de cada ventana los calcula <a href="#text_features"><code>text_features</code></a> o una función propia, y las tablas de los dos corpus las compara <a href="#compare_features"><code>compare_features</code></a> del núcleo <a href="https://sergeyshk.github.io/anyTS/corpus/compare/">anyTS</a>.</p>
@@ -2267,7 +2267,7 @@ diversity_yule_k              103.620         112.500 -17.620   -2.660   -0.675 
 <li><code>ParameterError</code> - un <code>window</code> o un <code>min_words</code> que no es un entero de al menos uno, un <code>min_words</code> mayor que <code>window</code>, unas etiquetas, un número de remuestras o una semilla que rechaza <code>check_comparison_params</code>.</li>
 </ul>
 <h2 id="text_features">Rasgos<a class="headerlink" href="#text_features" title="Permanent link">&para;</a></h2>
-<div class="signature highlight"><pre><span></span><code><span class="n">text_features</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">syntax</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">text_features</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">syntax</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
 <p>Devuelve 210 rasgos de un texto con un prefijo según su fuente, 165 con <code>syntax=False</code>; un rasgo indefinido es <code>nan</code>.</p>
 <table>
@@ -2355,7 +2355,7 @@ diversity_yule_k              103.620         112.500 -17.620   -2.660   -0.675 
 <li><code>ParameterError</code> - un <code>syntax</code> que no es un <code>bool</code>;</li>
 <li><code>SourceError</code> - un texto sin palabras.</li>
 </ul>
-<div class="signature highlight"><pre><span></span><code><span class="n">corpus_features</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">text_features</span><span class="p">,</span> <span class="n">min_words</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">corpus_features</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">text_features</span><span class="p">,</span> <span class="n">min_words</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Devuelve la matriz de rasgos de las ventanas con el índice (número del texto, número de la ventana), también para clasificadores propios; el nivel <code>text</code> del índice es el que remuestrea el bootstrap de <code>compare_features</code>. Los textos sin palabras y las ventanas más cortas que <code>min_words</code> se omiten. <code>compare_corpora</code> es <code>corpus_features</code> para cada corpus seguido de <code>compare_features</code>, y la división permite calcular una vez los rasgos de varios corpus y compararlos por pares.</p>
 <table>
@@ -2419,8 +2419,8 @@ syntax_mean_clause_len                      6.649           5.527   0.921    1.3
 </div>
 </div>
 <h2 id="compare_features">Comparación de tablas de rasgos<a class="headerlink" href="#compare_features" title="Permanent link">&para;</a></h2>
-<!-- core: corpus/compare.md:compare_features d0c6e39 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">compare_features</span><span class="p">(</span><span class="n">table_a</span><span class="p">,</span> <span class="n">table_b</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">),</span> <span class="n">n_bootstrap</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<!-- core: corpus/compare.md:compare_features 47a7c06 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">compare_features</span><span class="p">(</span><span class="n">table_a</span><span class="p">,</span> <span class="n">table_b</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">),</span> <span class="n">n_bootstrap</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Compara dos corpus rasgo por rasgo. Cada corpus es una tabla de los rasgos de sus ventanas, partes de los textos de un tamaño parecido, así que los rasgos no dependen de la longitud de los textos. El resultado tiene una fila por columna, por el valor absoluto descendente de la delta de Cliff: primero los rasgos que difieren tras la corrección de Holm (<code>p_holm</code> por debajo de 0,05), para que un rasgo raro con una delta grande por azar no vaya delante de ellos, después los demás, y los rasgos sin estadísticas al final. El bootstrap remuestrea textos enteros según el nivel <code>text</code> del índice; sin él cada fila es un texto aparte. Cada rasgo tiene un generador propio, a partir de la semilla y del nombre del rasgo, así que su intervalo no cambia con las demás columnas. Una columna que falta en una de las tablas da <code>nan</code>.</p>
 <!-- core: corpus/compare.md:compare_features-parameters ded2441 -->
@@ -2473,8 +2473,8 @@ syntax_mean_clause_len                      6.649           5.527   0.921    1.3
 </tbody>
 </table>
 <p>Una tabla que no es un <code>DataFrame</code>, que repite el nombre de una columna o que tiene una columna no numérica lanza <code>SourceTypeError</code>; los demás parámetros los comprueba <code>check_comparison_params</code>.</p>
-<!-- core: corpus/compare.md:check_comparison_params 0e3a98a -->
-<div class="signature highlight"><pre><span></span><code><span class="n">check_comparison_params</span><span class="p">(</span><span class="n">labels</span><span class="o">=</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">),</span> <span class="n">n_bootstrap</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<!-- core: corpus/compare.md:check_comparison_params 294d7a9 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">check_comparison_params</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">),</span> <span class="n">n_bootstrap</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba los parámetros de <code>compare_features</code> antes de procesar los textos: lanza <code>ParameterError</code> salvo que las etiquetas sean dos cadenas que den columnas distintas (<code>("diff", "B")</code> repetiría <code>median_diff</code>), el número de remuestras bootstrap sea un entero de al menos uno y la semilla sea <code>None</code>, un entero no negativo o un <code>Generator</code> de numpy.</p>
 <h2 id="statistics">Estadísticas<a class="headerlink" href="#statistics" title="Permanent link">&para;</a></h2>
@@ -2603,8 +2603,8 @@ syntax_mean_clause_len                      6.649           5.527   0.921    1.3
 </tbody>
 </table>
 <p>Un valor que no es ni un número ni un valor ausente (<code>None</code>, <code>NA</code>) y unos valores que no son una lista plana lanzan <code>SourceTypeError</code>.</p>
-<!-- core: corpus/compare.md:bootstrap_median_diff 63c1515 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">bootstrap_median_diff</span><span class="p">(</span><span class="n">values_a</span><span class="p">,</span> <span class="n">values_b</span><span class="p">,</span> <span class="n">n_bootstrap</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">texts_a</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">texts_b</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<!-- core: corpus/compare.md:bootstrap_median_diff d48e4fb -->
+<div class="signature highlight"><pre><span></span><code><span class="n">bootstrap_median_diff</span><span class="p">(</span><span class="n">values_a</span><span class="p">,</span> <span class="n">values_b</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">n_bootstrap</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">texts_a</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">texts_b</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>El intervalo bootstrap de percentiles de la diferencia de las medianas. Con <code>texts_a</code> y <code>texts_b</code> se remuestrean textos enteros, y la mediana de una extracción se toma sobre los valores de sus textos; con menos de dos textos en un lado el intervalo es <code>nan</code>.</p>
 <table>
@@ -2636,10 +2636,10 @@ syntax_mean_clause_len                      6.649           5.527   0.921    1.3
 <td style="text-align: left;">Número de remuestras bootstrap</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>rng</code></td>
-<td style="text-align: left;"><code>Generator</code></td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Generador de números aleatorios de numpy; <code>None</code> - uno nuevo sin semilla</td>
+<td style="text-align: left;"><code>seed</code></td>
+<td style="text-align: left;"><code>int</code> / <code>Generator</code></td>
+<td style="text-align: left;"><code>0</code></td>
+<td style="text-align: left;">Semilla del generador de números aleatorios, un entero no negativo, o un <code>Generator</code> de numpy; <code>None</code> - una aleatoria</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>confidence</code></td>
@@ -2667,8 +2667,8 @@ syntax_mean_clause_len                      6.649           5.527   0.921    1.3
 </tr>
 </tbody>
 </table>
-<p>Un valor que no es ni un número ni un valor ausente, unos valores que no son una lista plana y unos textos que no son etiquetas de un mismo tipo lanzan <code>SourceTypeError</code>; un <code>n_bootstrap</code> que no es un entero de al menos uno, un <code>confidence</code> que no es un número en (0, 1), unos textos que no son tantos como los valores y un <code>rng</code> que no es un <code>Generator</code> de numpy lanzan <code>ParameterError</code>.</p>
-<!-- core: corpus/compare.md:holm_correction 8dab7a9 -->
+<p>Un valor que no es ni un número ni un valor ausente, unos valores que no son una lista plana y unos textos que no son etiquetas de un mismo tipo lanzan <code>SourceTypeError</code>; un <code>n_bootstrap</code> que no es un entero de al menos uno, un <code>confidence</code> que no es un número en (0, 1), unos textos que no son tantos como los valores y un <code>seed</code> que no es ni <code>None</code>, ni un entero no negativo ni un <code>Generator</code> lanzan <code>ParameterError</code>.</p>
+<!-- core: corpus/compare.md:holm_correction 7d0715e -->
 <div class="signature highlight"><pre><span></span><code><span class="n">holm_correction</span><span class="p">(</span><span class="n">p_values</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La corrección de Holm para comparaciones múltiples: los valores p se ordenan de menor a mayor, el i-ésimo se multiplica por (m − i + 1), donde m es el número de valores definidos, luego se toma el máximo acumulado y se limita a uno; <code>nan</code> sigue siendo <code>nan</code>.</p>
@@ -2696,7 +2696,7 @@ syntax_mean_clause_len                      6.649           5.527   0.921    1.3
 </tr>
 </tbody>
 </table>
-<p>Un valor p que no es ni un número ni un valor ausente y unos valores p que no son una lista plana lanzan <code>SourceTypeError</code>, y un valor p fuera de [0, 1], <code>ParameterError</code>.</p>
+<p>Un valor p que no es ni un número ni un valor ausente y unos valores p que no son una lista plana lanzan <code>SourceTypeError</code>, y un valor p fuera de [0, 1], <code>SourceError</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Código</label><label for="__tabbed_3_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2716,7 +2716,7 @@ syntax_mean_clause_len                      6.649           5.527   0.921    1.3
 </div>
 </div>
 <h2 id="split_windows">Ventanas de un texto<a class="headerlink" href="#split_windows" title="Permanent link">&para;</a></h2>
-<div class="signature highlight"><pre><span></span><code><span class="n">split_windows</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">min_words</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">split_windows</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">min_words</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Corta un texto en ventanas consecutivas de exactamente <code>window</code> palabras, así que los rasgos que dependen de la longitud son comparables entre textos. El resto es una ventana solo con al menos <code>min_words</code> palabras (por defecto una ventana entera, así que se descarta). Un límite pasa antes de la primera palabra de una ventana y de sus signos de apertura; unas comillas rectas o una raya pegadas a la última palabra de la ventana anterior se quedan con ella, y también tras un signo de cierre cuando las sigue un espacio (<code>"cuatro"</code>, <code>—dijo Juan—</code>, <code>"adiós."</code>); una raya pegada a la palabra siguiente abre su réplica (<code>cuatro.—¿Cinco?</code>). A las ventanas se les quitan los espacios de los extremos; <code>window=None</code> da el texto entero. Es el <code>split_windows</code> del núcleo con las palabras de <a href="../../extractors/words/"><code>WordsExtractor</code></a> y los signos de <code>ests.constants</code>: las comillas, los paréntesis, las rayas, <code>¿</code> y <code>¡</code> abren una frase (<code>OPENING_MARKS</code>), las comillas rectas y las rayas son simétricas (<code>SYMMETRIC_MARKS</code>); los signos que cierran una frase son los del núcleo.</p>
 <table>
@@ -2760,9 +2760,9 @@ syntax_mean_clause_len                      6.649           5.527   0.921    1.3
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_windows</span>
 
-<span class="n">split_windows</span><span class="p">(</span><span class="s2">"Uno dos tres cuatro cinco"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">min_words</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">split_windows</span><span class="p">(</span><span class="s2">"El gato duerme mucho. ¿Dónde está el perro?"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
-<span class="n">split_windows</span><span class="p">(</span><span class="s1">'Dijo "adiós" y se fue ya'</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">split_windows</span><span class="p">(</span><span class="s2">"Uno dos tres cuatro cinco"</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">min_words</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">split_windows</span><span class="p">(</span><span class="s2">"El gato duerme mucho. ¿Dónde está el perro?"</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">split_windows</span><span class="p">(</span><span class="s1">'Dijo "adiós" y se fue ya'</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -2776,7 +2776,7 @@ syntax_mean_clause_len                      6.649           5.527   0.921    1.3
 <h2 id="sentence_rhythm">Ritmo de las oraciones<a class="headerlink" href="#sentence_rhythm" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">sentence_rhythm</span><span class="p">(</span><span class="n">lengths</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<!-- core: corpus/compare.md:sentence_rhythm 5b11f36 -->
+<!-- core: corpus/compare.md:sentence_rhythm b25866a -->
 <p>Da el ritmo de las oraciones a partir de sus longitudes en palabras: la media <code>sents_mean</code>, la desviación típica <code>sents_std</code>, el coeficiente de variación <code>sents_cv</code> y la autocorrelación de retardo 1 de las longitudes vecinas <code>sents_autocorr</code> (Yule, 1939). La desviación necesita dos oraciones, la autocorrelación tres de longitudes desiguales y el coeficiente de variación una media mayor que cero; si no, y sin oraciones, un rasgo es <code>nan</code>.</p>
 <table>
 <thead>
@@ -2802,7 +2802,7 @@ syntax_mean_clause_len                      6.649           5.527   0.921    1.3
 </tr>
 </tbody>
 </table>
-<p>Unas longitudes que no son una lista de enteros lanzan <code>SourceTypeError</code>, y una longitud negativa, <code>ParameterError</code>.</p>
+<p>Unas longitudes que no son una lista de enteros lanzan <code>SourceTypeError</code>, y una longitud negativa, <code>SourceError</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Código</label><label for="__tabbed_5_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">

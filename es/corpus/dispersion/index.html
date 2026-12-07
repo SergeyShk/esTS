@@ -2197,8 +2197,8 @@
 
 
 <h1 id="dispersion-de-las-palabras">Dispersión de las palabras<a class="headerlink" href="#dispersion-de-las-palabras" title="Permanent link">&para;</a></h1>
-<!-- core: corpus/dispersion.md:dispersion f58d196 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">dispersion</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">parts</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">word</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">min_freq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<!-- core: corpus/dispersion.md:dispersion 31538da -->
+<div class="signature highlight"><pre><span></span><code><span class="n">dispersion</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">parts</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">word</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">min_freq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La dispersión de una palabra es lo uniformemente que se reparte por las partes de un texto o de un corpus. La frecuencia no distingue una palabra que aparece una vez en cada capítulo de otra reunida en un solo capítulo; las medidas de dispersión (<a href="https://www.stgries.info/research/2008_STG_Dispersion_IJCL.pdf">Gries 2008</a>, <a href="https://www.stgries.info/research/2020_STG_Dispersion_PHCL.pdf">2020</a>) la complementan.</p>
 <p><code>parts</code> es el número de partes de tamaño aproximadamente igual o los tamaños de las partes en orden (oraciones, párrafos, capítulos, documentos de un corpus), que suman el número de palabras; <code>split_paragraphs</code> de <code>anyts.extractors</code> da los párrafos de un texto entre líneas en blanco, cuyas palabras dan los tamaños (en un texto con un párrafo en cada línea, sus líneas son los párrafos, como en <code>CohesionStats</code>); los párrafos sin palabras, como una separación de escenas con asteriscos, se descartan antes, ya que una parte necesita una palabra. Se calculan seis medidas a partir de las frecuencias de cada palabra por parte; Gries recomienda DP como la principal.</p>
@@ -2256,7 +2256,7 @@
 </div>
 </div>
 <h2 id="parametros">Parámetros<a class="headerlink" href="#parametros" title="Permanent link">&para;</a></h2>
-<!-- core: corpus/dispersion.md:dispersion-parameters 815cffd -->
+<!-- core: corpus/dispersion.md:dispersion-parameters 24f8ecc -->
 <table>
 <thead>
 <tr>
@@ -2299,7 +2299,7 @@
 </tr>
 </tbody>
 </table>
-<p>Unas palabras que no son una lista de cadenas lanzan <code>SourceTypeError</code>, y la falta de palabras, <code>SourceError</code>. Un <code>parts</code> que no es ni un entero de 2 al número de palabras ni dos o más enteros positivos que lo sumen, un <code>word</code> que no es una cadena y un <code>min_freq</code> que no es un entero lanzan <code>ParameterError</code>.</p>
+<p>Unas palabras que no son una lista de cadenas y un <code>word</code> que no es una cadena lanzan <code>SourceTypeError</code>, y la falta de palabras, <code>SourceError</code>. Un <code>parts</code> que no es ni un entero de 2 al número de palabras ni dos o más enteros positivos que lo sumen y un <code>min_freq</code> que no es un entero lanzan <code>ParameterError</code>.</p>
 <h2 id="resultado">Resultado<a class="headerlink" href="#resultado" title="Permanent link">&para;</a></h2>
 <!-- core: corpus/dispersion.md:Dispersion 536c09a -->
 <div class="signature highlight"><pre><span></span><code><span class="n">Dispersion</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">dp</span><span class="p">,</span> <span class="n">dp_norm</span><span class="p">,</span> <span class="n">juilland_d</span><span class="p">,</span> <span class="n">carroll_d2</span><span class="p">,</span> <span class="n">rosengren_s</span><span class="p">,</span> <span class="n">kl_divergence</span><span class="p">)</span>

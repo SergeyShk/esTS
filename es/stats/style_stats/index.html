@@ -2285,7 +2285,7 @@
 
 
 <h1 id="metricas-de-estilo">Métricas de estilo<a class="headerlink" href="#metricas-de-estilo" title="Permanent link">&para;</a></h1>
-<div class="signature highlight"><pre><span></span><code><span class="n">StyleStats</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">words_extractor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">cliches</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nausea_stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">StyleStats</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">words_extractor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">cliches</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nausea_stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <!-- core: stats/style_stats.md:StyleStats 652f83d -->
 <p>Las métricas de estilo de un texto: las métricas SEO de Advego y Text.ru y los marcadores del estilo burocrático. Los servicios no publican sus fórmulas, así que se toman las definiciones comunes. La fuente de datos es un texto o un <code>Document</code> de <a href="https://github.com/SergeyShk/anySeg">anySeg</a>.</p>
@@ -2511,7 +2511,7 @@ Officialese clichés (per 100 words)       |   8.93
 <div class="metric-card">
 <h3 id="academic_nausea">Náusea académica<a class="headerlink" href="#academic_nausea" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>academic_nausea</code> · <code>nausea_words()</code> · <a href="https://advego.com/text/seo/">Advego</a></p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_academic_nausea</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_academic_nausea</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La proporción de las apariciones de las <code>top_n</code> palabras significativas más frecuentes entre todas las palabras, en porcentaje. La fórmula exacta de Advego no se ha publicado. Con las palabras vacías, las diez primeras de casi cualquier texto serían <code>de</code>, <code>la</code>, <code>que</code>, <code>el</code>, y su náusea quedaría por encima de la norma. La norma de Advego es 5-15%, para textos de varios cientos de palabras: en un texto corto las diez primeras son una parte grande de las palabras, sea cual sea el estilo.</p>
 <div class="arithmatex">\[
@@ -2552,7 +2552,7 @@ Officialese clichés (per 100 words)       |   8.93
 <li><code>SourceTypeError</code> - unas palabras que no son una lista de cadenas, unas palabras vacías que no son una lista o un conjunto de cadenas;</li>
 <li><code>ParameterError</code> - un <code>top_n</code> que no es un entero de al menos uno.</li>
 </ul>
-<div class="signature highlight"><pre><span></span><code><span class="n">find_nausea_words</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">find_nausea_words</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Las <code>top_n</code> palabras más frecuentes sin las palabras vacías, las que cuenta la náusea académica, con sus apariciones: de la más frecuente a la menos y las de igual frecuencia en el orden del texto. Una palabra vacía es una palabra de <code>stopwords</code>, sin distinguir mayúsculas, o, sin la lista, una palabra de <code>is_stopword</code>. Los parámetros y las excepciones son los de <code>calc_academic_nausea</code>.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_stopword</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
@@ -2600,7 +2600,7 @@ Officialese clichés (per 100 words)       |   8.93
 <div class="metric-card">
 <h3 id="water">Contenido de agua<a class="headerlink" href="#water" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>water</code> · <a href="https://text.ru/seo">Text.ru</a></p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_water</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_water</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La proporción de las palabras sin contenido, en porcentaje: las palabras de <code>stopwords</code>, sin distinguir mayúsculas, o, sin la lista, las palabras vacías de <code>is_stopword</code>. Las normas de Text.ru: hasta 15% natural, 15-30% excesivo, más de 30% alto.</p>
 <div class="arithmatex">\[
@@ -2672,8 +2672,8 @@ Officialese clichés (per 100 words)       |   8.93
 <div class="metric-card">
 <h3 id="zipf_naturalness">Naturalidad según la ley de Zipf<a class="headerlink" href="#zipf_naturalness" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>zipf_naturalness</code> · pr-cy, megaindex</p>
-<!-- core: stats/style_stats.md:calc_zipf_naturalness 811103a -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_zipf_naturalness</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="n">MESSAGES</span><span class="p">)</span>
+<!-- core: stats/style_stats.md:calc_zipf_naturalness 80023f6 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_zipf_naturalness</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="n">MESSAGES</span><span class="p">)</span>
 </code></pre></div>
 <p>La concordancia de las frecuencias de las palabras más frecuentes con la distribución ideal <span class="arithmatex">\(f_r = f_1 / r\)</span>, donde <span class="arithmatex">\(r\)</span> es el rango. El primer rango es ideal por construcción, y por encima de <span class="arithmatex">\(f_1\)</span> la frecuencia ideal baja de uno, así que los rangos van de 2 a <span class="arithmatex">\(R = \min(\textrm{top\_n}, V, f_1)\)</span>. Los valores negativos se recortan a 0. Sin rangos que comparar - todas las palabras hápax, un solo lexema o <code>top_n</code> menor que 2 - el valor es <code>nan</code>.</p>
 <div class="arithmatex">\[
@@ -2822,7 +2822,7 @@ Officialese clichés (per 100 words)       |   8.93
 <ul>
 <li><code>SourceTypeError</code> - unas palabras que no son una lista de cadenas, unas expresiones que no son una lista o un conjunto de cadenas.</li>
 </ul>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_cliche_in_context</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">phrase</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">sentences</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_cliche_in_context</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">phrase</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">sentences</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Si una aparición de un cliché cuenta en su contexto. Un cliché de <code>CLICHES_BEFORE_INFINITIVE</code> - <code>sírvase</code>, <code>sírvanse</code> - solo cuenta ante un infinitivo entre las <code>CLICHE_INFINITIVE_WINDOW</code> (tres) palabras que lo siguen en su oración (<code>sírvase usted indicarme el camino</code>, pero no el <code>sírvase usted</code> de la mesa); las demás expresiones cuentan siempre. <code>StyleStats</code>, <code>calc_phrase_density</code> y la capa <code>cliches</code> del <a href="../../visualizers/highlight/#phrases">resaltado</a> comprueban los clichés con ella.</p>
 <table>
@@ -3088,8 +3088,8 @@ True
 <div class="metric-card">
 <h3 id="keyword_density">Densidad de palabras clave<a class="headerlink" href="#keyword_density" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>keyword_density(*keywords)</code> · <a href="https://text.ru/seo">Text.ru</a></p>
-<!-- core: stats/style_stats.md:calc_keyword_density dbe7d7f -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_keyword_density</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">keywords</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="n">fold_form</span><span class="p">)</span>
+<!-- core: stats/style_stats.md:calc_keyword_density 1038c52 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_keyword_density</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">keywords</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="n">fold_form</span><span class="p">)</span>
 </code></pre></div>
 <p>Las apariciones de cada palabra clave por cada 100 palabras. Una palabra clave de varias palabras separadas por espacios es una secuencia de palabras cuyas apariciones pueden solaparse. Las palabras y las palabras clave se comparan por sus formas normalizadas, y las palabras clave de un conjunto van en orden alfabético.</p>
 <table>

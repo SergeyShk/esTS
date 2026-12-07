@@ -2119,7 +2119,7 @@
 
 
 <h1 id="estadisticas-basicas">Estadísticas básicas<a class="headerlink" href="#estadisticas-basicas" title="Permanent link">&para;</a></h1>
-<div class="signature highlight"><pre><span></span><code><span class="n">BasicStats</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">sents_extractor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">words_extractor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">complex_syl_factor</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">long_word_letter_factor</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">filter_nums</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">BasicStats</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">sents_extractor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">words_extractor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">complex_syl_factor</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">long_word_letter_factor</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">filter_nums</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <!-- core: stats/basic_stats.md:BasicStats 17474b0 -->
 <p>Las estadísticas básicas de un texto: el número de sus oraciones, palabras, caracteres, sílabas y signos de puntuación y las distribuciones de sus palabras. La fuente de datos es un texto o un <code>Document</code> de <a href="https://github.com/SergeyShk/anySeg">anySeg</a>. Las letras se cuentan con <code>str.isalpha</code>, así que las cifras, los guiones y los signos dentro de una palabra no son letras.</p>
@@ -2222,7 +2222,7 @@ Entropy of the word lengths in syllables (bits) |   1.72
 <p>El objeto guarda <code>normalize</code>, <code>complex_syl_factor</code>, <code>long_word_letter_factor</code> y <code>filter_nums</code> con sus nombres, y los números que dejó fuera, en <code>n_numbers</code>.</p>
 <p>En esTS un número es uno de <code>NUMBER_PATTERN</code> de los extractores, incluidos los ordinales españoles (<code>3.º</code>, <code>2.ª</code>). Los umbrales son los del núcleo y de las fórmulas de legibilidad: una palabra compleja tiene tres o más sílabas, como en SMOG, y una palabra larga siete o más letras, como en LIX y RIX (<code>COMPLEX_SYL_FACTOR = 3</code> y <code>LONG_WORD_LETTER_FACTOR = 7</code> de <code>anyts.constants</code>).</p>
 <h2 id="estadisticas">Estadísticas<a class="headerlink" href="#estadisticas" title="Permanent link">&para;</a></h2>
-<!-- core: stats/basic_stats.md:BasicStats-attributes ba0510d -->
+<!-- core: stats/basic_stats.md:BasicStats-attributes e4c787e -->
 <table>
 <thead>
 <tr>
@@ -2296,7 +2296,7 @@ Entropy of the word lengths in syllables (bits) |   1.72
 <tr>
 <td style="text-align: left;"><code>n_chars</code></td>
 <td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">Número de caracteres sin los saltos de línea (<code>LINE_BREAK</code>: <code>\n</code>, <code>\r\n</code>, <code>\r</code>, la tabulación vertical, el salto de página, U+0085, U+2028, U+2029)</td>
+<td style="text-align: left;">Número de caracteres del texto en NFC, una letra con su tilde un carácter, sin los saltos de línea (<code>LINE_BREAK</code>: <code>\n</code>, <code>\r\n</code>, <code>\r</code>, la tabulación vertical, el salto de página, U+0085, U+2028, U+2029)</td>
 <td style="text-align: left;">-</td>
 </tr>
 <tr>
@@ -2391,7 +2391,7 @@ Entropy of the word lengths in syllables (bits) |   1.72
                     'dash': 0,
                     'hyphen': 0,
                     'angle_quotes': 0,
-                    'straight_quotes': 0,
+                    'quotes': 0,
                     'parentheses': 0,
                     'other': 0},
  'p_unique_words': 0.8,
@@ -2409,8 +2409,8 @@ Entropy of the word lengths in syllables (bits) |   1.72
 </div>
 <p>Los métodos <a href="#by_parts"><code>by_parts</code></a> y <code>describe</code> son los de la <a href="https://sergeyshk.github.io/anyTS/stats/stats/">interfaz de estadísticas</a> del núcleo anyTS; las estadísticas básicas no tienen escalas, así que <code>describe</code> da <code>None</code> para las estadísticas de <code>get_stats</code>.</p>
 <h2 id="by_parts">Partes de un texto<a class="headerlink" href="#by_parts" title="Permanent link">&para;</a></h2>
-<!-- core: stats/stats.md:Stats-by_parts 6309e97 -->
-<p><code>by_parts(source, parts=None, **params)</code>, un método de clase, devuelve las estadísticas de cada oración (<code>parts="sentences"</code>), línea (<code>"lines"</code>) o párrafo (<code>"paragraphs"</code>) de una fuente de datos, por defecto del primero de los <code>part_kinds</code> de la clase, como un <code>DataFrame</code>: una fila por parte, indexada por su número, con su inicio <code>start</code> y su fin <code>end</code> en el texto y sus estadísticas planas, unidas por <code>stats_dataframe</code>. Una línea son las oraciones entre saltos de línea y un párrafo las que hay entre líneas en blanco, así que un texto con un párrafo en cada línea tiene un solo párrafo; una oración que pasa de un salto de línea, como en un verso, se queda en una sola línea. La fuente se analiza una vez, y la clase con los parámetros <code>params</code> cuenta cada parte. Una parte sin palabras, como una línea de asteriscos, o una que la clase no puede contar conserva su fila sin estadísticas; una fuente sin ninguna parte que la clase pueda contar lanza el error de la clase. Los números de palabras y de oraciones de las partes suman los del texto entero, mientras que las palabras únicas, las proporciones y las medias son las de cada parte, y una estadística que compara las oraciones de un texto no está definida en una parte de una sola oración.</p>
+<!-- core: stats/stats.md:Stats-by_parts ae2e834 -->
+<p><code>by_parts(source, *, kind=None, **params)</code>, un método de clase, devuelve las estadísticas de cada oración (<code>kind="sentences"</code>), línea (<code>"lines"</code>) o párrafo (<code>"paragraphs"</code>) de una fuente de datos, por defecto del primero de los <code>part_kinds</code> de la clase, como un <code>DataFrame</code>: una fila por parte, indexada por su número, con su inicio <code>start</code> y su fin <code>end</code> en el texto y sus estadísticas planas, unidas por <code>stats_dataframe</code>. Una línea son las oraciones entre saltos de línea y un párrafo las que hay entre líneas en blanco, así que un texto con un párrafo en cada línea tiene un solo párrafo; una oración que pasa de un salto de línea, como en un verso, se queda en una sola línea. La fuente se analiza una vez, y la clase con los parámetros <code>params</code> cuenta cada parte. Una parte sin palabras, como una línea de asteriscos, o una que la clase no puede contar conserva su fila sin estadísticas; una fuente sin ninguna parte que la clase pueda contar lanza el error de la clase. Los números de palabras y de oraciones de las partes suman los del texto entero, mientras que las palabras únicas, las proporciones y las medias son las de cada parte, y una estadística que compara las oraciones de un texto no está definida en una parte de una sola oración.</p>
 <p>Las partes de una clase son sus <code>part_kinds</code>: <code>CohesionStats</code>, cuyos enlaces van entre oraciones, cuenta líneas, sus párrafos por defecto, y párrafos, y <code>DiversityStats</code>, que recibe palabras, ninguna parte. Otras partes y una clase sin partes lanzan <code>ParameterError</code>; la fuente y una parte lanzan los errores de la clase.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Código</label><label for="__tabbed_3_2">Resultado</label></div>
 <div class="tabbed-content">
@@ -2419,7 +2419,7 @@ Entropy of the word lengths in syllables (bits) |   1.72
 
 <span class="n">text</span> <span class="o">=</span> <span class="s2">"El gato duerme en la ventana. Un perro ladra fuerte en el patio.</span><span class="se">\n\n</span><span class="s2">Un pájaro canta."</span>
 <span class="n">BasicStats</span><span class="o">.</span><span class="n">by_parts</span><span class="p">(</span><span class="n">text</span><span class="p">)[[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"n_words"</span><span class="p">,</span> <span class="s2">"n_syllables"</span><span class="p">]]</span>
-<span class="n">BasicStats</span><span class="o">.</span><span class="n">by_parts</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"paragraphs"</span><span class="p">)[[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"n_sents"</span><span class="p">,</span> <span class="s2">"n_words"</span><span class="p">]]</span>
+<span class="n">BasicStats</span><span class="o">.</span><span class="n">by_parts</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"paragraphs"</span><span class="p">)[[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"n_sents"</span><span class="p">,</span> <span class="s2">"n_words"</span><span class="p">]]</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -2437,8 +2437,8 @@ paragraph
 </div>
 </div>
 <h2 id="count_punctuations">Signos de puntuación<a class="headerlink" href="#count_punctuations" title="Permanent link">&para;</a></h2>
-<!-- core: stats/basic_stats.md:count_punctuations b982de2 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">count_punctuations</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">marks</span><span class="o">=</span><span class="n">PUNCTUATION_MARKS</span><span class="p">,</span> <span class="n">dash_pattern</span><span class="o">=</span><span class="n">DASH_PATTERN</span><span class="p">)</span>
+<!-- core: stats/basic_stats.md:count_punctuations 4816f27 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">count_punctuations</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">marks</span><span class="o">=</span><span class="n">PUNCTUATION_MARKS</span><span class="p">,</span> <span class="n">dash_pattern</span><span class="o">=</span><span class="n">DASH_PATTERN</span><span class="p">)</span>
 </code></pre></div>
 <p>Cuenta los signos de puntuación por tipo, la distribución de <code>c_punctuations</code>: comas, puntos, signos de interrogación y de exclamación, puntos suspensivos, dos puntos, puntos y comas, rayas, guiones, comillas latinas, comillas, paréntesis y otros signos. Primero se cuentan las rayas escritas con guiones (<code>dash_pattern</code>), luego los puntos suspensivos - <code>…</code>, tres o más puntos, o dos tras <code>?</code> y <code>!</code>, un solo signo cuyos puntos no se cuentan como puntos (<code>¿Quién?..</code> es una interrogación y unos puntos suspensivos) - y después cada signo por su tipo en <code>marks</code>; cualquier otro carácter de las categorías Unicode P y S es otro signo (<code>§</code>, <code>€</code>, <code>°</code>).</p>
 <table>
@@ -2495,7 +2495,7 @@ paragraph
 </div>
 </div>
 <h2 id="punctuation">Perfil de puntuación<a class="headerlink" href="#punctuation" title="Permanent link">&para;</a></h2>
-<div class="signature highlight"><pre><span></span><code><span class="n">punctuation_profile</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">n_words</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">punctuation_profile</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">n_words</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Las frecuencias de los signos de puntuación por tipo (<code>count_punctuations</code>) por cada 1000 palabras e <code>inverted_share</code> - la proporción de signos de apertura entre todos los signos de interrogación y exclamación: <code>0.5</code> cuando toda pregunta y exclamación empieza con <code>¿</code> o <code>¡</code> como exige la ortografía, menor cuando quien escribe los omite. Sin palabras las frecuencias son <code>nan</code>, y también <code>inverted_share</code> sin signos de interrogación y exclamación.</p>
 <table>

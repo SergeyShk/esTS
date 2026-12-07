@@ -2031,8 +2031,8 @@
 
 
 <h1 id="ley-de-zipf">Ley de Zipf<a class="headerlink" href="#ley-de-zipf" title="Permanent link">&para;</a></h1>
-<!-- core: visualizers/zipf.md:zipf 0cd7807 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">zipf</span><span class="p">(</span><span class="n">counter</span><span class="p">,</span> <span class="n">num_words</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">num_labels</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">show_theory</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">show_fit</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<!-- core: visualizers/zipf.md:zipf 9fc6b43 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">zipf</span><span class="p">(</span><span class="n">counter</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n_labels</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">show_theory</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">show_fit</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>El gráfico de la <a href="https://es.wikipedia.org/wiki/Ley_de_Zipf">ley de Zipf</a> a partir de un contador de frecuencias de palabras.</p>
 <div class="admonition quote">
@@ -2054,13 +2054,13 @@
 <span class="p">)</span>
 <span class="n">counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">WordsExtractor</span><span class="p">(</span><span class="n">use_lexemes</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">filter_nums</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
 
-<span class="n">ax</span> <span class="o">=</span> <span class="n">zipf</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">num_labels</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">show_theory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">show_fit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">zipf</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">n_labels</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">show_theory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">show_fit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"zipf.png"</span><span class="p">)</span>
 </code></pre></div>
 <p><img alt="ests" class="center" src="../../../img/zipf.png" /></p>
 <p>En ejes logarítmicos las frecuencias de los lemas caen a lo largo de una recta; el ajuste de Zipf-Mandelbrot las sigue más de cerca en la cabeza de la lista que la ley teórica con <span class="arithmatex">\(\alpha = 1\)</span>.</p>
 <h2 id="parametros">Parámetros<a class="headerlink" href="#parametros" title="Permanent link">&para;</a></h2>
-<!-- core: visualizers/zipf.md:zipf-parameters 44c4301 -->
+<!-- core: visualizers/zipf.md:zipf-parameters dc6cb50 -->
 <table>
 <thead>
 <tr>
@@ -2078,13 +2078,13 @@
 <td style="text-align: left;">Contador de frecuencias de palabras</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>num_words</code></td>
+<td style="text-align: left;"><code>top_n</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;"><code>None</code></td>
 <td style="text-align: left;">Número de las palabras más frecuentes</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>num_labels</code></td>
+<td style="text-align: left;"><code>n_labels</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;"><code>10</code></td>
 <td style="text-align: left;">Número de palabras etiquetadas en el gráfico</td>
@@ -2133,13 +2133,13 @@
 </tr>
 </tbody>
 </table>
-<p>La función devuelve los <code>Axes</code> con el gráfico; un <code>num_words</code> mayor que el número de tipos de palabra no alarga las curvas más allá de los datos. Un contador que no es un <code>Counter</code> de cadenas lanza <code>SourceTypeError</code>, y un contador vacío o una frecuencia que no es mayor que cero <code>SourceError</code>. Un <code>num_words</code> menor que uno, un <code>num_labels</code> negativo, con <code>show_theory</code> un exponente que no es un número finito mayor que cero, unas etiquetas que <code>merge_labels</code> rechaza y un <code>ax</code> que no es un <code>Axes</code> de matplotlib lanzan <code>ParameterError</code>. Todos ellos se lanzan antes de crear una figura.</p>
+<p>La función devuelve los <code>Axes</code> con el gráfico; un <code>top_n</code> mayor que el número de tipos de palabra no alarga las curvas más allá de los datos. Un contador que no es un <code>Counter</code> de cadenas lanza <code>SourceTypeError</code>, y un contador vacío o una frecuencia que no es mayor que cero <code>SourceError</code>. Un <code>top_n</code> menor que uno, un <code>n_labels</code> negativo, con <code>show_theory</code> un exponente que no es un número finito mayor que cero, unas etiquetas que <code>merge_labels</code> rechaza y un <code>ax</code> que no es un <code>Axes</code> de matplotlib lanzan <code>ParameterError</code>. Todos ellos se lanzan antes de crear una figura.</p>
 <p>El ajuste de Zipf-Mandelbrot se describe en <a href="../../stats/diversity_stats/#fit_zipf_mandelbrot"><code>fit_zipf_mandelbrot</code></a>.</p>
 <h2 id="zipf_theory">Ley teórica<a class="headerlink" href="#zipf_theory" title="Permanent link">&para;</a></h2>
-<!-- core: visualizers/zipf.md:zipf_theory e656fc0 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">zipf_theory</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">num_ranks</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<!-- core: visualizers/zipf.md:zipf_theory 36f38a0 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">zipf_theory</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">n_ranks</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>La curva teórica sola, <span class="arithmatex">\(f(r) = size \cdot r^{-\alpha}\)</span> para los rangos de 1 a <code>num_ranks</code>.</p>
+<p>La curva teórica sola, <span class="arithmatex">\(f(r) = size \cdot r^{-\alpha}\)</span> para los rangos de 1 a <code>n_ranks</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2157,7 +2157,7 @@
 <td style="text-align: left;">Frecuencia del primer rango</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>num_ranks</code></td>
+<td style="text-align: left;"><code>n_ranks</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Número de rangos</td>
@@ -2188,7 +2188,7 @@
 </tr>
 </tbody>
 </table>
-<p>Un <code>size</code> o un <code>alpha</code> que no es un número finito mayor que cero, un <code>num_ranks</code> que no es un entero de al menos uno, unas etiquetas que <code>merge_labels</code> rechaza y un <code>ax</code> que no es un <code>Axes</code> de matplotlib lanzan <code>ParameterError</code>.</p>
+<p>Un <code>size</code> o un <code>alpha</code> que no es un número finito mayor que cero, un <code>n_ranks</code> que no es un entero de al menos uno, unas etiquetas que <code>merge_labels</code> rechaza y un <code>ax</code> que no es un <code>Axes</code> de matplotlib lanzan <code>ParameterError</code>.</p>
 
 
 

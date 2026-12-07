@@ -2197,7 +2197,7 @@
 
 
 <h1 id="estadisticas-de-complejidad-lexica">Estadísticas de complejidad léxica<a class="headerlink" href="#estadisticas-de-complejidad-lexica" title="Permanent link">&para;</a></h1>
-<div class="signature highlight"><pre><span></span><code><span class="n">LexicalStats</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">freq_dict</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">LexicalStats</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">freq_dict</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <!-- core: stats/lexical_stats.md:LexicalStats dd21beb -->
 <p>Complejidad léxica a la manera de TAALES (Kyle, Crossley y Berger, 2018) - cuán raras son las palabras de un texto: estadísticas según un diccionario de frecuencias y su modelo de unigramas, las proporciones de las bandas de frecuencia de una lista de los lemas más frecuentes, la densidad léxica y las proporciones de los nombres propios y de las abreviaturas. Las estadísticas según el diccionario se calculan la primera vez que se leen, así que las bandas y las proporciones no necesitan los datos del diccionario. La fuente de datos es un texto o un <code>Document</code> de <a href="https://github.com/SergeyShk/anySeg">anySeg</a>, que se lee a través de su <a href="https://sergeyshk.github.io/anyTS/document/">documento</a>: por defecto, sus palabras de Universal Dependencies sin los números, con sus lemas, sus categorías gramaticales y sus rasgos.</p>
@@ -2270,7 +2270,7 @@ Share of abbreviations                           |   0.00
 </tbody>
 </table>
 <h2 id="atributos">Atributos<a class="headerlink" href="#atributos" title="Permanent link">&para;</a></h2>
-<!-- core: stats/lexical_stats.md:LexicalStats-attributes 40e73ab -->
+<!-- core: stats/lexical_stats.md:LexicalStats-attributes dbd16d1 -->
 <table>
 <thead>
 <tr>
@@ -2289,6 +2289,11 @@ Share of abbreviations                           |   0.00
 <td style="text-align: left;"><code>words</code>, <code>lemmas</code></td>
 <td style="text-align: left;"><code>tuple[str]</code></td>
 <td style="text-align: left;">Palabras y sus lemas; las bandas se cuentan por los lemas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>content</code>, <code>proper</code></td>
+<td style="text-align: left;"><code>tuple[bool]</code></td>
+<td style="text-align: left;">Si cada palabra es una palabra de contenido y si es un nombre propio</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>keys</code></td>

@@ -1032,7 +1032,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#flesch_reading_easy" class="md-nav__link">
+  <a href="#flesch_reading_ease" class="md-nav__link">
     <span class="md-ellipsis">
       
         Flesch reading ease
@@ -2200,7 +2200,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#flesch_reading_easy" class="md-nav__link">
+  <a href="#flesch_reading_ease" class="md-nav__link">
     <span class="md-ellipsis">
       
         Flesch reading ease
@@ -2385,7 +2385,7 @@
 
 
 <h1 id="readability-metrics">Readability metrics<a class="headerlink" href="#readability-metrics" title="Permanent link">&para;</a></h1>
-<div class="signature highlight"><pre><span></span><code><span class="n">ReadabilityStats</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">sents_extractor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">words_extractor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">filter_nums</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">ReadabilityStats</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">sents_extractor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">words_extractor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">filter_nums</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The <a href="https://en.wikipedia.org/wiki/Readability">readability</a> metrics of a text from its basic statistics: the mean sentence length in words, the mean word length in syllables or letters, the share of polysyllabic and of long words and the variability of word length. The data source is a text, a <code>Document</code> of <a href="https://github.com/SergeyShk/anySeg">anySeg</a> or ready basic statistics, which are reused as they are; the extractors are passed on to the basic statistics of the other sources. The formulas count only the letters of the counted words, so a word extractor that drops words does not lengthen the mean word.</p>
 <p>The metrics are properties computed on each access, so a change of the <code>coefficients</code> of an object applies at once.</p>
@@ -2493,12 +2493,12 @@ Reading time (min)                    |   0.04
 </tr>
 </tbody>
 </table>
-<p>The formula of Fernández Huerta takes the mean sentence length, with the correction of Law (2011). The table of all coefficients is <code>ests.constants.READABILITY_PRESETS</code>, and the scale of each preset is in <code>PRESET_SCALES</code>. The description of <code>flesch_reading_easy</code> in <code>print_stats</code> and in the report names the formula of the preset (<code>preset_stats_desc</code> of the core, here <code>PRESET_STATS_DESC</code>; a class whose <code>stats_desc</code> leaves the reading ease out keeps its <code>stats_desc</code>, and <code>preset_stats_desc = {}</code> keeps descriptions of one's own).</p>
+<p>The formula of Fernández Huerta takes the mean sentence length, with the correction of Law (2011). The table of all coefficients is <code>ests.constants.READABILITY_PRESETS</code>, and the scale of each preset is in <code>PRESET_SCALES</code>. The description of <code>flesch_reading_ease</code> in <code>print_stats</code> and in the report names the formula of the preset (<code>preset_stats_desc</code> of the core, here <code>PRESET_STATS_DESC</code>; a class whose <code>stats_desc</code> leaves the reading ease out keeps its <code>stats_desc</code>, and <code>preset_stats_desc = {}</code> keeps descriptions of one's own).</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Code</label><label for="__tabbed_2_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="n">classic</span> <span class="o">=</span> <span class="n">ReadabilityStats</span><span class="p">(</span><span class="n">rs</span><span class="o">.</span><span class="n">bs</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">"classic"</span><span class="p">)</span>
-<span class="n">rs</span><span class="o">.</span><span class="n">flesch_reading_easy</span><span class="p">,</span> <span class="n">classic</span><span class="o">.</span><span class="n">flesch_reading_easy</span>
+<span class="n">rs</span><span class="o">.</span><span class="n">flesch_reading_ease</span><span class="p">,</span> <span class="n">classic</span><span class="o">.</span><span class="n">flesch_reading_ease</span>
 <span class="n">rs</span><span class="o">.</span><span class="n">describe_level</span><span class="p">(),</span> <span class="n">classic</span><span class="o">.</span><span class="n">describe_level</span><span class="p">()</span>
 </code></pre></div>
 </div>
@@ -2522,7 +2522,7 @@ Reading time (min)                    |   0.04
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><a href="#flesch_reading_easy"><code>flesch_reading_easy</code></a></td>
+<td style="text-align: left;"><a href="#flesch_reading_ease"><code>flesch_reading_ease</code></a></td>
 <td style="text-align: left;">Ease of reading by the sentence length and the syllables per word</td>
 <td style="text-align: left;">Nominally 0-100, above 100 for the simplest texts and below 0 for the hardest</td>
 <td style="text-align: left;">An easier text</td>
@@ -2585,9 +2585,9 @@ Reading time (min)                    |   0.04
 </table>
 <p>The other formulas of the core with their English coefficients - <code>flesch_kincaid_grade</code>, <code>coleman_liau_index</code>, <code>automated_readability_index</code> and <code>gunning_fog_index</code> - are properties of the object outside <code>get_stats</code> as well, since they are fitted on English texts; their cards are on the <a href="https://sergeyshk.github.io/anyTS/stats/readability_stats/">anyTS page</a>.</p>
 <div class="metric-card">
-<h3 id="flesch_reading_easy">Flesch reading ease<a class="headerlink" href="#flesch_reading_easy" title="Permanent link">&para;</a></h3>
-<p class="metric-meta"><code>flesch_reading_easy</code> · Szigriszt-Pazos, 1993 · Fernández Huerta, 1959</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_flesch_reading_easy</span><span class="p">(</span><span class="n">n_syllables</span><span class="p">,</span> <span class="n">n_words</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">62.3</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">206.835</span><span class="p">)</span>
+<h3 id="flesch_reading_ease">Flesch reading ease<a class="headerlink" href="#flesch_reading_ease" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>flesch_reading_ease</code> · Szigriszt-Pazos, 1993 · Fernández Huerta, 1959</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_flesch_reading_ease</span><span class="p">(</span><span class="n">n_syllables</span><span class="p">,</span> <span class="n">n_words</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">62.3</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">206.835</span><span class="p">)</span>
 </code></pre></div>
 <p>The ease of reading a text by the mean sentence length in words and the mean word length in syllables.</p>
 <div class="arithmatex">\[
@@ -2679,7 +2679,7 @@ c - a \cdot \frac{\textrm{Number of words}}{\textrm{Number of sentences}} - b \c
 </tr>
 </tbody>
 </table>
-<div class="signature highlight"><pre><span></span><code><span class="n">flesch_reading_easy_to_level</span><span class="p">(</span><span class="n">flesch_reading_easy</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s1">'inflesz'</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">flesch_reading_ease_to_level</span><span class="p">(</span><span class="n">flesch_reading_ease</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s1">'inflesz'</span><span class="p">)</span>
 </code></pre></div>
 <p>The band of a scale of <code>READING_EASE_SCALES</code> for the reading ease: <code>inflesz</code> (above), <code>szigriszt</code> (Szigriszt-Pazos, 1993, integer bands: <code>muy difícil</code> 0-15, <code>árido</code> 16-35, <code>bastante difícil</code> 36-50, <code>normal</code> 51-65, <code>bastante fácil</code> 66-75, <code>fácil</code> 76-85, <code>muy fácil</code> 86-100) and <code>fernandez_huerta</code> (Fernández Huerta, 1959: <code>muy difícil</code> below 30, <code>difícil</code> 30-50, <code>bastante difícil</code> 50-60, <code>normal</code> 60-70, <code>bastante fácil</code> 70-80, <code>fácil</code> 80-90, <code>muy fácil</code> above 90). The <code>describe_level</code> method reads the reading ease of the object by any of them with its <code>scale</code> parameter.</p>
 <table>
@@ -2693,7 +2693,7 @@ c - a \cdot \frac{\textrm{Number of words}}{\textrm{Number of sentences}} - b \c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>flesch_reading_easy</code></td>
+<td style="text-align: left;"><code>flesch_reading_ease</code></td>
 <td style="text-align: left;"><code>float</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Value of the reading ease</td>
@@ -2713,9 +2713,9 @@ c - a \cdot \frac{\textrm{Number of words}}{\textrm{Number of sentences}} - b \c
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Code</label><label for="__tabbed_3_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests.readability_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">flesch_reading_easy_to_level</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests.readability_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">flesch_reading_ease_to_level</span>
 
-<span class="n">flesch_reading_easy_to_level</span><span class="p">(</span><span class="mf">53.5</span><span class="p">),</span> <span class="n">flesch_reading_easy_to_level</span><span class="p">(</span><span class="mf">53.5</span><span class="p">,</span> <span class="s2">"szigriszt"</span><span class="p">)</span>
+<span class="n">flesch_reading_ease_to_level</span><span class="p">(</span><span class="mf">53.5</span><span class="p">),</span> <span class="n">flesch_reading_ease_to_level</span><span class="p">(</span><span class="mf">53.5</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"szigriszt"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -2950,7 +2950,7 @@ c - a \cdot \frac{\textrm{Number of words}}{\textrm{Number of sentences}} - b \c
 <div class="metric-card">
 <h3 id="sol_grade">SOL grade<a class="headerlink" href="#sol_grade" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>sol_grade</code> · Contreras et al., 1999</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_sol_grade</span><span class="p">(</span><span class="n">n_complex</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">0.74</span><span class="p">,</span> <span class="n">b</span><span class="o">=-</span><span class="mf">2.51</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_sol_grade</span><span class="p">(</span><span class="n">n_complex</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">0.74</span><span class="p">,</span> <span class="n">b</span><span class="o">=-</span><span class="mf">2.51</span><span class="p">)</span>
 </code></pre></div>
 <p>The years of schooling needed to read a Spanish text: the conversion of Contreras et al. of its <a href="#smog_index">SMOG index</a> <code>S</code>, computed with the original coefficients, into the grade of the English scale. The higher the value, the harder the text. <code>ReadabilityStats</code> passes the number of words of three or more syllables.</p>
 <div class="arithmatex">\[
@@ -3184,14 +3184,14 @@ b + a \cdot S
 <h3 id="consensus_grade">Consensus grade<a class="headerlink" href="#consensus_grade" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>consensus_grade</code></p>
 <p>The <code>consensus_grade</code> attribute is the median of the values of the grade formulas (<code>grade_stats</code>) rounded half up, together with the reading ease in years of schooling (<code>reading_ease_to_grade</code>), not rounded. A library aligns the bounds of <code>reading_ease_grades</code>, and of each scale of <code>preset_reading_ease_grades</code>, with its scale of the reading ease, so that the consensus grade and <code>describe</code> read the value alike.</p>
-<p>The grade formulas of esTS (<code>ests.constants.READABILITY_GRADE_STATS</code>) are Crawford and SOL. esTS converts the reading ease into years of schooling by the scale of the preset: the attribute <code>preset_reading_ease_grades</code> of the core gives for each preset the bounds of <code>READING_EASE_GRADES</code> and 13 below them, the scale of <code>flesch_reading_easy_to_grade</code>, so the <code>reading_ease_grades</code> of the core are not used.</p>
+<p>The grade formulas of esTS (<code>ests.constants.READABILITY_GRADE_STATS</code>) are Crawford and SOL. esTS converts the reading ease into years of schooling by the scale of the preset: the attribute <code>preset_reading_ease_grades</code> of the core gives for each preset the bounds of <code>READING_EASE_GRADES</code> and 13 below them, the scale of <code>flesch_reading_ease_to_grade</code>, so the <code>reading_ease_grades</code> of the core are not used.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Crawford was fitted on primary school readers and saturates for adult texts; SOL was fitted on health education materials. The consensus grade of a technical text mostly reflects the reading ease band.</p>
 </div>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_consensus_grade</span><span class="p">(</span><span class="n">grades</span><span class="p">,</span> <span class="n">flesch_reading_easy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s1">'general'</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_consensus_grade</span><span class="p">(</span><span class="n">grades</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">flesch_reading_ease</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s1">'general'</span><span class="p">)</span>
 </code></pre></div>
-<p>The median of the values of the grade formulas rounded half up, together with the reading ease converted into years of schooling by <code>flesch_reading_easy_to_grade</code> with the scale of the preset, not rounded.</p>
+<p>The median of the values of the grade formulas rounded half up, together with the reading ease converted into years of schooling by <code>flesch_reading_ease_to_grade</code> with the scale of the preset, not rounded.</p>
 <div class="arithmatex">\[
 \textrm{median}\left(\lfloor g_1 + 0.5 \rfloor, \ldots, \lfloor g_k + 0.5 \rfloor, \textrm{grade}(\textrm{reading ease})\right)
 \]</div>
@@ -3212,7 +3212,7 @@ b + a \cdot S
 <td style="text-align: left;">Values of the grade formulas</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>flesch_reading_easy</code></td>
+<td style="text-align: left;"><code>flesch_reading_ease</code></td>
 <td style="text-align: left;"><code>float</code></td>
 <td style="text-align: left;"><code>None</code></td>
 <td style="text-align: left;">Value of the reading ease</td>
@@ -3230,7 +3230,7 @@ b + a \cdot S
 <li><code>ParameterError</code> - no values at all, a grade or a reading ease that is not a finite number, an unknown preset or one that is not a string;</li>
 <li><code>SourceTypeError</code> - grades that are not a list.</li>
 </ul>
-<div class="signature highlight"><pre><span></span><code><span class="n">flesch_reading_easy_to_grade</span><span class="p">(</span><span class="n">flesch_reading_easy</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s1">'general'</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">flesch_reading_ease_to_grade</span><span class="p">(</span><span class="n">flesch_reading_ease</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s1">'general'</span><span class="p">)</span>
 </code></pre></div>
 <p>Conversion of the Flesch reading ease into years of schooling for the consensus grade by the bands of the scale of the preset, <code>ests.constants.READING_EASE_GRADES</code>: the grade of the first band whose lower bound the value reaches, or 13 below the last bound; values above 100 belong to the first band. With the <code>general</code> preset, through the text types of the INFLESZ bands and the school stages of Spain:</p>
 <table>
@@ -3281,7 +3281,7 @@ b + a \cdot S
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>flesch_reading_easy</code></td>
+<td style="text-align: left;"><code>flesch_reading_ease</code></td>
 <td style="text-align: left;"><code>float</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Value of the reading ease</td>
@@ -3301,10 +3301,10 @@ b + a \cdot S
 <div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Code</label><label for="__tabbed_8_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests.readability_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">calc_consensus_grade</span><span class="p">,</span> <span class="n">flesch_reading_easy_to_grade</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests.readability_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">calc_consensus_grade</span><span class="p">,</span> <span class="n">flesch_reading_ease_to_grade</span>
 
-<span class="n">flesch_reading_easy_to_grade</span><span class="p">(</span><span class="mf">53.545</span><span class="p">),</span> <span class="n">flesch_reading_easy_to_grade</span><span class="p">(</span><span class="mf">53.545</span><span class="p">,</span> <span class="s2">"classic"</span><span class="p">)</span>
-<span class="n">calc_consensus_grade</span><span class="p">([</span><span class="mf">5.813</span><span class="p">,</span> <span class="mf">9.258</span><span class="p">],</span> <span class="mf">53.545</span><span class="p">)</span>
+<span class="n">flesch_reading_ease_to_grade</span><span class="p">(</span><span class="mf">53.545</span><span class="p">),</span> <span class="n">flesch_reading_ease_to_grade</span><span class="p">(</span><span class="mf">53.545</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">"classic"</span><span class="p">)</span>
+<span class="n">calc_consensus_grade</span><span class="p">([</span><span class="mf">5.813</span><span class="p">,</span> <span class="mf">9.258</span><span class="p">],</span> <span class="n">flesch_reading_ease</span><span class="o">=</span><span class="mf">53.545</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -3318,7 +3318,7 @@ b + a \cdot S
 <div class="metric-card">
 <h3 id="reading_time">Reading time<a class="headerlink" href="#reading_time" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>reading_time</code> · <code>reading_time_by_speed(wpm)</code> · <code>reading_time_by_norm(norm)</code> · Brysbaert, 2019 · Ripoll, Tapia and Aguado, 2020</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_reading_time</span><span class="p">(</span><span class="n">n_words</span><span class="p">,</span> <span class="n">wpm</span><span class="o">=</span><span class="mi">278</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_reading_time</span><span class="p">(</span><span class="n">n_words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">wpm</span><span class="o">=</span><span class="mi">278</span><span class="p">)</span>
 </code></pre></div>
 <p>The reading time of a text in minutes: the number of words divided by the reading speed.</p>
 <div class="arithmatex">\[
@@ -3426,7 +3426,7 @@ b + a \cdot S
 <div class="metric-card">
 <h3 id="smog_index">SMOG index<a class="headerlink" href="#smog_index" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>smog_index</code> · McLaughlin, 1969</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_smog_index</span><span class="p">(</span><span class="n">n_complex</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">1.043</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">3.1291</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_smog_index</span><span class="p">(</span><span class="n">n_complex</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">1.043</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">3.1291</span><span class="p">)</span>
 </code></pre></div>
 <p>The years of schooling needed to read the text, by the polysyllabic words per sentence. In the original formula the polysyllabic words have three or more syllables and <code>b</code> brings their number to a sample of 30 sentences.</p>
 <div class="arithmatex">\[
@@ -3478,10 +3478,10 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Number of polysyllabic words}}{\textrm{Numbe
 </table>
 </div>
 <h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
-<p><code>describe_grade(stat)</code> returns the school stage and reader age for the consensus grade or the grade formula <code>stat</code>, <code>consensus_grade</code> by default; another metric raises <code>ParameterError</code>.</p>
+<p><code>describe_grade(stat)</code> returns the school stage and reader age for the consensus grade or the grade formula <code>stat</code>, <code>consensus_grade</code> by default; a name that is no statistic of the class raises <code>UnknownStatError</code>, another metric <code>ParameterError</code>.</p>
 <p>The grade formulas of esTS are <code>crawford_grade</code> and <code>sol_grade</code>.</p>
-<p><code>describe_level(stat)</code> returns the band of the interpretation scale (<code>level_scale</code>) of the metric <code>stat</code>, <code>flesch_reading_easy</code> by default; a metric without a scale of bands and an undefined value (nan) raise <code>ParameterError</code>.</p>
-<p>In esTS the metrics with a scale of bands are <code>flesch_reading_easy</code>, <code>mu_index</code> and <code>lix</code>, and <code>describe_level(stat, scale)</code> also takes a <code>scale</code> of <code>READING_EASE_SCALES</code> for the reading ease - <code>inflesz</code>, <code>szigriszt</code> or <code>fernandez_huerta</code> - in place of the scale of the preset, <code>None</code> by default; a scale given for another metric and an unknown scale raise <code>ParameterError</code>. <code>level_scale(stat)</code> returns the scale of a metric as lower bounds and their bands - for the reading ease the scale of the preset - or <code>None</code> for a metric without a scale of bands, RIX included.</p>
+<p><code>describe_level(stat)</code> returns the band of the interpretation scale (<code>level_scale</code>) of the metric <code>stat</code>, <code>flesch_reading_ease</code> by default; a name that is no statistic of the class raises <code>UnknownStatError</code>, a metric without a scale of bands and an undefined value (nan) <code>ParameterError</code>.</p>
+<p>In esTS the metrics with a scale of bands are <code>flesch_reading_ease</code>, <code>mu_index</code> and <code>lix</code>, and <code>describe_level(stat, scale)</code> also takes a <code>scale</code> of <code>READING_EASE_SCALES</code> for the reading ease - <code>inflesz</code>, <code>szigriszt</code> or <code>fernandez_huerta</code> - in place of the scale of the preset, <code>None</code> by default; a scale given for another metric and an unknown scale raise <code>ParameterError</code>. <code>level_scale(stat)</code> returns the scale of a metric as lower bounds and their bands - for the reading ease the scale of the preset - or <code>None</code> for a metric without a scale of bands, RIX included.</p>
 <p><code>describe(stat)</code> returns the reading of any metric by its scale: for the consensus grade and a grade formula the school stage and reader age (<code>describe_grade</code>), for a metric with a scale of bands (<code>level_scale</code>) its band, for another metric of <code>grade_scales</code> the stage and age of the years of schooling its scale gives, and <code>None</code> for a metric without a scale or with an undefined value (nan). A name that is neither in <code>stats_desc</code> nor a public property of the class raises <code>UnknownStatError</code>.</p>
 <p>In esTS the grade formulas are read as stages of the Spanish school system, and so is RIX through the grades of Anderson; the formula of Gutiérrez de Polini, the reading time and the formulas of the core with their English coefficients have no scale.</p>
 <p><code>reading_time_by_speed(wpm)</code> returns the reading time of the text in minutes at the speed <code>wpm</code>, words per minute; a speed that is not a positive number raises <code>ParameterError</code>.</p>
@@ -3494,7 +3494,7 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Number of polysyllabic words}}{\textrm{Numbe
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="n">rs</span><span class="o">.</span><span class="n">describe_grade</span><span class="p">(),</span> <span class="n">rs</span><span class="o">.</span><span class="n">describe_grade</span><span class="p">(</span><span class="s2">"crawford_grade"</span><span class="p">)</span>
 <span class="n">rs</span><span class="o">.</span><span class="n">describe_level</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">"szigriszt"</span><span class="p">),</span> <span class="n">rs</span><span class="o">.</span><span class="n">describe_level</span><span class="p">(</span><span class="s2">"mu_index"</span><span class="p">)</span>
-<span class="n">rs</span><span class="o">.</span><span class="n">level_scale</span><span class="p">(</span><span class="s2">"flesch_reading_easy"</span><span class="p">)</span>
+<span class="n">rs</span><span class="o">.</span><span class="n">level_scale</span><span class="p">(</span><span class="s2">"flesch_reading_ease"</span><span class="p">)</span>
 <span class="n">rs</span><span class="o">.</span><span class="n">reading_time_by_speed</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span> <span class="n">rs</span><span class="o">.</span><span class="n">reading_time_by_norm</span><span class="p">(</span><span class="s2">"grade_4"</span><span class="p">)</span>
 <span class="p">{</span><span class="n">stat</span><span class="p">:</span> <span class="n">rs</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">stat</span><span class="p">)</span> <span class="k">for</span> <span class="n">stat</span> <span class="ow">in</span> <span class="n">rs</span><span class="o">.</span><span class="n">get_stats</span><span class="p">()}</span>
 <span class="n">rs</span><span class="o">.</span><span class="n">get_stats</span><span class="p">()</span>
@@ -3509,7 +3509,7 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Number of polysyllabic words}}{\textrm{Numbe
  (40, 'algo difícil'),
  (0, 'muy difícil'))
 (0.05, (0.09615384615384616, 0.08))
-{'flesch_reading_easy': 'algo difícil',
+{'flesch_reading_ease': 'algo difícil',
  'gutierrez_polini_index': None,
  'crawford_grade': 'primary school, grades 4-6 (9-12 years)',
  'mu_index': 'difícil',
@@ -3518,7 +3518,7 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Number of polysyllabic words}}{\textrm{Numbe
  'rix': 'ESO (12-16 years)',
  'consensus_grade': 'ESO (12-16 years)',
  'reading_time': None}
-{'flesch_reading_easy': 53.545000000000016,
+{'flesch_reading_ease': 53.545000000000016,
  'gutierrez_polini_index': 33.5,
  'crawford_grade': 5.812999999999999,
  'mu_index': 50.943396226415096,

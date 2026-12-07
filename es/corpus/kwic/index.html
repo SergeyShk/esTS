@@ -2053,7 +2053,7 @@
 
 
 <h1 id="concordancia-kwic">Concordancia KWIC<a class="headerlink" href="#concordancia-kwic" title="Permanent link">&para;</a></h1>
-<div class="signature highlight"><pre><span></span><code><span class="n">kwic</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">keyword</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">by_lemma</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ignore_case</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">kwic</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">keyword</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">by_lemma</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ignore_case</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
 <!-- core: corpus/kwic.md:kwic 4d1c4e3 -->
 <p>Una concordancia KWIC (keyword in context) - todas las apariciones de una palabra o de una expresión con su contexto a ambos lados. Las apariciones se buscan entre las palabras del texto por la forma, sin distinguir mayúsculas y minúsculas o distinguiéndolas (<code>ignore_case=False</code>), o por el lema (<code>by_lemma=True</code>); la palabra clave se lematiza como una cadena, así que con un lematizador una expresión puede escribirse en cualquier forma y sin él se da por lemas. Las palabras son las del <a href="https://sergeyshk.github.io/anyTS/document/">documento</a> del texto - los tokens de una cadena, del tokenizador, y los de un <code>Document</code>, los suyos propios - y la palabra clave se divide como una cadena: un tokenizador que divide una cadena como está dividido el documento encuentra lo mismo en ambos. Una palabra tiene una letra o una cifra, así que la puntuación y los símbolos no son palabras; las formas se comparan en la forma compuesta de Unicode (NFC), sin guiones blandos, y las formas y los lemas, sin el punto final de una palabra con una letra: un tokenizador según Universal Dependencies deja el punto de una abreviatura con ella dentro de una oración y lo separa al final, así que la palabra clave <code>Sr.</code> encuentra la palabra de <code>El Sr. García vino</code> y <code>EE. UU.</code> las palabras de <code>Viajó a EE. UU. en mayo</code>.</p>
@@ -2173,8 +2173,8 @@
 </tbody>
 </table>
 <h2 id="format_kwic">Líneas alineadas<a class="headerlink" href="#format_kwic" title="Permanent link">&para;</a></h2>
-<!-- core: corpus/kwic.md:format_kwic 2be15d3 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">format_kwic</span><span class="p">(</span><span class="n">concordances</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<!-- core: corpus/kwic.md:format_kwic d8c2df4 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">format_kwic</span><span class="p">(</span><span class="n">concordances</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Alinea las líneas en la palabra clave en un texto, una línea por aparición: el contexto de la izquierda se recorta por la izquierda y se alinea a la derecha, el de la derecha se recorta por la derecha. Las líneas pueden venir de cualquier iterable y se toman en la forma compuesta de Unicode (NFC), así que las anchuras cuentan los caracteres tal como se ven.</p>
 <table>
@@ -2208,8 +2208,8 @@
 </tbody>
 </table>
 <p>Unas líneas que son una cadena, que no se pueden iterar o que no son concordancias lanzan <code>SourceTypeError</code>, y un <code>width</code> que no es un entero de al menos uno, <code>ParameterError</code>.</p>
-<!-- core: corpus/kwic.md:print_kwic ec934d7 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">print_kwic</span><span class="p">(</span><span class="n">concordances</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<!-- core: corpus/kwic.md:print_kwic cad6996 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">print_kwic</span><span class="p">(</span><span class="n">concordances</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Imprime el resultado de <code>format_kwic</code>.</p>
 
