@@ -6,9 +6,9 @@ Las funciones son las del núcleo [anyTS](https://sergeyshk.github.io/anyTS/visu
 
 ## Dendrograma { #dendrogram_plot }
 
-<!-- core: visualizers/stylometry.md:dendrogram_plot 17a4b7b -->
+<!-- core: visualizers/stylometry.md:dendrogram_plot 6852d23 -->
 ``` {.python .signature}
-dendrogram_plot(distances, method='ward', ax=None, labels=None, *, messages=None)
+dendrogram_plot(distances, *, method='ward', ax=None, labels=None, messages=None)
 ```
 
 Agrupamiento jerárquico con `scipy.cluster.hierarchy` sobre la matriz de distancias entre textos, por defecto con el método de Ward, como en [Evert et al. (2015)](https://aclanthology.org/W15-0709.pdf); las hojas se etiquetan con el índice de la matriz. Las columnas se toman en el orden de las filas.
@@ -25,9 +25,9 @@ Textos distintos en las columnas y en las filas, menos de dos textos, una distan
 
 ## Componentes principales { #pca_plot }
 
-<!-- core: visualizers/stylometry.md:pca_plot 8c006b9 -->
+<!-- core: visualizers/stylometry.md:pca_plot 263a269 -->
 ``` {.python .signature}
-pca_plot(corpus, n_mfw=100, culling=0.0, ax=None, labels=None, *, messages=None)
+pca_plot(corpus, *, n_mfw=100, culling=0.0, ax=None, labels=None, messages=None)
 ```
 
 Análisis de componentes principales de las puntuaciones z de las frecuencias relativas de las unidades más frecuentes (`frequency_table`, `z_scores`): los textos en el plano de las dos primeras componentes con sus nombres, y la proporción de la varianza explicada en las etiquetas de los ejes.
@@ -45,9 +45,9 @@ El corpus, `n_mfw` y `culling` lanzan los errores de `frequency_table`, y menos 
 
 ## Escalamiento multidimensional { #mds_plot }
 
-<!-- core: visualizers/stylometry.md:mds_plot eaa1895 -->
+<!-- core: visualizers/stylometry.md:mds_plot bc292e0 -->
 ``` {.python .signature}
-mds_plot(distances, ax=None, labels=None, *, messages=None)
+mds_plot(distances, *, ax=None, labels=None, messages=None)
 ```
 
 Escalamiento multidimensional clásico (Torgerson 1952) de cualquier matriz de distancias: los dos vectores propios principales de las distancias al cuadrado con doble centrado, así que las distancias entre los puntos aproximan las de la matriz. Las columnas se toman en el orden de las filas.
@@ -63,9 +63,9 @@ Textos distintos en las columnas y en las filas, menos de dos textos, una distan
 
 ## Distancias dentro de un autor y entre autores { #delta_histogram_plot }
 
-<!-- core: visualizers/stylometry.md:delta_histogram_plot 965b719 -->
+<!-- core: visualizers/stylometry.md:delta_histogram_plot fb3bd91 -->
 ``` {.python .signature}
-delta_histogram_plot(distances, authors, bins=20, ax=None, labels=None, *, messages=None)
+delta_histogram_plot(distances, authors, *, bins=20, ax=None, labels=None, messages=None)
 ```
 
 Los histogramas de las distancias de los pares de textos de un mismo autor y de los pares de autores distintos, como densidades sobre unos intervalos comunes, así que los grupos de tamaños distintos son comparables. Cuanto menos se solapan los histogramas, mejor distinguen las distancias a los autores: una comprobación del número de unidades y de la variante de Delta en textos de autores conocidos. Las columnas se toman en el orden de las filas.
@@ -83,9 +83,9 @@ La matriz lanza los errores de `dendrogram_plot`; unos autores que no son un map
 
 ## Delta móvil { #rolling_delta_plot }
 
-<!-- core: visualizers/stylometry.md:rolling_delta_plot 8753d6b -->
+<!-- core: visualizers/stylometry.md:rolling_delta_plot 2d1d18a -->
 ``` {.python .signature}
-rolling_delta_plot(distances, ax=None, labels=None, *, messages=None)
+rolling_delta_plot(distances, *, ax=None, labels=None, messages=None)
 ```
 
 Las distancias de `rolling_delta` como una línea por cada texto de referencia sobre los centros de las ventanas: la línea más baja es la referencia más cercana de una parte del texto, y donde las líneas se cruzan, cambia el estilo.
@@ -101,9 +101,9 @@ Unas distancias que no son un `DataFrame` de números con números en el índice
 
 ## Diagrama de dispersión de Zeta { #zeta_scatter_plot }
 
-<!-- core: visualizers/stylometry.md:zeta_scatter_plot 301b520 -->
+<!-- core: visualizers/stylometry.md:zeta_scatter_plot d679197 -->
 ``` {.python .signature}
-zeta_scatter_plot(segments, ax=None, labels=None, *, messages=None)
+zeta_scatter_plot(segments, *, ax=None, labels=None, messages=None)
 ```
 
 Los segmentos de `zeta_segments` en el plano de las proporciones de las palabras evitadas (eje horizontal) y de las preferidas (eje vertical), con un color por corpus, como en `oppose` de stylo.
@@ -119,9 +119,9 @@ Unos segmentos que no son un `DataFrame` o unas proporciones que no son números
 
 ## Curvas de Mendenhall { #mendenhall_plot }
 
-<!-- core: visualizers/stylometry.md:mendenhall_plot 955f8e8 -->
+<!-- core: visualizers/stylometry.md:mendenhall_plot f2e38e8 -->
 ``` {.python .signature}
-mendenhall_plot(corpus, ax=None, labels=None, *, messages=None)
+mendenhall_plot(corpus, *, ax=None, labels=None, messages=None)
 ```
 
 Las proporciones de las palabras por longitud en caracteres (`mendenhall_curve`) de cada texto en un mismo gráfico; una longitud que ninguna palabra tiene se dibuja en cero.

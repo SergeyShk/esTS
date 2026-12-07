@@ -174,7 +174,7 @@ The distribution on PyPI is `pyests`, the package it installs is `ests`. The dep
     text = "Hay tres clases de mentiras: mentiras, malditas mentiras y estadísticas"
 
     BasicStats(text).get_stats()
-    ReadabilityStats(text).flesch_reading_easy
+    ReadabilityStats(text).flesch_reading_ease
     DiversityStats(text).ttr
     ```
 
@@ -208,7 +208,7 @@ The distribution on PyPI is `pyests`, the package it installs is `ests`. The dep
                         'dash': 0,
                         'hyphen': 0,
                         'angle_quotes': 0,
-                        'straight_quotes': 0,
+                        'quotes': 0,
                         'parentheses': 0,
                         'other': 0}}
     53.545000000000016

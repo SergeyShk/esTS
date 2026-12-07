@@ -59,9 +59,9 @@ El comando analiza un texto igual que `SyntaxStats(text)` y `CohesionStats(text)
 
 ## Informe { #Report }
 
-<!-- core: report.md:Report cb99e0f -->
+<!-- core: report.md:Report b8f6914 -->
 ``` {.python .signature}
-Report(source, title=None, stats_classes=None, *, skip_errors=False)
+Report(source, *, title=None, stats_classes=None, skip_errors=False)
 ```
 
 El informe HTML de las estadísticas de un texto. El texto se analiza una vez (`parse`), cada clase lo cuenta a él y a sus oraciones con `compute`, y sus secciones siguen `sections`, cada una un método `section_<nombre>` que da un fragmento de HTML:

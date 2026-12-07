@@ -1,8 +1,8 @@
 # Ritmo de los versos
 
-<!-- core: visualizers/verse.md:rhythm_plot e1c2b89 -->
+<!-- core: visualizers/verse.md:rhythm_plot 8ef7b41 -->
 ``` {.python .signature}
-rhythm_plot(patterns, stressed, ax=None, labels=None, *, messages=None)
+rhythm_plot(patterns, stressed, *, ax=None, labels=None, messages=None)
 ```
 
 Una fila por verso y una celda por sílaba de su patrón, numeradas desde 1: las sílabas acentuadas en un color, las demás en otro, nada más allá del final de un verso, de modo que las columnas de un metro y los versos que lo rompen se ven de un vistazo.

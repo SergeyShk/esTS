@@ -1,7 +1,7 @@
 # Métricas de estilo
 
 ``` {.python .signature}
-StyleStats(source, words_extractor=None, stopwords=None, top_n=10, cliches=None, nausea_stopwords=None)
+StyleStats(source, *, words_extractor=None, stopwords=None, top_n=10, cliches=None, nausea_stopwords=None)
 ```
 
 <!-- core: stats/style_stats.md:StyleStats 652f83d -->
@@ -135,7 +135,7 @@ La norma de Advego es como máximo 7, en la práctica 1-5.
 { .metric-meta }
 
 ``` {.python .signature}
-calc_academic_nausea(text, top_n=10, stopwords=None)
+calc_academic_nausea(text, *, top_n=10, stopwords=None)
 ```
 
 La proporción de las apariciones de las `top_n` palabras significativas más frecuentes entre todas las palabras, en porcentaje. La fórmula exacta de Advego no se ha publicado. Con las palabras vacías, las diez primeras de casi cualquier texto serían `de`, `la`, `que`, `el`, y su náusea quedaría por encima de la norma. La norma de Advego es 5-15%, para textos de varios cientos de palabras: en un texto corto las diez primeras son una parte grande de las palabras, sea cual sea el estilo.
@@ -156,7 +156,7 @@ Excepciones:
 - `ParameterError` - un `top_n` que no es un entero de al menos uno.
 
 ``` {.python .signature}
-find_nausea_words(text, top_n=10, stopwords=None)
+find_nausea_words(text, *, top_n=10, stopwords=None)
 ```
 
 Las `top_n` palabras más frecuentes sin las palabras vacías, las que cuenta la náusea académica, con sus apariciones: de la más frecuente a la menos y las de igual frecuencia en el orden del texto. Una palabra vacía es una palabra de `stopwords`, sin distinguir mayúsculas, o, sin la lista, una palabra de `is_stopword`. Los parámetros y las excepciones son los de `calc_academic_nausea`.
@@ -201,7 +201,7 @@ Excepciones:
 { .metric-meta }
 
 ``` {.python .signature}
-calc_water(text, stopwords=None)
+calc_water(text, *, stopwords=None)
 ```
 
 La proporción de las palabras sin contenido, en porcentaje: las palabras de `stopwords`, sin distinguir mayúsculas, o, sin la lista, las palabras vacías de `is_stopword`. Las normas de Text.ru: hasta 15% natural, 15-30% excesivo, más de 30% alto.
@@ -257,9 +257,9 @@ Para calcularlo por lemas, extraiga las palabras lematizadas. Las normas de Text
 `zipf_naturalness` · pr-cy, megaindex
 { .metric-meta }
 
-<!-- core: stats/style_stats.md:calc_zipf_naturalness 811103a -->
+<!-- core: stats/style_stats.md:calc_zipf_naturalness 80023f6 -->
 ``` {.python .signature}
-calc_zipf_naturalness(text, top_n=10, *, messages=MESSAGES)
+calc_zipf_naturalness(text, *, top_n=10, messages=MESSAGES)
 ```
 
 La concordancia de las frecuencias de las palabras más frecuentes con la distribución ideal $f_r = f_1 / r$, donde $r$ es el rango. El primer rango es ideal por construcción, y por encima de $f_1$ la frecuencia ideal baja de uno, así que los rangos van de 2 a $R = \min(\textrm{top\_n}, V, f_1)$. Los valores negativos se recortan a 0. Sin rangos que comparar - todas las palabras hápax, un solo lexema o `top_n` menor que 2 - el valor es `nan`.
@@ -363,7 +363,7 @@ Excepciones:
 - `SourceTypeError` - unas palabras que no son una lista de cadenas, unas expresiones que no son una lista o un conjunto de cadenas.
 
 ``` {.python .signature}
-is_cliche_in_context(text, phrase, start, end, sentences=None)
+is_cliche_in_context(text, phrase, start, end, *, sentences=None)
 ```
 
 Si una aparición de un cliché cuenta en su contexto. Un cliché de `CLICHES_BEFORE_INFINITIVE` - `sírvase`, `sírvanse` - solo cuenta ante un infinitivo entre las `CLICHE_INFINITIVE_WINDOW` (tres) palabras que lo siguen en su oración (`sírvase usted indicarme el camino`, pero no el `sírvase usted` de la mesa); las demás expresiones cuentan siempre. `StyleStats`, `calc_phrase_density` y la capa `cliches` del [resaltado](../visualizers/highlight.md#phrases) comprueban los clichés con ella.
@@ -507,9 +507,9 @@ Excepciones:
 `keyword_density(*keywords)` · [Text.ru](https://text.ru/seo)
 { .metric-meta }
 
-<!-- core: stats/style_stats.md:calc_keyword_density dbe7d7f -->
+<!-- core: stats/style_stats.md:calc_keyword_density 1038c52 -->
 ``` {.python .signature}
-calc_keyword_density(text, keywords, normalize=fold_form)
+calc_keyword_density(text, keywords, *, normalize=fold_form)
 ```
 
 Las apariciones de cada palabra clave por cada 100 palabras. Una palabra clave de varias palabras separadas por espacios es una secuencia de palabras cuyas apariciones pueden solaparse. Las palabras y las palabras clave se comparan por sus formas normalizadas, y las palabras clave de un conjunto van en orden alfabético.

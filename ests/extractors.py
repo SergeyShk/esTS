@@ -110,7 +110,7 @@ class CharNgramsExtractor(anyts.CharNgramsExtractor):
         >>> ce = CharNgramsExtractor(n=3, lowercase=True)
         >>> ce.extract(text)[:6]
         ('el ', 'l g', ' ga', 'gat', 'ato', 'to ')
-        >>> ce.get_most_common(2)
+        >>> ce.get_most_common(top_n=2)
         [('el ', 3), (' en', 2)]
         >>> CharNgramsExtractor(n=4, lowercase=True, within_words=True).extract(text)
         ('gato', 'dorm', 'ormí', 'rmía', 'vent', 'enta', 'ntan', 'tana', 'perr', 'erro', 'suel', 'uelo')

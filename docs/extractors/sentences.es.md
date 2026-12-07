@@ -1,7 +1,7 @@
 # Extracción de oraciones
 
 ``` {.python .signature}
-SentsExtractor(tokenizer=None, min_len=0, max_len=0)
+SentsExtractor(*, tokenizer=None, min_len=0, max_len=0)
 ```
 
 <!-- core: extractors/sentences.md:SentsExtractor d5ffb52 -->

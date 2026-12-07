@@ -107,7 +107,7 @@ class SpanishSonnets(Dataset):
         SourceTypeError: If the directory of the data is not a string or a Path
     """
 
-    def __init__(self, data_dir: str | Path = DEFAULT_DATASET_DIR) -> None:
+    def __init__(self, *, data_dir: str | Path = DEFAULT_DATASET_DIR) -> None:
         super().__init__(NAME, meta=META)
         self.data_dir = to_path(data_dir).resolve()
         self.periods = PERIODS
@@ -150,7 +150,7 @@ class SpanishSonnets(Dataset):
             raise DatasetNotFoundError(msg)
         return True
 
-    def download(self, force: bool = False) -> None:
+    def download(self, *, force: bool = False) -> None:
         """
         Downloading the dataset from the network and extracting the file
 
@@ -166,11 +166,19 @@ class SpanishSonnets(Dataset):
             DownloadError: If the archive cannot be downloaded or fails the checksum
         """
         missing = not self._filepath.is_file()
-        fetch_archive(DOWNLOAD_URL, self._archive, ARCHIVE_SHA256, missing, force, USER_AGENT)
+        fetch_archive(
+            DOWNLOAD_URL,
+            self._archive,
+            ARCHIVE_SHA256,
+            missing,
+            force=force,
+            user_agent=USER_AGENT,
+        )
         self.check_data()
 
     def get_texts(
         self,
+        *,
         period: str | None = None,
         author: str | None = None,
         country: str | None = None,
@@ -195,11 +203,20 @@ class SpanishSonnets(Dataset):
         Returns:
             iterator[str]: Texts of the sonnets
         """
-        for record in self.get_records(period, author, country, gender, min_len, max_len, limit):
+        for record in self.get_records(
+            period=period,
+            author=author,
+            country=country,
+            gender=gender,
+            min_len=min_len,
+            max_len=max_len,
+            limit=limit,
+        ):
             yield record["text"]
 
     def get_records(
         self,
+        *,
         period: str | None = None,
         author: str | None = None,
         country: str | None = None,

@@ -16,6 +16,7 @@ if TYPE_CHECKING:
 
 def sentence_lengths_plot(
     source: str | Document | Iterable[int],
+    *,
     window: int = 10,
     inset: bool = True,
     ax: Axes | None = None,
@@ -55,12 +56,19 @@ def sentence_lengths_plot(
         source, sents_extractor, words_extractor
     )
     return anyts.visualizers.sentence_lengths_plot(
-        source, window, inset, ax, labels, sents_extractor, words_extractor
+        source,
+        window=window,
+        inset=inset,
+        ax=ax,
+        labels=labels,
+        sents_extractor=sents_extractor,
+        words_extractor=words_extractor,
     )
 
 
 def sentence_lengths(
     source: str | Document | Iterable[int],
+    *,
     sents_extractor: SentsExtractor | None = None,
     words_extractor: WordsExtractor | None = None,
 ) -> list[int]:
@@ -92,8 +100,11 @@ def sentence_lengths(
         >>> sentence_lengths("El gato duerme. ¿Y el perro? —Come —dijo ella.")
         [3, 3, 3]
     """
+    source, sents_extractor, words_extractor = _lengths_args(
+        source, sents_extractor, words_extractor
+    )
     return anyts.visualizers.sentence_lengths(
-        *_lengths_args(source, sents_extractor, words_extractor)
+        source, sents_extractor=sents_extractor, words_extractor=words_extractor
     )
 
 

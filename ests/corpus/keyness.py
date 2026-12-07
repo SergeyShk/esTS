@@ -30,12 +30,12 @@ def keyness(
     | Mapping[str, float]
     | FreqDict
     | FrequencyReference,
+    *,
     measure: str = "log_likelihood",
     min_freq: int = 1,
     positive: bool = True,
     top_n: int | None = None,
     n: int = 1,
-    *,
     messages: Mapping[str, str] | None = None,
 ) -> list[Keyword]:
     """
@@ -117,7 +117,15 @@ def keyness(
         context = {words: tags}
         target = list(words)
     if isinstance(reference, FreqDict):
-        check_keyness_params(measure, min_freq, top_n, target, n, positive, messages=messages)
+        check_keyness_params(
+            measure=measure,
+            min_freq=min_freq,
+            top_n=top_n,
+            target=target,
+            n=n,
+            positive=positive,
+            messages=messages,
+        )
         if n > 1:
             raise ParameterError(
                 "The frequency dictionary holds words: the n-grams need the words of both "
@@ -129,7 +137,14 @@ def keyness(
             keys = _dictionary_keys(tags_of)
         reference = _frequency_reference(reference, keys)
     return anyts.corpus.keyness(
-        target, reference, measure, min_freq, positive, top_n, n, messages=messages
+        target,
+        reference,
+        measure=measure,
+        min_freq=min_freq,
+        positive=positive,
+        top_n=top_n,
+        n=n,
+        messages=messages,
     )
 
 

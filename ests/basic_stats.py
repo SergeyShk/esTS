@@ -51,7 +51,7 @@ class BasicStats(anyts.basic_stats.BasicStats):
                             'dash': 0,
                             'hyphen': 0,
                             'angle_quotes': 0,
-                            'straight_quotes': 0,
+                            'quotes': 0,
                             'parentheses': 0,
                             'other': 0}}
 
@@ -135,7 +135,7 @@ class BasicStats(anyts.basic_stats.BasicStats):
         return count_syllables(word)
 
 
-def punctuation_profile(text: str, n_words: int | None = None) -> dict[str, float]:
+def punctuation_profile(text: str, *, n_words: int | None = None) -> dict[str, float]:
     """
     Computing the punctuation profile - frequencies of marks by type per 1000 words
 

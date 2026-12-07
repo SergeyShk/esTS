@@ -78,7 +78,7 @@ class PhonStats(anyts.phon_stats.PhonStats):
         'p_voiceless': 0.275,
         'consonant_vowel_ratio': 1.857...,
         'p_heavy_clusters': 0.0,
-        'p_hiatus': 0.0,
+        'hiatuses_per_word': 0.0,
         'p_junction_hiatus': 0.142...,
         'p_junction_clusters': 0.0,
         'cv_entropy': 2.75,
@@ -114,7 +114,7 @@ class PhonStats(anyts.phon_stats.PhonStats):
         p_voiceless (float): Share of voiceless obstruents among the sounds
         consonant_vowel_ratio (float): Ratio of consonants to vowels
         p_heavy_clusters (float): Share of the clusters of 3 consonants or more
-        p_hiatus (float): Hiatuses per word
+        hiatuses_per_word (float): Hiatuses per word
         p_junction_hiatus (float): Share of the junctions of words with a vowel on both sides
             (trigo en)
         p_junction_clusters (float): Share of the junctions of words with four consonants
@@ -414,7 +414,7 @@ def calc_cv_entropy(text: Sequence[str]) -> float:
     return shannon_entropy(patterns)
 
 
-def calc_alliteration(text: Sequence[str], window_len: int = PHON_WINDOW_LEN) -> float:
+def calc_alliteration(text: Sequence[str], *, window_len: int = PHON_WINDOW_LEN) -> float:
     """
     Computing the alliteration index
 
@@ -440,10 +440,12 @@ def calc_alliteration(text: Sequence[str], window_len: int = PHON_WINDOW_LEN) ->
     """
     check_words(text)
     check_params(window_len)
-    return calc_repetition_index(list(map(transcribe, text)), window_len, CONSONANT_SOUNDS)
+    return calc_repetition_index(
+        list(map(transcribe, text)), window_len, features=CONSONANT_SOUNDS
+    )
 
 
-def calc_assonance(text: Sequence[str], window_len: int = PHON_WINDOW_LEN) -> float:
+def calc_assonance(text: Sequence[str], *, window_len: int = PHON_WINDOW_LEN) -> float:
     """
     Computing the assonance index
 
@@ -465,4 +467,4 @@ def calc_assonance(text: Sequence[str], window_len: int = PHON_WINDOW_LEN) -> fl
     """
     check_words(text)
     check_params(window_len)
-    return calc_repetition_index(list(map(transcribe, text)), window_len, VOWEL_SOUNDS)
+    return calc_repetition_index(list(map(transcribe, text)), window_len, features=VOWEL_SOUNDS)

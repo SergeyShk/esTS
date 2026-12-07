@@ -29,7 +29,7 @@ from ests.phon_stats import (
     calc_hiatus,
     transcribe,
 )
-from ests.readability_stats import flesch_reading_easy_to_grade
+from ests.readability_stats import flesch_reading_ease_to_grade
 from ests.style_stats import (
     calc_academic_nausea,
     calc_classic_nausea,
@@ -69,9 +69,9 @@ INTEGERS = {
     "count_words_by_syllables": lambda: BasicStats(TEXT).count_words_by_syllables(2.5),
     "count_words_by_letters": lambda: BasicStats(TEXT).count_words_by_letters(True),
     "kwic(window)": lambda: kwic(TEXT, "gato", window=1.5),
-    "split_windows(window)": lambda: split_windows(TEXT, 1.5),
-    "split_windows(window=True)": lambda: split_windows(TEXT, True),
-    "split_windows(min_words)": lambda: split_windows(TEXT, 10, min_words=2.0),
+    "split_windows(window)": lambda: split_windows(TEXT, window=1.5),
+    "split_windows(window=True)": lambda: split_windows(TEXT, window=True),
+    "split_windows(min_words)": lambda: split_windows(TEXT, window=10, min_words=2.0),
     "corpus_features(window)": lambda: corpus_features([TEXT], window=2.5),
     "compare_corpora(n_bootstrap)": lambda: compare_corpora([TEXT], [TEXT], n_bootstrap=1.5),
     "sentence_lengths_plot(window)": lambda: sentence_lengths_plot(TEXT, window=2.5),
@@ -85,7 +85,9 @@ INTEGERS = {
     ),
     "ReadabilityStats(preset)": lambda: ReadabilityStats(TEXT, preset=["general"]),
     "text_features(syntax)": lambda: text_features(TEXT, syntax="x"),
-    "flesch_reading_easy_to_grade(preset)": lambda: flesch_reading_easy_to_grade(60, ["general"]),
+    "flesch_reading_ease_to_grade(preset)": lambda: flesch_reading_ease_to_grade(
+        60, preset=["general"]
+    ),
     "SpanishLiterature(author)": lambda: SpanishLiterature._get_filters(
         None, 5, None, None, None, None, None
     ),
@@ -115,7 +117,9 @@ WORD_LISTS = {
     "find_phrases": lambda: find_phrases(NOT_STRINGS, []),
     "StyleStats(stopwords)": lambda: StyleStats(TEXT, stopwords=NOT_STRINGS),
     "StyleStats(nausea_stopwords)": lambda: StyleStats(TEXT, nausea_stopwords=NOT_STRINGS),
-    "find_nausea_words(stopwords)": lambda: find_nausea_words(WORDS, 10, NOT_STRINGS),
+    "find_nausea_words(stopwords)": lambda: find_nausea_words(
+        WORDS, top_n=10, stopwords=NOT_STRINGS
+    ),
     "StyleStats(cliches)": lambda: StyleStats(TEXT, cliches="por medio de"),
     "corpus_features": lambda: corpus_features(NOT_STRINGS),
     "compare_corpora": lambda: compare_corpora([TEXT], NOT_STRINGS),

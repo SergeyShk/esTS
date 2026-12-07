@@ -355,7 +355,7 @@ def test_cliches_in_context():
 
 def test_cliches_of_a_set():
     words = [Word(*word) for word in iter_text_words("Se procedió a la revisión.")]
-    (fragment,) = find_cliches(words, {"proceder a", "Proceder a", "PROCEDER A"})
+    (fragment,) = find_cliches(words, cliches={"proceder a", "Proceder a", "PROCEDER A"})
     assert fragment.note == "cliché: «PROCEDER A»"
 
 
@@ -648,7 +648,7 @@ def test_alliteration_within_sentences():
     assert ht.counts == {"alliteration": 0}
     # without the sentences, b and g repeat across the period
     words = [Word(start, end, word) for start, end, word in iter_text_words(sample)]
-    assert len(find_alliteration(words, 0.5)) == 2
+    assert len(find_alliteration(words, threshold=0.5)) == 2
 
 
 def test_alliteration_threshold():
@@ -661,18 +661,20 @@ def test_alliteration_threshold():
 def test_calc_alliteration_runs():
     # de is too short to break the run, the sounds count and not the letters: casa, queso and
     # fresco repeat k, 0.148 · 0.148 · 0.214 = 0.0047
-    assert calc_alliteration_runs(["casa", "de", "queso", "fresco"], 0.01) == [(0, 4, "k")]
+    assert calc_alliteration_runs(["casa", "de", "queso", "fresco"], threshold=0.01) == [
+        (0, 4, "k")
+    ]
     assert calc_alliteration_runs(["casa", "de", "queso", "fresco"]) == []
     # two words are 0.022 for k and 0.08 for s: several sounds of one run
-    assert calc_alliteration_runs(["casa", "queso"], 0.01) == []
-    assert calc_alliteration_runs(["casa", "queso"], 0.5) == [(0, 2, "k"), (0, 2, "s")]
+    assert calc_alliteration_runs(["casa", "queso"], threshold=0.01) == []
+    assert calc_alliteration_runs(["casa", "queso"], threshold=0.5) == [(0, 2, "k"), (0, 2, "s")]
 
 
 def test_calc_alliteration_runs_skips_the_stopwords():
     # que neither breaks nor continues a run of k
     assert calc_alliteration_runs(["que", "hacía", "y", "de", "que", "aquel"]) == []
     words = ["casa", "que", "con", "queso", "fresco"]
-    assert calc_alliteration_runs(words, 0.01) == [(0, 5, "k")]
+    assert calc_alliteration_runs(words, threshold=0.01) == [(0, 5, "k")]
 
 
 @pytest.mark.parametrize(
@@ -751,9 +753,9 @@ def test_to_html_nested_classes(doc):
         (lambda: find_long_sents([], 0), ParameterError),
         (lambda: find_complex_words([], 0), ParameterError),
         (lambda: find_alliteration([], threshold=2), ParameterError),
-        (lambda: find_stopwords([], "de"), SourceTypeError),
-        (lambda: find_stopwords([], [1]), SourceTypeError),
-        (lambda: find_cliches([], "proceder a"), SourceTypeError),
+        (lambda: find_stopwords([], stopwords="de"), SourceTypeError),
+        (lambda: find_stopwords([], stopwords=[1]), SourceTypeError),
+        (lambda: find_cliches([], cliches="proceder a"), SourceTypeError),
         (lambda: find_phrase_highlights([], "en vez de", "cliches", "cliché"), SourceTypeError),
         (lambda: get_stem_sounds(1), SourceTypeError),
         (lambda: find_connector_highlights([], [], text=1), SourceTypeError),

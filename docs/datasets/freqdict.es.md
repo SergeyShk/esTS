@@ -1,7 +1,7 @@
 # Diccionario de frecuencias
 
 ``` {.python .signature}
-FreqDict(data_dir=DEFAULT_DATASET_DIR)
+FreqDict(*, data_dir=DEFAULT_DATASET_DIR)
 ```
 
 Un diccionario de frecuencias de lemas del español construido a partir de los libros en español de [Google Books Ngram](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) (versión 20200217): 86 091 lemas (106 909 filas de un lema y una categoría gramatical) de los libros de 1980-2019, 63 000 millones de palabras. Cada fila tiene la frecuencia por millón de palabras (ipm), el rango (el número de años, de 40, en que aparece el lema), la D de Juilland por años (0-100) y el número de libros con la forma más extendida del lema. Las categorías gramaticales son las de Google, con los nombres de Universal Dependencies: `NOUN`, `PROPN`, `VERB`, `ADJ`, `ADV`, `PRON`, `DET`, `ADP`, `CONJ` (coordinantes y subordinantes juntas).
@@ -146,7 +146,7 @@ Una categoría desconocida, una frecuencia mínima que no es un número y un `li
 ## Clave de una palabra { #lemma_key }
 
 ``` {.python .signature}
-lemma_key(word, proper=False, pos='')
+lemma_key(word, *, proper=False, pos='')
 ```
 
 La clave por la que se busca una palabra en el diccionario y con la que se construye el diccionario (`ests.datasets.freq_dict.lemma_key`): la palabra pasa a minúsculas, para que una palabra al principio de una oración encuentre su lema (`Miró` - `mirar`), y luego a su lema por `ests.utils.lemmatize` - el de esMorph, con la categoría gramatical de Universal Dependencies cuando se da (`vino` - `vino`, como verbo `venir`). Un verbo y un auxiliar toman el primer análisis de cualquiera de los dos (`fue` - `ser`), porque Google etiqueta ambos como verbos. Un nombre propio conserva su forma en minúsculas (`proper=True`): `Tomás` es `tomás`, no el verbo `tomar`. El diccionario se construye con los lemas de esMorph 0.4 y las categorías gramaticales de Google. Una palabra que no es una cadena lanza `SourceTypeError`.

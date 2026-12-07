@@ -133,13 +133,21 @@ class StyleStats(anyts.style_stats.StyleStats):
     def __init__(
         self,
         source: str | Document,
+        *,
         words_extractor: anyts.WordsExtractor | None = None,
         stopwords: Collection[str] | None = None,
         top_n: int = NAUSEA_TOP_N,
         cliches: Collection[str] | None = None,
         nausea_stopwords: Collection[str] | None = None,
     ):
-        super().__init__(source, words_extractor, stopwords, top_n, cliches, nausea_stopwords)
+        super().__init__(
+            source,
+            words_extractor=words_extractor,
+            stopwords=stopwords,
+            top_n=top_n,
+            cliches=cliches,
+            nausea_stopwords=nausea_stopwords,
+        )
         self._text: str | None = None
         self._nouns: list[tuple[str, str]] | None = None
         self._annotation_error = ""
@@ -164,10 +172,10 @@ class StyleStats(anyts.style_stats.StyleStats):
 
     def is_phrase_match(self, text: Sequence[str], phrase: str, start: int, end: int) -> bool:
         """Cliché in its context by the sentences of the words (is_cliche_in_context)"""
-        return is_cliche_in_context(text, phrase, start, end, self._form_sentences)
+        return is_cliche_in_context(text, phrase, start, end, sentences=self._form_sentences)
 
     @classmethod
-    def parts_document(cls, source: str | Document, **params: Any) -> Document:
+    def parts_document(cls, source: str | Document, /, **params: Any) -> Document:
         """The document of parse, a string with the analyses of esMorph in the context of its
         sentences, so that the nouns of a part are those of the whole text"""
         if isinstance(source, str):
@@ -216,6 +224,7 @@ def is_cliche_in_context(
     phrase: str,
     start: int,
     end: int,
+    *,
     sentences: Sequence[int] | None = None,
 ) -> bool:
     """
@@ -365,7 +374,7 @@ def calc_verbal_nouns(nouns: Sequence[str]) -> float:
     """
     check_words(nouns, "nouns")
     verbal = sum(1 for lemma in nouns if is_verbal_noun(lemma))
-    return safe_divide(verbal, len(nouns), nan) * 100
+    return safe_divide(verbal, len(nouns), default=nan) * 100
 
 
 def expand_phrases(text: Sequence[str], phrases: Collection[str]) -> dict[str, str]:
@@ -445,6 +454,7 @@ def expand_phrases(text: Sequence[str], phrases: Collection[str]) -> dict[str, s
 
 def calc_academic_nausea(
     text: Sequence[str],
+    *,
     top_n: int = NAUSEA_TOP_N,
     stopwords: Collection[str] | None = None,
 ) -> float:
@@ -475,11 +485,14 @@ def calc_academic_nausea(
             a list or a set of strings
         ParameterError: If top_n is not an integer or is below one
     """
-    return anyts.style_stats.calc_academic_nausea(text, top_n, stopwords, is_stopword=is_stopword)
+    return anyts.style_stats.calc_academic_nausea(
+        text, top_n=top_n, stopwords=stopwords, is_stopword=is_stopword
+    )
 
 
 def find_nausea_words(
     text: Sequence[str],
+    *,
     top_n: int = NAUSEA_TOP_N,
     stopwords: Collection[str] | None = None,
 ) -> dict[str, int]:
@@ -510,10 +523,12 @@ def find_nausea_words(
         >>> find_nausea_words(["gato", "y", "gato", "y", "perro"], top_n=1)
         {'gato': 2}
     """
-    return anyts.style_stats.find_nausea_words(text, top_n, stopwords, is_stopword=is_stopword)
+    return anyts.style_stats.find_nausea_words(
+        text, top_n=top_n, stopwords=stopwords, is_stopword=is_stopword
+    )
 
 
-def calc_water(text: Sequence[str], stopwords: Collection[str] | None = None) -> float:
+def calc_water(text: Sequence[str], *, stopwords: Collection[str] | None = None) -> float:
     """
     Computing the water content
 
@@ -538,7 +553,7 @@ def calc_water(text: Sequence[str], stopwords: Collection[str] | None = None) ->
         SourceTypeError: If the words are not a list of strings or the stopwords are not
             a list or a set of strings
     """
-    return anyts.style_stats.calc_water(text, stopwords, is_water_word=is_stopword)
+    return anyts.style_stats.calc_water(text, stopwords=stopwords, is_water_word=is_stopword)
 
 
 def calc_phrase_density(text: Sequence[str], phrases: Collection[str]) -> float:
@@ -587,7 +602,7 @@ def calc_parentheticals(text: Sequence[str]) -> float:
         SourceTypeError: If the words are not a list of strings
     """
     return anyts.style_stats.calc_parentheticals(
-        text, PARENTHETICALS, is_parenthetical=is_parenthetical, expand=expand_phrases
+        text, phrases=PARENTHETICALS, is_parenthetical=is_parenthetical, expand=expand_phrases
     )
 
 
@@ -614,5 +629,5 @@ def find_parentheticals(text: Sequence[str]) -> list[tuple[int, int]]:
         [(0, 2), (4, 5)]
     """
     return anyts.style_stats.find_parentheticals(
-        text, PARENTHETICALS, is_parenthetical=is_parenthetical, expand=expand_phrases
+        text, phrases=PARENTHETICALS, is_parenthetical=is_parenthetical, expand=expand_phrases
     )

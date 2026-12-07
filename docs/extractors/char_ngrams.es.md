@@ -1,7 +1,7 @@
 # Extracción de N-gramas de caracteres
 
 ``` {.python .signature}
-CharNgramsExtractor(n=2, lowercase=False, within_words=False, tokenizer=None)
+CharNgramsExtractor(*, n=2, lowercase=False, within_words=False, tokenizer=None)
 ```
 
 <!-- core: extractors/char_ngrams.md:CharNgramsExtractor af76148 -->
@@ -57,12 +57,12 @@ La clase extiende el `CharNgramsExtractor` del núcleo [anyTS](https://sergeyshk
 
 Un texto que no es una cadena lanza `SourceTypeError`, y también, con `within_words`, un tokenizador que no es invocable o no devuelve cadenas.
 
-<!-- core: extractors/char_ngrams.md:CharNgramsExtractor-get_most_common 660dfe8 -->
-`get_most_common(n=10)` devuelve los N-gramas más frecuentes del texto como una lista de pares (N-grama, frecuencia), el más frecuente primero.
+<!-- core: extractors/char_ngrams.md:CharNgramsExtractor-get_most_common d12a6ff -->
+`get_most_common(*, top_n=10)` devuelve los N-gramas más frecuentes del texto como una lista de pares (N-grama, frecuencia), el más frecuente primero.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
-| `n` | `int` | `10` | Número de N-gramas más frecuentes |
+| `top_n` | `int` | `10` | Número de N-gramas más frecuentes |
 
 Un número que no es un entero de al menos uno lanza `ParameterError`.
 
@@ -72,7 +72,7 @@ Un número que no es un entero de al menos uno lanza `ParameterError`.
 === "Código"
 
     ``` python
-    ce.get_most_common(2)
+    ce.get_most_common(top_n=2)
     ```
 
 === "Resultado"

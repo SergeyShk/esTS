@@ -151,9 +151,12 @@ def test_keyness_checks_before_the_dictionary(tmp_path):
 
 def test_check_keyness_params():
     """The check of keyness runs on its own, before a frequency dictionary is read"""
-    assert check_keyness_params("log_ratio", 2, 10, ["gato", "perro"]) is None
+    assert (
+        check_keyness_params(measure="log_ratio", min_freq=2, top_n=10, target=["gato", "perro"])
+        is None
+    )
     with pytest.raises(ParameterError):
-        check_keyness_params("tf_idf")
+        check_keyness_params(measure="tf_idf")
     with pytest.raises(SourceTypeError):
         check_keyness_params(target="el gato duerme")
 

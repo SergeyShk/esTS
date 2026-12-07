@@ -332,7 +332,7 @@ class MorphStats(anyts.morph_stats.MorphStats):
             SourceTypeError: If the source is neither a string nor a Document
             SourceError: If the words have no parts of speech or no lemmas
         """
-        document = self._document(source)
+        document = self.document_of(source)
         # A source without words: the core raises no_words, whatever its annotation
         words = list(super().analyze(document))
         if not words:
@@ -389,23 +389,30 @@ class MorphStats(anyts.morph_stats.MorphStats):
         )
         adverbs = [word for word, pos in zip(self.words, self.pos, strict=True) if pos == "ADV"]
         markers = {
-            marker: safe_divide(moods[mood], n_finite, nan)
+            marker: safe_divide(moods[mood], n_finite, default=nan)
             for marker, mood in FINITE_MOODS.items()
         }
         markers.update(
-            {marker: safe_divide(forms[form], n_forms, nan) for marker, form in VERB_FORMS.items()}
+            {
+                marker: safe_divide(forms[form], n_forms, default=nan)
+                for marker, form in VERB_FORMS.items()
+            }
         )
-        markers["p_enclitics"] = safe_divide(sum(self._enclitics[i] for i in verbs), n_forms, nan)
+        markers["p_enclitics"] = safe_divide(
+            sum(self._enclitics[i] for i in verbs), n_forms, default=nan
+        )
         markers["p_proclitics"] = safe_divide(
-            sum(self._proclitics[i] for i in verbs), n_forms, nan
+            sum(self._proclitics[i] for i in verbs), n_forms, default=nan
         )
-        markers["p_ser"] = safe_divide(copulas["ser"], sum(copulas.values()), nan)
+        markers["p_ser"] = safe_divide(copulas["ser"], sum(copulas.values()), default=nan)
         markers["p_mente_adverbs"] = safe_divide(
-            sum(1 for adverb in adverbs if adverb.lower().endswith("mente")), len(adverbs), nan
+            sum(1 for adverb in adverbs if adverb.lower().endswith("mente")),
+            len(adverbs),
+            default=nan,
         )
         base = [i for i, pos in enumerate(self.pos) if pos in DIMINUTIVE_POS]
         markers["p_diminutives"] = safe_divide(
-            sum(self._diminutives[i] for i in base), len(base), nan
+            sum(self._diminutives[i] for i in base), len(base), default=nan
         )
         return {marker: markers[marker] for marker in MORPHOLOGY_MARKERS_DESC}
 

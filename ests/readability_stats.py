@@ -69,7 +69,7 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
         >>> text = "Hay tres clases de mentiras: mentiras, malditas mentiras y estadísticas"
         >>> rs = ReadabilityStats(text)
         >>> rs.get_stats()
-        {'flesch_reading_easy': 53.545000000000016,
+        {'flesch_reading_ease': 53.545000000000016,
          'gutierrez_polini_index': 33.5,
          'crawford_grade': 5.812999999999999,
          'mu_index': 50.943396226415096,
@@ -99,7 +99,7 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
         preset (str): Name of the coefficient preset
         coefficients (dict[str, tuple[float, float, float]]): Coefficients of the
             preset, a copy of READABILITY_PRESETS that can be changed for one object
-        flesch_reading_easy (float): Flesch reading ease with the coefficients of the preset
+        flesch_reading_ease (float): Flesch reading ease with the coefficients of the preset
         gutierrez_polini_index (float): Comprehensibility formula of Gutiérrez de Polini
         crawford_grade (float): Crawford formula, years of schooling
         mu_index (float): Legibilidad µ
@@ -145,12 +145,12 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
     # The reading ease by the preset, the general one for a preset of a subclass; RIX by
     # years of schooling (grade_scales)
     level_scales: ClassVar[Mapping[str, tuple[tuple[float, str], ...]]] = {
-        "flesch_reading_easy": READING_EASE_SCALES[PRESET_SCALES["general"]],
+        "flesch_reading_ease": READING_EASE_SCALES[PRESET_SCALES["general"]],
         "mu_index": MU_SCALE,
         "lix": LIX_LEVELS,
     }
     preset_level_scales: ClassVar[Mapping[str, Mapping[str, tuple[tuple[float, str], ...]]]] = {
-        preset: {"flesch_reading_easy": READING_EASE_SCALES[scale]}
+        preset: {"flesch_reading_ease": READING_EASE_SCALES[scale]}
         for preset, scale in PRESET_SCALES.items()
     }
     preset_reading_ease_grades: ClassVar[Mapping[str, tuple[tuple[float, float], ...]]] = {
@@ -177,12 +177,14 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
             self.bs.count_words_by_syllables(self.smog_complex_syl_factor), self.bs.n_sents
         )
 
-    def describe_level(self, stat: str = "flesch_reading_easy", scale: str | None = None) -> str:
+    def describe_level(
+        self, stat: str = "flesch_reading_ease", *, scale: str | None = None
+    ) -> str:
         """
         Getting the band of the interpretation scale of a metric
 
         Arguments:
-            stat (str): Name of the metric: flesch_reading_easy, mu_index or lix
+            stat (str): Name of the metric: flesch_reading_ease, mu_index or lix
             scale (str): Scale for the reading ease: inflesz, szigriszt or
                 fernandez_huerta; without it the scale of the preset is used
                 (level_scale)
@@ -197,15 +199,16 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
         """
         if scale is None:
             return super().describe_level(stat)
-        if stat != "flesch_reading_easy":
+        if stat != "flesch_reading_ease":
             raise ParameterError(f"Only the reading ease has a choice of scales, not {stat}")
-        return flesch_reading_easy_to_level(self.flesch_reading_easy, scale)
+        return flesch_reading_ease_to_level(self.flesch_reading_ease, scale=scale)
 
 
-def calc_flesch_reading_easy(
+def calc_flesch_reading_ease(
     n_syllables: int,
     n_words: int,
     n_sents: int,
+    *,
     a: float = 1.0,
     b: float = 62.3,
     c: float = 206.835,
@@ -217,7 +220,7 @@ def calc_flesch_reading_easy(
         The higher the value, the easier the text is to read; the scale runs
         from 0 to 100. The default coefficients are those of Szigriszt-Pazos
         (1993), 206.835 - 62.3 * ASW - ASL, with the INFLESZ scale of
-        Barrio-Cantalejo et al. (2008) (flesch_reading_easy_to_level):
+        Barrio-Cantalejo et al. (2008) (flesch_reading_ease_to_level):
             80-100 - muy fácil (comics, children's books)
             65-80 - bastante fácil (primary school textbooks)
             55-65 - normal (general press)
@@ -248,7 +251,9 @@ def calc_flesch_reading_easy(
     Returns:
         float: Value of the index, nan without words or sentences
     """
-    return anyts.readability_stats.calc_flesch_reading_easy(n_syllables, n_words, n_sents, a, b, c)
+    return anyts.readability_stats.calc_flesch_reading_ease(
+        n_syllables, n_words, n_sents, a=a, b=b, c=c
+    )
 
 
 def calc_gutierrez_polini_index(n_letters: int, n_words: int, n_sents: int) -> float:
@@ -275,8 +280,8 @@ def calc_gutierrez_polini_index(n_letters: int, n_words: int, n_sents: int) -> f
     """
     return (
         95.2
-        - safe_divide(9.7 * n_letters, n_words, nan)
-        - safe_divide(0.35 * n_words, n_sents, nan)
+        - safe_divide(9.7 * n_letters, n_words, default=nan)
+        - safe_divide(0.35 * n_words, n_sents, default=nan)
     )
 
 
@@ -303,13 +308,13 @@ def calc_crawford_grade(n_syllables: int, n_words: int, n_sents: int) -> float:
         float: Value of the formula, nan without words
     """
     return (
-        safe_divide(-0.205 * 100 * n_sents, n_words, nan)
-        + safe_divide(0.049 * 100 * n_syllables, n_words, nan)
+        safe_divide(-0.205 * 100 * n_sents, n_words, default=nan)
+        + safe_divide(0.049 * 100 * n_syllables, n_words, default=nan)
         - 3.407
     )
 
 
-def calc_sol_grade(n_complex: int, n_sents: int, a: float = 0.74, b: float = -2.51) -> float:
+def calc_sol_grade(n_complex: int, n_sents: int, *, a: float = 0.74, b: float = -2.51) -> float:
     """
     Computing the SOL grade
 
@@ -339,7 +344,7 @@ def calc_sol_grade(n_complex: int, n_sents: int, a: float = 0.74, b: float = -2.
     return b + a * calc_smog_index(n_complex, n_sents)
 
 
-def flesch_reading_easy_to_level(flesch_reading_easy: float, scale: str = "inflesz") -> str:
+def flesch_reading_ease_to_level(flesch_reading_ease: float, *, scale: str = "inflesz") -> str:
     """
     Getting the band of a scale for the Flesch reading ease
 
@@ -350,7 +355,7 @@ def flesch_reading_easy_to_level(flesch_reading_easy: float, scale: str = "infle
         (Fernández Huerta, 1959, seven bands for his coefficients)
 
     Arguments:
-        flesch_reading_easy (float): Value of the reading ease
+        flesch_reading_ease (float): Value of the reading ease
         scale (str): Name of the scale
 
     Returns:
@@ -363,7 +368,7 @@ def flesch_reading_easy_to_level(flesch_reading_easy: float, scale: str = "infle
         raise ParameterError(
             f"Unknown scale: {scale}. Available scales: {tuple(READING_EASE_SCALES)}"
         )
-    return scale_level(flesch_reading_easy, READING_EASE_SCALES[scale])
+    return scale_level(flesch_reading_ease, READING_EASE_SCALES[scale])
 
 
 def mu_to_level(mu_index: float) -> str:
@@ -385,7 +390,7 @@ def mu_to_level(mu_index: float) -> str:
     return scale_level(mu_index, MU_SCALE)
 
 
-def flesch_reading_easy_to_grade(flesch_reading_easy: float, preset: str = "general") -> float:
+def flesch_reading_ease_to_grade(flesch_reading_ease: float, *, preset: str = "general") -> float:
     """
     Converting the Flesch reading ease into years of schooling
 
@@ -404,7 +409,7 @@ def flesch_reading_easy_to_grade(flesch_reading_easy: float, preset: str = "gene
         Values above 100 belong to the first grade of the scale
 
     Arguments:
-        flesch_reading_easy (float): Value of the reading ease
+        flesch_reading_ease (float): Value of the reading ease
         preset (str): Coefficient preset whose scale is read
 
     Returns:
@@ -414,25 +419,25 @@ def flesch_reading_easy_to_grade(flesch_reading_easy: float, preset: str = "gene
         ParameterError: If the preset is unknown or the reading ease is not a finite number
     """
     check_preset(preset)
-    return anyts.readability_stats.flesch_reading_easy_to_grade(
-        flesch_reading_easy, READING_EASE_GRADES[preset], 13
+    return anyts.readability_stats.flesch_reading_ease_to_grade(
+        flesch_reading_ease, grades=READING_EASE_GRADES[preset], below=13
     )
 
 
 def calc_consensus_grade(
-    grades: Iterable[float], flesch_reading_easy: float | None = None, preset: str = "general"
+    grades: Iterable[float], *, flesch_reading_ease: float | None = None, preset: str = "general"
 ) -> float:
     """
     Computing the consensus grade
 
     Description:
         The median of the values of the grade formulas rounded half up; the
-        reading ease is converted with flesch_reading_easy_to_grade by the
+        reading ease is converted with flesch_reading_ease_to_grade by the
         scale of the preset and added without rounding
 
     Arguments:
         grades (list[float]): Values of the grade formulas
-        flesch_reading_easy (float): Value of the reading ease
+        flesch_reading_ease (float): Value of the reading ease
         preset (str): Coefficient preset of the reading ease
 
     Returns:
@@ -446,8 +451,8 @@ def calc_consensus_grade(
     check_preset(preset)
     return anyts.readability_stats.calc_consensus_grade(
         grades,
-        flesch_reading_easy,
-        lambda value: flesch_reading_easy_to_grade(value, preset),
+        flesch_reading_ease=flesch_reading_ease,
+        to_grade=lambda value: flesch_reading_ease_to_grade(value, preset=preset),
     )
 
 
@@ -477,10 +482,12 @@ def grade_to_age(grade: float) -> str:
     Raises:
         ParameterError: If the grade is not a finite number
     """
-    return anyts.readability_stats.grade_to_age(grade, GRADE_AGE_LEVELS, POSTGRADUATE_LEVEL)
+    return anyts.readability_stats.grade_to_age(
+        grade, levels=GRADE_AGE_LEVELS, above=POSTGRADUATE_LEVEL
+    )
 
 
-def calc_reading_time(n_words: int, wpm: float = READING_SPEED_WPM) -> float:
+def calc_reading_time(n_words: int, *, wpm: float = READING_SPEED_WPM) -> float:
     """
     Computing the reading time of a text
 
@@ -506,4 +513,4 @@ def calc_reading_time(n_words: int, wpm: float = READING_SPEED_WPM) -> float:
         ParameterError: If the number of words is not a non-negative integer or the
             reading speed is not a positive number
     """
-    return anyts.readability_stats.calc_reading_time(n_words, wpm)
+    return anyts.readability_stats.calc_reading_time(n_words, wpm=wpm)

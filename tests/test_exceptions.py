@@ -43,7 +43,7 @@ def test_raised_classes():
     with pytest.raises(ParameterError):
         WordsExtractor(ngram_range=(0, 1))
     with pytest.raises(ParameterError):
-        WordsExtractor().get_most_common(0)
+        WordsExtractor().get_most_common(top_n=0)
 
 
 def test_errors_of_the_core():

@@ -1,7 +1,7 @@
 # Frequency dictionary
 
 ``` {.python .signature}
-FreqDict(data_dir=DEFAULT_DATASET_DIR)
+FreqDict(*, data_dir=DEFAULT_DATASET_DIR)
 ```
 
 A frequency dictionary of Spanish lemmas built from the Spanish books of [Google Books Ngram](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) (version 20200217): 86,091 lemmas (106,909 rows of a lemma and a part of speech) of the books of 1980-2019, 63 billion words. Every row has the frequency per million words (ipm), the range (the number of years out of 40 in which the lemma occurs), Juilland's D over the years (0-100) and the number of books with the most widespread form of the lemma. The parts of speech are those of Google, with the names of Universal Dependencies: `NOUN`, `PROPN`, `VERB`, `ADJ`, `ADV`, `PRON`, `DET`, `ADP`, `CONJ` (coordinating and subordinating together).
@@ -146,7 +146,7 @@ An unknown part of speech, a minimum frequency that is not a number and a `limit
 ## Key of a word { #lemma_key }
 
 ``` {.python .signature}
-lemma_key(word, proper=False, pos='')
+lemma_key(word, *, proper=False, pos='')
 ```
 
 The key by which a word is looked up in the dictionary, and by which the dictionary is built (`ests.datasets.freq_dict.lemma_key`): the word goes to lower case, so that a word at the start of a sentence finds its lemma (`Miró` - `mirar`), and then to its lemma by `ests.utils.lemmatize` - of esMorph, with the part of speech of Universal Dependencies when it is given (`vino` - `vino`, as a verb `venir`). A verb and an auxiliary take the first analysis of either (`fue` - `ser`), as Google tags both as verbs. A proper noun keeps its form in lower case (`proper=True`): `Tomás` is `tomás`, not the verb `tomar`. The dictionary is built with the lemmas of esMorph 0.4 and the parts of speech of Google. A word that is not a string raises `SourceTypeError`.

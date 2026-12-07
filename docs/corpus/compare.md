@@ -1,7 +1,7 @@
 # Corpus comparison
 
 ``` {.python .signature}
-compare_corpora(a, b, window=1000, features=None, labels=('A', 'B'), n_bootstrap=1000, seed=0, min_words=None)
+compare_corpora(a, b, *, window=1000, features=None, labels=('A', 'B'), n_bootstrap=1000, seed=0, min_words=None)
 ```
 
 Compares two corpora of Spanish texts by every feature of a text at once: which statistics tell the corpora apart, and by how much. For single words [`keyness`](keyness.md) does the same, for the distances between texts - [`delta`](stylometry.md#delta).
@@ -103,7 +103,7 @@ Raises:
 ## Features { #text_features }
 
 ``` {.python .signature}
-text_features(text, syntax=True)
+text_features(text, *, syntax=True)
 ```
 
 Returns 210 features of a text prefixed by their source, 165 with `syntax=False`; an undefined feature is `nan`.
@@ -139,7 +139,7 @@ Raises:
 - `SourceError` - a text without words.
 
 ``` {.python .signature}
-corpus_features(texts, window=1000, features=text_features, min_words=None)
+corpus_features(texts, *, window=1000, features=text_features, min_words=None)
 ```
 
 Returns the matrix of the features of the windows indexed by (number of the text, number of the window), for classifiers of one's own as well; the level `text` of the index is what the bootstrap of `compare_features` resamples. Texts without words and windows shorter than `min_words` are skipped. `compare_corpora` is `corpus_features` for each corpus followed by `compare_features`, and the split lets the features of several corpora be computed once and compared in pairs.
@@ -221,7 +221,7 @@ The statistics of a row are available one by one from `ests.corpus`:
 ## Windows of a text { #split_windows }
 
 ``` {.python .signature}
-split_windows(text, window=1000, min_words=None)
+split_windows(text, *, window=1000, min_words=None)
 ```
 
 Cuts a text into consecutive windows of exactly `window` words, so the features that depend on length are comparable between texts. The rest is a window only with at least `min_words` words (by default a whole window, so it is dropped). A boundary goes before the first word of a window and its opening marks; a straight quote or a dash glued to the last word of the previous window stays with it, and so does one after a closing mark when whitespace follows it (`"cuatro"`, `—dijo Juan—`, `"adiós."`); a dash glued to the next word opens its line of dialogue (`cuatro.—¿Cinco?`). Windows are stripped of whitespace; `window=None` gives the whole text. It is the `split_windows` of the core with the words of [`WordsExtractor`](../extractors/words.md) and the marks of `ests.constants`: quotes, brackets, dashes, `¿` and `¡` open a phrase (`OPENING_MARKS`), the straight quote and the dashes are symmetric (`SYMMETRIC_MARKS`); the marks that close a phrase are those of the core.
@@ -244,9 +244,9 @@ Raises:
     ``` python
     from ests.corpus import split_windows
 
-    split_windows("Uno dos tres cuatro cinco", 2, min_words=1)
-    split_windows("El gato duerme mucho. ¿Dónde está el perro?", 4)
-    split_windows('Dijo "adiós" y se fue ya', 2)
+    split_windows("Uno dos tres cuatro cinco", window=2, min_words=1)
+    split_windows("El gato duerme mucho. ¿Dónde está el perro?", window=4)
+    split_windows('Dijo "adiós" y se fue ya', window=2)
     ```
 
 === "Result"

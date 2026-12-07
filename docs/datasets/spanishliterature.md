@@ -1,7 +1,7 @@
 # Spanish-language literature
 
 ``` {.python .signature}
-SpanishLiterature(data_dir=DEFAULT_DATASET_DIR)
+SpanishLiterature(*, data_dir=DEFAULT_DATASET_DIR)
 ```
 
 A collection of Spanish-language literature in the public domain: 150 works by 33 authors from Spain, Latin America and the Philippines, from Cervantes to the 1920s, 65 million characters (about 11 million words) in four genres:

@@ -1,7 +1,7 @@
 # Huella literaria
 
 ``` {.python .signature}
-fingerprinting(texts, segment_len=10, metric=None, x_size=800, y_size=600, cmap='viridis', ax=None, labels=None, *, messages=None)
+fingerprinting(texts, *, segment_len=10, metric=None, x_size=800, y_size=600, cmap='viridis', ax=None, labels=None, messages=None)
 ```
 
 <!-- core: visualizers/fingerprinting.md:fingerprinting 3fb4965 -->
@@ -41,7 +41,9 @@ novels = {
 
 we = WordsExtractor(lowercase=True)
 texts = [
-    we.extract(window) for title in titles for window in split_windows(novels[title], 1000)[:5]
+    we.extract(window)
+    for title in titles
+    for window in split_windows(novels[title], window=1000)[:5]
 ]
 fingerprinting(texts, segment_len=100, metric=calc_simpson_index, x_size=1000, y_size=330)
 ```

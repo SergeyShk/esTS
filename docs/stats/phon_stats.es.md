@@ -1,7 +1,7 @@
 # Fonoestadística
 
 ``` {.python .signature}
-PhonStats(source, words_extractor=None, window_len=3)
+PhonStats(source, *, words_extractor=None, window_len=3)
 ```
 
 <!-- core: stats/phon_stats.md:PhonStats 5f7c663 -->
@@ -165,7 +165,7 @@ Excepciones:
 
 ## Métricas
 
-<!-- core: stats/phon_stats.md:PhonStats-metrics e7c1f06 -->
+<!-- core: stats/phon_stats.md:PhonStats-metrics e40c75c -->
 Cada métrica es un atributo del objeto, calculado al crearlo, y `get_stats` las da todas.
 
 | Métrica | Qué mide | Rango | Un valor mayor indica |
@@ -176,7 +176,7 @@ Cada métrica es un atributo del objeto, calculado al crearlo, y `get_stats` las
 | [`p_voiceless`](#sound_shares) | Proporción de las obstruyentes sordas entre los sonidos de las clases | 0-1, `nan` sin sonidos | Más obstruyentes sordas |
 | [`consonant_vowel_ratio`](#consonant_vowel_ratio) | Razón de las consonantes a las vocales | 0 o más, `nan` sin vocales | Consonantes más densas |
 | [`p_heavy_clusters`](#consonant_clusters) | Proporción de los grupos de tres consonantes o más | 0-1, `nan` sin grupos | Grupos más pesados |
-| [`p_hiatus`](#hiatus) | Hiatos de `word_hiatus` por palabra | 0 o más, `nan` sin sonidos | Más vocales seguidas |
+| [`hiatuses_per_word`](#hiatus) | Hiatos de `word_hiatus` por palabra | 0 o más, `nan` sin sonidos | Más vocales seguidas |
 | [`p_junction_hiatus`](#junctions) | Proporción de las junturas de palabras con una vocal a cada lado | 0-1, `nan` sin junturas | Más vocales que se encuentran entre las palabras |
 | [`p_junction_clusters`](#junctions) | Proporción de las junturas de palabras con `JUNCTION_CLUSTER_LEN` (4) consonantes o más seguidas | 0-1, `nan` sin junturas | Más consonantes que se encuentran entre las palabras |
 | [`cv_entropy`](#cv_entropy) | Entropía de Shannon de los patrones CV de las palabras, en bits | 0 o más, `nan` sin sonidos | Formas de las palabras más variadas |
@@ -265,14 +265,14 @@ Excepciones:
 
 ### Hiatos { #hiatus }
 
-`p_hiatus`
+`hiatuses_per_word`
 { .metric-meta }
 
 ``` {.python .signature}
 calc_hiatus(text)
 ```
 
-El número de hiatos: dos vocales seguidas en dos sílabas de una palabra, tal como las divide [`syllabify`](../syllables.md#syllabify) - `po-e-ta`, `dí-a`, `le-er`, `a-é-re-o` (dos). Una `h` muda entre las vocales no rompe el hiato (`bú-ho`, `a-ho-ra`), y las vocales de un diptongo son una sílaba y no forman hiato (`cie-lo`, `ciu-dad`). `p_hiatus` es el número de hiatos del texto por palabra.
+El número de hiatos: dos vocales seguidas en dos sílabas de una palabra, tal como las divide [`syllabify`](../syllables.md#syllabify) - `po-e-ta`, `dí-a`, `le-er`, `a-é-re-o` (dos). Una `h` muda entre las vocales no rompe el hiato (`bú-ho`, `a-ho-ra`), y las vocales de un diptongo son una sílaba y no forman hiato (`cie-lo`, `ciu-dad`). `hiatuses_per_word` es el número de hiatos del texto por palabra.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -406,11 +406,11 @@ Un texto de p, t, k, s y θ suena más duro que un texto de vocales y de m, n, l
 { .metric-meta }
 
 ``` {.python .signature}
-calc_alliteration(text, window_len=3)
+calc_alliteration(text, *, window_len=3)
 ```
 
 ``` {.python .signature}
-calc_assonance(text, window_len=3)
+calc_assonance(text, *, window_len=3)
 ```
 
 Los índices de aliteración y de asonancia de una lista de palabras: el índice de repetición `calc_repetition_index` de `anyts.phon_stats` sobre los sonidos consonánticos y sobre los vocálicos de la transcripción de las palabras. Cuentan los sonidos, no las letras: `casa` y `queso` repiten k, `cena` y `casa` no; cuentan todas las vocales, tónicas o no.
@@ -425,9 +425,9 @@ Excepciones:
 - `SourceTypeError` - unas palabras que no son una lista de cadenas;
 - `ParameterError` - una ventana que no es un entero de al menos 2.
 
-<!-- core: stats/phon_stats.md:calc_repetition_index ea6ed82 -->
+<!-- core: stats/phon_stats.md:calc_repetition_index 089a182 -->
 ``` {.python .signature}
-calc_repetition_index(words, window_len, features=None)
+calc_repetition_index(words, window_len, *, features=None)
 ```
 
 El índice de repetición: el número de ventanas de `window_len` palabras vecinas donde un rasgo (una letra o un sonido) aparece en dos palabras o más, sumado sobre los rasgos, dividido por el número esperado si las palabras estuvieran en orden aleatorio. Una ventana de palabras barajadas es una muestra sin reposición, así que, para un rasgo presente en \(K\) de las \(N\) palabras, una ventana de \(w\) palabras lo contiene en dos palabras o más con la probabilidad hipergeométrica
@@ -530,7 +530,7 @@ Los métodos `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts),
      'p_voiceless': 0.275,
      'consonant_vowel_ratio': 1.8571428571428572,
      'p_heavy_clusters': 0.0,
-     'p_hiatus': 0.0,
+     'hiatuses_per_word': 0.0,
      'p_junction_hiatus': 0.14285714285714285,
      'p_junction_clusters': 0.0,
      'cv_entropy': 2.75,

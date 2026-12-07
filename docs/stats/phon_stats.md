@@ -1,7 +1,7 @@
 # Phonostatistics
 
 ``` {.python .signature}
-PhonStats(source, words_extractor=None, window_len=3)
+PhonStats(source, *, words_extractor=None, window_len=3)
 ```
 
 --8<-- "stats/phon_stats.md:PhonStats"
@@ -211,14 +211,14 @@ Raises:
 
 ### Hiatuses { #hiatus }
 
-`p_hiatus`
+`hiatuses_per_word`
 { .metric-meta }
 
 ``` {.python .signature}
 calc_hiatus(text)
 ```
 
-The number of hiatuses: two vowels next to each other in two syllables of a word, as [`syllabify`](../syllables.md#syllabify) splits them - `po-e-ta`, `dí-a`, `le-er`, `a-é-re-o` (two). A silent `h` between the vowels does not break the hiatus (`bú-ho`, `a-ho-ra`), and the vowels of a diphthong are one syllable and no hiatus (`cie-lo`, `ciu-dad`). `p_hiatus` is the number of hiatuses of the text per word.
+The number of hiatuses: two vowels next to each other in two syllables of a word, as [`syllabify`](../syllables.md#syllabify) splits them - `po-e-ta`, `dí-a`, `le-er`, `a-é-re-o` (two). A silent `h` between the vowels does not break the hiatus (`bú-ho`, `a-ho-ra`), and the vowels of a diphthong are one syllable and no hiatus (`cie-lo`, `ciu-dad`). `hiatuses_per_word` is the number of hiatuses of the text per word.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -341,11 +341,11 @@ A text of p, t, k, s and θ sounds harder than a text of vowels and m, n, l, r.
 { .metric-meta }
 
 ``` {.python .signature}
-calc_alliteration(text, window_len=3)
+calc_alliteration(text, *, window_len=3)
 ```
 
 ``` {.python .signature}
-calc_assonance(text, window_len=3)
+calc_assonance(text, *, window_len=3)
 ```
 
 The alliteration and assonance indices of a list of words: the repetition index `calc_repetition_index` of `anyts.phon_stats` over the consonant and over the vowel sounds of the transcription of the words. The sounds count, not the letters: `casa` and `queso` repeat k, `cena` and `casa` do not; every vowel counts, stressed or not.
@@ -446,7 +446,7 @@ The methods `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), 
      'p_voiceless': 0.275,
      'consonant_vowel_ratio': 1.8571428571428572,
      'p_heavy_clusters': 0.0,
-     'p_hiatus': 0.0,
+     'hiatuses_per_word': 0.0,
      'p_junction_hiatus': 0.14285714285714285,
      'p_junction_clusters': 0.0,
      'cv_entropy': 2.75,

@@ -59,7 +59,7 @@ class Entry(NamedTuple):
     docs: int
 
 
-def lemma_key(word: str, proper: bool = False, pos: str = "") -> str:
+def lemma_key(word: str, *, proper: bool = False, pos: str = "") -> str:
     """
     Key of a word in the frequency dictionary
 
@@ -165,7 +165,7 @@ class FreqDict(Dataset):
         SourceTypeError: If the directory of the data is not a string or a Path
     """
 
-    def __init__(self, data_dir: str | Path = DEFAULT_DATASET_DIR) -> None:
+    def __init__(self, *, data_dir: str | Path = DEFAULT_DATASET_DIR) -> None:
         super().__init__(NAME, meta=META)
         self.data_dir = to_path(data_dir).resolve()
         self._archive = self.data_dir.joinpath(ARCHIVE)
@@ -212,7 +212,7 @@ class FreqDict(Dataset):
             raise DatasetNotFoundError(msg)
         return True
 
-    def download(self, force: bool = False) -> None:
+    def download(self, *, force: bool = False) -> None:
         """
         Downloading the dictionary from the network and extracting the file
 
@@ -228,7 +228,14 @@ class FreqDict(Dataset):
             DownloadError: If the archive cannot be downloaded or fails the checksum
         """
         missing = not self._filepath.is_file()
-        fetch_archive(DOWNLOAD_URL, self._archive, ARCHIVE_SHA256, missing, force, USER_AGENT)
+        fetch_archive(
+            DOWNLOAD_URL,
+            self._archive,
+            ARCHIVE_SHA256,
+            missing,
+            force=force,
+            user_agent=USER_AGENT,
+        )
         self.check_data()
         load_entries.cache_clear()
         load_min_ipm.cache_clear()
@@ -260,6 +267,7 @@ class FreqDict(Dataset):
 
     def get_records(
         self,
+        *,
         pos: str | None = None,
         min_ipm: float | None = None,
         limit: int | None = None,
@@ -302,6 +310,7 @@ class FreqDict(Dataset):
 
     def get_texts(
         self,
+        *,
         pos: str | None = None,
         min_ipm: float | None = None,
         limit: int | None = None,
@@ -317,7 +326,7 @@ class FreqDict(Dataset):
         Returns:
             iterator[str]: Lemmas
         """
-        for record in self.get_records(pos, min_ipm, limit):
+        for record in self.get_records(pos=pos, min_ipm=min_ipm, limit=limit):
             yield record["lemma"]
 
     @property

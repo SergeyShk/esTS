@@ -31,7 +31,6 @@ from anyts.diversity_stats import (
     calc_hdd as calc_hdd,
     calc_heaps_beta as calc_heaps_beta,
     calc_herdan_vm as calc_herdan_vm,
-    calc_honore_r as calc_honore_r,
     calc_httr as calc_httr,
     calc_inverse_simpson_index as calc_inverse_simpson_index,
     calc_mamtld as calc_mamtld,
@@ -99,7 +98,7 @@ class DiversityStats(anyts.DiversityStats):
         source (str|Document): Data source (a string or a Document)
         words_extractor (WordsExtractor): Word extraction tool; for a Document it is
             applied to its text, without it the words come from the tokens
-        window_len (int): Window size for MATTR and segment size for MSTTR
+        mattr_window_len (int): Window size for MATTR and segment size for MSTTR
         mtld_threshold (float): TTR threshold for MTLD, MA-MTLD and MTLD-W
         mtld_min_len (int): Minimum factor length for MTLD, MA-MTLD and MTLD-W
         hdd_sample_size (int): Sample size for HD-D
@@ -107,7 +106,7 @@ class DiversityStats(anyts.DiversityStats):
 
     Attributes:
         words (tuple[str]): Tuple of extracted words folded by fold_form
-        window_len (int): Window size for MATTR and segment size for MSTTR
+        mattr_window_len (int): Window size for MATTR and segment size for MSTTR
         mtld_threshold (float): TTR threshold for MTLD, MA-MTLD and MTLD-W
         mtld_min_len (int): Minimum factor length for MTLD, MA-MTLD and MTLD-W
         hdd_sample_size (int): Sample size for HD-D
@@ -131,7 +130,6 @@ class DiversityStats(anyts.DiversityStats):
         inverse_simpson_index (float): Inverse Simpson's index (1/D)
         gini_simpson_index (float): Gini-Simpson index (1-D)
         hapax_index (float): Hapax index, a.k.a. Honoré's R
-        honore_r (float): Alias for the hapax index
         yule_k (float): Yule's characteristic (Yule's K)
         yule_i (float): Inverse Yule's characteristic (Yule's I)
         herdan_vm (float): Herdan's Vm
@@ -166,8 +164,9 @@ class DiversityStats(anyts.DiversityStats):
     def __init__(
         self,
         source: str | Document,
+        *,
         words_extractor: anyts.WordsExtractor | None = None,
-        window_len: int = MATTR_WINDOW_LEN,
+        mattr_window_len: int = MATTR_WINDOW_LEN,
         mtld_threshold: float = MTLD_TTR_THRESHOLD,
         mtld_min_len: int = MTLD_MIN_LEN,
         hdd_sample_size: int = HDD_SAMPLE_SIZE,
@@ -175,7 +174,13 @@ class DiversityStats(anyts.DiversityStats):
     ):
         if words_extractor is not None and not isinstance(words_extractor, anyts.WordsExtractor):
             raise SourceTypeError("The word extractor must be a WordsExtractor")
-        check_params(window_len, mtld_threshold, mtld_min_len, hdd_sample_size, log_base)
+        check_params(
+            mattr_window_len=mattr_window_len,
+            mtld_threshold=mtld_threshold,
+            mtld_min_len=mtld_min_len,
+            hdd_sample_size=hdd_sample_size,
+            log_base=log_base,
+        )
         if is_document(source):
             words: Sequence[str] = (
                 document_words(get_document(source))
@@ -185,12 +190,12 @@ class DiversityStats(anyts.DiversityStats):
         elif isinstance(source, str):
             words = (words_extractor or WordsExtractor()).extract(source)
         else:
-            raise source_type_error(self.messages, source)
+            raise source_type_error(source, messages=self.messages)
         super().__init__(
             [fold_form(word) for word in words],
-            window_len,
-            mtld_threshold,
-            mtld_min_len,
-            hdd_sample_size,
-            log_base,
+            mattr_window_len=mattr_window_len,
+            mtld_threshold=mtld_threshold,
+            mtld_min_len=mtld_min_len,
+            hdd_sample_size=hdd_sample_size,
+            log_base=log_base,
         )

@@ -157,9 +157,9 @@ def test_consonant_clusters(ps):
 def test_hiatus(ps):
     assert calc_hiatus(["poeta", "búho", "cielo", "aéreo"]) == 4
     assert calc_hiatus(["ciudad", "hielo", "guerra"]) == 0
-    assert ps.p_hiatus == 0.0
+    assert ps.hiatuses_per_word == 0.0
     # po-e-ta and le-í-a (two): 3 hiatuses in 3 words
-    assert PhonStats("el poeta leía").p_hiatus == pytest.approx(3 / 3)
+    assert PhonStats("el poeta leía").hiatuses_per_word == pytest.approx(3 / 3)
 
 
 def test_cv_entropy(ps):
@@ -221,7 +221,7 @@ def test_repetition_index_matches_windows(window_len):
             (VOWEL_SOUNDS, calc_assonance),
         ):
             expected = repetition_index_by_windows(words, sounds, window_len)
-            assert calc(words, window_len) == pytest.approx(expected, nan_ok=True)
+            assert calc(words, window_len=window_len) == pytest.approx(expected, nan_ok=True)
 
 
 def test_assonance(ps):

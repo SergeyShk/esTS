@@ -64,7 +64,7 @@ def test_parts_add_up(cls, kind, sources):
     source = sources[kind]
     flat = cls(source).get_stats(flat=True)
     for parts in cls.part_kinds:
-        table = cls.by_parts(source, parts)
+        table = cls.by_parts(source, kind=parts)
         for key in ADDITIVE[cls](cls(source)):
             total = int(table[key].fillna(0).sum()) if key in table else 0
             assert total == flat[key], (parts, key)
@@ -76,10 +76,10 @@ def test_by_parts(cls, sources, params):
     Document"""
     for kind, source in sources.items():
         for parts in cls.part_kinds:
-            table = cls.by_parts(source, parts, **params.get(cls, {}))
+            table = cls.by_parts(source, kind=parts, **params.get(cls, {}))
             assert len(table) == SIZES[parts], (kind, parts)
             assert table.index.name == parts[:-1]
-    paragraphs = cls.by_parts(TEXT, "paragraphs", **params.get(cls, {}))
+    paragraphs = cls.by_parts(TEXT, kind="paragraphs", **params.get(cls, {}))
     assert list(paragraphs["start"]) == [0, len(VERSE) + 2]
 
 
@@ -96,6 +96,6 @@ def test_style_parts_analyzed_as_whole():
 def test_by_parts_kinds():
     """VerseStats counts the stanzas only, DiversityStats no parts"""
     with pytest.raises(ParameterError, match="must be one of"):
-        ests.VerseStats.by_parts(TEXT, "sentences")
+        ests.VerseStats.by_parts(TEXT, kind="sentences")
     with pytest.raises(ParameterError, match="counts a whole text"):
         ests.DiversityStats.by_parts(TEXT)

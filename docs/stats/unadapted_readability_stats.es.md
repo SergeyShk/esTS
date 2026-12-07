@@ -1,7 +1,7 @@
 # Fórmulas de otros idiomas
 
 ``` {.python .signature}
-UnadaptedReadabilityStats(source, sents_extractor=None, words_extractor=None, filter_nums=None)
+UnadaptedReadabilityStats(source, *, sents_extractor=None, words_extractor=None, filter_nums=None)
 ```
 
 <!-- core: stats/unadapted_readability_stats.md:UnadaptedReadabilityStats 92a362e -->
@@ -242,9 +242,9 @@ Un recuento que no es un entero no negativo lanza `ParameterError`.
 `wiener_sachtextformel_1` · `wiener_sachtextformel_2` · `wiener_sachtextformel_3` · `wiener_sachtextformel_4` · Bamberger y Vanecek, 1984
 { .metric-meta }
 
-<!-- core: stats/unadapted_readability_stats.md:calc_wiener_sachtextformel a66d708 -->
+<!-- core: stats/unadapted_readability_stats.md:calc_wiener_sachtextformel 98b62e9 -->
 ``` {.python .signature}
-calc_wiener_sachtextformel(n_complex, n_long_words, n_monosyllable_words, n_words, n_sents, variant=1)
+calc_wiener_sachtextformel(n_complex, n_long_words, n_monosyllable_words, n_words, n_sents, *, variant=1)
 ```
 
 Las cuatro fórmulas de Bamberger y Vanecek (1984) para textos de no ficción en alemán, un grado de 4 a 15, según los porcentajes de palabras de tres o más sílabas (MS), de más de seis letras (IW) y de una sílaba (ES) y la longitud media de la oración (SL); `nan` sin palabras o sin oraciones. Una variante que no es un entero de 1 a 4 lanza `ParameterError`.

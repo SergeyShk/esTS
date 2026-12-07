@@ -1,7 +1,7 @@
 # Concordancia KWIC
 
 ``` {.python .signature}
-kwic(source, keyword, window=5, by_lemma=False, ignore_case=True)
+kwic(source, keyword, *, window=5, by_lemma=False, ignore_case=True)
 ```
 
 <!-- core: corpus/kwic.md:kwic 4d1c4e3 -->
@@ -71,9 +71,9 @@ Una lista de tuplas con nombre `Concordance` en el orden del texto.
 
 ## Líneas alineadas { #format_kwic }
 
-<!-- core: corpus/kwic.md:format_kwic 2be15d3 -->
+<!-- core: corpus/kwic.md:format_kwic d8c2df4 -->
 ``` {.python .signature}
-format_kwic(concordances, width=40, *, messages=None)
+format_kwic(concordances, *, width=40, messages=None)
 ```
 
 Alinea las líneas en la palabra clave en un texto, una línea por aparición: el contexto de la izquierda se recorta por la izquierda y se alinea a la derecha, el de la derecha se recorta por la derecha. Las líneas pueden venir de cualquier iterable y se toman en la forma compuesta de Unicode (NFC), así que las anchuras cuentan los caracteres tal como se ven.
@@ -86,9 +86,9 @@ Alinea las líneas en la palabra clave en un texto, una línea por aparición: e
 
 Unas líneas que son una cadena, que no se pueden iterar o que no son concordancias lanzan `SourceTypeError`, y un `width` que no es un entero de al menos uno, `ParameterError`.
 
-<!-- core: corpus/kwic.md:print_kwic ec934d7 -->
+<!-- core: corpus/kwic.md:print_kwic cad6996 -->
 ``` {.python .signature}
-print_kwic(concordances, width=40, *, messages=None)
+print_kwic(concordances, *, width=40, messages=None)
 ```
 
 Imprime el resultado de `format_kwic`.

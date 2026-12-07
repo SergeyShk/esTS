@@ -1,7 +1,7 @@
 # Verse statistics
 
 ``` {.python .signature}
-VerseStats(source, seseo=False)
+VerseStats(source, *, seseo=False)
 ```
 
 The verse statistics of a text: the scansion of the lines, the meter and the number of metrical syllables, the rhythmic stresses and the stress profile, the types of the endecasílabo, the endings of the lines, the rhyme, its scheme and the strophes. The data source is a text with its line breaks or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg); the statistics are computed when the object is created, and no trained model and no dictionary are needed.
@@ -233,7 +233,7 @@ A line with the 6th syllable stressed takes its type from its first stress; `4-6
 { .metric-meta }
 
 ``` {.python .signature}
-rhyme_scheme(text, seseo=False)
+rhyme_scheme(text, *, seseo=False)
 ```
 
 The rhyme scheme of a poem: the schemes of the stanzas separated by spaces. The object has the schemes by stanza in `rhyme_schemes`, the share of the rhymed lines in `p_rhymed` and the distribution of the rhymed lines by the kind of the rhyme, `consonante` or `asonante`, in `c_rhymes`.

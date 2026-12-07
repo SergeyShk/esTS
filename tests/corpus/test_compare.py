@@ -47,55 +47,65 @@ def test_split_windows():
         "gato durmió. Mañana volverá a",
         "estar en la ventana y",
     ]
-    assert split_windows(text, 5) == windows
-    assert split_windows(text, 5, min_words=3) == [*windows, "mirará los pájaros."]
-    assert split_windows(text, None) == [text]
-    assert split_windows(text, 28) == [text]
+    assert split_windows(text, window=5) == windows
+    assert split_windows(text, window=5, min_words=3) == [*windows, "mirará los pájaros."]
+    assert split_windows(text, window=None) == [text]
+    assert split_windows(text, window=28) == [text]
     # A text shorter than a window gives no window by default
-    assert split_windows(text, 29) == []
-    assert split_windows(text, 100, min_words=1) == [text]
-    assert split_windows(text, 100, min_words=28) == [text]
-    assert split_windows(text, 100, min_words=29) == []
-    assert split_windows(" \n" + text + "\n ", None) == [text]
-    assert len(split_windows(text, 8)) == 3
-    assert split_windows("¿Quién es?! Nadie… ¡¡Se fueron!!", None) == [
+    assert split_windows(text, window=29) == []
+    assert split_windows(text, window=100, min_words=1) == [text]
+    assert split_windows(text, window=100, min_words=28) == [text]
+    assert split_windows(text, window=100, min_words=29) == []
+    assert split_windows(" \n" + text + "\n ", window=None) == [text]
+    assert len(split_windows(text, window=8)) == 3
+    assert split_windows("¿Quién es?! Nadie… ¡¡Se fueron!!", window=None) == [
         "¿Quién es?! Nadie… ¡¡Se fueron!!"
     ]
     # Opening marks stay with the first word of the next window
-    assert split_windows("El gato duerme mucho. ¿Dónde está el perro?", 4) == [
+    assert split_windows("El gato duerme mucho. ¿Dónde está el perro?", window=4) == [
         "El gato duerme mucho.",
         "¿Dónde está el perro?",
     ]
-    assert split_windows("(Gato) duerme. «Perro» come.", 2) == ["(Gato) duerme.", "«Perro» come."]
-    assert split_windows("—Se fueron —dijo él—. —Todos se fueron.", 4, min_words=1) == [
+    assert split_windows("(Gato) duerme. «Perro» come.", window=2) == [
+        "(Gato) duerme.",
+        "«Perro» come.",
+    ]
+    assert split_windows("—Se fueron —dijo él—. —Todos se fueron.", window=4, min_words=1) == [
         "—Se fueron —dijo él—.",
         "—Todos se fueron.",
     ]
-    assert split_windows("«Gato» duerme.\n¡Perro! come", 2) == ["«Gato» duerme.", "¡Perro! come"]
+    assert split_windows("«Gato» duerme.\n¡Perro! come", window=2) == [
+        "«Gato» duerme.",
+        "¡Perro! come",
+    ]
     # A quote or a dash glued to the end of a word closes it and stays in its window
-    assert split_windows('uno dos tres "cuatro" cinco seis siete ocho', 4) == [
+    assert split_windows('uno dos tres "cuatro" cinco seis siete ocho', window=4) == [
         'uno dos tres "cuatro"',
         "cinco seis siete ocho",
     ]
-    assert split_windows("uno dos tres —dijo Juan— y se fue ya", 5, min_words=1) == [
+    assert split_windows("uno dos tres —dijo Juan— y se fue ya", window=5, min_words=1) == [
         "uno dos tres —dijo Juan—",
         "y se fue ya",
     ]
-    assert split_windows("uno dos tres ―dijo Juan― y se fue ya", 5, min_words=1) == [
+    assert split_windows("uno dos tres ―dijo Juan― y se fue ya", window=5, min_words=1) == [
         "uno dos tres ―dijo Juan―",
         "y se fue ya",
     ]
     # A dash after a closing mark opens the next line of dialogue
     for glued in ("cuatro. —¿Cinco?", "cuatro.—¿Cinco?"):
-        assert split_windows(f"uno dos tres {glued} seis siete ocho", 4) == [
+        assert split_windows(f"uno dos tres {glued} seis siete ocho", window=4) == [
             "uno dos tres cuatro.",
             "—¿Cinco? seis siete ocho",
         ]
     # A quote after a closing mark closes the window
-    assert split_windows('Dijo "adiós." Y se fue ya', 2) == ['Dijo "adiós."', "Y se", "fue ya"]
+    assert split_windows('Dijo "adiós." Y se fue ya', window=2) == [
+        'Dijo "adiós."',
+        "Y se",
+        "fue ya",
+    ]
     assert (
         text_features("—Se fueron —dijo él.")["punct_dash"]
-        == corpus_features(["—Se fueron —dijo él."], None)["punct_dash"].iloc[0]
+        == corpus_features(["—Se fueron —dijo él."], window=None)["punct_dash"].iloc[0]
     )
     # Windows of exactly the size, the rest only with min_words words
     for n_words, min_words, lengths in (
@@ -105,16 +115,16 @@ def test_split_windows():
         (999, None, []),
         (999, 1, [999]),
     ):
-        windows = split_windows(" ".join(["a"] * n_words), 1000, min_words)
+        windows = split_windows(" ".join(["a"] * n_words), window=1000, min_words=min_words)
         assert [len(chunk.split()) for chunk in windows] == lengths
-    assert split_windows("", 5) == []
-    assert split_windows("... ¡!", 5) == []
+    assert split_windows("", window=5) == []
+    assert split_windows("... ¡!", window=5) == []
     with pytest.raises(ParameterError):
-        split_windows(text, 0)
+        split_windows(text, window=0)
     with pytest.raises(ParameterError):
-        split_windows(text, 5, min_words=0)
+        split_windows(text, window=5, min_words=0)
     with pytest.raises(ParameterError):
-        split_windows(text, 5, min_words=6)
+        split_windows(text, window=5, min_words=6)
 
 
 def test_text_features():

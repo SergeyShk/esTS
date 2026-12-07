@@ -46,7 +46,7 @@ NON_ADVERBS_MENTE = frozenset(
 
 # Readability: the Spanish formulas and the grade formulas of the consensus grade
 READABILITY_STATS_DESC = {
-    "flesch_reading_easy": "Flesch reading ease (Szigriszt-Pazos)",
+    "flesch_reading_ease": "Flesch reading ease (Szigriszt-Pazos)",
     "gutierrez_polini_index": "Gutiérrez de Polini comprehensibility",
     "crawford_grade": "Crawford grade",
     "mu_index": "Legibilidad µ",
@@ -61,8 +61,8 @@ READABILITY_GRADE_STATS = ("crawford_grade", "sol_grade")
 # Coefficients (a, b, c) of the Flesch reading ease c - a * ASL - b * ASW for Spanish:
 # general - Szigriszt-Pazos (1993), classic - Fernández Huerta (1959)
 READABILITY_PRESETS: dict[str, dict[str, tuple[float, float, float]]] = {
-    "general": {"flesch_reading_easy": (1.0, 62.3, 206.835)},
-    "classic": {"flesch_reading_easy": (1.02, 60.0, 206.84)},
+    "general": {"flesch_reading_ease": (1.0, 62.3, 206.835)},
+    "classic": {"flesch_reading_ease": (1.02, 60.0, 206.84)},
 }
 
 # Scale of describe_level for each preset, and the bounds of the reading ease that give
@@ -71,8 +71,8 @@ PRESET_SCALES: dict[str, str] = {"general": "inflesz", "classic": "fernandez_hue
 # Descriptions of the statistics of each preset in print_stats and the report: the
 # formula of its reading ease
 PRESET_STATS_DESC: dict[str, dict[str, str]] = {
-    "general": {"flesch_reading_easy": "Flesch reading ease (Szigriszt-Pazos)"},
-    "classic": {"flesch_reading_easy": "Flesch reading ease (Fernández Huerta)"},
+    "general": {"flesch_reading_ease": "Flesch reading ease (Szigriszt-Pazos)"},
+    "classic": {"flesch_reading_ease": "Flesch reading ease (Fernández Huerta)"},
 }
 READING_EASE_GRADES: dict[str, tuple[tuple[float, float], ...]] = {
     "general": ((80, 3), (65, 5), (55, 8), (40, 11)),

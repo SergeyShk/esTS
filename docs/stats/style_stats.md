@@ -1,7 +1,7 @@
 # Style metrics
 
 ``` {.python .signature}
-StyleStats(source, words_extractor=None, stopwords=None, top_n=10, cliches=None, nausea_stopwords=None)
+StyleStats(source, *, words_extractor=None, stopwords=None, top_n=10, cliches=None, nausea_stopwords=None)
 ```
 
 --8<-- "stats/style_stats.md:StyleStats"
@@ -89,7 +89,7 @@ The norm of Advego is at most 7, 1-5 in practice.
 { .metric-meta }
 
 ``` {.python .signature}
-calc_academic_nausea(text, top_n=10, stopwords=None)
+calc_academic_nausea(text, *, top_n=10, stopwords=None)
 ```
 
 The share of the occurrences of the `top_n` most frequent significant words among all the words, in percent. The exact formula of Advego is not published. With the stopwords the top ten of almost any text would be `de`, `la`, `que`, `el`, and its nausea above the norm. The norm of Advego is 5-15%, for texts of several hundred words: in a short text the top ten is a large share of the words whatever the style.
@@ -110,7 +110,7 @@ Raises:
 - `ParameterError` - a `top_n` that is not an integer of at least one.
 
 ``` {.python .signature}
-find_nausea_words(text, top_n=10, stopwords=None)
+find_nausea_words(text, *, top_n=10, stopwords=None)
 ```
 
 The `top_n` most frequent words without the stopwords, those the academic nausea counts, with their occurrences: the most frequent first, words of equal frequency in the order of the text. A stopword is a word of `stopwords`, in any case, or, without the list, a word of `is_stopword`. The parameters and the errors are those of `calc_academic_nausea`.
@@ -155,7 +155,7 @@ Raises:
 { .metric-meta }
 
 ``` {.python .signature}
-calc_water(text, stopwords=None)
+calc_water(text, *, stopwords=None)
 ```
 
 The share of the words without content, in percent: the words of `stopwords`, in any case, or, without the list, the stopwords of `is_stopword`. The norms of Text.ru: up to 15% natural, 15-30% excessive, above 30% high.
@@ -287,7 +287,7 @@ Raises:
 - `SourceTypeError` - words that are not a list of strings, phrases that are not a list or a set of strings.
 
 ``` {.python .signature}
-is_cliche_in_context(text, phrase, start, end, sentences=None)
+is_cliche_in_context(text, phrase, start, end, *, sentences=None)
 ```
 
 Whether an occurrence of a cliché counts in its context. A cliché of `CLICHES_BEFORE_INFINITIVE` - `sírvase`, `sírvanse` - counts only before an infinitive among the `CLICHE_INFINITIVE_WINDOW` (three) words after it in its sentence (`sírvase usted indicarme el camino`, but not `sírvase usted` at table); the other phrases count always. `StyleStats`, `calc_phrase_density` and the layer `cliches` of the [highlighting](../visualizers/highlight.md#phrases) check the clichés by it.

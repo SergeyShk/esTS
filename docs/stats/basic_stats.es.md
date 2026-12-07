@@ -1,7 +1,7 @@
 # Estadísticas básicas
 
 ``` {.python .signature}
-BasicStats(source, sents_extractor=None, words_extractor=None, normalize=False, complex_syl_factor=3, long_word_letter_factor=7, filter_nums=False)
+BasicStats(source, *, sents_extractor=None, words_extractor=None, normalize=False, complex_syl_factor=3, long_word_letter_factor=7, filter_nums=False)
 ```
 
 <!-- core: stats/basic_stats.md:BasicStats 17474b0 -->
@@ -68,7 +68,7 @@ En esTS un número es uno de `NUMBER_PATTERN` de los extractores, incluidos los 
 
 ## Estadísticas
 
-<!-- core: stats/basic_stats.md:BasicStats-attributes ba0510d -->
+<!-- core: stats/basic_stats.md:BasicStats-attributes e4c787e -->
 | Estadística | Tipo | Descripción | Normalizada |
 | :-------- | :--- | :---------- | :--------- |
 | `c_letters` | `dict[int, int]` | Distribución de las palabras por número de letras | - |
@@ -81,7 +81,7 @@ En esTS un número es uno de `NUMBER_PATTERN` de los extractores, incluidos los 
 | `n_simple_words` | `int` | Número de palabras simples: con alguna sílaba, por debajo de las complejas | `p_simple_words` |
 | `n_monosyllable_words` | `int` | Número de palabras monosílabas | `p_monosyllable_words` |
 | `n_polysyllable_words` | `int` | Número de palabras polisílabas, de dos o más sílabas | `p_polysyllable_words` |
-| `n_chars` | `int` | Número de caracteres sin los saltos de línea (`LINE_BREAK`: `\n`, `\r\n`, `\r`, la tabulación vertical, el salto de página, U+0085, U+2028, U+2029) | - |
+| `n_chars` | `int` | Número de caracteres del texto en NFC, una letra con su tilde un carácter, sin los saltos de línea (`LINE_BREAK`: `\n`, `\r\n`, `\r`, la tabulación vertical, el salto de página, U+0085, U+2028, U+2029) | - |
 | `n_letters` | `int` | Número de letras | `p_letters` |
 | `n_spaces` | `int` | Número de espacios de Unicode (categoría Zs), como el espacio de no separación, y tabulaciones | `p_spaces` |
 | `n_syllables` | `int` | Número de sílabas | - |
@@ -148,7 +148,7 @@ Las estadísticas normalizadas `p_*` no están en la tabla.
                         'dash': 0,
                         'hyphen': 0,
                         'angle_quotes': 0,
-                        'straight_quotes': 0,
+                        'quotes': 0,
                         'parentheses': 0,
                         'other': 0},
      'p_unique_words': 0.8,
@@ -166,8 +166,8 @@ Los métodos [`by_parts`](#by_parts) y `describe` son los de la [interfaz de est
 
 ## Partes de un texto { #by_parts }
 
-<!-- core: stats/stats.md:Stats-by_parts 6309e97 -->
-`by_parts(source, parts=None, **params)`, un método de clase, devuelve las estadísticas de cada oración (`parts="sentences"`), línea (`"lines"`) o párrafo (`"paragraphs"`) de una fuente de datos, por defecto del primero de los `part_kinds` de la clase, como un `DataFrame`: una fila por parte, indexada por su número, con su inicio `start` y su fin `end` en el texto y sus estadísticas planas, unidas por `stats_dataframe`. Una línea son las oraciones entre saltos de línea y un párrafo las que hay entre líneas en blanco, así que un texto con un párrafo en cada línea tiene un solo párrafo; una oración que pasa de un salto de línea, como en un verso, se queda en una sola línea. La fuente se analiza una vez, y la clase con los parámetros `params` cuenta cada parte. Una parte sin palabras, como una línea de asteriscos, o una que la clase no puede contar conserva su fila sin estadísticas; una fuente sin ninguna parte que la clase pueda contar lanza el error de la clase. Los números de palabras y de oraciones de las partes suman los del texto entero, mientras que las palabras únicas, las proporciones y las medias son las de cada parte, y una estadística que compara las oraciones de un texto no está definida en una parte de una sola oración.
+<!-- core: stats/stats.md:Stats-by_parts ae2e834 -->
+`by_parts(source, *, kind=None, **params)`, un método de clase, devuelve las estadísticas de cada oración (`kind="sentences"`), línea (`"lines"`) o párrafo (`"paragraphs"`) de una fuente de datos, por defecto del primero de los `part_kinds` de la clase, como un `DataFrame`: una fila por parte, indexada por su número, con su inicio `start` y su fin `end` en el texto y sus estadísticas planas, unidas por `stats_dataframe`. Una línea son las oraciones entre saltos de línea y un párrafo las que hay entre líneas en blanco, así que un texto con un párrafo en cada línea tiene un solo párrafo; una oración que pasa de un salto de línea, como en un verso, se queda en una sola línea. La fuente se analiza una vez, y la clase con los parámetros `params` cuenta cada parte. Una parte sin palabras, como una línea de asteriscos, o una que la clase no puede contar conserva su fila sin estadísticas; una fuente sin ninguna parte que la clase pueda contar lanza el error de la clase. Los números de palabras y de oraciones de las partes suman los del texto entero, mientras que las palabras únicas, las proporciones y las medias son las de cada parte, y una estadística que compara las oraciones de un texto no está definida en una parte de una sola oración.
 
 Las partes de una clase son sus `part_kinds`: `CohesionStats`, cuyos enlaces van entre oraciones, cuenta líneas, sus párrafos por defecto, y párrafos, y `DiversityStats`, que recibe palabras, ninguna parte. Otras partes y una clase sin partes lanzan `ParameterError`; la fuente y una parte lanzan los errores de la clase.
 
@@ -178,7 +178,7 @@ Las partes de una clase son sus `part_kinds`: `CohesionStats`, cuyos enlaces van
 
     text = "El gato duerme en la ventana. Un perro ladra fuerte en el patio.\n\nUn pájaro canta."
     BasicStats.by_parts(text)[["start", "end", "n_words", "n_syllables"]]
-    BasicStats.by_parts(text, "paragraphs")[["start", "end", "n_sents", "n_words"]]
+    BasicStats.by_parts(text, kind="paragraphs")[["start", "end", "n_sents", "n_words"]]
     ```
 
 === "Resultado"
@@ -197,9 +197,9 @@ Las partes de una clase son sus `part_kinds`: `CohesionStats`, cuyos enlaces van
 
 ## Signos de puntuación { #count_punctuations }
 
-<!-- core: stats/basic_stats.md:count_punctuations b982de2 -->
+<!-- core: stats/basic_stats.md:count_punctuations 4816f27 -->
 ``` {.python .signature}
-count_punctuations(text, marks=PUNCTUATION_MARKS, dash_pattern=DASH_PATTERN)
+count_punctuations(text, *, marks=PUNCTUATION_MARKS, dash_pattern=DASH_PATTERN)
 ```
 
 Cuenta los signos de puntuación por tipo, la distribución de `c_punctuations`: comas, puntos, signos de interrogación y de exclamación, puntos suspensivos, dos puntos, puntos y comas, rayas, guiones, comillas latinas, comillas, paréntesis y otros signos. Primero se cuentan las rayas escritas con guiones (`dash_pattern`), luego los puntos suspensivos - `…`, tres o más puntos, o dos tras `?` y `!`, un solo signo cuyos puntos no se cuentan como puntos (`¿Quién?..` es una interrogación y unos puntos suspensivos) - y después cada signo por su tipo en `marks`; cualquier otro carácter de las categorías Unicode P y S es otro signo (`§`, `€`, `°`).
@@ -238,7 +238,7 @@ esTS cuenta con los signos y el patrón de rayas del núcleo, `PUNCTUATION_MARKS
 ## Perfil de puntuación { #punctuation }
 
 ``` {.python .signature}
-punctuation_profile(text, n_words=None)
+punctuation_profile(text, *, n_words=None)
 ```
 
 Las frecuencias de los signos de puntuación por tipo (`count_punctuations`) por cada 1000 palabras e `inverted_share` - la proporción de signos de apertura entre todos los signos de interrogación y exclamación: `0.5` cuando toda pregunta y exclamación empieza con `¿` o `¡` como exige la ortografía, menor cuando quien escribe los omite. Sin palabras las frecuencias son `nan`, y también `inverted_share` sin signos de interrogación y exclamación.

@@ -1,7 +1,7 @@
 # Métricas de diversidad léxica
 
 ``` {.python .signature}
-DiversityStats(source, words_extractor=None, window_len=50, mtld_threshold=0.72, mtld_min_len=10, hdd_sample_size=42, log_base=10)
+DiversityStats(source, *, words_extractor=None, mattr_window_len=50, mtld_threshold=0.72, mtld_min_len=10, hdd_sample_size=42, log_base=10)
 ```
 
 <!-- core: stats/diversity_stats.md:DiversityStats 62610fe -->
@@ -80,15 +80,15 @@ La clase extiende el `DiversityStats` del núcleo [anyTS](https://sergeyshk.gith
 
 Las constantes de los valores por defecto entre paréntesis, aquí y en las tarjetas, son las de `anyts.constants`.
 
-<!-- core: stats/diversity_stats.md:DiversityStats-attributes 2e73f9a -->
-El objeto guarda las palabras en `words`, una tupla, y los cinco parámetros con sus nombres, modificables en el objeto. `frequency_spectrum` es el espectro de frecuencias de las palabras (`calc_frequency_spectrum`), y `honore_r`, un alias de `hapax_index`.
+<!-- core: stats/diversity_stats.md:DiversityStats-attributes 72c6de9 -->
+El objeto guarda las palabras en `words`, una tupla, y los cinco parámetros con sus nombres, modificables en el objeto. `frequency_spectrum` es el espectro de frecuencias de las palabras (`calc_frequency_spectrum`).
 
 ``` {.python .signature}
-check_params(window_len=50, mtld_threshold=0.72, mtld_min_len=10, hdd_sample_size=42, log_base=10, *, messages=MESSAGES)
+check_params(*, mattr_window_len=50, mtld_threshold=0.72, mtld_min_len=10, hdd_sample_size=42, log_base=10, messages=MESSAGES)
 ```
 
-<!-- core: stats/diversity_stats.md:check_params 84612a6 -->
-Comprueba los parámetros de las métricas: un `window_len` o un `hdd_sample_size` que no es un entero de al menos uno, un `mtld_min_len` que no es un entero no negativo, un `mtld_threshold` que no es un número en (0, 1) y un `log_base` que no es un número finito mayor que 1 lanzan `ParameterError`. Llamada antes de extraer las palabras, señala un parámetro erróneo antes que un texto vacío.
+<!-- core: stats/diversity_stats.md:check_params 5cf9d95 -->
+Comprueba los parámetros de las métricas: un `mattr_window_len` o un `hdd_sample_size` que no es un entero de al menos uno, un `mtld_min_len` que no es un entero no negativo, un `mtld_threshold` que no es un número en (0, 1) y un `log_base` que no es un número finito mayor que 1 lanzan `ParameterError`. Llamada antes de extraer las palabras, señala un parámetro erróneo antes que un texto vacío.
 
 ## Convenciones { #conventions }
 
@@ -253,9 +253,9 @@ $$
 `sttr`
 { .metric-meta }
 
-<!-- core: stats/diversity_stats.md:calc_sttr 1847a8d -->
+<!-- core: stats/diversity_stats.md:calc_sttr 912ea4a -->
 ``` {.python .signature}
-calc_sttr(text, base=10)
+calc_sttr(text, *, base=10)
 ```
 
 Una modificación logarítmica del TTR (Summer, 1966). El valor depende de la base del logaritmo (véanse las [convenciones](#conventions)). Es `nan` en un texto de un solo lexema, donde el numerador no está definido, y en un texto no más largo que la base ($\log \log N \le 0$), incluidas las ventanas así de cortas de `calc_windowed`.
@@ -280,9 +280,9 @@ Una `base` que no es un número finito mayor que 1 lanza `ParameterError`.
 `mttr`
 { .metric-meta }
 
-<!-- core: stats/diversity_stats.md:calc_mttr 4d5f1b1 -->
+<!-- core: stats/diversity_stats.md:calc_mttr 4dcd477 -->
 ``` {.python .signature}
-calc_mttr(text, base=10)
+calc_mttr(text, *, base=10)
 ```
 
 Una modificación logarítmica del TTR (Maas, 1972). El valor depende de la base del logaritmo (véanse las [convenciones](#conventions)).
@@ -307,9 +307,9 @@ Una `base` que no es un número finito mayor que 1 lanza `ParameterError`.
 `dttr`
 { .metric-meta }
 
-<!-- core: stats/diversity_stats.md:calc_dttr 654db67 -->
+<!-- core: stats/diversity_stats.md:calc_dttr d9acff9 -->
 ``` {.python .signature}
-calc_dttr(text, base=10)
+calc_dttr(text, *, base=10)
 ```
 
 Una modificación logarítmica del TTR (Dugast, 1978), el recíproco de la métrica de Maas. El valor depende de la base del logaritmo (véanse las [convenciones](#conventions)). Un texto sin palabras repetidas tiene un valor infinito.
@@ -334,9 +334,9 @@ Una `base` que no es un número finito mayor que 1 lanza `ParameterError`.
 `mattr`
 { .metric-meta }
 
-<!-- core: stats/diversity_stats.md:calc_mattr e57be40 -->
+<!-- core: stats/diversity_stats.md:calc_mattr 553f89e -->
 ``` {.python .signature}
-calc_mattr(text, window_len=50)
+calc_mattr(text, *, window_len=50)
 ```
 
 Una modificación del TTR con media móvil (Covington & McFall, 2010), independiente de la longitud del texto: una ventana de tamaño fijo se desliza por el texto y se promedia el TTR de cada ventana. En los textos más cortos que la ventana se devuelve el TTR de todo el texto.
@@ -357,9 +357,9 @@ Un `window_len` que no es un entero de al menos uno lanza `ParameterError`.
 `msttr`
 { .metric-meta }
 
-<!-- core: stats/diversity_stats.md:calc_msttr 21799ac -->
+<!-- core: stats/diversity_stats.md:calc_msttr 2493e73 -->
 ``` {.python .signature}
-calc_msttr(text, segment_len=50)
+calc_msttr(text, *, segment_len=50)
 ```
 
 Una modificación del TTR por segmentación (Johnson, 1944), independiente de la longitud del texto: el texto se divide en segmentos de tamaño fijo y se promedia el TTR de cada segmento; un último segmento incompleto se descarta. En los textos más cortos que el segmento se devuelve el TTR de todo el texto.
@@ -380,9 +380,9 @@ Un `segment_len` que no es un entero de al menos uno lanza `ParameterError`.
 `mtld`
 { .metric-meta }
 
-<!-- core: stats/diversity_stats.md:calc_mtld 427e11b -->
+<!-- core: stats/diversity_stats.md:calc_mtld 7ba611d -->
 ``` {.python .signature}
-calc_mtld(text, min_len=10, threshold=0.72)
+calc_mtld(text, *, min_len=10, threshold=0.72)
 ```
 
 Una modificación del MSTTR (McCarthy, 2005), independiente de la longitud del texto: el número de palabras dividido por el número de factores, los tramos en los que el TTR baja hasta el umbral (`TTR <= threshold`, véanse las [convenciones](#conventions)). Un último factor incompleto cuenta en proporción a lo que su TTR se acercó al umbral. El valor es la media de una pasada hacia delante y otra hacia atrás (McCarthy & Jarvis, 2010). La longitud mínima del factor no es estándar (lexical-diversity de Kyle), y un `min_len` de 0 la desactiva. Si ningún factor se completa y el TTR nunca baja de 1, el valor es infinito.
@@ -404,9 +404,9 @@ Un `min_len` que no es un entero no negativo y un `threshold` que no es un núme
 `mamtld`
 { .metric-meta }
 
-<!-- core: stats/diversity_stats.md:calc_mamtld 8e538bd -->
+<!-- core: stats/diversity_stats.md:calc_mamtld 22fa442 -->
 ``` {.python .signature}
-calc_mamtld(text, min_len=10, threshold=0.72, step=1)
+calc_mamtld(text, *, min_len=10, threshold=0.72, step=1)
 ```
 
 Una modificación de MTLD con ventana móvil según el MTLD-MA de koRpus: un factor empieza en cada posición del texto, y el valor es la longitud media de los factores completados en una pasada hacia delante y otra hacia atrás. koRpus hace solo la pasada hacia delante, cierra un factor con un TTR estrictamente menor que el umbral y descarta los factores más cortos que la longitud mínima en lugar de extenderlos. Con un `step` de k un factor empieza en cada k-ésima posición desde cualquiera de los dos extremos, como `MTLDMA.steps` de koRpus, y solo se calculan esos factores: un paso de 10 es varias veces más rápido. Si ningún factor se completa, el valor es `nan`. La métrica es inestable en textos cortos.
@@ -429,9 +429,9 @@ Un `min_len` que no es un entero no negativo, un `threshold` que no es un númer
 `mtldw`
 { .metric-meta }
 
-<!-- core: stats/diversity_stats.md:calc_mtldw 6e0e9fe -->
+<!-- core: stats/diversity_stats.md:calc_mtldw 6f4cb82 -->
 ``` {.python .signature}
-calc_mtldw(text, min_len=10, threshold=0.72)
+calc_mtldw(text, *, min_len=10, threshold=0.72)
 ```
 
 Una modificación de MA-MTLD según `mtld_ma_wrap` de lexical-diversity y TAALED: los factores no completados al final del texto continúan desde su principio, así que todas las posiciones tienen el mismo peso. Un factor no puede ser más largo que el texto. Si ningún factor se completa, porque el texto es más corto que `min_len` o porque el TTR no baja hasta el umbral desde ningún inicio, el valor es `nan`. La métrica es inestable en textos de menos de 100 palabras.
@@ -453,9 +453,9 @@ Un `min_len` que no es un entero no negativo y un `threshold` que no es un núme
 `hdd`
 { .metric-meta }
 
-<!-- core: stats/diversity_stats.md:calc_hdd 44ad1ca -->
+<!-- core: stats/diversity_stats.md:calc_hdd 4d94a6b -->
 ``` {.python .signature}
-calc_hdd(text, sample_size=42)
+calc_hdd(text, *, sample_size=42)
 ```
 
 Una alternativa a vocd-D (McCarthy & Jarvis, 2010): el TTR esperado exacto de una muestra aleatoria de `sample_size` palabras, sin extraer muestras. La distribución hipergeométrica da la probabilidad de que la muestra contenga cada lexema al menos una vez; HD-D es la suma de estas probabilidades dividida por el tamaño de la muestra. En los textos de menos de 50 palabras o más cortos que el tamaño de la muestra la métrica no está definida, y el valor es `nan`.
@@ -545,15 +545,15 @@ $$
 
 ### Índice de hápax (R de Honoré) { #hapax_index }
 
-`hapax_index` · `honore_r` · [Wikipedia](https://es.wikipedia.org/wiki/Hápax)
+`hapax_index` · [Wikipedia](https://es.wikipedia.org/wiki/Hápax)
 { .metric-meta }
 
-<!-- core: stats/diversity_stats.md:calc_hapax_index debfb9b -->
+<!-- core: stats/diversity_stats.md:calc_hapax_index f101a8d -->
 ``` {.python .signature}
 calc_hapax_index(text)
 ```
 
-Un hápax (del griego ἅπαξ λεγόμενον, «dicho una sola vez») es una palabra que aparece una sola vez en un corpus: *baciyelmo*, la palabra con que Sancho Panza llama a la bacía que don Quijote toma por yelmo, es un hápax de Cervantes (capítulo 44 de la primera parte del *Quijote*). El índice coincide con la medida de Honoré (1979), con el logaritmo natural. Si todas las palabras del texto son hápax, el índice es infinito; en los textos de menos de dos palabras no está definido, y el valor es `nan`. `calc_honore_r` es la misma función.
+Un hápax (del griego ἅπαξ λεγόμενον, «dicho una sola vez») es una palabra que aparece una sola vez en un corpus: *baciyelmo*, la palabra con que Sancho Panza llama a la bacía que don Quijote toma por yelmo, es un hápax de Cervantes (capítulo 44 de la primera parte del *Quijote*). El índice coincide con la medida de Honoré (1979), con el logaritmo natural. Si todas las palabras del texto son hápax, el índice es infinito; en los textos de menos de dos palabras no está definido, y el valor es `nan`.
 
 $$
 100\times\frac{\ln {\textrm{(Número de palabras)}}}{1-\frac{\textrm{Número de hápax}}{\textrm{Número de lexemas}}}
@@ -714,9 +714,9 @@ $$
 `brunet_w`
 { .metric-meta }
 
-<!-- core: stats/diversity_stats.md:calc_brunet_w 2ac7def -->
+<!-- core: stats/diversity_stats.md:calc_brunet_w 0cdb4fb -->
 ``` {.python .signature}
-calc_brunet_w(text, a=0.172)
+calc_brunet_w(text, *, a=0.172)
 ```
 
 La medida de Brunet (Brunet, 1978). Los valores de los textos suelen estar entre 10 y 20.
@@ -741,9 +741,9 @@ Un `a` que no es un número finito lanza `ParameterError`.
 `dugast_k`
 { .metric-meta }
 
-<!-- core: stats/diversity_stats.md:calc_dugast_k a8d476b -->
+<!-- core: stats/diversity_stats.md:calc_dugast_k b6abd42 -->
 ``` {.python .signature}
-calc_dugast_k(text, base=10)
+calc_dugast_k(text, *, base=10)
 ```
 
 La medida de Dugast (Dugast, 1979), que no debe confundirse con la U de Dugast, la métrica [DTTR](#dttr). El valor depende de la base del logaritmo. En los textos no más largos que la base ($\log N \le 1$) la medida no está definida, y el valor es `nan`.
@@ -1051,9 +1051,9 @@ El gráfico de la [ley de Heaps](../visualizers/vocabulary.md) se construye a pa
 `burstiness` · [Kim y Jo 2016](https://doi.org/10.1103/PhysRevE.94.032311)
 { .metric-meta }
 
-<!-- core: stats/diversity_stats.md:calc_burstiness 051a63c -->
+<!-- core: stats/diversity_stats.md:calc_burstiness 248cd92 -->
 ``` {.python .signature}
-calc_burstiness(text, min_freq=5)
+calc_burstiness(text, *, min_freq=5)
 ```
 
 En qué medida un lexema aparece en ráfagas en lugar de repartido por el texto, según el índice de ráfagas (burstiness) de Kim y Jo, que corrige el de Goh y Barabási para un número finito $n$ de eventos, promediado sobre los lexemas de `min_freq` apariciones o más (`BURSTINESS_MIN_FREQ`). Para las $n$ apariciones de un lexema, $r$ es el coeficiente de variación de sus $n$ intervalos, incluido el que va de la última a la primera dando la vuelta al final del texto. El valor es −1 para apariciones a intervalos iguales, incluido el que da la vuelta al final (*a x a x a x a x a x* da −1, *a x a x a x a x a* alrededor de −0,69), cerca de 0 para un lexema raro en lugares aleatorios y hasta 1 para apariciones en ráfagas; `nan` sin tales lexemas. En un texto corto o en una ventana los lexemas de `min_freq` apariciones son sobre todo palabras funcionales, y el valor crece con la longitud del texto.
@@ -1096,22 +1096,22 @@ Un `min_freq` que no es un entero de al menos 2 lanza `ParameterError`.
 { .metric-meta }
 
 ``` {.python .signature}
-calc_windowed(text, func, window_len=100, step=None, confidence=0.95, *, messages=MESSAGES)
+calc_windowed(text, metric, *, window_len=100, step=None, confidence=0.95, messages=MESSAGES)
 ```
 
-<!-- core: stats/diversity_stats.md:calc_windowed 40fa4f2 -->
+<!-- core: stats/diversity_stats.md:calc_windowed 4fb7644 -->
 Los valores de una métrica en ventanas consecutivas de igual longitud dan su media, su desviación típica muestral y el intervalo de confianza de la media por la distribución de Student. Es la forma estándar de comparar textos de distinta longitud; el TTR estandarizado de Kubát y Milička (no el STTR de Summer) es un TTR por ventanas de 1000 palabras con un intervalo del 95 %. Un texto más corto que la ventana es una sola ventana; las ventanas con valor `nan` se ignoran. Con menos de dos ventanas de valor definido la desviación y el intervalo son `nan`, y sin ninguna también la media. Una métrica infinita en alguna ventana (por ejemplo, el índice de Simpson inverso en una ventana de palabras únicas) hace la media infinita y la desviación y el intervalo `nan`. El resultado es una tupla con nombre `WindowStats` con los campos `mean`, `std`, `lower`, `upper` y `n_windows`, el número de ventanas de valor definido.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
 | `text` | `list[str]` | - | Lista de palabras |
-| `func` | `Callable` | - | Función que calcula la métrica a partir de una lista de palabras |
+| `metric` | `Callable` | - | Función que calcula la métrica a partir de una lista de palabras |
 | `window_len` | `int` | `100` | Tamaño de la ventana |
 | `step` | `int` | `None` | Paso de la ventana; por defecto, el tamaño de la ventana, así que las ventanas no se solapan |
 | `confidence` | `float` | `0.95` | Nivel de confianza |
 | `messages` | `dict[str, str]` | `MESSAGES` | Mensajes de los errores por clave |
 
-Un `func` que no es invocable lanza `SourceTypeError`; un `window_len` o un `step` que no es un entero de al menos uno y un `confidence` que no es un número en (0, 1) lanzan `ParameterError`.
+Un `metric` que no es invocable lanza `SourceTypeError`; un `window_len` o un `step` que no es un entero de al menos uno y un `confidence` que no es un número en (0, 1) lanzan `ParameterError`.
 
 </div>
 
@@ -1120,8 +1120,8 @@ Cada función comprueba sus palabras con `check_words`: un `text` que es una cad
 
 ## Métodos
 
-<!-- core: stats/diversity_stats.md:DiversityStats-windowed da979e4 -->
-`windowed(stat, window_len=100, step=None, confidence=0.95)` calcula por ventanas una métrica de `get_stats` por su nombre: `calc_windowed` con la función de la métrica y los parámetros del objeto. Los demás argumentos, el resultado y los errores son los de `calc_windowed`; un nombre desconocido lanza `UnknownStatError`.
+<!-- core: stats/diversity_stats.md:DiversityStats-windowed e2d371f -->
+`windowed(stat, *, window_len=100, step=None, confidence=0.95)` calcula por ventanas una métrica de `get_stats` por su nombre: `calc_windowed` con la función de la métrica y los parámetros del objeto. Los demás argumentos, el resultado y los errores son los de `calc_windowed`; un nombre desconocido lanza `UnknownStatError`.
 
 === "Código"
 

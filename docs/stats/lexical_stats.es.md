@@ -1,7 +1,7 @@
 # Estadísticas de complejidad léxica
 
 ``` {.python .signature}
-LexicalStats(source, freq_dict=None)
+LexicalStats(source, *, freq_dict=None)
 ```
 
 <!-- core: stats/lexical_stats.md:LexicalStats dd21beb -->
@@ -62,11 +62,12 @@ La clase extiende el `LexicalStats` del núcleo [anyTS](https://sergeyshk.github
 
 ## Atributos
 
-<!-- core: stats/lexical_stats.md:LexicalStats-attributes 40e73ab -->
+<!-- core: stats/lexical_stats.md:LexicalStats-attributes dbd16d1 -->
 | Atributo | Tipo | Descripción |
 | :------- | :--- | :---------- |
 | `freq_dict` | `FrequencyDictionary` | Diccionario de frecuencias |
 | `words`, `lemmas` | `tuple[str]` | Palabras y sus lemas; las bandas se cuentan por los lemas |
+| `content`, `proper` | `tuple[bool]` | Si cada palabra es una palabra de contenido y si es un nombre propio |
 | `keys` | `tuple[str]` | Claves de las palabras en el diccionario |
 | `entries` | `tuple[FrequencyEntry / None]` | Entradas del diccionario, `None` para una palabra fuera de él |
 | `ranks` | `tuple[int / None]` | Posiciones de los lemas, `None` fuera de la lista |

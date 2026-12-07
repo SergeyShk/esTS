@@ -1,7 +1,7 @@
 # Comparación de corpus
 
 ``` {.python .signature}
-compare_corpora(a, b, window=1000, features=None, labels=('A', 'B'), n_bootstrap=1000, seed=0, min_words=None)
+compare_corpora(a, b, *, window=1000, features=None, labels=('A', 'B'), n_bootstrap=1000, seed=0, min_words=None)
 ```
 
 Compara dos corpus de textos en español por todos los rasgos de un texto a la vez: qué estadísticas distinguen los corpus y en qué medida. Para palabras sueltas hace lo mismo [`keyness`](keyness.md), para las distancias entre textos, [`delta`](stylometry.md#delta).
@@ -103,7 +103,7 @@ Excepciones:
 ## Rasgos { #text_features }
 
 ``` {.python .signature}
-text_features(text, syntax=True)
+text_features(text, *, syntax=True)
 ```
 
 Devuelve 210 rasgos de un texto con un prefijo según su fuente, 165 con `syntax=False`; un rasgo indefinido es `nan`.
@@ -139,7 +139,7 @@ Excepciones:
 - `SourceError` - un texto sin palabras.
 
 ``` {.python .signature}
-corpus_features(texts, window=1000, features=text_features, min_words=None)
+corpus_features(texts, *, window=1000, features=text_features, min_words=None)
 ```
 
 Devuelve la matriz de rasgos de las ventanas con el índice (número del texto, número de la ventana), también para clasificadores propios; el nivel `text` del índice es el que remuestrea el bootstrap de `compare_features`. Los textos sin palabras y las ventanas más cortas que `min_words` se omiten. `compare_corpora` es `corpus_features` para cada corpus seguido de `compare_features`, y la división permite calcular una vez los rasgos de varios corpus y compararlos por pares.
@@ -178,9 +178,9 @@ Los rasgos sintácticos están entre los rasgos por defecto, con el prefijo `syn
 
 ## Comparación de tablas de rasgos { #compare_features }
 
-<!-- core: corpus/compare.md:compare_features d0c6e39 -->
+<!-- core: corpus/compare.md:compare_features 47a7c06 -->
 ``` {.python .signature}
-compare_features(table_a, table_b, labels=('A', 'B'), n_bootstrap=1000, seed=0, *, messages=None)
+compare_features(table_a, table_b, *, labels=('A', 'B'), n_bootstrap=1000, seed=0, messages=None)
 ```
 
 Compara dos corpus rasgo por rasgo. Cada corpus es una tabla de los rasgos de sus ventanas, partes de los textos de un tamaño parecido, así que los rasgos no dependen de la longitud de los textos. El resultado tiene una fila por columna, por el valor absoluto descendente de la delta de Cliff: primero los rasgos que difieren tras la corrección de Holm (`p_holm` por debajo de 0,05), para que un rasgo raro con una delta grande por azar no vaya delante de ellos, después los demás, y los rasgos sin estadísticas al final. El bootstrap remuestrea textos enteros según el nivel `text` del índice; sin él cada fila es un texto aparte. Cada rasgo tiene un generador propio, a partir de la semilla y del nombre del rasgo, así que su intervalo no cambia con las demás columnas. Una columna que falta en una de las tablas da `nan`.
@@ -197,9 +197,9 @@ Compara dos corpus rasgo por rasgo. Cada corpus es una tabla de los rasgos de su
 
 Una tabla que no es un `DataFrame`, que repite el nombre de una columna o que tiene una columna no numérica lanza `SourceTypeError`; los demás parámetros los comprueba `check_comparison_params`.
 
-<!-- core: corpus/compare.md:check_comparison_params 0e3a98a -->
+<!-- core: corpus/compare.md:check_comparison_params 294d7a9 -->
 ``` {.python .signature}
-check_comparison_params(labels=('A', 'B'), n_bootstrap=1000, seed=0, *, messages=None)
+check_comparison_params(*, labels=('A', 'B'), n_bootstrap=1000, seed=0, messages=None)
 ```
 
 Comprueba los parámetros de `compare_features` antes de procesar los textos: lanza `ParameterError` salvo que las etiquetas sean dos cadenas que den columnas distintas (`("diff", "B")` repetiría `median_diff`), el número de remuestras bootstrap sea un entero de al menos uno y la semilla sea `None`, un entero no negativo o un `Generator` de numpy.
@@ -260,9 +260,9 @@ La delta de Cliff, la proporción de pares en que el primer valor es mayor menos
 
 Un valor que no es ni un número ni un valor ausente (`None`, `NA`) y unos valores que no son una lista plana lanzan `SourceTypeError`.
 
-<!-- core: corpus/compare.md:bootstrap_median_diff 63c1515 -->
+<!-- core: corpus/compare.md:bootstrap_median_diff d48e4fb -->
 ``` {.python .signature}
-bootstrap_median_diff(values_a, values_b, n_bootstrap=1000, rng=None, confidence=0.95, texts_a=None, texts_b=None, *, messages=None)
+bootstrap_median_diff(values_a, values_b, *, n_bootstrap=1000, seed=0, confidence=0.95, texts_a=None, texts_b=None, messages=None)
 ```
 
 El intervalo bootstrap de percentiles de la diferencia de las medianas. Con `texts_a` y `texts_b` se remuestrean textos enteros, y la mediana de una extracción se toma sobre los valores de sus textos; con menos de dos textos en un lado el intervalo es `nan`.
@@ -272,15 +272,15 @@ El intervalo bootstrap de percentiles de la diferencia de las medianas. Con `tex
 | `values_a` | `list[float]` | - | Valores en el primer corpus |
 | `values_b` | `list[float]` | - | Valores en el segundo corpus |
 | `n_bootstrap` | `int` | `1000` | Número de remuestras bootstrap |
-| `rng` | `Generator` | `None` | Generador de números aleatorios de numpy; `None` - uno nuevo sin semilla |
+| `seed` | `int` / `Generator` | `0` | Semilla del generador de números aleatorios, un entero no negativo, o un `Generator` de numpy; `None` - una aleatoria |
 | `confidence` | `float` | `0.95` | Nivel de confianza |
 | `texts_a` | `list` | `None` | Textos de los valores en el primer corpus; `None` - cada valor se remuestrea por separado |
 | `texts_b` | `list` | `None` | Textos de los valores en el segundo corpus |
 | `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
-Un valor que no es ni un número ni un valor ausente, unos valores que no son una lista plana y unos textos que no son etiquetas de un mismo tipo lanzan `SourceTypeError`; un `n_bootstrap` que no es un entero de al menos uno, un `confidence` que no es un número en (0, 1), unos textos que no son tantos como los valores y un `rng` que no es un `Generator` de numpy lanzan `ParameterError`.
+Un valor que no es ni un número ni un valor ausente, unos valores que no son una lista plana y unos textos que no son etiquetas de un mismo tipo lanzan `SourceTypeError`; un `n_bootstrap` que no es un entero de al menos uno, un `confidence` que no es un número en (0, 1), unos textos que no son tantos como los valores y un `seed` que no es ni `None`, ni un entero no negativo ni un `Generator` lanzan `ParameterError`.
 
-<!-- core: corpus/compare.md:holm_correction 8dab7a9 -->
+<!-- core: corpus/compare.md:holm_correction 7d0715e -->
 ``` {.python .signature}
 holm_correction(p_values, *, messages=None)
 ```
@@ -292,7 +292,7 @@ La corrección de Holm para comparaciones múltiples: los valores p se ordenan d
 | `p_values` | `list[float]` | - | Valores p |
 | `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
-Un valor p que no es ni un número ni un valor ausente y unos valores p que no son una lista plana lanzan `SourceTypeError`, y un valor p fuera de [0, 1], `ParameterError`.
+Un valor p que no es ni un número ni un valor ausente y unos valores p que no son una lista plana lanzan `SourceTypeError`, y un valor p fuera de [0, 1], `SourceError`.
 
 === "Código"
 
@@ -315,7 +315,7 @@ Un valor p que no es ni un número ni un valor ausente y unos valores p que no s
 ## Ventanas de un texto { #split_windows }
 
 ``` {.python .signature}
-split_windows(text, window=1000, min_words=None)
+split_windows(text, *, window=1000, min_words=None)
 ```
 
 Corta un texto en ventanas consecutivas de exactamente `window` palabras, así que los rasgos que dependen de la longitud son comparables entre textos. El resto es una ventana solo con al menos `min_words` palabras (por defecto una ventana entera, así que se descarta). Un límite pasa antes de la primera palabra de una ventana y de sus signos de apertura; unas comillas rectas o una raya pegadas a la última palabra de la ventana anterior se quedan con ella, y también tras un signo de cierre cuando las sigue un espacio (`"cuatro"`, `—dijo Juan—`, `"adiós."`); una raya pegada a la palabra siguiente abre su réplica (`cuatro.—¿Cinco?`). A las ventanas se les quitan los espacios de los extremos; `window=None` da el texto entero. Es el `split_windows` del núcleo con las palabras de [`WordsExtractor`](../extractors/words.md) y los signos de `ests.constants`: las comillas, los paréntesis, las rayas, `¿` y `¡` abren una frase (`OPENING_MARKS`), las comillas rectas y las rayas son simétricas (`SYMMETRIC_MARKS`); los signos que cierran una frase son los del núcleo.
@@ -338,9 +338,9 @@ Excepciones:
     ``` python
     from ests.corpus import split_windows
 
-    split_windows("Uno dos tres cuatro cinco", 2, min_words=1)
-    split_windows("El gato duerme mucho. ¿Dónde está el perro?", 4)
-    split_windows('Dijo "adiós" y se fue ya', 2)
+    split_windows("Uno dos tres cuatro cinco", window=2, min_words=1)
+    split_windows("El gato duerme mucho. ¿Dónde está el perro?", window=4)
+    split_windows('Dijo "adiós" y se fue ya', window=2)
     ```
 
 === "Resultado"
@@ -357,7 +357,7 @@ Excepciones:
 sentence_rhythm(lengths, *, messages=None)
 ```
 
-<!-- core: corpus/compare.md:sentence_rhythm 5b11f36 -->
+<!-- core: corpus/compare.md:sentence_rhythm b25866a -->
 Da el ritmo de las oraciones a partir de sus longitudes en palabras: la media `sents_mean`, la desviación típica `sents_std`, el coeficiente de variación `sents_cv` y la autocorrelación de retardo 1 de las longitudes vecinas `sents_autocorr` (Yule, 1939). La desviación necesita dos oraciones, la autocorrelación tres de longitudes desiguales y el coeficiente de variación una media mayor que cero; si no, y sin oraciones, un rasgo es `nan`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
@@ -365,7 +365,7 @@ Da el ritmo de las oraciones a partir de sus longitudes en palabras: la media `s
 | `lengths` | `list[int]` | - | Longitudes de las oraciones en palabras |
 | `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
-Unas longitudes que no son una lista de enteros lanzan `SourceTypeError`, y una longitud negativa, `ParameterError`.
+Unas longitudes que no son una lista de enteros lanzan `SourceTypeError`, y una longitud negativa, `SourceError`.
 
 === "Código"
 

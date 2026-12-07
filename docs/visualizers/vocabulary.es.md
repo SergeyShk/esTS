@@ -6,9 +6,9 @@ Las funciones son las del núcleo [anyTS](https://sergeyshk.github.io/anyTS/visu
 
 ## Ley de Heaps { #heaps_plot }
 
-<!-- core: visualizers/vocabulary.md:heaps_plot a4f5497 -->
+<!-- core: visualizers/vocabulary.md:heaps_plot 9929f2b -->
 ``` {.python .signature}
-heaps_plot(words, ax=None, labels=None, *, messages=None)
+heaps_plot(words, *, ax=None, labels=None, messages=None)
 ```
 
 El tamaño del vocabulario $V$ tras cada palabra del texto y la curva ajustada $V(N) = K \cdot N^{\beta}$ de `fit_heaps` con sus parámetros en la leyenda; la curva depende del orden de las palabras.
@@ -24,9 +24,9 @@ Unas palabras que no son una lista de cadenas lanzan `SourceTypeError`, menos de
 
 ## Espectro de frecuencias { #frequency_spectrum_plot }
 
-<!-- core: visualizers/vocabulary.md:frequency_spectrum_plot 0c8de01 -->
+<!-- core: visualizers/vocabulary.md:frequency_spectrum_plot 0bdbe2d -->
 ``` {.python .signature}
-frequency_spectrum_plot(words, ax=None, labels=None, *, messages=None)
+frequency_spectrum_plot(words, *, ax=None, labels=None, messages=None)
 ```
 
 El número de tipos de palabra $V(m)$ que aparecen exactamente $m$ veces (`calc_frequency_spectrum`) en coordenadas logarítmicas; el borde izquierdo son los hápax. El espectro está en la base de las medidas de diversidad de Yule, Sichel, Michéa y Honoré, y su forma muestra lo lejos que está el vocabulario del texto de agotarse.

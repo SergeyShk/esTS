@@ -68,9 +68,9 @@ READABILITY = {
     "READING_SPEED_WPM",
     "ReadabilityStats",
     "calc_consensus_grade",
-    "calc_flesch_reading_easy",
+    "calc_flesch_reading_ease",
     "calc_reading_time",
-    "flesch_reading_easy_to_grade",
+    "flesch_reading_ease_to_grade",
     "grade_to_age",
 }
 SPANISH = {

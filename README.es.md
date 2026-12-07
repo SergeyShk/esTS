@@ -103,10 +103,10 @@ Las estadísticas según el diccionario de frecuencias lo necesitan descargado u
  'syllables_entropy': 1.7219280948873623,
  'c_punctuations': {'comma': 1, 'period': 0, 'question': 0, 'exclamation': 0,
                     'ellipsis': 0, 'colon': 1, 'semicolon': 0, 'dash': 0,
-                    'hyphen': 0, 'angle_quotes': 0, 'straight_quotes': 0,
+                    'hyphen': 0, 'angle_quotes': 0, 'quotes': 0,
                     'parentheses': 0, 'other': 0}}
 
->>> ReadabilityStats(text).flesch_reading_easy
+>>> ReadabilityStats(text).flesch_reading_ease
 53.545000000000016
 
 >>> DiversityStats(text).ttr
@@ -254,7 +254,7 @@ Los coeficientes de la facilidad de lectura de Flesch se eligen con `preset`: po
 >>> rs = ReadabilityStats(text)
 
 >>> pprint(rs.get_stats(), sort_dicts=False)
-{'flesch_reading_easy': 53.545000000000016,
+{'flesch_reading_ease': 53.545000000000016,
  'gutierrez_polini_index': 33.5,
  'crawford_grade': 5.812999999999999,
  'mu_index': 50.943396226415096,

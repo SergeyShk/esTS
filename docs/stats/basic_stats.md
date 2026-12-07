@@ -1,7 +1,7 @@
 # Basic statistics
 
 ``` {.python .signature}
-BasicStats(source, sents_extractor=None, words_extractor=None, normalize=False, complex_syl_factor=3, long_word_letter_factor=7, filter_nums=False)
+BasicStats(source, *, sents_extractor=None, words_extractor=None, normalize=False, complex_syl_factor=3, long_word_letter_factor=7, filter_nums=False)
 ```
 
 --8<-- "stats/basic_stats.md:BasicStats"
@@ -102,7 +102,7 @@ The normalized statistics `p_*` are not in the table.
                         'dash': 0,
                         'hyphen': 0,
                         'angle_quotes': 0,
-                        'straight_quotes': 0,
+                        'quotes': 0,
                         'parentheses': 0,
                         'other': 0},
      'p_unique_words': 0.8,
@@ -129,7 +129,7 @@ The methods [`by_parts`](#by_parts) and `describe` are those of the [statistics 
 
     text = "El gato duerme en la ventana. Un perro ladra fuerte en el patio.\n\nUn pájaro canta."
     BasicStats.by_parts(text)[["start", "end", "n_words", "n_syllables"]]
-    BasicStats.by_parts(text, "paragraphs")[["start", "end", "n_sents", "n_words"]]
+    BasicStats.by_parts(text, kind="paragraphs")[["start", "end", "n_sents", "n_words"]]
     ```
 
 === "Result"
@@ -176,7 +176,7 @@ esTS counts with the marks and the dash pattern of the core, `PUNCTUATION_MARKS`
 ## Punctuation profile { #punctuation }
 
 ``` {.python .signature}
-punctuation_profile(text, n_words=None)
+punctuation_profile(text, *, n_words=None)
 ```
 
 The frequencies of the punctuation marks by type (`count_punctuations`) per 1000 words and `inverted_share` - the share of the inverted marks among all question and exclamation marks: `0.5` when every question and exclamation opens with `¿` or `¡` as the orthography requires, lower when the writer drops them. Without words the frequencies are `nan`, and so is `inverted_share` without question and exclamation marks.

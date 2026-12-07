@@ -1,7 +1,7 @@
 # Cohesion statistics
 
 ``` {.python .signature}
-CohesionStats(source, sents_extractor=None, connectors=None, blank_lines=False)
+CohesionStats(source, *, sents_extractor=None, connectors=None, blank_lines=False)
 ```
 
 The cohesion statistics of a text in the manner of [Coh-Metrix](https://doi.org/10.1017/CBO9780511894664) and of its Spanish adaptation [Coh-Metrix-Esp](https://aclanthology.org/L16-1745/): the overlap of the sentences, the givenness, the temporal cohesion and the connectors of a dictionary. The sentences are compared by lemmas. The words of a connector of several words (*por lo tanto*, *es decir*) count as the connector alone: they are no nouns, pronouns or content words, its anaphors included (*eso* of *por eso*), and give no tense, mood or aspect. The data source is a text or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg), and it has to be annotated: a string is parsed by [`parse_document`](syntax_stats.md#parse_document) - the analyses of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentence and the dependency tree of [esSyntax](https://github.com/SergeyShk/esSyntax) -, and a `Document` is read as it is and must carry the parts of speech and the lemmas; its dependency parse, when it has one, serves the rule of [`si`](#is_connector_blocked). The connectors follow the tags of the document.
@@ -402,7 +402,7 @@ SpanishConnectorMatcher(connectors)
 
     ``` python
     matcher.is_subordinator(matcher.find(["Ya", "que", "estás", "aquí"])[0])
-    matcher.is_subordinator(matcher.find(["Porque", "llovía"])[0], "SCONJ")
+    matcher.is_subordinator(matcher.find(["Porque", "llovía"])[0], pos="SCONJ")
     ```
 
 === "Result"
@@ -415,7 +415,7 @@ SpanishConnectorMatcher(connectors)
 ## Connector search { #find_connectors }
 
 ``` {.python .signature}
-find_connectors(words, connectors=None, sent_index=0, pos=None, breaks=None, blocked=None)
+find_connectors(words, *, connectors=None, sent_index=0, pos=None, breaks=None, blocked=None)
 ```
 
 Searches a sentence for connectors with the `find` method of `SpanishConnectorMatcher` over the dictionary `connectors`, that of `load_connectors` by default; the other parameters and the errors are those of the matcher and of `find`. Without `breaks`, the positions of the words a punctuation mark stands before ([`find_marks`](https://sergeyshk.github.io/anyTS/utils/words/#find_marks) of a string), the words are read as adjacent; `blocked`, the positions of the words of [`is_connector_blocked`](#is_connector_blocked), drops the `si` that `CohesionStats` drops. With a dictionary of your own the function builds a matcher on every call, so over many sentences build `SpanishConnectorMatcher(connectors)` once and call its `find`.

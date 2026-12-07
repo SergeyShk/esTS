@@ -192,7 +192,7 @@ def aggregate(cache: Path) -> tuple[np.ndarray, dict[tuple[str, str], list]]:
             form, tag, count, books, capitals, *years = line.rstrip("\n").split("\t")
             # A proper noun keeps its form: a lemma would read Morales as moral
             proper = tag == "NOUN" and int(capitals) >= PROPER_SHARE * int(count)
-            key = (lemma_key(form, proper, UD_TAGS[tag]), "PROPN" if proper else tag)
+            key = (lemma_key(form, proper=proper, pos=UD_TAGS[tag]), "PROPN" if proper else tag)
             counts = np.array(years, dtype=np.int64)
             stored = lemmas.get(key)
             if stored is None:

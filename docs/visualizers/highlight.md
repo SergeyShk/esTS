@@ -1,13 +1,13 @@
 # Text highlighting
 
 ``` {.python .signature}
-HighlightedText(source, layers=None, long_sent_word_factor=30, complex_syl_factor=4, stopwords=None, cliches=None, alliteration_threshold=0.001)
+HighlightedText(source, *, layers=None, long_sent_word_factor=30, complex_syl_factor=4, stopwords=None, cliches=None, alliteration_threshold=0.001)
 ```
 
 --8<-- "visualizers/highlight.md:HighlightedText"
 
 ``` {.python .signature}
-highlight(source, layers=None, long_sent_word_factor=30, complex_syl_factor=4, stopwords=None, cliches=None, alliteration_threshold=0.001)
+highlight(source, *, layers=None, long_sent_word_factor=30, complex_syl_factor=4, stopwords=None, cliches=None, alliteration_threshold=0.001)
 ```
 
 The function `highlight` returns a `HighlightedText` object of esTS with the layers of the statistics of the library:
@@ -254,7 +254,7 @@ find_rare_words(words)
 The layer `rare_words`: the words whose key ([`lemma_key`](../datasets/freqdict.md#lemma_key)) is beyond the 10,000 most frequent lemmas ([`get_rank`](../stats/lexical_stats.md#bands)), as `p_beyond_top10000` of `LexicalStats` counts them: by the lemma with the part of speech of the word, and a word tagged `PROPN` keeps its form. Only the words of two Spanish letters or more that are not stopwords are looked at.
 
 ``` {.python .signature}
-find_stopwords(words, stopwords=None)
+find_stopwords(words, *, stopwords=None)
 ```
 
 The layer `stopwords`: the words of `stopwords` in any case or, without the list, the stopwords of [`is_stopword`](../stats/style_stats.md#academic_nausea).
@@ -310,7 +310,7 @@ find_compound_prepositions(words)
 The layer `compound_prepositions`: the phrases of `COMPOUND_PREPOSITIONS`.
 
 ``` {.python .signature}
-find_cliches(words, cliches=None, sents=None)
+find_cliches(words, *, cliches=None, sents=None)
 ```
 
 The layer `cliches`: the phrases of `cliches`, of `OFFICIALESE_CLICHES` if not given, in their context as in `StyleStats` ([`is_cliche_in_context`](../stats/style_stats.md#phrase_density)): `sírvase` only before an infinitive of its sentence.
@@ -357,7 +357,7 @@ Raises:
 ### Connectors { #connectors }
 
 ``` {.python .signature}
-find_connector_highlights(words, sents, text=None, doc=None)
+find_connector_highlights(words, sents, *, text=None, doc=None)
 ```
 
 The layer `connectors`: the connectors of [`CohesionStats`](../stats/cohesion_stats.md#connectors) inside every sentence, found by its matcher [`SpanishConnectorMatcher`](../stats/cohesion_stats.md#ConnectorMatcher), a one-word connector checked by its part of speech when the words have it; the note gives the connector, its class and its kind. With the text, the rules of the matcher read no word across a punctuation mark between two words, so `así, que` is no connector; with the document, no connector starts at a `si` that opens no condition, as in `CohesionStats` ([`is_connector_blocked`](../stats/cohesion_stats.md#is_connector_blocked): `no sé si vendrá`). `HighlightedText` passes the text of its source and its document, parsed for this layer; the `si` after `¡` and those the rules of the matcher drop are none either (`¡Si ya te lo dije!`, `como si fuera`).
@@ -381,7 +381,7 @@ Raises:
 
     text = "Sin embargo, el plan no se aprobó."
     words = [Word(*word) for word in iter_text_words(text)]
-    find_connector_highlights(words, [Sent(0, len(text), len(words))], text)
+    find_connector_highlights(words, [Sent(0, len(text), len(words))], text=text)
     ```
 
 === "Result"
@@ -399,13 +399,13 @@ get_stem_sounds(word)
 The sounds of the stem of a word form: the common start of the [transcriptions](../stats/phon_stats.md#transcribe) of the form and of its lemma (`cantaban` - k a n t a, `cogió` - k o x). When it is shorter than two sounds, as for the suppletive forms (`fue` - `ser`), the stem is the whole form.
 
 ``` {.python .signature}
-calc_alliteration_runs(text, threshold=0.001)
+calc_alliteration_runs(text, *, threshold=0.001)
 ```
 
 The runs of [`calc_alliteration_runs`](https://sergeyshk.github.io/anyTS/visualizers/highlight/#calc_alliteration_runs) of the core over the stems of `get_stem_sounds` and the consonant sounds of `ALLITERATION_FREQUENCIES`, their frequencies in `SOUND_FREQUENCIES`; the words shorter than three letters, the stopwords and the words without vowels neither break nor continue a run. A run is a triple of the index of its first word, the index after its last word and its sound.
 
 ``` {.python .signature}
-find_alliteration(words, threshold=0.001, sents=None)
+find_alliteration(words, *, threshold=0.001, sents=None)
 ```
 
 The layer `alliteration`: the runs of `calc_alliteration_runs` inside every sentence, in the whole text without the sentences; the note gives the sound and the letters that write it (`alliteration on /b/ (b, v)`).
