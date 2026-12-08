@@ -2151,7 +2151,7 @@
 </table>
 <p>El conjunto de datos se recorre por sus registros como <code>get_records()</code> sin filtros: <code>for record in ss</code> pasa por los sonetos de uno en uno; una línea del fichero que no se puede leer lanza <code>DataFileError</code>.</p>
 <h2 id="metodos">Métodos<a class="headerlink" href="#metodos" title="Permanent link">&para;</a></h2>
-<p><code>download(force=False)</code> descarga el archivo, verifica su suma de comprobación SHA-256 y extrae el fichero. Un archivo dañado se descarga de nuevo, un fichero que falta se extrae otra vez; una llamada repetida no descarga nada.</p>
+<p><code>download(force=False)</code> descarga el archivo, verifica su suma de comprobación SHA-256, extrae el fichero y borra el archivo. Un archivo dañado se descarga de nuevo, un fichero que falta se descarga otra vez; una llamada repetida no descarga nada.</p>
 <table>
 <thead>
 <tr>
@@ -2172,7 +2172,7 @@
 </table>
 <p>Un archivo que no se puede descargar o que no pasa la suma de comprobación dos veces lanza <code>DownloadError</code>, y un archivo que no se puede extraer, <code>DataFileError</code>.</p>
 <p><code>check_data()</code> comprueba que el fichero del conjunto de datos está en su sitio y devuelve <code>True</code>; un conjunto sin descargar lanza <code>DatasetNotFoundError</code> con las órdenes para descargarlo. Los demás métodos y <code>authors</code> lo comprueban por sí mismos.</p>
-<p><code>get_texts(period=None, author=None, country=None, gender=None, min_len=None, max_len=None, limit=None)</code> extrae los textos (sin encabezados) del conjunto de datos: los versos de un soneto, las estrofas separadas por una línea en blanco.</p>
+<p><code>get_texts(period=None, author=None, title=None, country=None, gender=None, min_len=None, max_len=None, limit=None)</code> extrae los textos (sin encabezados) del conjunto de datos: los versos de un soneto, las estrofas separadas por una línea en blanco.</p>
 <table>
 <thead>
 <tr>
@@ -2193,7 +2193,13 @@
 <td style="text-align: left;"><code>author</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Autor: una subcadena del nombre, sin distinguir mayúsculas ni tildes</td>
+<td style="text-align: left;">Autor: una subcadena del nombre o el nombre con iniciales, sin distinguir mayúsculas ni tildes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>title</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Título: una subcadena, sin distinguir mayúsculas ni tildes</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>country</code></td>
@@ -2227,7 +2233,7 @@
 </tr>
 </tbody>
 </table>
-<p>Los filtros se combinan; <code>author="dario"</code> encuentra a Rubén Darío, <code>country="mexico"</code> encuentra <code>México</code>. Un periodo o un género desconocidos, un <code>author</code> o un <code>country</code> que no es una cadena, una cota de longitud que no es un entero de al menos uno, una longitud mínima mayor que la máxima y un <code>limit</code> que no es un entero no negativo lanzan <code>ParameterError</code>.</p>
+<p>Los filtros se combinan; <code>author="dario"</code> y <code>author="R. Darío"</code> encuentran a Rubén Darío, <code>country="mexico"</code> encuentra <code>México</code>. Un periodo o un género desconocidos, un <code>author</code>, un <code>title</code> o un <code>country</code> que no es una cadena, una cota de longitud que no es un entero de al menos uno, una longitud mínima mayor que la máxima y un <code>limit</code> que no es un entero no negativo lanzan <code>ParameterError</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Código</label><label for="__tabbed_2_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">

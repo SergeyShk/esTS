@@ -2222,7 +2222,7 @@
 </table>
 <p>The dictionary iterates over its records as <code>get_records()</code> without filters: <code>for record in fd</code> goes over the 106,909 rows of a lemma and a part of speech, while <code>len(fd)</code> counts the 86,091 lemmas with their parts of speech merged, as <code>lookup</code> and <code>in</code> see them.</p>
 <h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
-<p><code>download(force=False)</code> downloads the archive, verifies its SHA-256 checksum and extracts the file. A corrupted archive is downloaded again, a missing file is extracted again; after the call the dictionary is read anew.</p>
+<p><code>download(force=False)</code> downloads the archive, verifies its SHA-256 checksum, extracts the file and deletes the archive. A corrupted archive is downloaded again, a missing file is downloaded again; after the call the dictionary is read anew.</p>
 <table>
 <thead>
 <tr>

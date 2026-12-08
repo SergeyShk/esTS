@@ -2222,7 +2222,7 @@
 </table>
 <p>El diccionario se recorre por sus registros como <code>get_records()</code> sin filtros: <code>for record in fd</code> pasa por las 106 909 filas de un lema y una categoría gramatical, mientras que <code>len(fd)</code> cuenta los 86 091 lemas con sus categorías unidas, tal como los ven <code>lookup</code> e <code>in</code>.</p>
 <h2 id="metodos">Métodos<a class="headerlink" href="#metodos" title="Permanent link">&para;</a></h2>
-<p><code>download(force=False)</code> descarga el archivo, verifica su suma de comprobación SHA-256 y extrae el fichero. Un archivo dañado se descarga de nuevo, un fichero que falta se extrae otra vez; después de la llamada el diccionario se vuelve a leer.</p>
+<p><code>download(force=False)</code> descarga el archivo, verifica su suma de comprobación SHA-256, extrae el fichero y borra el archivo. Un archivo dañado se descarga de nuevo, un fichero que falta se descarga otra vez; después de la llamada el diccionario se vuelve a leer.</p>
 <table>
 <thead>
 <tr>

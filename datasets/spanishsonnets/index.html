@@ -2151,7 +2151,7 @@
 </table>
 <p>The dataset iterates over its records as <code>get_records()</code> without filters: <code>for record in ss</code> goes over the sonnets one at a time; a line of the file that cannot be read raises <code>DataFileError</code>.</p>
 <h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
-<p><code>download(force=False)</code> downloads the archive, verifies its SHA-256 checksum and extracts the file. A corrupted archive is downloaded again, a missing file is extracted again; a repeated call downloads nothing.</p>
+<p><code>download(force=False)</code> downloads the archive, verifies its SHA-256 checksum, extracts the file and deletes the archive. A corrupted archive is downloaded again, a missing file is downloaded again; a repeated call downloads nothing.</p>
 <table>
 <thead>
 <tr>
@@ -2172,7 +2172,7 @@
 </table>
 <p>An archive that cannot be downloaded or fails the checksum twice raises <code>DownloadError</code>, an archive that cannot be extracted <code>DataFileError</code>.</p>
 <p><code>check_data()</code> checks that the file of the dataset is in place and returns <code>True</code>; a dataset that is not downloaded raises <code>DatasetNotFoundError</code> with the commands to download it. The other methods and <code>authors</code> check it themselves.</p>
-<p><code>get_texts(period=None, author=None, country=None, gender=None, min_len=None, max_len=None, limit=None)</code> extracts the texts (without headers) from the dataset: the lines of a sonnet, the stanzas separated by a blank line.</p>
+<p><code>get_texts(period=None, author=None, title=None, country=None, gender=None, min_len=None, max_len=None, limit=None)</code> extracts the texts (without headers) from the dataset: the lines of a sonnet, the stanzas separated by a blank line.</p>
 <table>
 <thead>
 <tr>
@@ -2193,7 +2193,13 @@
 <td style="text-align: left;"><code>author</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Author: a substring of the name, regardless of case and accents</td>
+<td style="text-align: left;">Author: a substring of the name or the name with initials, regardless of case and accents</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>title</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Title: a substring, regardless of case and accents</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>country</code></td>
@@ -2227,7 +2233,7 @@
 </tr>
 </tbody>
 </table>
-<p>The filters are combined; <code>author="dario"</code> finds Rubén Darío, <code>country="mexico"</code> finds <code>México</code>. An unknown period or gender, an <code>author</code> or a <code>country</code> that is not a string, a length bound that is not an integer of at least one, a minimum length above the maximum one and a <code>limit</code> that is not a non-negative integer raise <code>ParameterError</code>.</p>
+<p>The filters are combined; <code>author="dario"</code> and <code>author="R. Darío"</code> find Rubén Darío, <code>country="mexico"</code> finds <code>México</code>. An unknown period or gender, an <code>author</code>, a <code>title</code> or a <code>country</code> that is not a string, a length bound that is not an integer of at least one, a minimum length above the maximum one and a <code>limit</code> that is not a non-negative integer raise <code>ParameterError</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Code</label><label for="__tabbed_2_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
