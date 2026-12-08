@@ -173,7 +173,8 @@ The distribution on PyPI is `pyests`, the package it installs is `ests`. The dep
 
     text = "Hay tres clases de mentiras: mentiras, malditas mentiras y estadísticas"
 
-    BasicStats(text).get_stats()
+    bs = BasicStats(text)
+    bs.n_words, bs.n_syllables, bs.n_complex_words
     ReadabilityStats(text).flesch_reading_ease
     DiversityStats(text).ttr
     ```
@@ -181,41 +182,12 @@ The distribution on PyPI is `pyests`, the package it installs is `ests`. The dep
 === "Result"
 
     ```
-    {'c_letters': {1: 1, 2: 1, 3: 1, 4: 1, 6: 1, 8: 4, 12: 1},
-     'c_syllables': {1: 4, 2: 1, 3: 4, 5: 1},
-     'n_sents': 1,
-     'n_words': 10,
-     'n_unique_words': 8,
-     'n_long_words': 5,
-     'n_complex_words': 5,
-     'n_simple_words': 5,
-     'n_monosyllable_words': 4,
-     'n_polysyllable_words': 6,
-     'n_chars': 71,
-     'n_letters': 60,
-     'n_spaces': 9,
-     'n_syllables': 23,
-     'n_punctuations': 2,
-     'letters_entropy': 2.5219280948873624,
-     'syllables_entropy': 1.7219280948873623,
-     'c_punctuations': {'comma': 1,
-                        'period': 0,
-                        'question': 0,
-                        'exclamation': 0,
-                        'ellipsis': 0,
-                        'colon': 1,
-                        'semicolon': 0,
-                        'dash': 0,
-                        'hyphen': 0,
-                        'angle_quotes': 0,
-                        'quotes': 0,
-                        'parentheses': 0,
-                        'other': 0}}
+    (10, 23, 5)
     53.545000000000016
     0.8
     ```
 
-Any statistic can be printed in a readable form:
+The statistics of every sentence, line or paragraph come as a table from `BasicStats.by_parts(text, kind="sentences")`, and all the statistics of a class as a dictionary from `get_stats()` and as a printed table from `print_stats()`:
 
 === "Code"
 
@@ -245,53 +217,4 @@ Any statistic can be printed in a readable form:
     Entropy of the word lengths in syllables (bits) |   1.72
     ```
 
-A walkthrough of one short story with every tool of the library is in the notebook [examples/01_text_walkthrough.ipynb](https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb), which opens in [Colab](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb); the notebooks on prose authors, sonnets and corpus measures are on the [examples](examples.md) page.
-
-??? note "Project structure"
-
-    *   **demo** - the demo on Hugging Face Spaces (Gradio)
-    *   **docs** - project documentation
-    *   **ests**:
-        *   basic_stats.py - basic text statistics
-        *   cohesion_stats.py - cohesion statistics
-        *   cli.py - the command ests
-        *   constants.py - constants of the Spanish language and of the metrics
-        *   diversity_stats.py - lexical diversity metrics
-        *   exceptions.py - library exceptions
-        *   extractors.py - extractors of sentences, words and character N-grams with the Spanish tokenizers, the paragraphs of a text
-        *   lexical_stats.py - lexical sophistication statistics
-        *   morph_stats.py - morphological statistics
-        *   phon_stats.py - phonostatistics
-        *   readability_stats.py - readability metrics
-        *   report.py - the HTML report of a text
-        *   unadapted_readability_stats.py - readability formulas of other languages
-        *   style_stats.py - style metrics
-        *   syllables.py - syllabification and stress
-        *   syntax_stats.py - syntactic statistics
-        *   utils.py - helper tools
-        *   verse_stats.py - verse statistics
-        *   **corpus** - corpus measures:
-            *   collocations.py - collocations and association measures
-            *   compare.py - comparison of corpora by the features of a text
-            *   dispersion.py - word dispersion over the parts of a text
-            *   keyness.py - keywords against a reference corpus or the frequency dictionary
-            *   kwic.py - KWIC concordance
-            *   stylometry.py - Burrows's Delta, Zeta, the function words and other stylometry measures
-        *   **datasets** - datasets:
-            *   freq_dict.py - the frequency dictionary by Google Books Ngram
-            *   spanish_literature.py - the corpus of Spanish-language literature
-            *   spanish_sonnets.py - the sonnets of the 15th-20th centuries
-        *   **resources** - embedded lexical resources (the discourse markers, the 10,000 most frequent lemmas)
-        *   **visualizers** - plots:
-            *   corpus.py - lexical dispersion, keyness chart, collocation network
-            *   fingerprinting.py - literature fingerprinting
-            *   highlight.py - text highlighting
-            *   sentences.py - sentence lengths
-            *   stylometry.py - dendrogram, principal components, scaling, distances within and between authors, rolling Delta, Zeta markers, Mendenhall curves
-            *   verse.py - rhythm of the lines
-            *   vocabulary.py - vocabulary growth and frequency spectrum
-            *   word_tree.py - word tree
-            *   zipf.py - Zipf's law
-    *   **examples** - notebooks with examples
-    *   **scripts** - scripts that build the archives of the datasets, fetch the anyTS pages of the documentation, check the outputs of the notebooks, check the scansion on sonnets annotated by hand and draw the pipeline figure
-    *   **tests** - tests mirroring the package structure
+A walkthrough of one short story with the tools of the library is in the notebook [examples/01_text_walkthrough.ipynb](https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb), which opens in [Colab](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb); the notebooks on prose authors, sonnets and corpus measures are on the [examples](examples.md) page.

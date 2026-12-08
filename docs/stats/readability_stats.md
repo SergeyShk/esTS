@@ -6,9 +6,9 @@ ReadabilityStats(source, *, sents_extractor=None, words_extractor=None, preset=N
 
 --8<-- "stats/readability_stats.md:ReadabilityStats"
 
-The metrics assess readability on the side of the language - the complexity of words and syntactic constructions, not the typographic design of the text. They presume that short sentences are easier to read than long ones, long words make reading harder, and low-frequency and unfamiliar words slow a reader down.
+The metrics assess readability on the side of the language - the complexity of words and syntactic constructions, not the typographic design of the text. They presume that short sentences are easier to read than long ones and long words make reading harder.
 
-The class extends the `ReadabilityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/readability_stats/) core with the formulas and tables of Spanish, given in the cards of the metrics: the [basic statistics](basic_stats.md) of esTS, which take the Spanish [`SentsExtractor`](../extractors/sentences.md) and [`WordsExtractor`](../extractors/words.md) by default, the coefficient [presets](#presets) of the Flesch reading ease, the formulas of Gutiérrez de Polini, Crawford and SOL, the consensus grade over Crawford, SOL and the reading ease, the school stages of Spain, the interpretation scales and the reading speeds of Spanish readers.
+The class extends the `ReadabilityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/readability_stats/) core with the formulas and tables of Spanish, given in the cards of the metrics: the [basic statistics](basic_stats.md) of esTS, the coefficient [presets](#presets) of the Flesch reading ease, the formulas of Gutiérrez de Polini, Crawford and SOL, the consensus grade over Crawford, SOL and the reading ease, the school stages of Spain, the interpretation scales and the reading speeds of Spanish readers.
 
 === "Code"
 
@@ -57,7 +57,7 @@ A preset sets the coefficients `a`, `b`, `c` of the Flesch reading ease `c − a
 | `general` | Szigriszt-Pazos (1993), fórmula de perspicuidad | `206.835 − 1.0·ASL − 62.3·ASW` | INFLESZ (Barrio-Cantalejo et al., 2008) |
 | `classic` | Fernández Huerta (1959) | `206.84 − 1.02·ASL − 60·ASW` | the seven bands of the author |
 
-The formula of Fernández Huerta takes the mean sentence length, with the correction of Law (2011). The table of all coefficients is `ests.constants.READABILITY_PRESETS`, and the scale of each preset is in `PRESET_SCALES`. The description of `flesch_reading_ease` in `print_stats` and in the report names the formula of the preset (`preset_stats_desc` of the core, here `PRESET_STATS_DESC`; a class whose `stats_desc` leaves the reading ease out keeps its `stats_desc`, and `preset_stats_desc = {}` keeps descriptions of one's own).
+The table of all coefficients is `ests.constants.READABILITY_PRESETS`, and the scale of each preset is in `PRESET_SCALES`. The description of `flesch_reading_ease` in `print_stats` and in the report names the formula of the preset (`PRESET_STATS_DESC`).
 
 === "Code"
 
@@ -117,7 +117,7 @@ The default coefficients are those of the *fórmula de perspicuidad* of Szigrisz
 | `b` | `float` | `62.3` | Coefficient b, at the mean word length in syllables |
 | `c` | `float` | `206.835` | Coefficient c, the constant |
 
-The scale of `describe_level` and `describe` follows the preset: the attribute `preset_level_scales` of the core gives for each preset the scale of `ests.constants.READING_EASE_SCALES` named in `PRESET_SCALES` - the INFLESZ scale of Barrio-Cantalejo et al. (2008) for `general` and the bands of Fernández Huerta for `classic`; a preset that a subclass adds is read by the scales of `general`. The INFLESZ scale:
+The scale of `describe_level` and `describe` is that of the [preset](#presets) in `ests.constants.READING_EASE_SCALES`. The INFLESZ scale:
 
 | Value | Level | Text type |
 | :---- | :---- | :-------- |
@@ -131,7 +131,7 @@ The scale of `describe_level` and `describe` follows the preset: the attribute `
 flesch_reading_ease_to_level(flesch_reading_ease, *, scale='inflesz')
 ```
 
-The band of a scale of `READING_EASE_SCALES` for the reading ease: `inflesz` (above), `szigriszt` (Szigriszt-Pazos, 1993, integer bands: `muy difícil` 0-15, `árido` 16-35, `bastante difícil` 36-50, `normal` 51-65, `bastante fácil` 66-75, `fácil` 76-85, `muy fácil` 86-100) and `fernandez_huerta` (Fernández Huerta, 1959: `muy difícil` below 30, `difícil` 30-50, `bastante difícil` 50-60, `normal` 60-70, `bastante fácil` 70-80, `fácil` 80-90, `muy fácil` above 90). The `describe_level` method reads the reading ease of the object by any of them with its `scale` parameter.
+The band of a scale of `READING_EASE_SCALES` for the reading ease: `inflesz` (above), `szigriszt` (Szigriszt-Pazos, 1993, integer bands: `muy difícil` 0-15, `árido` 16-35, `bastante difícil` 36-50, `normal` 51-65, `bastante fácil` 66-75, `fácil` 76-85, `muy fácil` 86-100) and `fernandez_huerta` (Fernández Huerta, 1959: `muy difícil` below 30, `difícil` 30-50, `bastante difícil` 50-60, `normal` 60-70, `bastante fácil` 70-80, `fácil` 80-90, `muy fácil` above 90).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -251,7 +251,7 @@ Source: Crawford, A. N. Fórmula y gráfico para determinar la comprensibilidad 
 
 --8<-- "stats/readability_stats.md:calc_mu_index"
 
-The variance divided by `n − 1` is the *cuasivarianza* of the authors, which reproduces the worked example of their manual; `ReadabilityStats` passes `BasicStats.c_letters`. The bands of the authors, `ests.constants.MU_SCALE`, are the scale of `describe_level` and `describe`:
+The variance divided by `n − 1` is the *cuasivarianza* of the authors; `ReadabilityStats` passes `BasicStats.c_letters`. The bands of the authors, `ests.constants.MU_SCALE`, are the scale of `describe_level` and `describe`:
 
 | Value | Level |
 | :---- | :---- |
@@ -378,7 +378,7 @@ In esTS RIX has no scale of bands, so `describe_level("rix")` raises `ParameterE
 
 --8<-- "stats/readability_stats.md:ReadabilityStats-consensus"
 
-The grade formulas of esTS (`ests.constants.READABILITY_GRADE_STATS`) are Crawford and SOL. esTS converts the reading ease into years of schooling by the scale of the preset: the attribute `preset_reading_ease_grades` of the core gives for each preset the bounds of `READING_EASE_GRADES` and 13 below them, the scale of `flesch_reading_ease_to_grade`, so the `reading_ease_grades` of the core are not used.
+The grade formulas of esTS (`ests.constants.READABILITY_GRADE_STATS`) are Crawford and SOL, and the reading ease is converted by the scale of the preset, as in `calc_consensus_grade`.
 
 !!! warning "Warning"
     Crawford was fitted on primary school readers and saturates for adult texts; SOL was fitted on health education materials. The consensus grade of a technical text mostly reflects the reading ease band.
@@ -515,15 +515,11 @@ The index is fitted on English and stays outside `get_stats`; for Spanish it is 
 
 --8<-- "stats/readability_stats.md:ReadabilityStats-describe_grade"
 
-The grade formulas of esTS are `crawford_grade` and `sol_grade`.
-
 --8<-- "stats/readability_stats.md:ReadabilityStats-describe_level"
 
-In esTS the metrics with a scale of bands are `flesch_reading_ease`, `mu_index` and `lix`, and `describe_level(stat, scale)` also takes a `scale` of `READING_EASE_SCALES` for the reading ease - `inflesz`, `szigriszt` or `fernandez_huerta` - in place of the scale of the preset, `None` by default; a scale given for another metric and an unknown scale raise `ParameterError`. `level_scale(stat)` returns the scale of a metric as lower bounds and their bands - for the reading ease the scale of the preset - or `None` for a metric without a scale of bands, RIX included.
+In esTS `describe_level(stat, *, scale=None)` also takes a `scale` of `READING_EASE_SCALES` for the reading ease - `inflesz`, `szigriszt` or `fernandez_huerta` - in place of the scale of the preset; a scale given for another metric and an unknown scale raise `ParameterError`. `level_scale(stat)` returns the scale of a metric as lower bounds and their bands - for the reading ease the scale of the preset - or `None` for a metric without a scale of bands, RIX included.
 
 --8<-- "stats/readability_stats.md:ReadabilityStats-describe"
-
-In esTS the grade formulas are read as stages of the Spanish school system, and so is RIX through the grades of Anderson; the formula of Gutiérrez de Polini, the reading time and the formulas of the core with their English coefficients have no scale.
 
 --8<-- "stats/readability_stats.md:ReadabilityStats-reading_time_by_speed"
 
@@ -581,15 +577,15 @@ The methods `to_dataframe` and [`by_parts`](basic_stats.md#by_parts) are those o
 
 ## Scales { #scales }
 
-The `describe_level` method reads the reading ease, Legibilidad µ and LIX by the scales of bands of their cards, and `describe` reads any metric: these three by the same scales, the grade formulas, the consensus grade and RIX by the school stages of [`grade_to_age`](#grade_to_age); for a metric without a scale it gives `None`.
+The scales of bands of the reading ease, Legibilidad µ and LIX are in their cards; `describe` reads the grade formulas, the consensus grade and RIX by the school stages of [`grade_to_age`](#grade_to_age), and the formula of Gutiérrez de Polini, the reading time and the formulas of the core with their English coefficients have no scale.
 
 ### School stage and age { #grade_to_age }
 
 ``` {.python .signature}
-grade_to_age(grade)
+grade_to_age(grade, *, levels=((1, 3, 'primary school, grades 1-3', '6-9 years'), (4, 6, 'primary school, grades 4-6', '9-12 years'), (7, 10, 'ESO', '12-16 years'), (11, 12, 'bachillerato', '16-18 years'), (13, 16, 'university', '18-22 years')), above=('postgraduate', 'over 22 years'))
 ```
 
-The stage of the Spanish school system and the reader age by the value of a grade formula, in years of schooling counted from the first year of primary school at the age of six: the value is rounded half up and falls into the first stage whose last year it does not exceed, values below 1 into grades 1-3. The stages are `ests.constants.GRADE_AGE_LEVELS` and `POSTGRADUATE_LEVEL`:
+The stage of the Spanish school system and the reader age by the value of a grade formula, in years of schooling counted from the first year of primary school at the age of six: the value is rounded half up and falls into the first stage whose last year it does not exceed, values below 1 into grades 1-3. The default stages are `ests.constants.GRADE_AGE_LEVELS` and `POSTGRADUATE_LEVEL`:
 
 | Grade | Stage | Age |
 | :---- | :---- | :-- |
@@ -603,6 +599,8 @@ The stage of the Spanish school system and the reader age by the value of a grad
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
 | `grade` | `float` | - | Value of a grade formula |
+| `levels` | `list[tuple[int, int, str, str]]` | `GRADE_AGE_LEVELS` | Stages as the first and the last year, the stage and the age, in ascending order |
+| `above` | `tuple[str, str]` | `POSTGRADUATE_LEVEL` | Stage and age above the last stage |
 
 Raises:
 

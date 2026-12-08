@@ -6,7 +6,7 @@ Jupyter notebooks in the [examples/](https://github.com/SergeyShk/esTS/tree/mast
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb)
 
-[01_text_walkthrough.ipynb](https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb) - a short story by Horacio Quiroga, *El almohadón de pluma*, through every tool of the library - extraction, syllables, the statistics of every class, the highlighting, the plots and the corpus measures - and the same classes over the 18 stories of the book in one table.
+[01_text_walkthrough.ipynb](https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb) - a short story by Horacio Quiroga, *El almohadón de pluma*, through the tools of the library - extraction, syllables, the statistics classes, the highlighting, the plots and the corpus measures - and the same classes over the 18 stories of the book in one table.
 
 ## Prose writers
 
@@ -33,4 +33,4 @@ uv sync --group examples
 uv run jupyter lab examples/
 ```
 
-`make notebooks` runs every notebook again, writes the outputs into the files and strips the metadata of the run; a workflow runs them every week and fails when an output the prose quotes has moved.
+`make notebooks` runs every notebook again, writes the outputs into the files and strips the metadata of the run; a workflow runs them every week and fails when a text output has changed.

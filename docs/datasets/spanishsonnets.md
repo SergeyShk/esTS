@@ -80,7 +80,7 @@ An archive that cannot be downloaded or fails the checksum twice raises `Downloa
 | `max_len` | `int` | `None` | Maximum text length (in characters) |
 | `limit` | `int` | `None` | Number of texts |
 
-The filters are combined; `author="dario"` and `author="R. Darío"` find Rubén Darío, `country="mexico"` finds `México`. An unknown period or gender, an `author`, a `title` or a `country` that is not a string, a length bound that is not an integer of at least one, a minimum length above the maximum one and a `limit` that is not a non-negative integer raise `ParameterError`.
+The filters are combined; `author="ruben dario"` and `author="R. Darío"` find Rubén Darío, `country="mexico"` finds `México`. An unknown period or gender, an `author`, a `title` or a `country` that is not a string, a length bound that is not an integer of at least one, a minimum length above the maximum one and a `limit` that is not a non-negative integer raise `ParameterError`.
 
 === "Code"
 

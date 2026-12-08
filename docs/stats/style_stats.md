@@ -6,7 +6,7 @@ StyleStats(source, *, words_extractor=None, stopwords=None, top_n=10, cliches=No
 
 --8<-- "stats/style_stats.md:StyleStats"
 
-The class extends the `StyleStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/style_stats/) core with the hooks of Spanish, given in the cards of the metrics: the stopwords, the compound prepositions, parenthetical expressions and clichés that the Spanish-language guides to plain language warn about, found with their contractions and the forms of their verbs, and the nouns derived from a verb among the nouns. The words of a string are extracted by the Spanish [`WordsExtractor`](../extractors/words.md) and are not lemmatized, so the forms of one word count as different words, as in Advego; to compute by lemmas, pass a `WordsExtractor` with `use_lexemes=True` and `lowercase=True`. The `print_stats` table takes the descriptions of `ests.constants.STYLE_STATS_DESC`.
+The class extends the `StyleStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/style_stats/) core with the hooks of Spanish, given in the cards of the metrics: the stopwords, the compound prepositions, parenthetical expressions and clichés that the Spanish-language guides to plain language warn about, found with their contractions and the forms of their verbs, and the nouns derived from a verb among the nouns. The words are not lemmatized, so the forms of one word count as different words, as in Advego; to compute by lemmas, pass a [`WordsExtractor`](../extractors/words.md) with `use_lexemes=True` and `lowercase=True`. The `print_stats` table takes the descriptions of `ests.constants.STYLE_STATS_DESC`.
 
 The verbal nouns need the parts of speech and the lemmas: a `Document` gives its own annotation, also when an extractor takes its text, and a string gets those of [esMorph](https://github.com/SergeyShk/esMorph) in the context of its sentences the first time `verbal_nouns` or [`markers()`](#methods) is read - the other metrics of a string need no analysis. Besides the errors above, reading `verbal_nouns` or `markers()` raises `SourceError` for a `Document` without the parts of speech or the lemmas.
 
@@ -92,7 +92,7 @@ The norm of Advego is at most 7, 1-5 in practice.
 calc_academic_nausea(text, *, top_n=10, stopwords=None)
 ```
 
-The share of the occurrences of the `top_n` most frequent significant words among all the words, in percent. The exact formula of Advego is not published. With the stopwords the top ten of almost any text would be `de`, `la`, `que`, `el`, and its nausea above the norm. The norm of Advego is 5-15%, for texts of several hundred words: in a short text the top ten is a large share of the words whatever the style.
+The share of the occurrences of the `top_n` most frequent significant words among all the words, in percent. With the stopwords the top ten of almost any text would be `de`, `la`, `que`, `el`, and its nausea above the norm. The norm of Advego is 5-15%.
 
 $$
 100 \cdot \frac{\sum_{w \in \textrm{top}_n} f_w}{\textrm{Number of words}}
@@ -119,7 +119,7 @@ The `top_n` most frequent words without the stopwords, those the academic nausea
 is_stopword(word)
 ```
 
-Whether a word is a stopword, in any case: the 265 forms of `ests.constants.STOPWORDS` - the closed classes of the grammar: articles and the other determiners (`este`, `cada`, `mucho`), pronouns (`él`, `cuyo`, `nadie`), prepositions, conjunctions and interjections, with the adverbs that point, relate or ask (`aquí`, `así`, `dónde`) and the ones that negate, affirm or focus (`no`, `solo`, `también`) - and the one-word parenthetical expressions of `PARENTHETICALS` (`finalmente`, `naturalmente`). The forms of the old orthography are included (`á`, `ó`, `tí`). `StyleStats` takes it for the academic nausea without `nausea_stopwords` and for the water content without `stopwords`.
+Whether a word is a stopword, in any case: the 265 forms of `ests.constants.STOPWORDS` - the closed classes of the grammar: articles and the other determiners (`este`, `cada`, `mucho`), pronouns (`él`, `cuyo`, `nadie`), prepositions, conjunctions and interjections, with the adverbs that point, relate or ask (`aquí`, `así`, `dónde`) and the ones that negate, affirm or focus (`no`, `solo`, `también`) - and the one-word parenthetical expressions of `PARENTHETICALS` (`finalmente`, `naturalmente`). The forms of the old orthography are included (`á`, `ó`, `tí`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -187,7 +187,7 @@ Raises:
 
 --8<-- "stats/style_stats.md:calc_spam"
 
-To compute it by lemmas, extract the words with lemmatization. The norms of Text.ru: up to 30% natural, 30-60% SEO-optimized, above 60% spammed.
+The norms of Text.ru: up to 30% natural, 30-60% SEO-optimized, above 60% spammed.
 
 </div>
 
@@ -215,7 +215,7 @@ The ideal distribution is that of [Zipf's law](https://en.wikipedia.org/wiki/Zip
 calc_verbal_nouns(nouns)
 ```
 
-The share of the nouns derived from a verb among the lemmas of the nouns, in percent; `nan` without nouns. A noun is derived from a verb by its suffix - `-ción`, `-sión`, `-miento`, `-anza`, `-encia`, `-ancia`, `-aje`, `-dura`, `-azgo` (`revisión`, `nombramiento`, `aprendizaje`) - or is one of the nouns whose derivation leaves no suffix behind (`uso`, `pago`, `envío`), as in the split predicates of [`SyntaxStats`](syntax_stats.md). The rule also catches the nouns of other origins with the same endings (`ciencia`, `distancia`). The function takes the lemmas of the tokens tagged `NOUN`, not the words: a noun and a verb form may be spelt alike (`uso`, `viaje`).
+The share of the nouns derived from a verb among the lemmas of the nouns, in percent; `nan` without nouns. A noun is derived from a verb by its suffix - `-ción`, `-sión`, `-miento`, `-anza`, `-encia`, `-ancia`, `-aje`, `-dura`, `-azgo` (`revisión`, `nombramiento`, `aprendizaje`) - or is one of the nouns whose derivation leaves no suffix behind (`uso`, `pago`, `envío`), as in the split predicates of [`SyntaxStats`](syntax_stats.md#constructions). The rule also catches the nouns of other origins with the same endings (`ciencia`, `distancia`). The function takes the lemmas of the tokens tagged `NOUN`, not the words: a noun and a verb form may be spelt alike (`uso`, `viaje`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -229,7 +229,7 @@ Raises:
 noun_lemmas(doc)
 ```
 
-The lemmas of the words of a `Document` tagged `NOUN`. `StyleStats` takes the nouns of a `Document` the same way, and those of a string from the analyses of esMorph in the context of its sentences.
+The lemmas of the words of a `Document` tagged `NOUN`.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -460,8 +460,6 @@ The functions of the core cards check their words too: words and keywords that a
 
 --8<-- "stats/style_stats.md:StyleStats-markers"
 
-A phrase is found with its contractions and the forms of its verb ([`expand_phrases`](#phrase_density)). The verbal nouns need the parts of speech and the lemmas, as their metric does, so a string gets those of esMorph and a `Document` without them raises `SourceError`.
-
 === "Code"
 
     ``` python
@@ -488,9 +486,9 @@ A phrase is found with its contractions and the forms of its verb ([`expand_phra
                  'en tiempo y forma')}
     ```
 
-The notice of 56 words has three compound prepositions, five clichés and one parenthetical expression, and almost half of its nouns are derived from a verb. The anaphoric `de la misma`, which the guides also advise against, is not counted.
+The notice of 56 words has three compound prepositions, five clichés and one parenthetical expression, and half of its nouns are derived from a verb. The anaphoric `de la misma`, which the guides also advise against, is not counted.
 
-The other methods - `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), `print_stats` and `describe` - are those of the [statistics interface](https://sergeyshk.github.io/anyTS/stats/stats/) of the anyTS core; the style metrics of esTS have no scales, so `describe` gives `None` for the metrics of `get_stats`. The same notice in plain language:
+The other methods - `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), `print_stats` and `describe` - are those of the [statistics interface](https://sergeyshk.github.io/anyTS/stats/stats/) of the anyTS core. The same notice in plain language:
 
 === "Code"
 

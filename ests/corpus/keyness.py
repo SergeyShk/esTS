@@ -59,7 +59,7 @@ def keyness(
         may be read as another word in context: carolina - carolino); the forms
         not made of the letters of WORD_PATTERN are left out, and both sides go
         to keys by lemma_key, so the keywords are lemmas, some with the label of
-        another lemma (Roma - romo). The words of a text, or of every list of
+        another lemma (Tomás - tomar). The words of a text, or of every list of
         words, take the lemma of their part of speech by esMorph in context
         (vino de Rioja - vino, vino a casa - venir), a proper noun and the words
         of frequencies the key of a word alone, to which the rows of the proper

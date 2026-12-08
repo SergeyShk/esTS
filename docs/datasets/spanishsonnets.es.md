@@ -80,7 +80,7 @@ Un archivo que no se puede descargar o que no pasa la suma de comprobación dos 
 | `max_len` | `int` | `None` | Longitud máxima del texto (en caracteres) |
 | `limit` | `int` | `None` | Número de textos |
 
-Los filtros se combinan; `author="dario"` y `author="R. Darío"` encuentran a Rubén Darío, `country="mexico"` encuentra `México`. Un periodo o un género desconocidos, un `author`, un `title` o un `country` que no es una cadena, una cota de longitud que no es un entero de al menos uno, una longitud mínima mayor que la máxima y un `limit` que no es un entero no negativo lanzan `ParameterError`.
+Los filtros se combinan; `author="ruben dario"` y `author="R. Darío"` encuentran a Rubén Darío, `country="mexico"` encuentra `México`. Un periodo o un género desconocidos, un `author`, un `title` o un `country` que no es una cadena, una cota de longitud que no es un entero de al menos uno, una longitud mínima mayor que la máxima y un `limit` que no es un entero no negativo lanzan `ParameterError`.
 
 === "Código"
 
@@ -134,7 +134,7 @@ Los filtros se combinan; `author="dario"` y `author="R. Darío"` encuentran a Ru
     ```
 
 !!! warning "La anotación es automática"
-    Los patrones métricos y las etiquetas de la rima son la anotación automática de DISCO (la escansión de ADSO, de Jumper para los sonetos modernistas y filipinos, la rima de RhymeTagger): una referencia con la que comparar una escansión, no un patrón de oro, ya que un patrón puede perder una sinalefa o un acento que haría un lector. Algunos sonetos no tienen etiquetas de la rima, y las secuencias largas no las tienen después de la letra `N`: esa etiqueta es una cadena vacía.
+    Los patrones métricos y las etiquetas de la rima son la anotación automática de DISCO (la escansión de ADSO, de Jumper para los sonetos modernistas y filipinos, la rima de RhymeTagger): una referencia con la que comparar una escansión, no un estándar de oro, ya que un patrón puede perder una sinalefa o un acento que haría un lector. Algunos sonetos no tienen etiquetas de la rima, y las secuencias largas no las tienen después de la letra `N`: esa etiqueta es una cadena vacía.
 
 !!! note "Sonetos, secuencias y títulos"
     4211 registros son sonetos de 14 versos; los demás son sonetos con estrambote, unos pocos incompletos o irregulares («El soneto de trece versos» de Darío) y secuencias de sonetos que DISCO guarda en un solo fichero, de hasta 98 versos. Los sonetos de una secuencia guardados en ficheros separados tienen el título `Part of: ` y el título de la secuencia. Los títulos y la ortografía son los de las fuentes de DISCO, algunos títulos en mayúsculas.

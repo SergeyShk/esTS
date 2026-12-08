@@ -11,7 +11,7 @@ Cada palabra recibe dos valores que [Gabrielatos y Marchi](http://eprints.lancs.
 
 La referencia puede ser una lista de palabras, un mapeo de frecuencias (su tamaño es la suma de los recuentos) o una `FrequencyReference`. Las palabras se comparan tal cual: las mayúsculas y minúsculas, la lematización y las palabras vacías corresponden al extractor de palabras, y los dos corpus tienen que extraerse del mismo modo. Un corpus de varios textos se da como una lista de sus listas de palabras. Con `n` mayor que 1 las palabras clave son los N-gramas de las palabras de cada texto, unidos por guiones bajos como los N-gramas de `WordsExtractor` (*black_cat*), así que un N-grama nunca cruza dos textos; los recuentos y los tamaños son los de los N-gramas, y las frecuencias por millón son por millón de N-gramas. Las frecuencias de N-gramas - una suma de los `Counter` de los N-gramas de cada texto, o un diccionario de frecuencias de N-gramas - van con `n=1`: un mapeo y una `FrequencyReference` se rechazan con `n` mayor que 1.
 
-La función envuelve `keyness` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/corpus/keyness/) y admite además como referencia el [diccionario de frecuencias](../datasets/freqdict.md) `FreqDict`; `FrequencyReference` está en `ests.corpus` junto a ella. Las palabras se extraen con [`WordsExtractor`](../extractors/words.md); el objetivo también puede ser un texto, que se divide en las palabras de `WordsExtractor`, analizadas por esMorph en el contexto de sus oraciones.
+La función envuelve `keyness` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/corpus/keyness/) y admite además como referencia el [diccionario de frecuencias](../datasets/freqdict.md) `FreqDict`; `FrequencyReference` está en `ests.corpus` junto a ella. Las palabras se extraen con [`WordsExtractor`](../extractors/words.md).
 
 === "Código"
 
@@ -92,7 +92,7 @@ El diccionario de frecuencias `FreqDict` de Google Books Ngram pasado como `refe
 | `counts` | los ipm de `FreqDict.word_ipm`, incluidos los nombres propios, convertidos en apariciones en el corpus del diccionario |
 | `size` | `CORPUS_SIZE`, 63 000 millones de palabras de los libros de 1980-2019 |
 | `missing` | la frecuencia mínima del diccionario `FreqDict.min_ipm`, 0,1 ipm (unas 6300 apariciones) |
-| `key` | [`lemma_key`](../datasets/freqdict.md#lemma_key): una palabra clave puede llevar la etiqueta de otro lema, *Roma* se cuenta bajo `romo` |
+| `key` | [`lemma_key`](../datasets/freqdict.md#lemma_key): una palabra clave puede llevar la etiqueta de otro lema, *Tomás* se cuenta bajo `tomar` |
 | `keep` | las formas hechas de las letras de `WORD_PATTERN`; los números y las palabras con guion o con punto quedan fuera |
 | `keys` | la clave de `lemma_key` según la categoría gramatical de esMorph en el contexto del texto, o de cada lista de palabras: *vino de Rioja* - `vino`, *vino a casa* - `venir`; un nombre propio recibe la clave de la palabra sola, bajo la que `word_ipm` cuenta las filas de los nombres propios. Las frecuencias de un objetivo no tienen contexto y reciben `key` |
 

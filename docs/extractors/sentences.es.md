@@ -11,10 +11,7 @@ Excepciones:
 
 - `ParameterError` - un límite de longitud que no es un entero, un límite negativo, un mínimo mayor que el máximo.
 
-La clase extiende el `SentsExtractor` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/extractors/sentences/) con el gancho del español: su tokenizador por defecto, el método `sentenize(text)`, es el segmentador [anySeg](https://github.com/SergeyShk/anySeg) (`ests.utils.iter_text_sents`).
-
-!!! note "Nota"
-    Una oración termina con un punto, un signo de exclamación o de interrogación o unos puntos suspensivos, seguidos opcionalmente de comillas o paréntesis de cierre, cuando la palabra siguiente empieza por mayúscula, cifra, signo de apertura `¿ ¡`, comilla o paréntesis de apertura o raya, también una raya pegada al signo cuando le sigue una letra o un signo de apertura en la misma línea (`baja.--Tiene`, como en las ediciones de Project Gutenberg), mientras que una raya pegada al signo ante un espacio o un salto de línea cierra su parlamento y se queda con él (`¡Traidores!--`, `viuda.-- El niño`). Una raya ante una palabra en minúscula abre un inciso del narrador y la oración continúa: `¿Vienes? —preguntó él.` es una oración, `¿Vienes? —Sí.` son dos. Las abreviaturas (`Sr.`, `Dra.`, `p. ej.`), las iniciales (`J. L. Borges`) y los marcadores de lista al principio de la oración o de la línea (`1.`, `IV.`) no cierran la oración; una abreviatura que puede cerrarla (`etc.`, `p. m.`, `EE. UU.`) la cierra ante una mayúscula, y su punto sirve de punto final: `Llegó a las 5 p. m. Luego se fue.` son dos oraciones. Una palabra en minúscula tras puntos suspensivos o signo de exclamación continúa la oración. Una línea en blanco cierra la oración, y también una línea sin signo final ante una línea que empieza por mayúscula, raya o marcador de lista (un título, un elemento de una lista); un salto de línea ante una palabra en minúscula no divide la oración, así que los textos con líneas cortadas se tratan bien.
+La clase extiende el `SentsExtractor` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/extractors/sentences/) con el gancho del español: su tokenizador por defecto, el método `sentenize(text)`, es el segmentador [anySeg](https://github.com/SergeyShk/anySeg) (`ests.utils.iter_text_sents`). Conoce los signos de apertura, la raya de diálogo y las abreviaturas del español: una raya ante una palabra en minúscula abre un inciso del narrador, así que `¿Vienes? —preguntó él.` es una oración y `¿Vienes? —Sí.` son dos. Una línea sin signo final ante una línea que empieza por mayúscula (un título, un elemento de una lista) cierra la oración, y un salto de línea ante una palabra en minúscula no.
 
 === "Código"
 
@@ -83,7 +80,7 @@ Los párrafos de un texto: sus partes entre líneas en blanco, sin los espacios,
 | :-------- | :--- | :------ | :---------- |
 | `text` | `str` | - | Cadena de texto |
 
-En esTS la función se importa de `ests.extractors`; las palabras de los párrafos dan a [`dispersion`](../corpus/dispersion.md) los tamaños de sus partes.
+En esTS la función se importa de `ests.extractors`.
 
 === "Código"
 

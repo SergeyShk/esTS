@@ -173,7 +173,8 @@ La distribución en PyPI se llama `pyests` y el paquete que instala es `ests`. L
 
     text = "Hay tres clases de mentiras: mentiras, malditas mentiras y estadísticas"
 
-    BasicStats(text).get_stats()
+    bs = BasicStats(text)
+    bs.n_words, bs.n_syllables, bs.n_complex_words
     ReadabilityStats(text).flesch_reading_ease
     DiversityStats(text).ttr
     ```
@@ -181,41 +182,12 @@ La distribución en PyPI se llama `pyests` y el paquete que instala es `ests`. L
 === "Resultado"
 
     ```
-    {'c_letters': {1: 1, 2: 1, 3: 1, 4: 1, 6: 1, 8: 4, 12: 1},
-     'c_syllables': {1: 4, 2: 1, 3: 4, 5: 1},
-     'n_sents': 1,
-     'n_words': 10,
-     'n_unique_words': 8,
-     'n_long_words': 5,
-     'n_complex_words': 5,
-     'n_simple_words': 5,
-     'n_monosyllable_words': 4,
-     'n_polysyllable_words': 6,
-     'n_chars': 71,
-     'n_letters': 60,
-     'n_spaces': 9,
-     'n_syllables': 23,
-     'n_punctuations': 2,
-     'letters_entropy': 2.5219280948873624,
-     'syllables_entropy': 1.7219280948873623,
-     'c_punctuations': {'comma': 1,
-                        'period': 0,
-                        'question': 0,
-                        'exclamation': 0,
-                        'ellipsis': 0,
-                        'colon': 1,
-                        'semicolon': 0,
-                        'dash': 0,
-                        'hyphen': 0,
-                        'angle_quotes': 0,
-                        'quotes': 0,
-                        'parentheses': 0,
-                        'other': 0}}
+    (10, 23, 5)
     53.545000000000016
     0.8
     ```
 
-Cualquier estadística puede mostrarse en forma legible:
+Las estadísticas de cada oración, línea o párrafo se obtienen como una tabla con `BasicStats.by_parts(text, kind="sentences")`, y todas las estadísticas de una clase, como un diccionario con `get_stats()` y como una tabla impresa con `print_stats()`:
 
 === "Código"
 
@@ -245,53 +217,4 @@ Cualquier estadística puede mostrarse en forma legible:
     Entropy of the word lengths in syllables (bits) |   1.72
     ```
 
-Un cuento analizado con todas las herramientas de la biblioteca está en el cuaderno [examples/01_text_walkthrough.ipynb](https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb), que se abre en [Colab](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb); los cuadernos sobre los prosistas, los sonetos y las medidas de corpus están en la página de [ejemplos](examples.md).
-
-??? note "Estructura del proyecto"
-
-    *   **demo** - la demo en Hugging Face Spaces (Gradio)
-    *   **docs** - documentación del proyecto
-    *   **ests**:
-        *   basic_stats.py - estadísticas básicas del texto
-        *   cohesion_stats.py - estadísticas de cohesión
-        *   cli.py - el comando ests
-        *   constants.py - constantes de la lengua española y de las métricas
-        *   diversity_stats.py - métricas de diversidad léxica
-        *   exceptions.py - excepciones de la biblioteca
-        *   extractors.py - extractores de oraciones, palabras y N-gramas de caracteres con los tokenizadores del español, los párrafos de un texto
-        *   lexical_stats.py - estadísticas de complejidad léxica
-        *   morph_stats.py - estadísticas morfológicas
-        *   phon_stats.py - fonoestadística
-        *   readability_stats.py - métricas de legibilidad
-        *   report.py - el informe HTML de un texto
-        *   unadapted_readability_stats.py - fórmulas de legibilidad de otros idiomas
-        *   style_stats.py - métricas de estilo
-        *   syllables.py - silabificación y acento
-        *   syntax_stats.py - estadísticas sintácticas
-        *   utils.py - herramientas auxiliares
-        *   verse_stats.py - estadísticas del verso
-        *   **corpus** - medidas de corpus:
-            *   collocations.py - colocaciones y medidas de asociación
-            *   compare.py - comparación de corpus por los rasgos de un texto
-            *   dispersion.py - dispersión de una palabra por las partes de un texto
-            *   keyness.py - palabras clave frente a un corpus de referencia o al diccionario de frecuencias
-            *   kwic.py - concordancia KWIC
-            *   stylometry.py - la Delta de Burrows, Zeta, las palabras funcionales y otras medidas de estilometría
-        *   **datasets** - conjuntos de datos:
-            *   freq_dict.py - el diccionario de frecuencias según Google Books Ngram
-            *   spanish_literature.py - el corpus de literatura en español
-            *   spanish_sonnets.py - los sonetos de los siglos XV-XX
-        *   **resources** - recursos léxicos incluidos (los marcadores del discurso, los 10 000 lemas más frecuentes)
-        *   **visualizers** - gráficos:
-            *   corpus.py - dispersión léxica, gráfico de palabras clave, red de colocaciones
-            *   fingerprinting.py - huella literaria
-            *   highlight.py - resaltado del texto
-            *   sentences.py - longitudes de las oraciones
-            *   stylometry.py - dendrograma, componentes principales, escalamiento, distancias dentro de un autor y entre autores, Delta móvil, marcadores de Zeta, curvas de Mendenhall
-            *   verse.py - ritmo de los versos
-            *   vocabulary.py - crecimiento del vocabulario y espectro de frecuencias
-            *   word_tree.py - árbol de palabras
-            *   zipf.py - ley de Zipf
-    *   **examples** - cuadernos con ejemplos
-    *   **scripts** - scripts que construyen los archivos de los conjuntos de datos, traen las páginas de anyTS de la documentación, comprueban las salidas de los cuadernos, comprueban la escansión en sonetos anotados a mano y dibujan la figura del proceso
-    *   **tests** - pruebas que reproducen la estructura del paquete
+Un cuento analizado con las herramientas de la biblioteca está en el cuaderno [examples/01_text_walkthrough.ipynb](https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb), que se abre en [Colab](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb); los cuadernos sobre los prosistas, los sonetos y las medidas de corpus están en la página de [ejemplos](examples.md).

@@ -12,9 +12,9 @@ Excepciones:
 - `SourceTypeError` - una fuente que no es ni una cadena, ni un `Document`, ni un objeto `BasicStats`, unas estadísticas básicas de otra clase, un extractor de otro tipo, una fuente distinta de unas estadísticas básicas pasada a una clase sin `basic_stats_class`;
 - `SourceError` - una fuente sin palabras o sin oraciones.
 
-La clase extiende el `UnadaptedReadabilityStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/unadapted_readability_stats/) con las [estadísticas básicas](basic_stats.md) de esTS, que cuentan las sílabas y las letras de las palabras españolas y toman por defecto los [`SentsExtractor`](../extractors/sentences.md) y [`WordsExtractor`](../extractors/words.md) del español. La tabla de `print_stats` lleva las descripciones inglesas del núcleo, `anyts.constants.UNADAPTED_READABILITY_STATS_DESC`.
+La clase extiende el `UnadaptedReadabilityStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/unadapted_readability_stats/) con las [estadísticas básicas](basic_stats.md) de esTS, que cuentan las sílabas y las letras de las palabras españolas. La tabla de `print_stats` lleva las descripciones inglesas del núcleo, `anyts.constants.UNADAPTED_READABILITY_STATS_DESC`.
 
-Las fórmulas no están calibradas para el español. Sus valores sirven para comparar textos españoles entre sí y con los resultados de estas fórmulas en otras herramientas, pero no dan un grado español: una palabra española tiene más sílabas que las inglesas con que se ajustaron las fórmulas, así que las fórmulas que cuentan sílabas leen un texto español como más difícil - en 60 ventanas de 1000 palabras de la prosa del [corpus de literatura](../datasets/spanishliterature.md), con 1,96 sílabas por palabra, la mediana de FORCAST es 13,2 y la de Linsear Write 13,7, frente a un [grado de consenso](readability_stats.md#consensus_grade) de 5,0 de las fórmulas españolas. Por eso estas fórmulas no tienen escalas de lectura, `describe` da `None` para ellas y no entran en el grado de consenso. Las fórmulas con coeficientes para el español están en [`ReadabilityStats`](readability_stats.md).
+Las fórmulas no están calibradas para el español. Sus valores sirven para comparar textos españoles entre sí y con los resultados de estas fórmulas en otras herramientas, pero no dan un grado español: una palabra española tiene más sílabas que las inglesas con que se ajustaron las fórmulas, así que las fórmulas que cuentan sílabas leen un texto español como más difícil. Por eso estas fórmulas no tienen escalas de lectura, `describe` da `None` para ellas y no entran en el [grado de consenso](readability_stats.md#consensus_grade). Las fórmulas con coeficientes para el español están en [`ReadabilityStats`](readability_stats.md).
 
 En español las palabras sin sílabas son los números, las abreviaturas sin vocal (`D.`, `Sr.`, `km`) y las interjecciones sin vocal (`pst`, `sh`); las conjunciones `y` y `e`, así como la preposición `a`, tienen una sílaba.
 
@@ -434,7 +434,7 @@ Un recuento que no es un entero no negativo lanza `ParameterError`.
 
 ## Métodos
 
-Los métodos `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), `print_stats` y `describe` son los de la [interfaz de estadísticas](https://sergeyshk.github.io/anyTS/stats/stats/) del núcleo anyTS; las fórmulas no tienen escalas, y `describe` da `None` para cualquiera de ellas.
+Los métodos `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), `print_stats` y `describe` son los de la [interfaz de estadísticas](https://sergeyshk.github.io/anyTS/stats/stats/) del núcleo anyTS.
 
 === "Código"
 

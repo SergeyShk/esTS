@@ -456,7 +456,12 @@ def calc_consensus_grade(
     )
 
 
-def grade_to_age(grade: float) -> str:
+def grade_to_age(
+    grade: float,
+    *,
+    levels: tuple[tuple[int, int, str, str], ...] = GRADE_AGE_LEVELS,
+    above: tuple[str, str] = POSTGRADUATE_LEVEL,
+) -> str:
     """
     Getting the school stage and reader age by the value of a grade formula
 
@@ -475,6 +480,9 @@ def grade_to_age(grade: float) -> str:
 
     Arguments:
         grade (float): Value of a grade formula
+        levels (list[tuple[int, int, str, str]]): Stages as the first and the
+            last year, the stage and the age, in ascending order
+        above (tuple[str, str]): Stage and age above the last stage
 
     Returns:
         str: School stage and reader age
@@ -482,9 +490,7 @@ def grade_to_age(grade: float) -> str:
     Raises:
         ParameterError: If the grade is not a finite number
     """
-    return anyts.readability_stats.grade_to_age(
-        grade, levels=GRADE_AGE_LEVELS, above=POSTGRADUATE_LEVEL
-    )
+    return anyts.readability_stats.grade_to_age(grade, levels=levels, above=above)
 
 
 def calc_reading_time(n_words: int, *, wpm: float = READING_SPEED_WPM) -> float:

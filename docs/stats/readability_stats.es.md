@@ -15,9 +15,9 @@ Excepciones:
 - `SourceError` - una fuente sin palabras o sin oraciones;
 - `ParameterError` - un preajuste desconocido o que no es una cadena.
 
-Las métricas evalúan la legibilidad desde el lado de la lengua - la complejidad de las palabras y de las construcciones sintácticas, no el diseño tipográfico del texto. Suponen que las oraciones cortas se leen con más facilidad que las largas, que las palabras largas dificultan la lectura y que el lector se frena ante palabras poco frecuentes o desconocidas.
+Las métricas evalúan la legibilidad desde el lado de la lengua - la complejidad de las palabras y de las construcciones sintácticas, no el diseño tipográfico del texto. Suponen que las oraciones cortas se leen con más facilidad que las largas y que las palabras largas dificultan la lectura.
 
-La clase extiende el `ReadabilityStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/readability_stats/) con las fórmulas y las tablas del español, descritas en las tarjetas de las métricas: las [estadísticas básicas](basic_stats.md) de esTS, que toman por defecto los [`SentsExtractor`](../extractors/sentences.md) y [`WordsExtractor`](../extractors/words.md) del español, los [preajustes](#presets) de coeficientes de la facilidad de lectura de Flesch, las fórmulas de Gutiérrez de Polini, Crawford y SOL, el grado de consenso entre Crawford, SOL y la facilidad de lectura, las etapas escolares de España, las escalas de interpretación y las velocidades de lectura de los lectores en español.
+La clase extiende el `ReadabilityStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/readability_stats/) con las fórmulas y las tablas del español, descritas en las tarjetas de las métricas: las [estadísticas básicas](basic_stats.md) de esTS, los [preajustes](#presets) de coeficientes de la facilidad de lectura de Flesch, las fórmulas de Gutiérrez de Polini, Crawford y SOL, el grado de consenso entre Crawford, SOL y la facilidad de lectura, las etapas escolares de España, las escalas de interpretación y las velocidades de lectura de los lectores en español.
 
 === "Código"
 
@@ -66,7 +66,7 @@ Un preajuste fija los coeficientes `a`, `b`, `c` de la facilidad de lectura de F
 | `general` | Szigriszt-Pazos (1993), fórmula de perspicuidad | `206.835 − 1.0·ASL − 62.3·ASW` | INFLESZ (Barrio-Cantalejo et al., 2008) |
 | `classic` | Fernández Huerta (1959) | `206.84 − 1.02·ASL − 60·ASW` | los siete niveles del autor |
 
-La fórmula de Fernández Huerta toma la longitud media de la oración, con la corrección de Law (2011). La tabla de todos los coeficientes es `ests.constants.READABILITY_PRESETS`, y la escala de cada preajuste está en `PRESET_SCALES`. La descripción de `flesch_reading_ease` en `print_stats` y en el informe nombra la fórmula del preajuste (`preset_stats_desc` del núcleo, aquí `PRESET_STATS_DESC`; una clase cuyo `stats_desc` deja fuera la facilidad de lectura conserva su `stats_desc`, y `preset_stats_desc = {}` conserva unas descripciones propias).
+La tabla de todos los coeficientes es `ests.constants.READABILITY_PRESETS`, y la escala de cada preajuste está en `PRESET_SCALES`. La descripción de `flesch_reading_ease` en `print_stats` y en el informe nombra la fórmula del preajuste (`PRESET_STATS_DESC`).
 
 === "Código"
 
@@ -131,7 +131,7 @@ Los coeficientes por defecto son los de la *fórmula de perspicuidad* de Szigris
 | `b` | `float` | `62.3` | Coeficiente b, de la longitud media de la palabra en sílabas |
 | `c` | `float` | `206.835` | Coeficiente c, la constante |
 
-La escala de `describe_level` y `describe` sigue el preajuste: el atributo `preset_level_scales` del núcleo da para cada preajuste la escala de `ests.constants.READING_EASE_SCALES` que nombra `PRESET_SCALES` - la escala INFLESZ de Barrio-Cantalejo et al. (2008) para `general` y los niveles de Fernández Huerta para `classic`; un preajuste que añade una subclase se lee con las escalas de `general`. La escala INFLESZ:
+La escala de `describe_level` y `describe` es la del [preajuste](#presets) en `ests.constants.READING_EASE_SCALES`. La escala INFLESZ:
 
 | Valor | Nivel | Tipo de texto |
 | :---- | :---- | :------------ |
@@ -145,7 +145,7 @@ La escala de `describe_level` y `describe` sigue el preajuste: el atributo `pres
 flesch_reading_ease_to_level(flesch_reading_ease, *, scale='inflesz')
 ```
 
-El nivel de una escala de `READING_EASE_SCALES` para la facilidad de lectura: `inflesz` (arriba), `szigriszt` (Szigriszt-Pazos, 1993, niveles enteros: `muy difícil` 0-15, `árido` 16-35, `bastante difícil` 36-50, `normal` 51-65, `bastante fácil` 66-75, `fácil` 76-85, `muy fácil` 86-100) y `fernandez_huerta` (Fernández Huerta, 1959: `muy difícil` por debajo de 30, `difícil` 30-50, `bastante difícil` 50-60, `normal` 60-70, `bastante fácil` 70-80, `fácil` 80-90, `muy fácil` por encima de 90). El método `describe_level` lee la facilidad de lectura del objeto con cualquiera de ellas mediante su parámetro `scale`.
+El nivel de una escala de `READING_EASE_SCALES` para la facilidad de lectura: `inflesz` (arriba), `szigriszt` (Szigriszt-Pazos, 1993, niveles enteros: `muy difícil` 0-15, `árido` 16-35, `bastante difícil` 36-50, `normal` 51-65, `bastante fácil` 66-75, `fácil` 76-85, `muy fácil` 86-100) y `fernandez_huerta` (Fernández Huerta, 1959: `muy difícil` por debajo de 30, `difícil` 30-50, `bastante difícil` 50-60, `normal` 60-70, `bastante fácil` 70-80, `fácil` 80-90, `muy fácil` por encima de 90).
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -282,7 +282,7 @@ donde $x_i$ es el número de letras de una palabra y $n$ el número de palabras.
 
 Un `c_letters` que no es un mapeo lanza `SourceTypeError`.
 
-La varianza dividida por `n − 1` es la *cuasivarianza* de los autores, que reproduce el ejemplo resuelto de su manual; `ReadabilityStats` pasa `BasicStats.c_letters`. Los niveles de los autores, `ests.constants.MU_SCALE`, son la escala de `describe_level` y `describe`:
+La varianza dividida por `n − 1` es la *cuasivarianza* de los autores; `ReadabilityStats` pasa `BasicStats.c_letters`. Los niveles de los autores, `ests.constants.MU_SCALE`, son la escala de `describe_level` y `describe`:
 
 | Valor | Nivel |
 | :---- | :---- |
@@ -463,7 +463,7 @@ En esTS RIX no tiene escala de niveles, así que `describe_level("rix")` lanza `
 <!-- core: stats/readability_stats.md:ReadabilityStats-consensus c4a6ea5 -->
 El atributo `consensus_grade` es la mediana de los valores de las fórmulas de grado (`grade_stats`) redondeados al entero más próximo (las mitades hacia arriba), junto con la facilidad de lectura en años de escolaridad (`reading_ease_to_grade`), sin redondear. Una biblioteca alinea los límites de `reading_ease_grades`, y de cada escala de `preset_reading_ease_grades`, con su escala de la facilidad de lectura, para que el grado de consenso y `describe` lean el valor igual.
 
-Las fórmulas de grado de esTS (`ests.constants.READABILITY_GRADE_STATS`) son Crawford y SOL. esTS convierte la facilidad de lectura en años de escolaridad según la escala del preajuste: el atributo `preset_reading_ease_grades` del núcleo da para cada preajuste los límites de `READING_EASE_GRADES` y 13 por debajo de ellos, la escala de `flesch_reading_ease_to_grade`, así que los `reading_ease_grades` del núcleo no se usan.
+Las fórmulas de grado de esTS (`ests.constants.READABILITY_GRADE_STATS`) son Crawford y SOL, y la facilidad de lectura se convierte según la escala del preajuste, como en `calc_consensus_grade`.
 
 !!! warning "Aviso"
     Crawford se ajustó con lecturas de primaria y se satura en los textos para adultos; SOL se ajustó con materiales de educación sanitaria. El grado de consenso de un texto técnico refleja sobre todo el nivel de la facilidad de lectura.
@@ -615,17 +615,13 @@ El índice está ajustado para el inglés y queda fuera de `get_stats`; para el 
 <!-- core: stats/readability_stats.md:ReadabilityStats-describe_grade a9e32a9 -->
 `describe_grade(stat)` devuelve la etapa escolar y la edad del lector para el grado de consenso o la fórmula de grado `stat`, `consensus_grade` por defecto; un nombre que no es una estadística de la clase lanza `UnknownStatError`, y otra métrica, `ParameterError`.
 
-Las fórmulas de grado de esTS son `crawford_grade` y `sol_grade`.
-
 <!-- core: stats/readability_stats.md:ReadabilityStats-describe_level 58204fe -->
 `describe_level(stat)` devuelve el nivel de la escala de interpretación (`level_scale`) de la métrica `stat`, `flesch_reading_ease` por defecto; un nombre que no es una estadística de la clase lanza `UnknownStatError`, y una métrica sin escala de niveles y un valor no definido (nan), `ParameterError`.
 
-En esTS las métricas con escala de niveles son `flesch_reading_ease`, `mu_index` y `lix`, y `describe_level(stat, scale)` acepta además una escala `scale` de `READING_EASE_SCALES` para la facilidad de lectura - `inflesz`, `szigriszt` o `fernandez_huerta` - en lugar de la escala del preajuste, `None` por defecto; una escala indicada para otra métrica y una escala desconocida lanzan `ParameterError`. `level_scale(stat)` devuelve la escala de una métrica como límites inferiores y sus niveles - para la facilidad de lectura, la escala del preajuste - o `None` para una métrica sin escala de niveles, RIX incluido.
+En esTS `describe_level(stat, *, scale=None)` acepta además una escala `scale` de `READING_EASE_SCALES` para la facilidad de lectura - `inflesz`, `szigriszt` o `fernandez_huerta` - en lugar de la escala del preajuste; una escala indicada para otra métrica y una escala desconocida lanzan `ParameterError`. `level_scale(stat)` devuelve la escala de una métrica como límites inferiores y sus niveles - para la facilidad de lectura, la escala del preajuste - o `None` para una métrica sin escala de niveles, RIX incluido.
 
 <!-- core: stats/readability_stats.md:ReadabilityStats-describe 3fed408 -->
 `describe(stat)` devuelve la lectura de cualquier métrica según su escala: para el grado de consenso y una fórmula de grado, la etapa escolar y la edad del lector (`describe_grade`); para una métrica con escala de niveles (`level_scale`), su nivel; para otra métrica de `grade_scales`, la etapa y la edad de los años de escolaridad que da su escala; y `None` para una métrica sin escala o con un valor no definido (nan). Un nombre que no está en `stats_desc` ni es una propiedad pública de la clase lanza `UnknownStatError`.
-
-En esTS las fórmulas de grado se leen como etapas del sistema educativo español, y también RIX a través de los grados de Anderson; la fórmula de Gutiérrez de Polini, el tiempo de lectura y las fórmulas del núcleo con sus coeficientes ingleses no tienen escala.
 
 <!-- core: stats/readability_stats.md:ReadabilityStats-reading_time_by_speed 02714c8 -->
 `reading_time_by_speed(wpm)` devuelve el tiempo de lectura del texto en minutos a la velocidad `wpm`, en palabras por minuto; una velocidad que no es un número positivo lanza `ParameterError`.
@@ -687,15 +683,15 @@ Los métodos `to_dataframe` y [`by_parts`](basic_stats.md#by_parts) son los de l
 
 ## Escalas { #scales }
 
-El método `describe_level` lee la facilidad de lectura, la Legibilidad µ y LIX con las escalas de niveles de sus tarjetas, y `describe` lee cualquier métrica: estas tres con las mismas escalas, y las fórmulas de grado, el grado de consenso y RIX con las etapas escolares de [`grade_to_age`](#grade_to_age); para una métrica sin escala da `None`.
+Las escalas de niveles de la facilidad de lectura, la Legibilidad µ y LIX están en sus tarjetas; `describe` lee las fórmulas de grado, el grado de consenso y RIX con las etapas escolares de [`grade_to_age`](#grade_to_age), y la fórmula de Gutiérrez de Polini, el tiempo de lectura y las fórmulas del núcleo con sus coeficientes ingleses no tienen escala.
 
 ### Etapa escolar y edad { #grade_to_age }
 
 ``` {.python .signature}
-grade_to_age(grade)
+grade_to_age(grade, *, levels=((1, 3, 'primary school, grades 1-3', '6-9 years'), (4, 6, 'primary school, grades 4-6', '9-12 years'), (7, 10, 'ESO', '12-16 years'), (11, 12, 'bachillerato', '16-18 years'), (13, 16, 'university', '18-22 years')), above=('postgraduate', 'over 22 years'))
 ```
 
-La etapa del sistema educativo español y la edad del lector según el valor de una fórmula de grado, en años de escolaridad contados desde el primer curso de primaria a los seis años: el valor se redondea al entero más próximo (las mitades hacia arriba) y cae en la primera etapa cuyo último curso no supera, los valores por debajo de 1 en los cursos 1-3. Las etapas son `ests.constants.GRADE_AGE_LEVELS` y `POSTGRADUATE_LEVEL`, con etiquetas en inglés (`('postgraduate', 'over 22 years')`); la tabla las traduce:
+La etapa del sistema educativo español y la edad del lector según el valor de una fórmula de grado, en años de escolaridad contados desde el primer curso de primaria a los seis años: el valor se redondea al entero más próximo (las mitades hacia arriba) y cae en la primera etapa cuyo último curso no supera, los valores por debajo de 1 en los cursos 1-3. Las etapas por defecto son `ests.constants.GRADE_AGE_LEVELS` y `POSTGRADUATE_LEVEL`, con etiquetas en inglés (`('postgraduate', 'over 22 years')`); la tabla las traduce:
 
 | Grado | Etapa | Edad |
 | :---- | :---- | :--- |
@@ -709,6 +705,8 @@ La etapa del sistema educativo español y la edad del lector según el valor de 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `grade` | `float` | - | Valor de una fórmula de grado |
+| `levels` | `list[tuple[int, int, str, str]]` | `GRADE_AGE_LEVELS` | Etapas como el primer y el último curso, la etapa y la edad, en orden ascendente |
+| `above` | `tuple[str, str]` | `POSTGRADUATE_LEVEL` | Etapa y edad por encima de la última etapa |
 
 Excepciones:
 

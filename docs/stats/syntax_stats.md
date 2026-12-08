@@ -11,7 +11,7 @@ Raises:
 - `SourceTypeError` - a source that is neither a string nor a `Document`;
 - `SourceError` - a source without words; a `Document` with a dependency parse but without the parts of speech or the lemmas.
 
-The class extends the `SyntaxStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) core with the Spanish layer. The relations and features are those of the [Universal Dependencies](https://universaldependencies.org/u/dep/) annotation of the treebanks AnCora and GSD, which esSyntax is trained on, and the statistics are as good as the parse: on the gold trees of the test set of [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) (UD 2.19), with the tokens of the gold standard, the statistics over the corpus move within ±5% but for the passive (`se_passives_per_sent` +46%, `p_passive` +34%: esSyntax reads many a pronominal `se`, as in `se quedó` or `se va`, as that of a passive), the impersonal `se` (−69%: it reads more than half of them as passive too), the rare objects before their verb (`p_preverbal_objects` 0.85% against 0.22%), the length of the gerund clauses (−11%), the chains of `de` (+6%) and the longest chains. The clauses, the passive, the negations and the split predicates follow the rules of Spanish given in the cards of the metrics, and esTS adds its own metrics of the chains of `de`, the gerund clauses and the sentences with `se`. The constructions of the administrative style - the passive with `ser` and with `se`, the participial and gerund clauses, the chains of `de`, the split predicates - are the ones the Spanish-language guides to plain language (*lenguaje claro*) warn about. The `print_stats` table takes the descriptions of `SYNTAX_STATS_DESC` of `ests.constants`.
+The class extends the `SyntaxStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) core with the Spanish layer. The relations are those of the [Universal Dependencies](https://universaldependencies.org/u/dep/) annotation of the treebanks AnCora and GSD, which esSyntax is trained on, and the statistics are as good as the parse: on the gold trees of the test set of [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) (UD 2.19), with the tokens of the gold standard, the statistics over the corpus move within ±5% but for the passive (`se_passives_per_sent` +46%, `p_passive` +34%) and the impersonal `se` (−69%), which esSyntax [confuses](#se), as well as the rare objects before their verb (`p_preverbal_objects` 0.85% against 0.22%), the length of the gerund clauses (−11%), the chains of `de` (+6%) and the longest chains. The clauses, the passive, the negations and the split predicates follow the rules of Spanish given in the cards of the metrics, and esTS adds its own metrics of the chains of `de`, the gerund clauses and the sentences with `se`. The constructions of the administrative style - the passive with `ser` and with `se`, the participial and gerund clauses, the chains of `de`, the split predicates - are the ones the Spanish-language guides to plain language (*lenguaje claro*) warn about. The `print_stats` table takes the descriptions of `SYNTAX_STATS_DESC` of `ests.constants`.
 
 === "Code"
 
@@ -284,7 +284,7 @@ Checks whether an infinitive under `xcomp` heads a clause of its own: a predicat
 is_infinitive_periphrasis(token)
 ```
 
-Checks whether an infinitive makes one predicate with its head: an infinitive under `xcomp` of a verb of `RAISING_VERBS`, `parecer` (`parece dormir`), or under `csubj` after it when the verb has no `xcomp` of its own (`parece dormir` read as a subject, while `desnudar parecía tolerable` and `parecía fácil fabricar bombas` have their predicate), or a periphrasis. In a periphrasis the head is a verb of `INFINITIVE_PERIPHRASES` (NGLE, ch. 28) and the infinitive is linked to it by one of the words of that verb - a `mark`, `case` or `cc` before the infinitive, or the word right before it, the old spelling `á` read as `a`. The verbs are `poder`, `soler` and `deber` with no word (`puede salir`, `suele salir`), `deber de`, `tener que`, `haber que`, `haber de`, `ir a`, `venir a`, `pasar a`, `volver a`, `tornar a`, `empezar a` and `por`, `comenzar a` and `por`, `principiar a`, `poner a`, `echar a`, `romper a`, `llegar a`, `alcanzar a`, `acabar de` and `por`, `terminar de` and `por`, `dejar de`, `cesar de`, `parar de`, `estar para` and `por`. The lemma of the head is that of the tagger, or of `ests.utils.lemmatize` when the tagger gives none of these verbs (it can read a verb as a noun or give it the lemma of another verb: `vayas` - `vaya`, `venga` - `vengar`). A finite predicate, which a parser may attach as `xcomp` (`hay que por el mal olor se puede descasar`), is no periphrasis.
+Checks whether an infinitive makes one predicate with its head: an infinitive under `xcomp` of a verb of `RAISING_VERBS`, `parecer` (`parece dormir`), or under `csubj` after it when the verb has no `xcomp` of its own (`parece dormir` read as a subject, while `desnudar parecía tolerable` and `parecía fácil fabricar bombas` have their predicate), or a periphrasis. In a periphrasis the head is a verb of `INFINITIVE_PERIPHRASES` (NGLE, ch. 28) and the infinitive is linked to it by one of the words of that verb - a `mark`, `case` or `cc` before the infinitive, or the word right before it. The verbs are `poder`, `soler` and `deber` with no word (`puede salir`, `suele salir`), `deber de`, `tener que`, `haber que`, `haber de`, `ir a`, `venir a`, `pasar a`, `volver a`, `tornar a`, `empezar a` and `por`, `comenzar a` and `por`, `principiar a`, `poner a`, `echar a`, `romper a`, `llegar a`, `alcanzar a`, `acabar de` and `por`, `terminar de` and `por`, `dejar de`, `cesar de`, `parar de`, `estar para` and `por`.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -399,7 +399,7 @@ Checks whether a word heads an infinitive clause: a clause head (`is_clause_head
 
 --8<-- "stats/syntax_stats.md:SyntaxStats-l2sca"
 
-The clauses and the subordinate clauses are those of the Spanish rules of the cards above, and a periphrasis is one verb phrase (`puede venir`). A parser may attach the infinitive of a periphrasis as a conjunct of its verb (`tiene que venir`): it stays inside the verb phrase of the verb and is no coordinate phrase.
+The clauses and the subordinate clauses are those of the Spanish rules of the cards above, and a periphrasis is one verb phrase (`puede venir`, `tiene que venir`).
 
 </div>
 
@@ -490,7 +490,7 @@ Checks whether a word is a complement introduced by `de`: a word with the relati
 is_participle_clause(token)
 ```
 
-Checks whether a word heads a participial clause: a participle ([`is_participle`](#verb-forms)) that is not the head of the sentence, carries no auxiliary or copula ([`has_auxiliary`](#verb-forms)) and has a dependent besides `cc`, `conj`, `parataxis` and `punct` ([`calc_valency`](#valency)) and besides the preposition and the determiner of a participle used as a noun (`al herido`). `la casa, construida por los obreros, se vendió` has one, while `ha pintado` and `fue construida` are predicates. `SyntaxStats` counts the participial clauses by the same rule.
+Checks whether a word heads a participial clause: a participle ([`is_participle`](#verb-forms)) that is not the head of the sentence, carries no auxiliary or copula ([`has_auxiliary`](#verb-forms)) and has a dependent besides `cc`, `conj`, `parataxis` and `punct` ([`calc_valency`](#valency)) and besides the preposition and the determiner of a participle used as a noun (`al herido`). `la casa, construida por los obreros, se vendió` has one, while `ha pintado` and `fue construida` are predicates.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -617,7 +617,7 @@ The verb forms of `p_passive` are the words tagged `VERB`.
 `se_passives_per_sent` counts the `se` of the passive (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`) per sentence, `impersonal_se_per_sent` the `se` of an impersonal sentence (`expl:impers`, `SE_IMPERSONAL_DEP`: `se vive bien`, `aquí se trabaja mucho`), as the parser labels them. A verb with the `se` of the passive is a passive form of `p_passive` too.
 
 !!! warning "Warning"
-    esSyntax labels nearly every `se` without a subject of its own as the `se` of the passive, the impersonal `se` of an intransitive verb (`aquí se trabaja mucho`, `se vive bien`) and the pronominal `se` of `se fue dando un portazo` included: the treebank AnCora it learns from has six times more `se` of the passive than impersonal ones. Read `se_passives_per_sent` and `impersonal_se_per_sent` together rather than apart.
+    esSyntax labels many a `se` without a subject of its own as the `se` of the passive, the impersonal `se` of an intransitive verb (`aquí se trabaja mucho`, `se vive bien`) and the pronominal `se` (`se quedó`, `se fue dando un portazo`) included: the treebank AnCora it learns from has six times more `se` of the passive than impersonal ones. Read `se_passives_per_sent` and `impersonal_se_per_sent` together rather than apart.
 
 === "Code"
 
@@ -647,7 +647,7 @@ The verb forms of `p_passive` are the words tagged `VERB`.
 is_negation(token)
 ```
 
-Checks whether a word is a word of negation: a word with `Polarity=Neg`, which esMorph gives to `no` alone, or one of `NEGATION_WORDS` in any case - `no`, `nunca`, `jamás`, `nada`, `nadie`, `ninguno` with its forms, `tampoco`; a conjunction (`ni` of `ni... ni`) is none. Every such word counts, so the negative concord of Spanish, where one negation is written twice (`no vino nadie`), gives two. `SyntaxStats` counts the negations by the same rule.
+Checks whether a word is a word of negation: a word with `Polarity=Neg`, which esMorph gives to `no` alone, or one of `NEGATION_WORDS` in any case - `no`, `nunca`, `jamás`, `nada`, `nadie`, `ninguno` with its forms, `tampoco`; a conjunction (`ni` of `ni... ni`) is none. Every such word counts, so the negative concord of Spanish, where one negation is written twice (`no vino nadie`), gives two.
 
 ``` {.python .signature}
 find_split_predicates(tokens)
@@ -800,7 +800,7 @@ The functions work with the words of the tree of a document (`TreeWord`, `get_tr
 parse_document(source)
 ```
 
-The parse that `SyntaxStats`, the cohesion of a string and the syntactic layers of the [highlighting](../visualizers/highlight.md) read: the document of anySeg with the parts of speech, the features and the lemmas of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentence and the dependency tree of [esSyntax](https://github.com/SergeyShk/esSyntax). A token that esMorph reads as several words gets them (`dámelo` - `da`, `me`, `lo`), as `del` does. A `Document` with a dependency parse is returned as it is, one without it is parsed as a copy with the same tokens and sentences; the copy of the last such `Document` is kept, so that the classes and the highlighting of one document parse it once. A parse of one's own is a `Document` of anySeg read from CoNLL-U (`anyseg.read_conllu`) with the annotation of Universal Dependencies. A source that is neither a string nor a `Document` raises `SourceTypeError`; the parser itself is `ests.utils.get_syntax_parser()`, one per process.
+The parse that `SyntaxStats`, the cohesion of a string and the syntactic layers of the [highlighting](../visualizers/highlight.md) read: the document of anySeg with the parts of speech, the features and the lemmas of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentence and the dependency tree of [esSyntax](https://github.com/SergeyShk/esSyntax). A token that esMorph reads as several words gets them (`dámelo` - `da`, `me`, `lo`), as `del` does. A `Document` with a dependency parse is returned as it is, one without it is parsed as a copy with the same tokens and sentences; the copy of the last such `Document` is kept, so that the classes and the highlighting of one document parse it once. A parse of one's own is a `Document` of anySeg read from CoNLL-U (`anyseg.read_conllu`) with the annotation of Universal Dependencies. A source that is neither a string nor a `Document` raises `SourceTypeError`.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

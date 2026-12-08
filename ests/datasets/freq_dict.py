@@ -111,12 +111,11 @@ class FreqDict(Dataset):
         40 in which the lemma occurs), Juilland's D over the years and the
         number of books. The forms are lower-cased and lemmatized by esMorph
         with their part of speech, so a word is looked up by its lemma_key; a
-        noun form written
-        with a capital letter in 90% of its occurrences is a proper noun
-        (PROPN), as Google tags none. The rows below 0.1 ipm or found in fewer
-        than 5 years are left out. The dictionary is derived from Google Books
-        Ngram under CC BY 3.0 and is distributed under the same licence
-        For a lookup the parts of speech of a lemma are merged: the frequencies
+        noun form written with a capital letter in 90% of its occurrences is a
+        proper noun (PROPN), as Google tags none. The rows below 0.1 ipm or
+        found in fewer than 5 years are left out. The dictionary is derived
+        from Google Books Ngram under CC BY 3.0 and is distributed under the
+        same licence. For a lookup the parts of speech of a lemma are merged: the frequencies
         are summed, the range, the dispersion and the number of books are the
         greatest ones
 

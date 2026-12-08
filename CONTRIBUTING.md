@@ -4,7 +4,7 @@ Bug reports, ideas and pull requests are welcome, in English or Spanish.
 
 ## Reporting a bug or proposing an idea
 
-Open an [issue](https://github.com/SergeyShk/esTS/issues/new/choose) using a template. A bug report needs a minimal code example with the text that reproduces it, the expected and actual behaviour, and the versions of esTS, Python and the OS. A proposal needs the statistic or tool you want and the source (paper, library) it relies on: the library follows published definitions, not formulas of its own.
+Open an [issue](https://github.com/SergeyShk/esTS/issues/new/choose) using a template. A bug report needs a minimal code example with the text that reproduces it, the expected and actual behaviour, and the versions of esTS (`ests.__version__`), Python and the OS. A proposal needs the statistic or tool you want and the source (paper, library) it relies on: the library follows published definitions, not formulas of its own.
 
 ## Development environment
 
@@ -46,9 +46,10 @@ The pull request description answers two questions: what was done and why. If it
 
 ## Repository layout
 
-- `ests/` - the package.
+- `ests/` - the package: the classes of statistics, the extractors, the command `ests` (`cli.py`) and the HTML report (`report.py`), `corpus/`, `datasets/`, `visualizers/`, `resources/`.
 - `tests/` - tests mirroring the package; `tests/test_docs.py` keeps the two documentation languages in sync.
 - `docs/` - MkDocs (Material) documentation, `mkdocs.yml` - navigation and its Spanish translation.
+- `scripts/` - the builds of the archives of the datasets, the download of the anyTS pages of the documentation, the checks of the outputs of the notebooks and of the scansion on sonnets annotated by hand, the pipeline figure and the comparison with textstat and textacy.
 - `demo/` - the Gradio demo for Hugging Face Spaces (`make demo` runs it locally).
 - `examples/` - notebooks with examples; their dependencies are a group of their own (`uv sync --group examples`), after a change the notebooks run with `make notebooks`, the outputs stay in the files and nbstripout removes the metadata of the run.
 - `.github/workflows/` - CI (`ci.yml`), publishing (`publish.yml`), documentation (`docs.yml`), the demo (`demo.yml`, on a release and by hand), the notebooks (`examples.yml`, every week and by hand; it fails when an output quoted by the prose has moved, `scripts/check_notebooks.py`).

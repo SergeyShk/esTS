@@ -6,7 +6,7 @@ BasicStats(source, *, sents_extractor=None, words_extractor=None, normalize=Fals
 
 --8<-- "stats/basic_stats.md:BasicStats"
 
-The class extends the `BasicStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/basic_stats/) core with the hooks of Spanish: the syllables of a word are counted by [`count_syllables`](../syllables.md#count_syllables), and the default extractors are the Spanish [`SentsExtractor`](../extractors/sentences.md) and [`WordsExtractor`](../extractors/words.md). The ordinal indicators `º` and `ª` are letters (`3.º` is a one-letter word). A document of [`parse_document`](syntax_stats.md#parse_document) has the words and the sentences of its string. The statistics are computed when the object is created.
+The class extends the `BasicStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/basic_stats/) core with the hooks of Spanish: the syllables of a word are counted by [`count_syllables`](../syllables.md#count_syllables), and a string is segmented by anySeg (`ests.utils.get_document`), as in the Spanish [`SentsExtractor`](../extractors/sentences.md) and [`WordsExtractor`](../extractors/words.md). The ordinal indicators `º` and `ª` are letters (`3.º` is a one-letter word). A document of [`parse_document`](syntax_stats.md#parse_document) has the words and the sentences of its string. The statistics are computed when the object is created.
 
 === "Code"
 
@@ -150,7 +150,7 @@ The methods [`by_parts`](#by_parts) and `describe` are those of the [statistics 
 
 --8<-- "stats/basic_stats.md:count_punctuations"
 
-esTS counts with the marks and the dash pattern of the core, `PUNCTUATION_MARKS` and `DASH_PATTERN` of `anyts.basic_stats`, which follow Spanish orthography: the inverted `¿` and `¡` are question and exclamation marks (`¿Qué?` carries two question marks), `—`, `–` and the horizontal bar `―` are dashes, and so is the raya typed with hyphens - a run of two or more hyphens, a hyphen after whitespace, at the start of a line or after a closing mark, before a space or between a letter and an opening or a closing mark (`--Hola --dijo Juan`, `- Se fueron - dijo`, `cuatro.-¿Cinco?`); a hyphen inside a word, before a digit or at the end of a line inside a word is a hyphen (`teórico-práctico`, `-5`), `«»` are guillemets and `"“”‘’` the quotation marks of the three levels of the orthography. The combining marks and the invisible format characters (Unicode M and Cf) are removed from the words but are not counted as marks.
+esTS counts with the marks and the dash pattern of the core, `PUNCTUATION_MARKS` and `DASH_PATTERN` of `anyts.basic_stats`, which follow Spanish orthography: the inverted `¿` and `¡` are question and exclamation marks (`¿Qué?` carries two question marks), `—`, `–` and the horizontal bar `―` are dashes, and so is the raya typed with hyphens - a run of two or more hyphens, a hyphen after whitespace, at the start of a line or after a closing mark, before a space or between a letter and an opening or a closing mark (`--Hola --dijo Juan`, `- Se fueron - dijo`, `cuatro.-¿Cinco?`); a hyphen inside a word, before a digit or at the end of a line inside a word is a hyphen (`teórico-práctico`, `-5`), `«»` are guillemets and `"“”‘’` the quotation marks of the three levels of the orthography.
 
 === "Code"
 
@@ -189,7 +189,6 @@ The frequencies of the punctuation marks by type (`count_punctuations`) per 1000
 Raises:
 
 - `SourceTypeError` - a text that is not a string;
-- `SourceError` - without `n_words`;
 - `ParameterError` - a number of words that is not a non-negative integer.
 
 The profile depends on text formatting (typographic quotation marks and dashes, the inverted marks), so it is best read separately from linguistic features.

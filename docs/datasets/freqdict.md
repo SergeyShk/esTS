@@ -81,7 +81,7 @@ The dictionary iterates over its records as `get_records()` without filters: `fo
 
 An archive that cannot be downloaded or fails the checksum twice raises `DownloadError`, an archive that cannot be extracted `DataFileError`.
 
-`check_data()` checks that the file of the dictionary is in place and returns `True`; a dictionary that is not downloaded raises `DatasetNotFoundError` with the commands to download it, and names a dictionary of another version in the directory, which this version of esTS does not read (`freq_dict_v2` of esTS 0.10). The other methods and the attributes of the entries and frequencies check it themselves.
+`check_data()` checks that the file of the dictionary is in place and returns `True`; a dictionary that is not downloaded raises `DatasetNotFoundError` with the commands to download it, and names a dictionary of another version in the directory, which this version of esTS does not read (`freq_dict_v2`). The other methods and the attributes of the entries and frequencies check it themselves.
 
 `lookup(lemma)` returns the entry of a lemma in any case, `None` for a lemma out of the dictionary; `ipm(lemma)` returns the frequency of a lemma per million words, 0 for a lemma out of the dictionary. The argument is a key of the dictionary, not a word form: a word form is looked up by its key, `computadoras` by `lemma_key("computadoras")` (`computadora`); the lemma of `usted` in esMorph is `tú`, so `fd.lookup("usted")` is `None`. The same holds for `in`; [`LexicalStats`](../stats/lexical_stats.md) and [`keyness`](../corpus/keyness.md) go to the keys themselves.
 
