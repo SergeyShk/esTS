@@ -7,9 +7,9 @@ Todas las excepciones de la biblioteca heredan de la clase base `EstsError` y de
 | Excepción | Clase integrada | Cuándo se lanza |
 | :-------- | :-------------- | :-------------- |
 | `EstsError` | `Exception` | Clase base, nunca se lanza directamente |
-| `SourceTypeError` | `TypeError` | Un argumento de un tipo erróneo: la fuente no es una cadena ni un `Document`, se pasa una cadena donde se espera una lista de palabras, las frecuencias de `zipf` no son un `Counter`, el tokenizador no es invocable, etc. |
+| `SourceTypeError` | `TypeError` | Datos o una función de un tipo erróneo: la fuente no es una cadena ni un `Document`, se pasa una cadena donde se espera una lista de palabras (`stopwords="de"`), las frecuencias de `zipf` no son un `Counter`, el tokenizador no es invocable, etc. |
 | `SourceError` | `ValueError` | La fuente no tiene palabras, oraciones, textos ni colocaciones, le falta la anotación que una estadística necesita (categorías gramaticales, lemas, análisis de dependencias), tiene menos textos de los que la medida necesita o no queda nada tras el filtrado |
-| `ParameterError` | `ValueError` | Un parámetro es de un tipo erróneo o está fuera de rango; un preajuste, una escala, una métrica, una medida, una variante o una capa del resaltado desconocidos, etc. |
+| `ParameterError` | `ValueError` | Una opción es de un tipo erróneo o está fuera de rango (`top_n="5"`, `mattr_window_len=2.5`); un preajuste, una escala, una métrica, una medida, una variante o una capa del resaltado desconocidos, etc. |
 | `UnknownStatError` | `ParameterError`, `KeyError` | Se pide por nombre una estadística desconocida, como en `DiversityStats.windowed` |
 | `DatasetNotFoundError` | `OSError` | Un conjunto de datos no está descargado; el mensaje da el comando que lo resuelve |
 | `DataFileError` | `ValueError` | El archivo de un conjunto de datos no se puede extraer o no es seguro, o una línea de un fichero de un conjunto de datos no se puede leer |

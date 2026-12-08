@@ -16,7 +16,7 @@ La ρ de Spearman es la concordancia con esTS en el orden de los textos; la dife
 | Crawford | textstat | 0,97 | -0,6 |
 | Legibilidad µ | textacy | 0,80 | -0,7 |
 
-textstat y textacy cuentan las sílabas con el diccionario de guionado [pyphen](https://pyphen.org/), que encuentra menos (véase abajo), así que según su facilidad de lectura un texto es de 4 a 7 puntos más fácil y según la fórmula de Crawford medio curso más bajo. El índice de Gutiérrez de Polini cuenta letras en lugar de sílabas, y su fila solo difiere por el recuento de palabras y oraciones. textacy toma por palabras los saltos de línea y las palabras pegadas a la raya del diálogo (`--No`), lo que cambia la dispersión de las longitudes de las palabras en que se basa la Legibilidad µ.
+textstat y textacy cuentan las sílabas con el diccionario de guionado [pyphen](https://pyphen.org/), que encuentra menos (véase abajo), así que según su facilidad de lectura un texto es de 4 a 7 puntos más fácil y según la fórmula de Crawford medio curso más bajo. El índice de Gutiérrez de Polini cuenta letras en lugar de sílabas, y su fila solo difiere por el recuento de palabras y oraciones. textacy cuenta en la longitud de la palabra la raya del diálogo pegada a ella (`--No`) y el punto de una abreviatura (`Sr.`) y toma los números por palabras, lo que cambia la dispersión de las longitudes de las palabras en que se basa la Legibilidad µ.
 
 ## Sílabas
 

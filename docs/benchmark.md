@@ -16,7 +16,7 @@ Spearman's ρ is the agreement with esTS in the order of the texts, the differen
 | Crawford | textstat | 0.97 | -0.6 |
 | Legibilidad µ | textacy | 0.80 | -0.7 |
 
-textstat and textacy count syllables with the hyphenation dictionary [pyphen](https://pyphen.org/), which finds fewer of them (below), so by their reading ease a text is 4-7 points easier and by the formula of Crawford half a grade lower. The index of Gutiérrez de Polini counts letters instead of syllables, and its row differs only by the counts of words and sentences. textacy takes the line breaks and the words glued to the dash of a dialogue (`--No`) for words, which changes the spread of word lengths that Legibilidad µ rests on.
+textstat and textacy count syllables with the hyphenation dictionary [pyphen](https://pyphen.org/), which finds fewer of them (below), so by their reading ease a text is 4-7 points easier and by the formula of Crawford half a grade lower. The index of Gutiérrez de Polini counts letters instead of syllables, and its row differs only by the counts of words and sentences. textacy counts the dash of a dialogue glued to a word (`--No`) and the period of an abbreviation (`Sr.`) in the length of the word and takes numbers for words, which changes the spread of word lengths that Legibilidad µ rests on.
 
 ## Syllables
 

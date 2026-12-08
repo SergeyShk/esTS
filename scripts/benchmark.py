@@ -3,7 +3,7 @@ Readability benchmark of esTS against textstat and textacy on Spanish texts
 
 There is no open Spanish corpus with grade labels, so the benchmark compares the same formulas:
 Spearman's correlation and the median difference of each formula of esTS and of the other library
-on windows of 500 words of SpanishLiterature, with the counts behind them; the words whose
+on windows of 500 words of SpanishLiterature; the words whose
 syllables esTS and the hyphenation of pyphen (used by both libraries) count differently, with a
 random sample of them, weighted by frequency, for a check by hand; the time of each library on the windows.
 SpanishLiterature is downloaded into DIRECTORY on the first run. textstat, textacy and the spaCy
@@ -43,7 +43,7 @@ FORMULAS = {
     "fernandez_huerta": "Fernández Huerta",
     "gutierrez_polini": "Gutiérrez de Polini",
     "crawford": "Crawford",
-    "mu": "Muñoz Baquedano (μ)",
+    "mu": "Legibilidad µ",
 }
 
 
@@ -68,7 +68,7 @@ def tools() -> dict[str, Scorer]:
     nlp = spacy.load("es_core_news_sm")
 
     def ests_scores(text: str) -> dict[str, float]:
-        basic = BasicStats(text)
+        basic = BasicStats(text, filter_nums=True)  # the words of ReadabilityStats(text)
         stats = ReadabilityStats(basic)
         return {
             "szigriszt_pazos": stats.flesch_reading_ease,
