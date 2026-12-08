@@ -73,7 +73,7 @@ The dictionary iterates over its records as `get_records()` without filters: `fo
 
 ## Methods
 
-`download(force=False)` downloads the archive, verifies its SHA-256 checksum and extracts the file. A corrupted archive is downloaded again, a missing file is extracted again; after the call the dictionary is read anew.
+`download(force=False)` downloads the archive, verifies its SHA-256 checksum, extracts the file and deletes the archive. A corrupted archive is downloaded again, a missing file is downloaded again; after the call the dictionary is read anew.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

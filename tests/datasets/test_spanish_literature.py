@@ -105,7 +105,8 @@ def test_not_downloaded(tmp_path):
 def test_download(tmp_path):
     dataset = SpanishLiterature(data_dir=tmp_path)
     dataset.download()
-    assert dataset.filepath == str(tmp_path / module.ARCHIVE)
+    assert dataset.filepath == str(dataset._dirpath)
+    assert not (tmp_path / module.ARCHIVE).exists()
     assert sum(1 for _ in dataset.get_records(genre="poems")) == 10
 
 
@@ -114,7 +115,8 @@ def test_download_extracts_existing_archive(small):
     dataset.download()
     assert calls == [False]
     assert dataset.check_data()
-    assert dataset.filepath == str(dataset._filepath)
+    assert dataset.filepath == str(dataset._dirpath)
+    assert not dataset._filepath.exists()
     assert [record["title"] for record in dataset] == ["Uno", "Dos", "Tres", "Cuatro"]
 
 
@@ -124,7 +126,7 @@ def test_download_keeps_extracted_files(small):
     marker = dataset._dirpath / "prose" / "galdos" / "1.txt"
     marker.write_text("Texto cambiado.", encoding="utf-8")
     dataset.download()
-    assert calls == [False, False]
+    assert calls == [False]
     assert marker.read_text(encoding="utf-8") == "Texto cambiado."
 
 
@@ -188,11 +190,11 @@ def test_download_interrupted_extraction(small, monkeypatch):
 
 
 def test_download_replaces_broken_archive(small):
-    dataset, archive, calls = small
+    dataset, _, calls = small
     dataset._filepath.write_bytes(b"\x00" * 40)
     dataset.download()
     assert calls == [False, True]
-    assert dataset._filepath.read_bytes() == archive
+    assert not dataset._filepath.exists()
     assert dataset.check_data()
 
 
@@ -266,6 +268,9 @@ def test_texts_are_clean(records):
         ({"year_from": 1920}, 8),
         ({"year_from": 1880, "year_to": 1884, "author": "galdos"}, 4),
         ({"author": "Tolstói"}, 0),
+        ({"author": "B. Pérez Galdós"}, 21),
+        ({"author": "Galdós Benito"}, 21),
+        ({"title": "NIEBLA"}, 1),
     ],
 )
 def test_filters(dataset, filters, expected):

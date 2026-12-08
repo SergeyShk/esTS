@@ -214,13 +214,13 @@ Excepciones:
 | `meta` | `dict[str, str]` | Información de referencia: la fuente, la descripción, el autor y la licencia |
 | `info` | `dict[str, str]` | El nombre y la información de referencia en un diccionario |
 | `data_dir` | `Path` | Ruta absoluta al directorio del conjunto de datos |
-| `filepath` | `str` | Ruta al archivo del conjunto de datos, `None` antes de la descarga |
+| `filepath` | `str` | Ruta al directorio de los textos, `None` antes de la descarga |
 
 El conjunto de datos se recorre por sus registros como `get_records()` sin filtros: `for record in sl` pasa por las obras de una en una.
 
 ## Métodos
 
-`download(force=False)` descarga el archivo, verifica su suma de comprobación SHA-256 y extrae los ficheros. Un archivo dañado se descarga de nuevo, los ficheros que faltan se extraen otra vez; una llamada repetida no descarga nada.
+`download(force=False)` descarga el archivo, verifica su suma de comprobación SHA-256, extrae los ficheros y borra el archivo. Un archivo dañado se descarga de nuevo, los ficheros que faltan se descargan otra vez; una llamada repetida no descarga nada.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -230,12 +230,13 @@ Un archivo que no se puede descargar o que no pasa la suma de comprobación dos 
 
 `check_data()` comprueba que la lista de obras y el fichero de cada obra están en su sitio y devuelve `True`; un conjunto sin descargar o al que le falta un fichero lanza `DatasetNotFoundError` con las órdenes para descargarlo. Los demás métodos lo comprueban por sí mismos.
 
-`get_texts(genre=None, author=None, country=None, year_from=None, year_to=None, min_len=None, max_len=None, limit=None)` extrae los textos (sin encabezados) del conjunto de datos.
+`get_texts(genre=None, author=None, title=None, country=None, year_from=None, year_to=None, min_len=None, max_len=None, limit=None)` extrae los textos (sin encabezados) del conjunto de datos.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `genre` | `str` | `None` | Género: `prose`, `poems`, `drama` o `publicism` |
-| `author` | `str` | `None` | Autor: una subcadena del nombre, sin distinguir mayúsculas ni tildes |
+| `author` | `str` | `None` | Autor: una subcadena del nombre o el nombre con iniciales, sin distinguir mayúsculas ni tildes |
+| `title` | `str` | `None` | Título: una subcadena, sin distinguir mayúsculas ni tildes |
 | `country` | `str` | `None` | País: una subcadena del nombre en español, sin distinguir mayúsculas ni tildes |
 | `year_from` | `int` | `None` | Primer año de la primera publicación |
 | `year_to` | `int` | `None` | Último año de la primera publicación |
@@ -243,7 +244,7 @@ Un archivo que no se puede descargar o que no pasa la suma de comprobación dos 
 | `max_len` | `int` | `None` | Longitud máxima del texto (en caracteres) |
 | `limit` | `int` | `None` | Número de textos |
 
-Los filtros se combinan; `author="galdos"` encuentra a Benito Pérez Galdós, `country="mexico"` encuentra `México`. Un género desconocido, un `author` o un `country` que no es una cadena, un año que no es un entero, un primer año posterior al último, una cota de longitud que no es un entero de al menos uno, una longitud mínima mayor que la máxima y un `limit` que no es un entero no negativo lanzan `ParameterError`.
+Los filtros se combinan; `author="galdos"` y `author="B. Pérez Galdós"` encuentran a Benito Pérez Galdós, `country="mexico"` encuentra `México`. Un género desconocido, un `author`, un `title` o un `country` que no es una cadena, un año que no es un entero, un primer año posterior al último, una cota de longitud que no es un entero de al menos uno, una longitud mínima mayor que la máxima y un `limit` que no es un entero no negativo lanzan `ParameterError`.
 
 === "Código"
 

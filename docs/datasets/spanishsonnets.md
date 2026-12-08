@@ -57,7 +57,7 @@ The dataset iterates over its records as `get_records()` without filters: `for r
 
 ## Methods
 
-`download(force=False)` downloads the archive, verifies its SHA-256 checksum and extracts the file. A corrupted archive is downloaded again, a missing file is extracted again; a repeated call downloads nothing.
+`download(force=False)` downloads the archive, verifies its SHA-256 checksum, extracts the file and deletes the archive. A corrupted archive is downloaded again, a missing file is downloaded again; a repeated call downloads nothing.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -67,19 +67,20 @@ An archive that cannot be downloaded or fails the checksum twice raises `Downloa
 
 `check_data()` checks that the file of the dataset is in place and returns `True`; a dataset that is not downloaded raises `DatasetNotFoundError` with the commands to download it. The other methods and `authors` check it themselves.
 
-`get_texts(period=None, author=None, country=None, gender=None, min_len=None, max_len=None, limit=None)` extracts the texts (without headers) from the dataset: the lines of a sonnet, the stanzas separated by a blank line.
+`get_texts(period=None, author=None, title=None, country=None, gender=None, min_len=None, max_len=None, limit=None)` extracts the texts (without headers) from the dataset: the lines of a sonnet, the stanzas separated by a blank line.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
 | `period` | `str` | `None` | Period: `15th-17th`, `18th`, `19th` or `20th` |
-| `author` | `str` | `None` | Author: a substring of the name, regardless of case and accents |
+| `author` | `str` | `None` | Author: a substring of the name or the name with initials, regardless of case and accents |
+| `title` | `str` | `None` | Title: a substring, regardless of case and accents |
 | `country` | `str` | `None` | Country of birth: a substring of the name in Spanish, regardless of case and accents |
 | `gender` | `str` | `None` | Gender of the author: `F` or `M` |
 | `min_len` | `int` | `None` | Minimum text length (in characters) |
 | `max_len` | `int` | `None` | Maximum text length (in characters) |
 | `limit` | `int` | `None` | Number of texts |
 
-The filters are combined; `author="dario"` finds Rubén Darío, `country="mexico"` finds `México`. An unknown period or gender, an `author` or a `country` that is not a string, a length bound that is not an integer of at least one, a minimum length above the maximum one and a `limit` that is not a non-negative integer raise `ParameterError`.
+The filters are combined; `author="dario"` and `author="R. Darío"` find Rubén Darío, `country="mexico"` finds `México`. An unknown period or gender, an `author`, a `title` or a `country` that is not a string, a length bound that is not an integer of at least one, a minimum length above the maximum one and a `limit` that is not a non-negative integer raise `ParameterError`.
 
 === "Code"
 

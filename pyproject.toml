@@ -1,6 +1,6 @@
 [project]
 name = "pyests"
-version = "1.0.0.dev6"
+version = "1.0.0.dev7"
 description = "Spanish Texts Statistics"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -41,7 +41,7 @@ classifiers = [
 ]
 dependencies = [
     "anyseg>=0.5,<0.6",
-    "anyts>=1.0.0.dev12,<1.1",
+    "anyts>=1.0.0.dev14,<1.1",
     "esmorph>=0.7,<0.8",
     "essyntax>=0.2,<0.3",
     "numpy>=1.26",

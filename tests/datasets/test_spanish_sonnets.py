@@ -59,6 +59,7 @@ def test_download(tmp_path):
     dataset = SpanishSonnets(data_dir=tmp_path)
     dataset.download()
     assert dataset.filepath == str(tmp_path / ROOT / module.FILENAME)
+    assert not (tmp_path / module.ARCHIVE).exists()
     assert sum(1 for _ in dataset.get_records(period="18th")) == 321
 
 
@@ -67,8 +68,11 @@ def test_download_extracts_again(tmp_path):
     dataset = SpanishSonnets(data_dir=tmp_path)
     dataset.download()
     assert dataset.filepath == str(tmp_path / ROOT / module.FILENAME)
+    assert not (tmp_path / module.ARCHIVE).exists()
     Path(dataset.filepath).unlink()
     assert dataset.filepath is None
+    # The archive is removed after the extraction: the bundled one keeps the test off the network
+    shutil.copy(BUNDLED_ARCHIVE, tmp_path / module.ARCHIVE)
     dataset.download()
     assert dataset.check_data()
     readme = (tmp_path / ROOT / "README.txt").read_text(encoding="utf-8")
@@ -215,6 +219,11 @@ def test_authors(dataset, records):
         ({"period": "15th-17th", "gender": "F"}, 54),
         ({"author": "avellaneda", "gender": "F"}, 14),
         ({"author": "garcilaso"}, 0),
+        ({"author": "R. Darío"}, 140),
+        ({"author": "J. S. Chocano"}, 130),
+        # "juan Martín del Barrio" of DISCO
+        ({"author": "J. Barrio"}, 1),
+        ({"title": "AMOR"}, 85),
     ],
 )
 def test_filters(dataset, filters, expected):
@@ -258,7 +267,7 @@ def test_broken_line(tmp_path):
     dataset = SpanishSonnets(data_dir=tmp_path)
     folder = tmp_path / ROOT
     folder.mkdir()
-    record = {"id": "1", "meter": ["-+"], "rhyme": ["A"]}
+    record = {"id": "1", "author": "Rubén Darío", "meter": ["-+"], "rhyme": ["A"]}
     folder.joinpath(module.FILENAME).write_text(
         json.dumps(record) + "\n{broken\n", encoding="utf-8"
     )

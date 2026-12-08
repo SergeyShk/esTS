@@ -57,7 +57,7 @@ El conjunto de datos se recorre por sus registros como `get_records()` sin filtr
 
 ## Métodos
 
-`download(force=False)` descarga el archivo, verifica su suma de comprobación SHA-256 y extrae el fichero. Un archivo dañado se descarga de nuevo, un fichero que falta se extrae otra vez; una llamada repetida no descarga nada.
+`download(force=False)` descarga el archivo, verifica su suma de comprobación SHA-256, extrae el fichero y borra el archivo. Un archivo dañado se descarga de nuevo, un fichero que falta se descarga otra vez; una llamada repetida no descarga nada.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -67,19 +67,20 @@ Un archivo que no se puede descargar o que no pasa la suma de comprobación dos 
 
 `check_data()` comprueba que el fichero del conjunto de datos está en su sitio y devuelve `True`; un conjunto sin descargar lanza `DatasetNotFoundError` con las órdenes para descargarlo. Los demás métodos y `authors` lo comprueban por sí mismos.
 
-`get_texts(period=None, author=None, country=None, gender=None, min_len=None, max_len=None, limit=None)` extrae los textos (sin encabezados) del conjunto de datos: los versos de un soneto, las estrofas separadas por una línea en blanco.
+`get_texts(period=None, author=None, title=None, country=None, gender=None, min_len=None, max_len=None, limit=None)` extrae los textos (sin encabezados) del conjunto de datos: los versos de un soneto, las estrofas separadas por una línea en blanco.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `period` | `str` | `None` | Periodo: `15th-17th`, `18th`, `19th` o `20th` |
-| `author` | `str` | `None` | Autor: una subcadena del nombre, sin distinguir mayúsculas ni tildes |
+| `author` | `str` | `None` | Autor: una subcadena del nombre o el nombre con iniciales, sin distinguir mayúsculas ni tildes |
+| `title` | `str` | `None` | Título: una subcadena, sin distinguir mayúsculas ni tildes |
 | `country` | `str` | `None` | País de nacimiento: una subcadena del nombre en español, sin distinguir mayúsculas ni tildes |
 | `gender` | `str` | `None` | Género del autor: `F` o `M` |
 | `min_len` | `int` | `None` | Longitud mínima del texto (en caracteres) |
 | `max_len` | `int` | `None` | Longitud máxima del texto (en caracteres) |
 | `limit` | `int` | `None` | Número de textos |
 
-Los filtros se combinan; `author="dario"` encuentra a Rubén Darío, `country="mexico"` encuentra `México`. Un periodo o un género desconocidos, un `author` o un `country` que no es una cadena, una cota de longitud que no es un entero de al menos uno, una longitud mínima mayor que la máxima y un `limit` que no es un entero no negativo lanzan `ParameterError`.
+Los filtros se combinan; `author="dario"` y `author="R. Darío"` encuentran a Rubén Darío, `country="mexico"` encuentra `México`. Un periodo o un género desconocidos, un `author`, un `title` o un `country` que no es una cadena, una cota de longitud que no es un entero de al menos uno, una longitud mínima mayor que la máxima y un `limit` que no es un entero no negativo lanzan `ParameterError`.
 
 === "Código"
 
