@@ -6,7 +6,7 @@ keyness(target, reference, *, measure='log_likelihood', min_freq=1, positive=Tru
 
 --8<-- "corpus/keyness.md:keyness"
 
-The function wraps `keyness` of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/keyness/) core and also takes the [frequency dictionary](../datasets/freqdict.md) `FreqDict` as the reference; `FrequencyReference` is in `ests.corpus` next to it. Words are extracted with [`WordsExtractor`](../extractors/words.md); a target may also be a text, which is split into the words of `WordsExtractor`, analyzed by esMorph in the context of its sentences.
+The function wraps `keyness` of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/keyness/) core and also takes the [frequency dictionary](../datasets/freqdict.md) `FreqDict` as the reference; `FrequencyReference` is in `ests.corpus` next to it. Words are extracted with [`WordsExtractor`](../extractors/words.md).
 
 === "Code"
 
@@ -54,7 +54,7 @@ The frequency dictionary `FreqDict` of Google Books Ngram passed as `reference` 
 | `counts` | the ipm of `FreqDict.word_ipm`, the proper nouns included, converted to occurrences in the corpus of the dictionary |
 | `size` | `CORPUS_SIZE`, 63 billion words of the books of 1980-2019 |
 | `missing` | the least frequency of the dictionary `FreqDict.min_ipm`, 0.1 ipm (about 6300 occurrences) |
-| `key` | [`lemma_key`](../datasets/freqdict.md#lemma_key): a keyword may carry the label of another lemma, *Roma* is counted under `romo` |
+| `key` | [`lemma_key`](../datasets/freqdict.md#lemma_key): a keyword may carry the label of another lemma, *Tomás* is counted under `tomar` |
 | `keep` | the forms made of the letters of `WORD_PATTERN`; numbers and words with a hyphen or a dot are left out |
 | `keys` | the key of `lemma_key` by the part of speech of esMorph in the context of the text, or of every list of words: *vino de Rioja* - `vino`, *vino a casa* - `venir`; a proper noun takes the key of the word alone, under which `word_ipm` counts the rows of the proper nouns. The frequencies of a target have no context and take `key` |
 

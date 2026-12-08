@@ -72,7 +72,7 @@ La clase extiende el `DiversityStats` del núcleo [anyTS](https://sergeyshk.gith
 | :-------- | :--- | :---------- | :---------- |
 | `source` | `str` / `Document` | - | Fuente de datos |
 | `words_extractor` | `WordsExtractor` | `None` | Herramienta de extracción de palabras; para un `Document` se aplica a su texto |
-| `window_len` | `int` | `50` | Tamaño de la ventana para MATTR y del segmento para MSTTR (`MATTR_WINDOW_LEN`) |
+| `mattr_window_len` | `int` | `50` | Tamaño de la ventana para MATTR y del segmento para MSTTR (`MATTR_WINDOW_LEN`) |
 | `mtld_threshold` | `float` | `0.72` | Umbral de TTR para MTLD, MA-MTLD y MTLD-W (`MTLD_TTR_THRESHOLD`) |
 | `mtld_min_len` | `int` | `10` | Longitud mínima del factor para MTLD, MA-MTLD y MTLD-W (`MTLD_MIN_LEN`) |
 | `hdd_sample_size` | `int` | `42` | Tamaño de la muestra para HD-D (`HDD_SAMPLE_SIZE`) |

@@ -2,11 +2,11 @@
 
 Cuadernos de Jupyter en el directorio [examples/](https://github.com/SergeyShk/esTS/tree/master/examples) del repositorio, con la biblioteca en funcionamiento sobre sus conjuntos de datos. Cada uno se abre en Google Colab con un botón e instala la biblioteca - esTS 1.0 o posterior; las salidas de todas las celdas se guardan en los archivos, así que los cuadernos se leen sin ejecutarlos. Los cuadernos están en inglés.
 
-## Un texto con todas las herramientas
+## Un texto paso a paso
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb)
 
-[01_text_walkthrough.ipynb](https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb) - un cuento de Horacio Quiroga, *El almohadón de pluma*, analizado con todas las herramientas de la biblioteca - extracción, sílabas, las estadísticas de cada clase, el resaltado, los gráficos y las medidas de corpus - y las mismas clases sobre los 18 cuentos del libro en una tabla.
+[01_text_walkthrough.ipynb](https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb) - un cuento de Horacio Quiroga, *El almohadón de pluma*, analizado con las herramientas de la biblioteca - extracción, sílabas, las clases de estadísticas, el resaltado, los gráficos y las medidas de corpus - y las mismas clases sobre los 18 cuentos del libro en una tabla.
 
 ## Prosistas
 
@@ -33,4 +33,4 @@ uv sync --group examples
 uv run jupyter lab examples/
 ```
 
-`make notebooks` vuelve a ejecutar todos los cuadernos, escribe las salidas en los archivos y quita los metadatos de la ejecución; un workflow los ejecuta cada semana y falla cuando se mueve una salida que cita el texto.
+`make notebooks` vuelve a ejecutar todos los cuadernos, escribe las salidas en los archivos y quita los metadatos de la ejecución; un workflow los ejecuta cada semana y falla cuando cambia una salida de texto.

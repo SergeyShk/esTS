@@ -54,8 +54,8 @@ def is_auxiliary(token: TreeWord) -> bool:
         the progressive), with adverbs and pronouns between them (fue ayer
         aprobada, está siempre cantando); both words are a VERB or an AUX. The
         rule reads the parts of speech and the features alone and needs no
-        parse; a participle the tagger reads as an adjective (fue muy bien
-        recibido) leaves its ser a copula
+        parse; a participle the tagger reads as an adjective leaves its ser a
+        copula
 
     Arguments:
         token (TreeWord): Word of the tree

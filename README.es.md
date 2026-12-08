@@ -35,7 +35,7 @@
 
 **esTS** calcula estadísticas de textos en español: estadísticas básicas, legibilidad, diversidad léxica, complejidad léxica, estilo, fonoestadística, morfología, sintaxis y cohesión, con fórmulas publicadas y con los coeficientes y las escalas de sus autores, y con las categorías y los rasgos de Universal Dependencies.
 
-La fuente es una cadena o un documento de [anySeg](https://github.com/SergeyShk/anySeg); la morfología la da el analizador [esMorph](https://github.com/SergeyShk/esMorph), y el árbol de dependencias, el analizador sintáctico [esSyntax](https://github.com/SergeyShk/esSyntax). Se puede probar sin instalar en la [demo en Hugging Face Spaces](https://huggingface.co/spaces/SergeyShk/esTS): pegue un texto y obtenga su legibilidad, las métricas, los gráficos y el resaltado de sus fragmentos. Los [cuadernos](https://sergeyshk.github.io/esTS/es/examples/) muestran la biblioteca sobre sus conjuntos de datos - un cuento analizado con todas las herramientas, los prosistas, los sonetos y las medidas de corpus; el primero se abre en [Colab](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb).
+La fuente es una cadena o un documento de [anySeg](https://github.com/SergeyShk/anySeg); la morfología la da el analizador [esMorph](https://github.com/SergeyShk/esMorph), y el árbol de dependencias, el analizador sintáctico [esSyntax](https://github.com/SergeyShk/esSyntax). Se puede probar sin instalar en la [demo en Hugging Face Spaces](https://huggingface.co/spaces/SergeyShk/esTS): pegue un texto y obtenga su legibilidad, las métricas, los gráficos y el resaltado de sus fragmentos. Los [cuadernos](https://sergeyshk.github.io/esTS/es/examples/) muestran la biblioteca sobre sus conjuntos de datos - un cuento analizado con las herramientas de la biblioteca, los prosistas, los sonetos y las medidas de corpus; el primero se abre en [Colab](https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/SergeyShk/esTS/master/docs/img/pipeline.es.svg" alt="Cómo calcula esTS las estadísticas" width="760">
@@ -45,10 +45,10 @@ La fuente es una cadena o un documento de [anySeg](https://github.com/SergeyShk/
 * **[Sílabas y acento](https://sergeyshk.github.io/esTS/es/syllables/)** - silabificación por reglas y sílaba tónica deducida de la escritura, sin diccionario
 * **[Estadísticas básicas](https://sergeyshk.github.io/esTS/es/stats/basic_stats/)** - recuentos de oraciones, palabras, letras, sílabas y signos de puntuación por tipo, con distribuciones, proporciones normalizadas y las entropías de las longitudes de las palabras
 * **[Métricas de legibilidad](https://sergeyshk.github.io/esTS/es/stats/readability_stats/)** - Fernández Huerta, Szigriszt-Pazos con la escala INFLESZ, Gutiérrez de Polini, Crawford, Legibilidad µ, SOL, LIX y RIX, con grado de consenso, etapas escolares de España y tiempo de lectura, y fórmulas de otros idiomas con sus propios coeficientes
-* **[Métricas de diversidad léxica](https://sergeyshk.github.io/esTS/es/stats/diversity_stats/)** - TTR y sus variantes, MATTR, MSTTR, MTLD y MAMTLD, HD-D, índices de Simpson y de Yule, entropía, la Z de Orlov, las ráfagas de los lexemas, leyes de Zipf y de Heaps
+* **[Métricas de diversidad léxica](https://sergeyshk.github.io/esTS/es/stats/diversity_stats/)** - 34 métricas: TTR y sus variantes, MATTR, MSTTR, MTLD y MAMTLD, HD-D, índices de Simpson y de Yule, entropía, la Z de Orlov, las ráfagas de los lexemas, leyes de Zipf y de Heaps
 * **[Estadísticas morfológicas](https://sergeyshk.github.io/esTS/es/stats/morph_stats/)** - categorías gramaticales y quince rasgos morfológicos de Universal Dependencies, con los marcadores del español: los modos, las formas no personales, los pronombres clíticos, `ser` frente a `estar`, los adverbios en `-mente`, los diminutivos
-* **[Medidas de corpus](https://sergeyshk.github.io/esTS/es/corpus/keyness/)** - palabras clave frente a un corpus de referencia, colocaciones, la dispersión de una palabra por las partes de un texto, una concordancia KWIC y la estilometría de autoría: la Delta de Burrows con sus variantes, Zeta, la curva de Mendenhall, el perfil de las palabras funcionales; la comparación de dos corpus por 210 rasgos de un texto con tamaños del efecto
-* **[Visualizaciones](https://sergeyshk.github.io/esTS/es/visualizers/zipf/)** - ley de Zipf, huella literaria, árbol de palabras, dispersión léxica y palabras clave, red de colocaciones, dendrograma, PCA y MDS por la Delta, las distancias dentro de los autores y entre ellos, la Delta móvil y Zeta, crecimiento del vocabulario, longitudes de las oraciones, el ritmo de los versos y el resaltado de los fragmentos que cuentan las estadísticas, como las oraciones largas y las pasivas
+* **[Medidas de corpus](https://sergeyshk.github.io/esTS/es/corpus/keyness/)** - palabras clave frente a un corpus de referencia o al diccionario de frecuencias, colocaciones, la dispersión de una palabra por las partes de un texto, una concordancia KWIC y la estilometría de autoría: la Delta de Burrows con sus variantes y la Delta móvil, Zeta, el ji cuadrado de Kilgarriff, la curva de Mendenhall, el perfil de las palabras funcionales; la comparación de dos corpus por 210 rasgos de un texto con tamaños del efecto
+* **[Visualizaciones](https://sergeyshk.github.io/esTS/es/visualizers/zipf/)** - ley de Zipf, huella literaria, árbol de palabras, dispersión léxica y palabras clave, red de colocaciones, dendrograma, PCA y MDS por la Delta, las distancias dentro de los autores y entre ellos, la Delta móvil y Zeta, las curvas de Mendenhall, crecimiento del vocabulario y espectro de frecuencias, longitudes de las oraciones, el ritmo de los versos y el resaltado de los fragmentos que cuentan las estadísticas, como las oraciones largas y las pasivas
 * **[Conjuntos de datos](https://sergeyshk.github.io/esTS/es/datasets/spanishliterature/)** - literatura en español de dominio público: 150 obras de 33 autores en cuatro géneros; 4259 sonetos de los siglos XV-XX con el patrón métrico y la rima de cada verso; un diccionario de frecuencias de 86 091 lemas según Google Books Ngram
 * **[Línea de comandos](https://sergeyshk.github.io/esTS/es/cli/)** - el comando `ests`: las estadísticas de ficheros de texto como tabla, JSON o CSV, del texto entero o por oraciones, líneas y párrafos, un informe HTML de un texto en una página y la descarga del diccionario de frecuencias
 * **[Estadísticas de cohesión](https://sergeyshk.github.io/esTS/es/stats/cohesion_stats/)** - la repetición de sustantivos, argumentos y palabras con contenido entre oraciones, la información dada y la cohesión temporal a la manera de Coh-Metrix, la repetición en las oraciones siguientes y entre párrafos de TAACO, con la densidad de 273 marcadores del discurso españoles por clase y por lugar
@@ -56,7 +56,7 @@ La fuente es una cadena o un documento de [anySeg](https://github.com/SergeyShk/
 * **[Métricas de estilo](https://sergeyshk.github.io/esTS/es/stats/style_stats/)** - los indicadores SEO de Advego y Text.ru (náusea, contenido de agua, índice de spam, naturalidad según Zipf, densidad de palabras clave) y los marcadores del estilo burocrático según las guías de lenguaje claro en español: sustantivos deverbales, locuciones prepositivas, expresiones parentéticas y clichés
 * **[Fonoestadística](https://sergeyshk.github.io/esTS/es/stats/phon_stats/)** - proporciones de las clases de sonidos, grupos consonánticos, hiatos, sílabas abiertas, dureza e índices de aliteración y de asonancia, sobre los sonidos de una transcripción por reglas
 * **[Estadísticas del verso](https://sergeyshk.github.io/esTS/es/stats/verse_stats/)** - la escansión del verso español por su metro silábico: las sílabas métricas, el metro de un poema, el perfil acentual y los tipos del endecasílabo, la rima consonante y asonante con su esquema, las estrofas y la forma de un poema
-* **[Estadísticas sintácticas](https://sergeyshk.github.io/esTS/es/stats/syntax_stats/)** - el árbol de dependencias por distancias, profundidad, cláusulas y coordinación, las unidades de producción de L2SCA, las cadenas preposicionales, el orden del sujeto y del objeto, la semejanza de las oraciones contiguas, con las construcciones del estilo administrativo: la pasiva con `ser` y con `se`, las cláusulas de participio y de gerundio, las cadenas de `de`, los predicados escindidos
+* **[Estadísticas sintácticas](https://sergeyshk.github.io/esTS/es/stats/syntax_stats/)** - el árbol de dependencias por distancias, profundidad, cláusulas y coordinación, las unidades de producción de L2SCA, las cadenas preposicionales, el orden del sujeto y del objeto, la semejanza de las oraciones contiguas, con las construcciones del estilo administrativo: la pasiva con `ser` y con `se`, las cláusulas de participio y de gerundio, las cadenas de `de`, los predicados escindidos, el `se` impersonal, la razón entre sustantivos y verbos
 
 ## Instalación
 
@@ -83,28 +83,9 @@ Las estadísticas según el diccionario de frecuencias lo necesitan descargado u
 
 >>> text = "Hay tres clases de mentiras: mentiras, malditas mentiras y estadísticas"
 
->>> BasicStats(text).get_stats()
-{'c_letters': {1: 1, 2: 1, 3: 1, 4: 1, 6: 1, 8: 4, 12: 1},
- 'c_syllables': {1: 4, 2: 1, 3: 4, 5: 1},
- 'n_sents': 1,
- 'n_words': 10,
- 'n_unique_words': 8,
- 'n_long_words': 5,
- 'n_complex_words': 5,
- 'n_simple_words': 5,
- 'n_monosyllable_words': 4,
- 'n_polysyllable_words': 6,
- 'n_chars': 71,
- 'n_letters': 60,
- 'n_spaces': 9,
- 'n_syllables': 23,
- 'n_punctuations': 2,
- 'letters_entropy': 2.5219280948873624,
- 'syllables_entropy': 1.7219280948873623,
- 'c_punctuations': {'comma': 1, 'period': 0, 'question': 0, 'exclamation': 0,
-                    'ellipsis': 0, 'colon': 1, 'semicolon': 0, 'dash': 0,
-                    'hyphen': 0, 'angle_quotes': 0, 'quotes': 0,
-                    'parentheses': 0, 'other': 0}}
+>>> bs = BasicStats(text)
+>>> bs.n_words, bs.n_syllables, bs.n_complex_words
+(10, 23, 5)
 
 >>> ReadabilityStats(text).flesch_reading_ease
 53.545000000000016
@@ -112,6 +93,8 @@ Las estadísticas según el diccionario de frecuencias lo necesitan descargado u
 >>> DiversityStats(text).ttr
 0.8
 ```
+
+Todas las estadísticas de una clase se obtienen como el diccionario `get_stats()` y la tabla `print_stats()`, y las de cada oración, línea o párrafo, como la tabla `BasicStats.by_parts(text, kind="sentences")` con una fila por parte; lo mismo para las demás clases.
 
 Las mismas estadísticas sin Python - con el comando `ests` (una tabla, JSON o CSV, por partes de un texto) y un informe HTML en una página:
 
@@ -121,13 +104,27 @@ ests stats -f json texto.txt
 ests report texto.txt -o informe.html
 ```
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SergeyShk/esTS/master/docs/img/cli.gif" alt="El comando ests en una terminal" width="760">
+</p>
+
 Más en la [documentación](https://sergeyshk.github.io/esTS/es/cli/).
+
+## Comparación con textstat y textacy
+
+En 856 ventanas de la prosa de [`SpanishLiterature`](https://sergeyshk.github.io/esTS/es/datasets/spanishliterature/) textstat y textacy calculan las fórmulas del español con los mismos coeficientes, pero cuentan las sílabas con el diccionario de guionado pyphen, que no separa una letra sola ni un hiato (`a-bue-lo`, `dí-a`), y dan un texto de 4 a 7 puntos más fácil. En una muestra de 100 palabras que esTS y pyphen dividen de otro modo, esTS acierta en las 97 palabras reales.
+
+| Biblioteca | Szigriszt-Pazos: ρ de Spearman con esTS | Diferencia mediana con esTS | Miles de caracteres por segundo |
+| :--------- | :-------------------------------------- | :-------------------------- | :------------------------------ |
+| esTS | - | - | 2229 |
+| textstat | 0,96 | +6,9 | 2318 |
+| textacy | 0,92 | +4,6 | 70 |
+
+Las demás fórmulas, el método y la ejecución están en la página de la [comparación](https://sergeyshk.github.io/esTS/es/benchmark/).
 
 ## Funcionalidad
 
 ### Extracción de objetos
-
-Herramientas configurables extraen de un texto las oraciones, las palabras y los N-gramas de caracteres para las estadísticas, y `split_paragraphs` sus párrafos entre líneas en blanco. Las oraciones y los tokens vienen del segmentador [anySeg](https://github.com/SergeyShk/anySeg), que conoce los signos de apertura, la raya de diálogo y las abreviaturas del español y mantiene enteros los clíticos, los ordinales y los números escritos a la española, y los lemas vienen del analizador morfológico [esMorph](https://github.com/SergeyShk/esMorph).
 
 ```python
 >>> from ests import CharNgramsExtractor, SentsExtractor, WordsExtractor
@@ -150,7 +147,7 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/extractors/sente
 
 <br>
 
-Las sílabas y el acento se deducen de la ortografía española, sin diccionario: la tilde, o la terminación de la palabra cuando no la hay, da la sílaba tónica. Los adverbios en `-mente` llevan dos acentos, y los compuestos con guion uno por parte.
+Los adverbios en `-mente` llevan dos acentos, y los compuestos con guion uno por parte:
 
 ```python
 >>> from ests.syllables import stress_type, syllabify, word_stress, word_stresses
@@ -177,26 +174,7 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/syllables/).
 
 <br>
 
-La biblioteca permite extraer de un texto las siguientes estadísticas:
-
-*   el número de oraciones
-*   el número de palabras
-*   el número de palabras únicas
-*   el número de palabras largas
-*   el número de palabras complejas
-*   el número de palabras simples
-*   el número de palabras monosílabas
-*   el número de palabras polisílabas
-*   el número de caracteres
-*   el número de letras
-*   el número de espacios
-*   el número de sílabas
-*   el número de signos de puntuación y su distribución por tipo
-*   la distribución de las palabras por número de letras
-*   la distribución de las palabras por número de sílabas
-*   la entropía de las longitudes de las palabras en letras y en sílabas
-
-Una palabra compleja tiene tres o más sílabas y una palabra larga siete o más letras. Cualquier estadística puede mostrarse en forma legible:
+Una palabra compleja tiene tres o más sílabas, y una palabra larga, siete o más letras:
 
 ```python
 >>> from ests import BasicStats
@@ -231,38 +209,13 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/basic_stat
 
 <br>
 
-La biblioteca permite calcular las siguientes métricas de legibilidad:
-
-*   facilidad de lectura de Flesch con los coeficientes de Szigriszt-Pazos o de Fernández Huerta
-*   fórmula de comprensibilidad de Gutiérrez de Polini
-*   grado de Crawford
-*   Legibilidad µ
-*   grado SOL, el índice SMOG convertido al español
-*   índice de legibilidad LIX
-*   índice de legibilidad RIX
-*   [Fórmulas de otros idiomas](https://sergeyshk.github.io/esTS/es/stats/unadapted_readability_stats/) (`UnadaptedReadabilityStats`): FORCAST, Linsear Write, Wiener Sachtextformel, Gulpease y otras con sus propios coeficientes, sin calibración para el español: para comparar textos entre sí y con otras herramientas, no para un grado del español
-
-Sobre las fórmulas: el nivel de una escala para la facilidad de lectura, la Legibilidad µ y LIX, la lectura de cualquier métrica, un grado de consenso (la mediana de las fórmulas de grado), la etapa escolar y la edad del lector en España, y el tiempo de lectura.
-
-Los coeficientes de la facilidad de lectura de Flesch se eligen con `preset`: por defecto la *fórmula de perspicuidad* de Szigriszt-Pazos con la escala INFLESZ (`general`), o Fernández Huerta con los niveles de su autor (`classic`).
+Los coeficientes de la facilidad de lectura de Flesch se eligen con `preset`: por defecto la *fórmula de perspicuidad* de Szigriszt-Pazos con la escala INFLESZ (`general`), o Fernández Huerta con los niveles de su autor (`classic`). Las [fórmulas de otros idiomas](https://sergeyshk.github.io/esTS/es/stats/unadapted_readability_stats/) (`UnadaptedReadabilityStats`) - FORCAST, Linsear Write, Wiener Sachtextformel, Gulpease y otras - no tienen calibración para el español: sirven para comparar textos, no para un grado del español.
 
 ```python
->>> from pprint import pprint
 >>> from ests import ReadabilityStats
 
 >>> text = "Hay tres clases de mentiras: mentiras, malditas mentiras y estadísticas"
 >>> rs = ReadabilityStats(text)
-
->>> pprint(rs.get_stats(), sort_dicts=False)
-{'flesch_reading_ease': 53.545000000000016,
- 'gutierrez_polini_index': 33.5,
- 'crawford_grade': 5.812999999999999,
- 'mu_index': 50.943396226415096,
- 'sol_grade': 9.258359866374562,
- 'lix': 60.0,
- 'rix': 5.0,
- 'consensus_grade': 9.0,
- 'reading_time': 0.03597122302158273}
 
 >>> rs.print_stats()
                 Metric                |  Value
@@ -296,18 +249,6 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/readabilit
 
 <br>
 
-La biblioteca permite calcular 34 métricas de diversidad léxica, entre ellas:
-
-*   Type-Token Ratio y sus variantes: RTTR, CTTR, Herdan, Summer, Maas, Dugast
-*   Moving Average Type-Token Ratio y Mean Segmental Type-Token Ratio
-*   Measure of Textual Lexical Diversity y sus variantes de ventana móvil MA-MTLD y MTLD-W
-*   Hypergeometric Distribution D
-*   índice de Simpson, su recíproco y el índice de Gini-Simpson
-*   el índice de hápax (R de Honoré) y las medidas de Yule, Herdan, Sichel, Michéa, Brunet, Dugast y Baayen
-*   entropía de Shannon, equitatividad y perplejidad
-*   la pendiente de la ley de Zipf, el ajuste de Zipf-Mandelbrot y el exponente de la ley de Heaps
-*   la Z de Orlov y el índice de ráfagas (burstiness) de los lexemas frecuentes
-
 Cualquier métrica puede calcularse por ventanas de igual longitud, para comparar textos de distinta extensión, con un intervalo de confianza de la media.
 
 ```python
@@ -338,12 +279,6 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/diversity_
 
 <br>
 
-Las categorías gramaticales y los rasgos morfológicos de Universal Dependencies, tal como los da esMorph:
-
-*   la categoría gramatical y quince rasgos: caso, definitud, grado, género, modo, tipo de numeral, número, persona, polaridad, cortesía, posesivo, tipo de pronombre, reflexivo, tiempo verbal y forma verbal
-*   la distribución de las palabras por los valores de cualquier rasgo y el análisis del texto palabra por palabra
-*   los marcadores del español: los modos entre las formas personales, las formas no personales, las formas con enclíticos y tras proclíticos, `ser` frente a `estar`, los adverbios en `-mente`, los diminutivos
-
 ```python
 >>> from ests import MorphStats
 
@@ -362,8 +297,6 @@ Las categorías gramaticales y los rasgos morfológicos de Universal Dependencie
 0.5
 ```
 
-El texto lo analiza [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de sus oraciones; un `Document` conserva su propia anotación.
-
 Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/morph_stats/).
 
 </details>
@@ -372,12 +305,6 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/morph_stat
 <summary><b>Estadísticas sintácticas</b></summary>
 
 <br>
-
-El árbol de dependencias de Universal Dependencies y las construcciones contra las que advierten las guías de lenguaje claro en español:
-
-*   la complejidad del árbol: distancias de dependencia, profundidad, hojas y subárboles, valencia de los verbos personales, cadenas de coordinación, cláusulas, subordinadas e infinitivas, los índices de L2SCA por unidades T, modificadores por sustantivo, cadenas preposicionales
-*   el orden y la semejanza: palabras antes de la raíz de la oración, sujetos y objetos antepuestos, la semejanza sintáctica de las oraciones contiguas
-*   las construcciones: la pasiva con `ser` y con `se`, las cláusulas de participio y de gerundio, las cadenas de `de`, los predicados escindidos, el `se` impersonal, las palabras de negación, la razón entre sustantivos y verbos
 
 ```python
 >>> from ests import SyntaxStats
@@ -399,8 +326,6 @@ El árbol de dependencias de Universal Dependencies y las construcciones contra 
 2.23
 ```
 
-El texto lo analiza [esSyntax](https://github.com/SergeyShk/esSyntax) sobre los análisis de esMorph ([`parse_document`](https://sergeyshk.github.io/esTS/es/stats/syntax_stats/#parse_document)); un `Document` con un análisis propio se lee tal cual.
-
 Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/syntax_stats/).
 
 </details>
@@ -410,12 +335,7 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/syntax_sta
 
 <br>
 
-La cohesión referencial a la manera de Coh-Metrix y de su adaptación española Coh-Metrix-Esp:
-
-*   la repetición de sustantivos, de argumentos y de palabras con contenido entre oraciones contiguas y entre todos los pares de oraciones, binaria y proporcional, con las dos oraciones siguientes y entre párrafos (como en TAACO)
-*   la información dada: pronombres, demostrativos y palabras con contenido cuyo lema ya se había usado
-*   la cohesión temporal: la repetición del tiempo y del modo de los verbos de oraciones contiguas
-*   la densidad de 273 marcadores del discurso españoles por clase - causales, adversativos, concesivos, temporales, aditivos, condicionales, reformulativos -, por tipo y por lugar: los que unen una oración con las anteriores o las partes de una oración
+Las medidas siguen Coh-Metrix en su adaptación española Coh-Metrix-Esp, y los marcadores del discurso se reparten en siete clases, de los causales y los adversativos a los reformulativos:
 
 ```python
 >>> from ests import CohesionStats
@@ -437,8 +357,6 @@ La cohesión referencial a la manera de Coh-Metrix y de su adaptación española
 (86.96, 43.48)
 ```
 
-El texto se analiza como para las estadísticas sintácticas, y el análisis sirve a la regla del `si` que no abre ninguna condición.
-
 Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/cohesion_stats/).
 
 </details>
@@ -448,7 +366,7 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/cohesion_s
 
 <br>
 
-Cuán raras son las palabras de un texto en la lengua, a la manera de TAALES: la frecuencia media, el rango y la dispersión de los lemas según el diccionario de frecuencias de Google Books Ngram, las proporciones de las bandas de frecuencia top-1000, 2000, 5000 y 10000, la sorpresa y la perplejidad, la densidad léxica, las proporciones de los nombres propios y de las abreviaturas. Las estadísticas según el diccionario lo necesitan descargado una vez.
+Las estadísticas siguen TAALES:
 
 ```python
 >>> from ests import LexicalStats
@@ -468,8 +386,6 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/lexical_st
 <summary><b>Métricas de estilo</b></summary>
 
 <br>
-
-Los indicadores SEO de Advego y Text.ru - náusea, contenido de agua, índice de spam, naturalidad según la ley de Zipf, densidad de palabras clave - y los marcadores del estilo burocrático contra los que advierten las guías de lenguaje claro en español: los sustantivos deverbales, las locuciones prepositivas del estilo administrativo, las expresiones parentéticas y los clichés.
 
 ```python
 >>> from ests import StyleStats
@@ -491,7 +407,7 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/style_stat
 
 <br>
 
-Las proporciones de las clases de sonidos, los grupos consonánticos, los hiatos, las sílabas abiertas, la dureza y los índices de aliteración y de asonancia, contados sobre los sonidos de una transcripción por reglas y no sobre las letras: la `h` es muda, `ll` y `rr` son un sonido.
+Las estadísticas cuentan los sonidos y no las letras: la `h` es muda, `ll` y `rr` son un sonido.
 
 ```python
 >>> from ests import PhonStats
@@ -510,7 +426,7 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/phon_stats
 
 <br>
 
-La escansión del verso español por su metro silábico: las sílabas métricas de un verso con la sinalefa y la ley del acento final, ajustadas al metro del poema; el metro, el perfil acentual y los tipos del endecasílabo; la rima consonante y asonante con su esquema, las estrofas y la forma de un poema. No hacen falta ni modelo ni diccionario.
+Las sílabas métricas de un verso tienen en cuenta la sinalefa y la ley del acento final y se ajustan al metro del poema; no hacen falta ni modelo ni diccionario.
 
 ```python
 >>> from ests import VerseStats
@@ -537,7 +453,7 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/verse_stat
 
 <br>
 
-`parse_document` da el documento que leen todas las clases: los tokens y las oraciones de [anySeg](https://github.com/SergeyShk/anySeg), las categorías gramaticales, los rasgos y los lemas de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de la oración y el árbol de dependencias de [esSyntax](https://github.com/SergeyShk/esSyntax). Un documento analizado una vez se pasa a varias clases, que lo leen tal cual:
+`parse_document` da el documento que leen todas las clases, con los análisis de esMorph en el contexto de la oración y el árbol de dependencias de esSyntax; un documento analizado una vez se pasa a varias clases, que lo leen tal cual:
 
 ```python
 >>> from ests import MorphStats, SyntaxStats, parse_document
@@ -558,15 +474,6 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/stats/syntax_sta
 <summary><b>Medidas de corpus</b></summary>
 
 <br>
-
-Las medidas de la lingüística de corpus que comparan corpus y describen el uso de una palabra:
-
-*   palabras clave de un corpus objetivo frente a uno de referencia o frente al diccionario de frecuencias de Google Books Ngram: la razón de verosimilitud con su valor p, Log Ratio, ji cuadrado, %DIFF, BIC, ELL y la razón de momios; por palabras o por n-gramas
-*   colocaciones por logDice, MI, MI³, t-score, Dice, razón de verosimilitud, NPMI y sensibilidad mínima; los colocados de una palabra a su izquierda o a su derecha
-*   la dispersión de una palabra por las partes de un texto: la DP de Gries, la DP normalizada, la D de Juilland, la D2 de Carroll, la S de Rosengren y la divergencia de Kullback-Leibler
-*   una concordancia KWIC por forma o por lema
-*   estilometría: las distancias entre textos por la Delta de Burrows y sus variantes, con la atribución de un texto a autores de referencia y la Delta móvil a lo largo de un texto, los marcadores de palabras preferidas y evitadas por Zeta y sus proporciones en segmentos, el ji cuadrado de Kilgarriff, la curva de Mendenhall y el perfil de las palabras funcionales
-*   la comparación de dos corpus por 210 rasgos de un texto en ventanas del mismo tamaño: la delta de Cliff, la d de Cohen y el AUC de cada rasgo, la prueba de Mann-Whitney con la corrección de Holm y un intervalo bootstrap de la diferencia de las medianas
 
 ```python
 >>> from ests import WordsExtractor
@@ -633,13 +540,6 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/datasets/spanish
 
 <br>
 
-*   [Ley de Zipf](https://sergeyshk.github.io/esTS/es/visualizers/zipf/) con la curva teórica y el ajuste de Zipf-Mandelbrot
-*   [Huella literaria](https://sergeyshk.github.io/esTS/es/visualizers/fingerprinting/)
-*   [Árbol de palabras](https://sergeyshk.github.io/esTS/es/visualizers/word_tree/)
-*   [Gráficos de corpus](https://sergeyshk.github.io/esTS/es/visualizers/corpus/): dispersión léxica, un diagrama de palabras clave, una red de colocaciones
-*   [Gráficos estilométricos](https://sergeyshk.github.io/esTS/es/visualizers/stylometry/): un dendrograma, las componentes principales y el escalamiento multidimensional por la Delta, los histogramas de las distancias dentro de un autor y entre autores, la Delta móvil, los segmentos por los marcadores de Zeta, las curvas de Mendenhall
-*   [Crecimiento del vocabulario y espectro de frecuencias](https://sergeyshk.github.io/esTS/es/visualizers/vocabulary/), [longitudes de las oraciones](https://sergeyshk.github.io/esTS/es/visualizers/sentences/) con una media móvil, el [ritmo de los versos](https://sergeyshk.github.io/esTS/es/visualizers/verse/) de un poema
-
 Los gráficos de matplotlib reciben los ejes `ax` y devuelven `Axes`; la red de colocaciones y el árbol de palabras los dibujan los ejecutables de Graphviz. La Delta coseno separa tres novelas de Galdós de tres de Unamuno:
 
 ```python
@@ -683,69 +583,9 @@ Más en la [documentación](https://sergeyshk.github.io/esTS/es/visualizers/zipf
 
 </details>
 
-## Desarrollo
-
-El proyecto usa [uv](https://docs.astral.sh/uv/) para gestionar las dependencias y [ruff](https://docs.astral.sh/ruff/) para el análisis y el formato del código.
-
-```bash
-git clone https://github.com/SergeyShk/esTS.git
-cd esTS
-
-make deps        # crear el entorno e instalar las dependencias
-make test        # ejecutar las pruebas y los ejemplos de los docstrings (doctest)
-make lint        # ruff + mypy
-```
-
-Ejecute `make help` para ver la lista completa de comandos.
-
-La documentación es bilingüe: las páginas en inglés son `docs/*.md` y las españolas `docs/*.es.md` junto a ellas ([mkdocs-static-i18n](https://github.com/ultrabug/mkdocs-static-i18n)); al editar una página, actualice las dos versiones.
-
-La versión instalada está en `ests.__version__`. Todas las excepciones heredan de `ests.EstsError` y de una clase integrada (`ValueError`, `TypeError`, `KeyError`, `OSError` o `RuntimeError`), así que `except ValueError` sigue funcionando. La biblioteca no imprime nada por su cuenta: sus mensajes van al logger `ests` y están en silencio por defecto. Más en la [documentación](https://sergeyshk.github.io/esTS/es/exceptions/).
-
-Antes de enviar cambios, instale los hooks que ejecutan los linters al hacer commit y las pruebas al hacer push:
-
-```bash
-uv run pre-commit install
-```
-
 ## Contribuir
 
-Los informes de errores, las ideas y los pull requests son bienvenidos en las [issues](https://github.com/SergeyShk/esTS/issues). El flujo de trabajo y las comprobaciones previas a un pull request están en [CONTRIBUTING.md](https://github.com/SergeyShk/esTS/blob/master/CONTRIBUTING.md); las normas de convivencia, en el [código de conducta](https://github.com/SergeyShk/esTS/blob/master/CODE_OF_CONDUCT.md).
-
-<details>
-<summary><b>Estructura del proyecto</b></summary>
-
-<br>
-
-*   **demo** - la demo en Hugging Face Spaces (Gradio)
-*   **docs** - documentación del proyecto
-*   **ests**:
-    *   basic_stats.py - estadísticas básicas del texto del núcleo anyTS con las sílabas del español
-    *   cohesion_stats.py - estadísticas de cohesión
-    *   lexical_stats.py - estadísticas de complejidad léxica
-    *   cli.py - el comando ests
-    *   corpus - medidas de la lingüística de corpus: palabras clave, colocaciones, dispersión, concordancia, estilometría, comparación de corpus
-    *   datasets - conjuntos de datos: literatura en español, sonetos en español, diccionario de frecuencias
-    *   constants.py - constantes de la lengua española y de las métricas
-    *   diversity_stats.py - métricas de diversidad léxica del núcleo anyTS sobre una cadena o un Document
-    *   exceptions.py - excepciones de la biblioteca
-    *   extractors.py - los extractores del núcleo anyTS con los tokenizadores del español, los párrafos de un texto
-    *   morph_stats.py - estadísticas morfológicas
-    *   readability_stats.py - métricas de legibilidad: las fórmulas del español sobre las del núcleo anyTS
-    *   report.py - el informe HTML de un texto
-    *   unadapted_readability_stats.py - fórmulas de legibilidad de otros idiomas
-    *   style_stats.py - métricas de estilo
-    *   phon_stats.py - fonoestadística
-    *   syntax_stats.py - estadísticas sintácticas
-    *   verse_stats.py - estadísticas del verso
-    *   syllables.py - silabificación y acento
-    *   utils.py - herramientas auxiliares
-    *   visualizers - gráficos: ley de Zipf, huella literaria, árbol de palabras, gráficos de corpus y estilométricos, crecimiento del vocabulario, longitudes de las oraciones, ritmo de los versos, resaltado del texto
-*   **examples** - cuadernos con ejemplos
-*   **scripts** - scripts que construyen los archivos de los conjuntos de datos, traen las páginas de anyTS de la documentación, comprueban las salidas de los cuadernos, comprueban la escansión en sonetos anotados a mano y dibujan la figura del proceso
-*   **tests** - pruebas que reproducen la estructura del paquete
-
-</details>
+Los informes de errores, las ideas y los pull requests son bienvenidos en las [issues](https://github.com/SergeyShk/esTS/issues). El entorno de desarrollo, las comprobaciones previas a un pull request y la organización del repositorio están en [CONTRIBUTING.md](https://github.com/SergeyShk/esTS/blob/master/CONTRIBUTING.md); las normas de convivencia, en el [código de conducta](https://github.com/SergeyShk/esTS/blob/master/CODE_OF_CONDUCT.md).
 
 ## Autores
 

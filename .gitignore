@@ -20,6 +20,8 @@ coverage.xml
 
 # Data and documentation
 ests_data
+benchmark_data
+.cache
 site/
 docs/core/
 

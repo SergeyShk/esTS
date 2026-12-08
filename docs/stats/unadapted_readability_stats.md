@@ -6,9 +6,9 @@ UnadaptedReadabilityStats(source, *, sents_extractor=None, words_extractor=None,
 
 --8<-- "stats/unadapted_readability_stats.md:UnadaptedReadabilityStats"
 
-The class extends the `UnadaptedReadabilityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/unadapted_readability_stats/) core with the [basic statistics](basic_stats.md) of esTS, which count the syllables and the letters of Spanish words and take the Spanish [`SentsExtractor`](../extractors/sentences.md) and [`WordsExtractor`](../extractors/words.md) by default. The `print_stats` table takes the English descriptions of the core, `anyts.constants.UNADAPTED_READABILITY_STATS_DESC`.
+The class extends the `UnadaptedReadabilityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/unadapted_readability_stats/) core with the [basic statistics](basic_stats.md) of esTS, which count the syllables and the letters of Spanish words. The `print_stats` table takes the English descriptions of the core, `anyts.constants.UNADAPTED_READABILITY_STATS_DESC`.
 
-The formulas are not calibrated for Spanish. Their values serve to compare Spanish texts with each other and with the results of these formulas in other tools, but they give no Spanish grade: a Spanish word has more syllables than the English ones the formulas were fitted on, so the formulas of syllables read a Spanish text as harder - on 60 windows of 1000 words of the prose of the [corpus of literature](../datasets/spanishliterature.md), with 1.96 syllables per word, the median FORCAST is 13.2 and the median Linsear Write 13.7, against a [consensus grade](readability_stats.md#consensus_grade) of 5.0 of the Spanish formulas. These formulas therefore have no reading scales, `describe` gives `None` for them, and they do not enter the consensus grade. The formulas with coefficients for Spanish are in [`ReadabilityStats`](readability_stats.md).
+The formulas are not calibrated for Spanish. Their values serve to compare Spanish texts with each other and with the results of these formulas in other tools, but they give no Spanish grade: a Spanish word has more syllables than the English ones the formulas were fitted on, so the formulas of syllables read a Spanish text as harder. These formulas therefore have no reading scales, `describe` gives `None` for them, and they do not enter the [consensus grade](readability_stats.md#consensus_grade). The formulas with coefficients for Spanish are in [`ReadabilityStats`](readability_stats.md).
 
 In Spanish the words without syllables are the numbers, the abbreviations without a vowel (`D.`, `Sr.`, `km`) and the interjections without a vowel (`pst`, `sh`); the conjunctions `y` and `e` and the preposition `a` have one syllable.
 
@@ -217,7 +217,7 @@ Here ASL is the mean number of words per sentence, ASW the mean number of syllab
 
 ## Methods
 
-The methods `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), `print_stats` and `describe` are those of the [statistics interface](https://sergeyshk.github.io/anyTS/stats/stats/) of the anyTS core; the formulas have no scales, and `describe` gives `None` for any of them.
+The methods `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), `print_stats` and `describe` are those of the [statistics interface](https://sergeyshk.github.io/anyTS/stats/stats/) of the anyTS core.
 
 === "Code"
 

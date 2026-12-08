@@ -438,6 +438,18 @@ def test_grade_to_age(grade, expected):
     assert grade_to_age(grade) == expected
 
 
+def test_grade_to_age_levels():
+    levels = ((1, 6, "primaria", "6-12 años"),)
+    assert (
+        grade_to_age(4, levels=levels, above=("secundaria", "más de 12 años"))
+        == "primaria (6-12 años)"
+    )
+    assert (
+        grade_to_age(7, levels=levels, above=("secundaria", "más de 12 años"))
+        == "secundaria (más de 12 años)"
+    )
+
+
 def test_describe_grade(rs):
     assert rs.describe_grade() == grade_to_age(rs.consensus_grade)
     assert rs.describe_grade("sol_grade") == grade_to_age(rs.sol_grade)

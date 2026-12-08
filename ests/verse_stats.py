@@ -133,8 +133,8 @@ class VerseStats(Stats):
         fitted to it by the fewest hiatuses, diereses and synaereses, a compound
         verse (VERSE_HEMISTICHS) by its hemistichs; it is None if more than a
         tenth of the lines (VERSE_MAX_DEVIATIONS) are off it. A line rhymes with
-        a line of the RHYME_WINDOW lines before it in full (consonante) or, in
-        a poem rhymed by assonance or on alternate lines, by assonance
+        a line at most RHYME_WINDOW lines away in full (consonante) or, in a
+        poem rhymed by assonance or on alternate lines, by assonance
         (asonante). A rhyme scheme is upper case for arte mayor
         (VERSE_ARTE_MAYOR syllables and more), lower case for arte menor and a
         hyphen for an unrhymed line: ABBA ABBA CDC DCD, aBabB, -a-a. Stanzas
@@ -169,8 +169,8 @@ class VerseStats(Stats):
 
     Arguments:
         source (str|Document): Data source (a string or a Document)
-        seseo (bool): Pronounce c and z before e and i as s in the rhyme, as in
-            Andalusia and in America: voz - dos, caza - casa
+        seseo (bool): Pronounce z, and c before e and i, as s in the rhyme, as
+            in Andalusia and in America: voz - dos, caza - casa
 
     Attributes:
         lines (tuple[str]): Lines with Spanish words
@@ -843,7 +843,7 @@ def _rhyme_sounds(tail: str, seseo: bool) -> str:
     Sounds of the end of a word for a full rhyme
 
     Description:
-        The letters of one sound are one symbol: b and v, c, k and qu, c and z
+        The letters of one sound are one symbol: b and v, c, k and qu, z and c
         before e and i (s with seseo), g before e and i and j, ll and y before
         a vowel (yeísmo); h is silent, as the u of gue and gui, the tap r and
         the trill rr differ, and the accents are left out
@@ -1240,7 +1240,7 @@ def rhyme_scheme(text: str, *, seseo: bool = False) -> str:
 
     Arguments:
         text (str): Text of a poem
-        seseo (bool): Pronounce c and z before e and i as s in the rhyme
+        seseo (bool): Pronounce z, and c before e and i, as s in the rhyme
 
     Returns:
         str: Schemes of the stanzas separated by spaces, the letters in the

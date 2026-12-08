@@ -12,9 +12,7 @@ Excepciones:
 - `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`, un `parse` que no devuelve un `Document`, un `analyze` que no da objetos `MorphWord`;
 - `SourceError` - palabras sin categorías gramaticales, una fuente sin palabras.
 
-La clase extiende el `MorphStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/morph_stats/) con la capa del español y los [marcadores del español](#markers); las estadísticas se calculan al crear el objeto. En esTS la fuente de datos es un texto o un `Document`: un texto recibe los análisis de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de sus oraciones, los mismos que da [`parse_document`](syntax_stats.md#parse_document), y un `Document` debe llevar las categorías gramaticales y los lemas. Las palabras son las del documento con una letra o una cifra: las palabras de una contracción y de un verbo con clíticos son palabras aparte (`del` - `de` + `el`, `dámelo` - `da` + `me` + `lo`). Las tablas de `print_stats` y `print_markers` toman las descripciones de `MORPHOLOGY_STATS_DESC` y `MORPHOLOGY_MARKERS_DESC` de `ests.constants`.
-
-Además, en esTS un `Document` sin los lemas lanza `SourceError`.
+La clase extiende el `MorphStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/morph_stats/) con la capa del español y los [marcadores del español](#markers); las estadísticas se calculan al crear el objeto. Un texto recibe los análisis de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de sus oraciones, los mismos que da [`parse_document`](syntax_stats.md#parse_document), y un `Document` debe llevar las categorías gramaticales y los lemas: uno sin los lemas lanza `SourceError`. Un verbo con clíticos da palabras aparte, como una contracción (`dámelo` - `da` + `me` + `lo`). Las tablas de `print_stats` y `print_markers` toman las descripciones de `MORPHOLOGY_STATS_DESC` y `MORPHOLOGY_MARKERS_DESC` de `ests.constants`.
 
 === "Código"
 
@@ -78,7 +76,7 @@ En esTS las estadísticas son `case`, ..., `verb_form` de la [tabla de abajo](#s
 
 ## Estadísticas { #statistics }
 
-Cada estadística es un atributo del objeto, una tupla de los valores de un rasgo por palabra (`None` para una palabra a la que el análisis no da ningún valor del rasgo), y `get_stats` devuelve las distribuciones de sus valores. Los valores son las columnas `upos` y `feats` del documento: los análisis de esMorph en el contexto de la oración para una cadena, la anotación de un `Document`. Las estadísticas son la categoría gramatical y los quince rasgos de `MORPHOLOGY_FEATURES`; el valor `Unknown` de las tablas impresas significa que el análisis no dio a la palabra ningún valor del rasgo. Los demás rasgos de la anotación (`AdvType`, `Foreign`, `NumForm`, `Number[psor]`, `PrepCase`, `Typo`, `PunctSide`, `PunctType`) no se cuentan, pero quedan en `tags`.
+Las estadísticas son la categoría gramatical y los quince rasgos de `MORPHOLOGY_FEATURES`; el valor `Unknown` de las tablas impresas significa que el análisis no dio a la palabra ningún valor del rasgo. Los demás rasgos de la anotación (`Abbr`, `ExtPos`, `Foreign`, `NumForm`, `Number[psor]`, `PrepCase`, `Typo`) no se cuentan, pero quedan en `tags`.
 
 | Estadística | Rasgo | Valores |
 | :---------- | :---- | :------ |
@@ -99,10 +97,10 @@ Cada estadística es un atributo del objeto, una tupla de los valores de un rasg
 | `tense` | Tiempo verbal | `Pres`, `Past`, `Imp`, `Fut` |
 | `verb_form` | Forma verbal | `Fin`, `Inf`, `Part`, `Ger` |
 
-Un rasgo con varios valores conserva la forma de CoNLL-U: `usted` tiene `case` igual a `Acc,Nom`. `print_stats` nombra los valores según `MORPHOLOGY_STATS_DESC` de `ests.constants`, y un valor así, con los nombres de sus partes unidos por una barra: «Accusative / Nominative».
+Un rasgo con varios valores conserva la forma de CoNLL-U: `usted` tiene `case` igual a `Acc,Nom`, «Accusative / Nominative» en `print_stats`.
 
 !!! warning "Aviso"
-    Las estadísticas valen lo que vale la anotación. esMorph analiza un verbo con clíticos como el verbo y sus pronombres (`dámelo` - el imperativo de `dar` con `me` y `lo`), pero lee como indicativo el imperativo de `tú` que tiene la forma del indicativo (`Abre la ventana`): en el conjunto de prueba de [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) encuentra 6 de sus 26 imperativos, de modo que `p_imperative` se queda corto y `p_indicative` absorbe las órdenes.
+    Las estadísticas valen lo que vale la anotación. esMorph analiza un verbo con clíticos como el verbo y sus pronombres (`dámelo` - el imperativo de `dar` con `me` y `lo`), pero lee como indicativo el imperativo de `tú` que tiene la forma del indicativo (`Abre la ventana`): en el conjunto de prueba de [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) encuentra 8 de sus 26 imperativos, de modo que `p_imperative` se queda corto y `p_indicative` absorbe las órdenes.
 
 <div class="metric-card" markdown>
 
@@ -122,13 +120,13 @@ Las proporciones de las formas que marcan el registro de un texto español, cada
 | `p_mente_adverbs` | de los adverbios en `-mente` | adverbios |
 | `p_diminutives` | de los diminutivos | sustantivos, adjetivos y adverbios |
 
-Los cuatro primeros marcadores comparten la base de las formas personales y suman uno salvo que la anotación deje alguna forma personal sin modo o le dé varios (`Mood=Ind,Sub`, que cuenta en la proporción de cada uno; esMorph no los da). Los tres siguientes comparten la base de todas las formas verbales de verbos y auxiliares: un participio que la anotación etiqueta como adjetivo (`la casa pintada`) queda fuera de la base, los de los tiempos compuestos y la pasiva (`he leído`, `fue escrito`) quedan dentro.
+Los cuatro primeros marcadores comparten la base de las formas personales y suman uno salvo que la anotación deje alguna forma personal sin modo o le dé varios. Los tres siguientes comparten la base de todas las formas verbales de verbos y auxiliares: un participio que la anotación etiqueta como adjetivo (`la casa pintada`) queda fuera de la base, los de los tiempos compuestos y la pasiva (`he leído`, `fue escrito`) quedan dentro.
 
-Los pronombres clíticos (`ENCLITICS`) van tras el infinitivo, el gerundio y el imperativo (`dámelo`, `escribirle`, `diciéndole`) y ante las otras formas (`se lo dijo`, `me ha visto`), y la lengua literaria antigua los pone también tras una forma personal (`pasábanse`, `díjole`), así que `p_enclitics` mide ese registro y las órdenes de un diálogo. Una forma tiene enclíticos cuando el segmentador anySeg divide su token en el verbo y sus pronombres (`dale` - `da` + `le`) o el primer análisis de esMorph como verbo tiene pronombres detrás (`pasábanse`) (`ests.morph_stats.has_enclitics`); el imperfecto de subjuntivo en `-se` (`hablase`) es una sola palabra. Una forma sigue a proclíticos cuando la palabra anterior es un pronombre clítico que es un token propio (`ests.morph_stats.has_proclitics`), así que en un tiempo compuesto los pronombres cuentan para el auxiliar (`se ha ido`). En el corpus de literatura (caracteres 2000 a 22 000 de cada obra) las medianas de `p_enclitics` son el 8,8 % de las formas verbales en prosa, el 8,2 % en teatro, el 7,7 % en periodismo y el 3,9 % en verso, las de `p_proclitics` el 18 %, 19 %, 13 % y 12 %.
+Los pronombres clíticos (`ENCLITICS`) van tras el infinitivo, el gerundio y el imperativo (`dámelo`, `escribirle`, `diciéndole`) y ante las otras formas (`se lo dijo`, `me ha visto`), y la lengua literaria antigua los pone también tras una forma personal (`pasábanse`, `díjole`), así que `p_enclitics` mide ese registro y las órdenes de un diálogo. Una forma tiene enclíticos cuando su token reúne el verbo y sus pronombres (`dale`, `pasábanse`; `ests.morph_stats.has_enclitics`), y sigue a proclíticos cuando la palabra anterior es un pronombre clítico que es un token propio (`ests.morph_stats.has_proclitics`), así que en un tiempo compuesto los pronombres cuentan para el auxiliar (`se ha ido`). En el corpus de literatura las medianas de `p_enclitics` son el 8,8 % de las formas verbales en prosa, el 8,2 % en teatro, el 7,7 % en periodismo y el 3,9 % en verso, las de `p_proclitics` el 18 %, 19 %, 13 % y 12 %.
 
-La base de `p_ser` son solo los usos copulativos, leídos de la morfología: `ser` ante un participio y `estar` ante un gerundio, con adverbios y pronombres entre ellos, son los auxiliares de la pasiva y de la perífrasis progresiva (`fue escrito`, `es financiado`, `está cantando`) y quedan fuera, mientras que `es alta`, `está cansada` y `lo importante es que vengas` cuentan. La regla no necesita análisis sintáctico, así que un texto y un `Document` sin análisis sintáctico también tienen el marcador; un participio que el etiquetador lee como adjetivo (`fue muy bien recibido`) deja su `ser` como cópula.
+La base de `p_ser` son solo los usos copulativos: `ser` ante un participio y `estar` ante un gerundio son los auxiliares de la pasiva y de la perífrasis progresiva (`fue escrito`, `es financiado`, `está cantando`) y quedan fuera, mientras que `es alta`, `está cansada` y `lo importante es que vengas` cuentan.
 
-Un diminutivo es un sustantivo, un adjetivo o un adverbio cuyo análisis de esMorph con su categoría gramatical y su lema es el diminutivo de otra palabra (`gatito` - `gato`, `poquito` - `poco`, `ahorita` - `ahora`; `ests.morph_stats.is_diminutive`), una marca que esMorph toma del Wikcionario. Una forma que el diccionario da como palabra propia no lo es (`bolsillo`, `cigarrillo`, `tomillo`, `granito`), ni tampoco un diminutivo que le falta (`pajarito`); de 100 palabras que marca como diminutivos en el corpus de literatura, unas 96 lo son, y los errores son formas con significado propio (`patillas`, `trompetilla`, `en puntillos`). El marcador es raro: según la mediana, el 0,34 % de los sustantivos, adjetivos y adverbios en prosa y el 0,11 % en verso, ninguno en teatro y periodismo (300 fragmentos de `SpanishLiterature`).
+Un diminutivo es un sustantivo, un adjetivo o un adverbio que esMorph marca como diminutivo de otra palabra (`gatito` - `gato`, `poquito` - `poco`, `ahorita` - `ahora`; `ests.morph_stats.is_diminutive`), una marca que toma del Wikcionario. Una forma que el diccionario da como palabra propia no lo es (`bolsillo`, `cigarrillo`, `tomillo`, `granito`), ni tampoco un diminutivo que le falta (`pajarito`); de 100 palabras que marca como diminutivos en el corpus de literatura, unas 96 lo son, y los errores son formas con significado propio (`patillas`, `trompetilla`, `en puntillos`). El marcador es raro: según la mediana, el 0,34 % de los sustantivos, adjetivos y adverbios en prosa y el 0,11 % en verso, ninguno en teatro y periodismo.
 
 === "Código"
 
@@ -166,7 +164,7 @@ Un diminutivo es un sustantivo, un adjetivo o un adverbio cuyo análisis de esMo
 <!-- core: stats/morph_stats.md:MorphStats-print_stats a935578 -->
 `print_stats(*stats, filter_none=False)` muestra una tabla para cada estadística elegida: las descripciones de sus valores desde el más frecuente, con el número de las palabras. Un valor de varios une las descripciones de sus partes con una barra. Una estadística desconocida lanza `UnknownStatError`.
 
-El ejemplo del principio de la página muestra dos de las tablas. `to_dataframe`, [`by_parts`](basic_stats.md#by_parts) y `describe` son los de la [interfaz de las estadísticas](https://sergeyshk.github.io/anyTS/stats/stats/) del núcleo anyTS; las estadísticas morfológicas no tienen escalas, así que `describe` da `None`.
+`to_dataframe`, [`by_parts`](basic_stats.md#by_parts) y `describe` son los de la [interfaz de las estadísticas](https://sergeyshk.github.io/anyTS/stats/stats/) del núcleo anyTS; las estadísticas morfológicas no tienen escalas, así que `describe` da `None`.
 
 === "Código"
 

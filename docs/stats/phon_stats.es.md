@@ -13,7 +13,7 @@ Excepciones:
 - `SourceError` - una fuente sin palabras;
 - `ParameterError` - una ventana que no es un entero de al menos 2.
 
-La clase extiende el `PhonStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/phon_stats/) con los sonidos del español. Los sonidos son los de la transcripción de las palabras ([`transcribe`](#transcribe)), no sus letras: `ch`, `ll`, `rr` y `qu` son un sonido, la `h` y la `u` de `que` y `gui` ninguno, y la `x` dos. La pronunciación es la del estándar de España: yeísmo (`ll` e `y` son un solo sonido) y distinción (`c` ante `e` e `i` y `z` son θ, distinta de `s`). Las clases de los sonidos son las constantes de `ests.constants` de la tabla siguiente. Las sílabas son las de [`syllabify`](../syllables.md#syllabify), por las reglas ortográficas, y un hiato son dos vocales en dos sílabas vecinas de una palabra (`po-e-ta`, `dí-a`, `bú-ho`). Las palabras de una cadena las extrae el [`WordsExtractor`](../extractors/words.md) español; sin extractor, las palabras de un `Document` salen de sus tokens. No hace falta ningún modelo entrenado. La tabla de `print_stats` lleva las descripciones inglesas del núcleo, `anyts.constants.PHON_STATS_DESC`.
+La clase extiende el `PhonStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/phon_stats/) con los sonidos del español. Los sonidos son los de la transcripción de las palabras ([`transcribe`](#transcribe)), no sus letras: `ch`, `ll`, `rr` y `qu` son un sonido, la `h` y la `u` de `que` y `gui` ninguno, y la `x` dos. La pronunciación es la del estándar de España: yeísmo (`ll` e `y` son un solo sonido) y distinción (`c` ante `e` e `i` y `z` son θ, distinta de `s`). Las clases de los sonidos son las constantes de `ests.constants` de la tabla siguiente. Las sílabas son las de [`syllabify`](../syllables.md#syllabify), por las reglas ortográficas. No hace falta ningún modelo entrenado. La tabla de `print_stats` lleva las descripciones inglesas del núcleo, `anyts.constants.PHON_STATS_DESC`.
 
 | Clase | Sonidos | Constante |
 | :---- | :------ | :-------- |
@@ -135,7 +135,7 @@ Transcribe una palabra en sus sonidos, los que cuenta `PhonStats`. La palabra se
 | `x`; `x` al principio de una palabra | k s; s | `examen` - e k s a m e n, `xilófono` - s i l o f o n o |
 | `w` | u | `whisky` - u i s k i |
 
-La pronunciación es la del estándar de España, con yeísmo y distinción. Una regla lee la grafía de una palabra, no su historia: la `x` de `México` es k s, como en `examen`.
+Una regla lee la grafía de una palabra, no su historia: la `x` de `México` es k s, como en `examen`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -231,7 +231,7 @@ $$
 calc_consonant_clusters(text)
 ```
 
-La distribución de los grupos consonánticos de las palabras por longitud, el atributo `c_clusters`. Un grupo es una secuencia de sonidos consonánticos dentro de una palabra, a través de las sílabas, incluida una consonante suelta entre vocales o en el borde de una palabra: `instrumento` tiene los grupos n s t r (4), m (1) y n t (2). Los dígrafos son un sonido (`calle`, `perro`, `chico`), y la `x` son dos (`extra` - k s t r). `p_heavy_clusters` es la proporción de los grupos pesados:
+La distribución de los grupos consonánticos de las palabras por longitud, el atributo `c_clusters`. Un grupo es una secuencia de sonidos consonánticos dentro de una palabra, a través de las sílabas, incluida una consonante suelta entre vocales o en el borde de una palabra: `instrumento` tiene los grupos n s t r (4), m (1) y n t (2). `p_heavy_clusters` es la proporción de los grupos pesados:
 
 $$
 \frac{\textrm{Número de grupos de 3 consonantes o más}}{\textrm{Número de grupos}}
@@ -308,7 +308,7 @@ Excepciones:
 <!-- core: stats/phon_stats.md:PhonStats-junctions f350508 -->
 Una juntura son dos palabras de una oración sin nada más que espacios entre ellas: un signo, como una coma, un salto de línea o el final de una oración, no forma ninguna, y tampoco una palabra solo de consonantes, como una abreviatura que se lee por sus letras, salvo la de una sola consonante. Una juntura tiene un hiato cuando el último sonido de las clases de la primera palabra y el primero de la segunda son vocales, sin que la segunda sea de `glides`, y un grupo pesado cuando las consonantes del final de la primera palabra y del principio de la segunda, si las dos palabras tienen alguna, suman `JUNCTION_CLUSTER_LEN` (4) o más. Las proporciones son las de todas las junturas del texto, por los sonidos de `transcribe`; con un extractor de palabras, las junturas siguen siendo las del documento de la fuente.
 
-En esTS ninguna vocal es de `glides`, así que dos vocales que se encuentran entre palabras forman siempre un hiato (`la abuela`, `vio el`), también con una `h` muda entre ellas (`la hora`), y la `x` son dos consonantes: `fénix brillar` junta k s y b r, cuatro. El español lee la mayoría de estas vocales como una sola sílaba, una sinalefa (`la‿a-bue-la`): en 15 005 versos de los [sonetos](../datasets/spanishsonnets.md), [`VerseStats`](verse_stats.md) une el 94% de las vocales que se encuentran entre palabras. Así que `p_junction_hiatus` es la proporción de las junturas abiertas a una sinalefa, no de los hiatos que se oyen. Una juntura de cuatro consonantes o más es rara en español: en 300 fragmentos del corpus de literatura `p_junction_clusters` es mayor que 0 en 29, así que los textos se distinguen sobre todo por `p_junction_hiatus` (mediana 0,198).
+En esTS ninguna vocal es de `glides`, así que dos vocales que se encuentran entre palabras forman siempre un hiato (`la abuela`, `vio el`), también con una `h` muda entre ellas (`la hora`), y la `x` son dos consonantes: `fénix brillar` junta k s y b r, cuatro. El español lee la mayoría de estas vocales como una sola sílaba, una sinalefa (`la‿a-bue-la`): en 15 005 versos de los [sonetos](../datasets/spanishsonnets.md), [`VerseStats`](verse_stats.md) une el 94 % de las vocales que se encuentran entre palabras. Así que `p_junction_hiatus` es la proporción de las junturas abiertas a una sinalefa, no de los hiatos que se oyen. Una juntura de cuatro consonantes o más es rara en español: en 300 fragmentos del corpus de literatura `p_junction_clusters` es mayor que 0 en 29, así que los textos se distinguen sobre todo por `p_junction_hiatus` (mediana 0,198).
 
 === "Código"
 
@@ -351,7 +351,7 @@ La entropía de los patrones CV de una lista de palabras: cuanto más alta, más
 cv_pattern(word)
 ```
 
-El patrón CV de una palabra o de una sílaba: las vocales se escriben V y las consonantes C, sobre los sonidos de la transcripción - `queso` es CVCV, `hora` VCV, `examen` VCCVCVC. Una sílaba se lee como una palabra por sí sola, así que su `x` inicial es s, como al comienzo de una palabra: `xi` es CV, mientras que la sílaba `xi` de `México` cuenta como CCV en `PhonStats`.
+El patrón CV de una palabra o de una sílaba: las vocales se escriben V y las consonantes C, sobre los sonidos de la transcripción - `queso` es CVCV, `hora` VCV, `examen` VCCVCVC. Una sílaba se lee como una palabra por sí sola, así que su `x` inicial es s, como al comienzo de una palabra: `xi` es CV.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -447,7 +447,7 @@ y el número esperado es la suma de estas probabilidades sobre los rasgos multip
 
 Unas palabras que no son una lista de cadenas o de colecciones de cadenas y unos rasgos que no son una colección de cadenas lanzan `SourceTypeError`, y un `window_len` que no es un entero de al menos 2, `ParameterError`.
 
-Con las palabras en orden aleatorio los índices valen 1 de media: los 150 libros del [corpus de literatura](../datasets/spanishliterature.md) con sus palabras barajadas dan de 0,98 a 1,02. En los libros tal como están escritos el índice de aliteración queda algo por debajo de 1 tanto en verso como en prosa, de 0,90 a 0,99 con una mediana de 0,95, y el de asonancia cerca de 1, de 0,99 a 1,01: en un libro entero las palabras vecinas comparten una consonante algo menos a menudo que al azar. Los 4259 [sonetos](../datasets/spanishsonnets.md) dan medianas de 0,92 y 0,98, con gran dispersión en textos tan cortos (de 0,59 a 1,30 la aliteración). Las repeticiones de un poema son locales, y los lugares donde se agrupan los muestra la capa `alliteration` del [resaltado](../visualizers/highlight.md).
+En los 150 libros del [corpus de literatura](../datasets/spanishliterature.md) el índice de aliteración queda algo por debajo de 1 tanto en verso como en prosa, de 0,90 a 0,99 con una mediana de 0,95, y el de asonancia cerca de 1, de 0,99 a 1,01: en un libro entero las palabras vecinas comparten una consonante algo menos a menudo que al azar. Los 4259 [sonetos](../datasets/spanishsonnets.md) dan medianas de 0,92 y 0,98, con gran dispersión en textos tan cortos (de 0,59 a 1,30 la aliteración). Las repeticiones de un poema son locales, y los lugares donde se agrupan los muestra la capa `alliteration` del [resaltado](../visualizers/highlight.md).
 
 === "Código"
 

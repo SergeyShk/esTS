@@ -6,7 +6,7 @@ PhonStats(source, *, words_extractor=None, window_len=3)
 
 --8<-- "stats/phon_stats.md:PhonStats"
 
-The class extends the `PhonStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/phon_stats/) core with the sounds of Spanish. The sounds are those of the transcription of the words ([`transcribe`](#transcribe)), not their letters: `ch`, `ll`, `rr` and `qu` are one sound, `h` and the `u` of `que` and `gui` none, and `x` two. The pronunciation is the one of the standard of Spain: yeísmo (`ll` and `y` are one sound) and distinción (`c` before `e` and `i` and `z` are θ, apart from `s`). The classes of the sounds are the constants of `ests.constants` in the table below. The syllables are those of [`syllabify`](../syllables.md#syllabify), by the orthographic rules, and a hiatus is two vowels in two neighbouring syllables of a word (`po-e-ta`, `dí-a`, `bú-ho`). The words of a string are extracted by the Spanish [`WordsExtractor`](../extractors/words.md); without an extractor the words of a `Document` come from its tokens. No trained model is needed. The `print_stats` table has the English descriptions of the core, `anyts.constants.PHON_STATS_DESC`.
+The class extends the `PhonStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/phon_stats/) core with the sounds of Spanish. The sounds are those of the transcription of the words ([`transcribe`](#transcribe)), not their letters: `ch`, `ll`, `rr` and `qu` are one sound, `h` and the `u` of `que` and `gui` none, and `x` two. The pronunciation is the one of the standard of Spain: yeísmo (`ll` and `y` are one sound) and distinción (`c` before `e` and `i` and `z` are θ, apart from `s`). The classes of the sounds are the constants of `ests.constants` in the table below. The syllables are those of [`syllabify`](../syllables.md#syllabify), by the orthographic rules. No trained model is needed. The `print_stats` table has the English descriptions of the core, `anyts.constants.PHON_STATS_DESC`.
 
 | Class | Sounds | Constant |
 | :---- | :----- | :------- |
@@ -110,7 +110,7 @@ Transcribes a word into its sounds, those `PhonStats` counts. The word is split 
 | `x`; `x` at the start of a word | k s; s | `examen` - e k s a m e n, `xilófono` - s i l o f o n o |
 | `w` | u | `whisky` - u i s k i |
 
-The pronunciation is the one of the standard of Spain, with yeísmo and distinción. A rule reads the spelling of a word, not its history: the `x` of `México` is k s, as in `examen`.
+A rule reads the spelling of a word, not its history: the `x` of `México` is k s, as in `examen`.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -177,7 +177,7 @@ The functions of the cards are imported from `ests.phon_stats`; they take words 
 calc_consonant_clusters(text)
 ```
 
-The distribution of the consonant clusters of the words by length, the attribute `c_clusters`. A cluster is a run of consonant sounds inside a word, across the syllables, a single consonant between vowels or at the edge of a word included: `instrumento` has the clusters n s t r (4), m (1) and n t (2). The digraphs are one sound (`calle`, `perro`, `chico`), and `x` is two (`extra` - k s t r). `p_heavy_clusters` is the share of the heavy clusters:
+The distribution of the consonant clusters of the words by length, the attribute `c_clusters`. A cluster is a run of consonant sounds inside a word, across the syllables, a single consonant between vowels or at the edge of a word included: `instrumento` has the clusters n s t r (4), m (1) and n t (2). `p_heavy_clusters` is the share of the heavy clusters:
 
 $$
 \frac{\textrm{Number of clusters of 3 consonants or more}}{\textrm{Number of clusters}}
@@ -291,7 +291,7 @@ The entropy of the CV patterns of a list of words: the higher it is, the more va
 cv_pattern(word)
 ```
 
-The CV pattern of a word or a syllable: the vowels are written V and the consonants C, over the sounds of the transcription - `queso` is CVCV, `hora` VCV, `examen` VCCVCVC. A syllable is read as a word of its own, so its initial `x` is s, as at the start of a word: `xi` is CV, while the syllable `xi` of `México` counts as CCV in `PhonStats`.
+The CV pattern of a word or a syllable: the vowels are written V and the consonants C, over the sounds of the transcription - `queso` is CVCV, `hora` VCV, `examen` VCCVCVC. A syllable is read as a word of its own, so its initial `x` is s, as at the start of a word: `xi` is CV.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -364,7 +364,7 @@ Raises:
 
 --8<-- "stats/phon_stats.md:calc_repetition_index-parameters"
 
-For words in random order the indices average to 1: the 150 books of the [corpus of literature](../datasets/spanishliterature.md) with their words shuffled give 0.98 to 1.02. On the books as written the index of alliteration is a little below 1 for verse and prose alike, 0.90 to 0.99 with a median of 0.95, and the index of assonance about 1, 0.99 to 1.01: over a whole book neighbouring words share a consonant a little less often than chance. The 4,259 [sonnets](../datasets/spanishsonnets.md) give medians of 0.92 and 0.98, with a wide spread over such short texts (0.59 to 1.30 for alliteration). The repetitions of a poem are local, and the places where they gather are shown by the layer `alliteration` of the [highlighting](../visualizers/highlight.md).
+On the 150 books of the [corpus of literature](../datasets/spanishliterature.md) the index of alliteration is a little below 1 for verse and prose alike, 0.90 to 0.99 with a median of 0.95, and the index of assonance about 1, 0.99 to 1.01: over a whole book neighbouring words share a consonant a little less often than chance. The 4,259 [sonnets](../datasets/spanishsonnets.md) give medians of 0.92 and 0.98, with a wide spread over such short texts (0.59 to 1.30 for alliteration). The repetitions of a poem are local, and the places where they gather are shown by the layer `alliteration` of the [highlighting](../visualizers/highlight.md).
 
 === "Code"
 

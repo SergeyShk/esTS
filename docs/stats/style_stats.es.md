@@ -15,7 +15,7 @@ Excepciones:
 - `SourceError` - una fuente sin palabras;
 - `ParameterError` - un `top_n` que no es un entero de al menos uno.
 
-La clase extiende el `StyleStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/style_stats/) con los ganchos del español, descritos en las tarjetas de las métricas: las palabras vacías, las locuciones prepositivas, las expresiones parentéticas y los clichés contra los que advierten las guías de lenguaje claro en español, que se encuentran con sus contracciones y las formas de sus verbos, y los sustantivos derivados de un verbo entre los sustantivos. Las palabras de una cadena las extrae el [`WordsExtractor`](../extractors/words.md) del español y no se lematizan, así que las formas de una palabra cuentan como palabras distintas, como en Advego; para calcular por lemas, pase un `WordsExtractor` con `use_lexemes=True` y `lowercase=True`. La tabla de `print_stats` toma las descripciones de `ests.constants.STYLE_STATS_DESC`.
+La clase extiende el `StyleStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/style_stats/) con los ganchos del español, descritos en las tarjetas de las métricas: las palabras vacías, las locuciones prepositivas, las expresiones parentéticas y los clichés contra los que advierten las guías de lenguaje claro en español, que se encuentran con sus contracciones y las formas de sus verbos, y los sustantivos derivados de un verbo entre los sustantivos. Las palabras no se lematizan, así que las formas de una palabra cuentan como palabras distintas, como en Advego; para calcular por lemas, pase un [`WordsExtractor`](../extractors/words.md) con `use_lexemes=True` y `lowercase=True`. La tabla de `print_stats` toma las descripciones de `ests.constants.STYLE_STATS_DESC`.
 
 Los sustantivos deverbales necesitan las categorías gramaticales y los lemas: un `Document` da su propia anotación, también cuando un extractor toma su texto, y una cadena recibe los de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de sus oraciones la primera vez que se lee `verbal_nouns` o [`markers()`](#methods); las demás métricas de una cadena no necesitan análisis. Además de las excepciones anteriores, leer `verbal_nouns` o `markers()` lanza `SourceError` para un `Document` sin las categorías gramaticales o los lemas.
 
@@ -138,7 +138,7 @@ La norma de Advego es como máximo 7, en la práctica 1-5.
 calc_academic_nausea(text, *, top_n=10, stopwords=None)
 ```
 
-La proporción de las apariciones de las `top_n` palabras significativas más frecuentes entre todas las palabras, en porcentaje. La fórmula exacta de Advego no se ha publicado. Con las palabras vacías, las diez primeras de casi cualquier texto serían `de`, `la`, `que`, `el`, y su náusea quedaría por encima de la norma. La norma de Advego es 5-15%, para textos de varios cientos de palabras: en un texto corto las diez primeras son una parte grande de las palabras, sea cual sea el estilo.
+La proporción de las apariciones de las `top_n` palabras significativas más frecuentes entre todas las palabras, en porcentaje. Con las palabras vacías, las diez primeras de casi cualquier texto serían `de`, `la`, `que`, `el`, y su náusea quedaría por encima de la norma. La norma de Advego es 5-15 %.
 
 $$
 100 \cdot \frac{\sum_{w \in \textrm{top}_n} f_w}{\textrm{Número de palabras}}
@@ -165,7 +165,7 @@ Las `top_n` palabras más frecuentes sin las palabras vacías, las que cuenta la
 is_stopword(word)
 ```
 
-Si una palabra es una palabra vacía, sin distinguir mayúsculas: las 265 formas de `ests.constants.STOPWORDS` - las clases cerradas de la gramática: artículos y demás determinantes (`este`, `cada`, `mucho`), pronombres (`él`, `cuyo`, `nadie`), preposiciones, conjunciones e interjecciones, con los adverbios que señalan, relacionan o preguntan (`aquí`, `así`, `dónde`) y los que niegan, afirman o focalizan (`no`, `solo`, `también`) - y las expresiones parentéticas de una palabra de `PARENTHETICALS` (`finalmente`, `naturalmente`). Se incluyen las formas de la ortografía antigua (`á`, `ó`, `tí`). `StyleStats` la usa para la náusea académica sin `nausea_stopwords` y para el contenido de agua sin `stopwords`.
+Si una palabra es una palabra vacía, sin distinguir mayúsculas: las 265 formas de `ests.constants.STOPWORDS` - las clases cerradas de la gramática: artículos y demás determinantes (`este`, `cada`, `mucho`), pronombres (`él`, `cuyo`, `nadie`), preposiciones, conjunciones e interjecciones, con los adverbios que señalan, relacionan o preguntan (`aquí`, `así`, `dónde`) y los que niegan, afirman o focalizan (`no`, `solo`, `también`) - y las expresiones parentéticas de una palabra de `PARENTHETICALS` (`finalmente`, `naturalmente`). Se incluyen las formas de la ortografía antigua (`á`, `ó`, `tí`).
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -204,7 +204,7 @@ Excepciones:
 calc_water(text, *, stopwords=None)
 ```
 
-La proporción de las palabras sin contenido, en porcentaje: las palabras de `stopwords`, sin distinguir mayúsculas, o, sin la lista, las palabras vacías de `is_stopword`. Las normas de Text.ru: hasta 15% natural, 15-30% excesivo, más de 30% alto.
+La proporción de las palabras sin contenido, en porcentaje: las palabras de `stopwords`, sin distinguir mayúsculas, o, sin la lista, las palabras vacías de `is_stopword`. Las normas de Text.ru: hasta 15 % natural, 15-30 % excesivo, más de 30 % alto.
 
 $$
 100 \cdot \frac{\textrm{Número de palabras de agua}}{\textrm{Número de palabras}}
@@ -246,7 +246,7 @@ $$
 | :-------- | :--- | :------ | :---------- |
 | `text` | `list[str]` | - | Lista de palabras |
 
-Para calcularlo por lemas, extraiga las palabras lematizadas. Las normas de Text.ru: hasta 30% natural, 30-60% optimizado para SEO, más de 60% saturado.
+Las normas de Text.ru: hasta 30 % natural, 30-60 % optimizado para SEO, más de 60 % saturado.
 
 </div>
 
@@ -276,7 +276,7 @@ $$
 
 Un `top_n` que no es un entero de al menos uno lanza `ParameterError`.
 
-La distribución ideal es la de la [ley de Zipf](https://es.wikipedia.org/wiki/Ley_de_Zipf); la norma de pr-cy y megaindex es al menos 50%.
+La distribución ideal es la de la [ley de Zipf](https://es.wikipedia.org/wiki/Ley_de_Zipf); la norma de pr-cy y megaindex es al menos 50 %.
 
 </div>
 
@@ -291,7 +291,7 @@ La distribución ideal es la de la [ley de Zipf](https://es.wikipedia.org/wiki/L
 calc_verbal_nouns(nouns)
 ```
 
-La proporción de los sustantivos derivados de un verbo entre los lemas de los sustantivos, en porcentaje; `nan` sin sustantivos. Un sustantivo es deverbal por su sufijo - `-ción`, `-sión`, `-miento`, `-anza`, `-encia`, `-ancia`, `-aje`, `-dura`, `-azgo` (`revisión`, `nombramiento`, `aprendizaje`) - o es uno de los sustantivos cuya derivación no deja sufijo (`uso`, `pago`, `envío`), como en los predicados escindidos de [`SyntaxStats`](syntax_stats.md). La regla atrapa también sustantivos de otro origen con las mismas terminaciones (`ciencia`, `distancia`). La función recibe los lemas de los tokens etiquetados `NOUN`, no las palabras: un sustantivo y una forma verbal pueden escribirse igual (`uso`, `viaje`).
+La proporción de los sustantivos derivados de un verbo entre los lemas de los sustantivos, en porcentaje; `nan` sin sustantivos. Un sustantivo es deverbal por su sufijo - `-ción`, `-sión`, `-miento`, `-anza`, `-encia`, `-ancia`, `-aje`, `-dura`, `-azgo` (`revisión`, `nombramiento`, `aprendizaje`) - o es uno de los sustantivos cuya derivación no deja sufijo (`uso`, `pago`, `envío`), como en los predicados escindidos de [`SyntaxStats`](syntax_stats.md#constructions). La regla atrapa también sustantivos de otro origen con las mismas terminaciones (`ciencia`, `distancia`). La función recibe los lemas de los tokens etiquetados `NOUN`, no las palabras: un sustantivo y una forma verbal pueden escribirse igual (`uso`, `viaje`).
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -305,7 +305,7 @@ Excepciones:
 noun_lemmas(doc)
 ```
 
-Los lemas de las palabras de un `Document` etiquetadas `NOUN`. `StyleStats` toma así los sustantivos de un `Document`, y los de una cadena, de los análisis de esMorph en el contexto de sus oraciones.
+Los lemas de las palabras de un `Document` etiquetadas `NOUN`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -549,8 +549,6 @@ Las funciones de las tarjetas del núcleo también comprueban sus palabras: unas
 <!-- core: stats/style_stats.md:StyleStats-markers 18537e6 -->
 `markers()` devuelve los marcadores del estilo burocrático encontrados por métrica - `verbal_nouns`, `compound_prepositions`, `parentheticals`, `cliches` - tal como los escriben las formas, en el orden del texto.
 
-Una expresión se encuentra con sus contracciones y las formas de su verbo ([`expand_phrases`](#phrase_density)). Los sustantivos deverbales necesitan las categorías gramaticales y los lemas, como su métrica, así que una cadena recibe los de esMorph y un `Document` sin ellos lanza `SourceError`.
-
 === "Código"
 
     ``` python
@@ -577,9 +575,9 @@ Una expresión se encuentra con sus contracciones y las formas de su verbo ([`ex
                  'en tiempo y forma')}
     ```
 
-El aviso de 56 palabras tiene tres locuciones prepositivas, cinco clichés y una expresión parentética, y casi la mitad de sus sustantivos son deverbales. El anafórico `de la misma`, que las guías también desaconsejan, no se cuenta.
+El aviso de 56 palabras tiene tres locuciones prepositivas, cinco clichés y una expresión parentética, y la mitad de sus sustantivos son deverbales. El anafórico `de la misma`, que las guías también desaconsejan, no se cuenta.
 
-Los demás métodos - `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), `print_stats` y `describe` - son los de la [interfaz de estadísticas](https://sergeyshk.github.io/anyTS/stats/stats/) del núcleo anyTS; las métricas de estilo de esTS no tienen escalas, así que `describe` da `None` para las métricas de `get_stats`. El mismo aviso en lenguaje claro:
+Los demás métodos - `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), `print_stats` y `describe` - son los de la [interfaz de estadísticas](https://sergeyshk.github.io/anyTS/stats/stats/) del núcleo anyTS. El mismo aviso en lenguaje claro:
 
 === "Código"
 

@@ -11,6 +11,8 @@ cat texto.txt | ests stats -f json
 ests report texto.txt -t "Mi texto" -o informe.html
 ```
 
+![El comando ests en una terminal](img/cli.gif)
+
 ## Comando { #Command }
 
 <!-- core: cli.md:Command 13fc77a -->
@@ -55,7 +57,7 @@ En esTS anySeg divide el texto y esMorph lo analiza en el contexto de sus oracio
 | `syntax` | [`SyntaxStats`](stats/syntax_stats.md) |
 | `verse` | [`VerseStats`](stats/verse_stats.md), solo por su nombre en `-s` |
 
-El comando analiza un texto igual que `SyntaxStats(text)` y `CohesionStats(text)` en Python, así que sus estadísticas son las mismas. `ests download` descarga el [diccionario de frecuencias](datasets/freqdict.md) `freq_dict` para `lexical`; sin él la clase no se cuenta, y su error nombra este comando.
+`ests download` descarga el [diccionario de frecuencias](datasets/freqdict.md) `freq_dict` para `lexical`; sin él la clase no se cuenta, y su error nombra este comando.
 
 ## Informe { #Report }
 

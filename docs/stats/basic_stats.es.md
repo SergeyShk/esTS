@@ -15,7 +15,7 @@ Excepciones:
 - `SourceError` - una fuente sin palabras;
 - `ParameterError` - un umbral que no es un entero de al menos uno, un `normalize` que no es un `bool`.
 
-La clase extiende el `BasicStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/basic_stats/) con los ganchos del español: las sílabas de una palabra se cuentan con [`count_syllables`](../syllables.md#count_syllables), y los extractores por defecto son los [`SentsExtractor`](../extractors/sentences.md) y [`WordsExtractor`](../extractors/words.md) del español. Los indicadores ordinales `º` y `ª` son letras (`3.º` es una palabra de una letra). Un documento de [`parse_document`](syntax_stats.md#parse_document) tiene las palabras y las oraciones de su cadena. Las estadísticas se calculan al crear el objeto.
+La clase extiende el `BasicStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/basic_stats/) con los ganchos del español: las sílabas de una palabra se cuentan con [`count_syllables`](../syllables.md#count_syllables), y una cadena la segmenta anySeg (`ests.utils.get_document`), como en los [`SentsExtractor`](../extractors/sentences.md) y [`WordsExtractor`](../extractors/words.md) del español. Los indicadores ordinales `º` y `ª` son letras (`3.º` es una palabra de una letra). Un documento de [`parse_document`](syntax_stats.md#parse_document) tiene las palabras y las oraciones de su cadena. Las estadísticas se calculan al crear el objeto.
 
 === "Código"
 
@@ -212,7 +212,7 @@ Cuenta los signos de puntuación por tipo, la distribución de `c_punctuations`:
 
 Un signo de `marks` que no es un solo carácter o tiene un tipo desconocido lanza `ParameterError`; un texto que no es una cadena, unos `marks` que no son un mapeo y un `dash_pattern` que no es una expresión regular compilada lanzan `SourceTypeError`.
 
-esTS cuenta con los signos y el patrón de rayas del núcleo, `PUNCTUATION_MARKS` y `DASH_PATTERN` de `anyts.basic_stats`, que siguen la ortografía española: los signos de apertura `¿` y `¡` son de interrogación y de exclamación (`¿Qué?` lleva dos signos de interrogación), `—`, `–` y la barra horizontal `―` son rayas, y también la raya escrita con guiones - una serie de dos o más guiones, un guion tras espacio, al principio de línea o tras un signo de cierre, ante un espacio o entre una letra y un signo de apertura o de cierre (`--Hola --dijo Juan`, `- Se fueron - dijo`, `cuatro.-¿Cinco?`); un guion dentro de una palabra, ante una cifra o al final de línea dentro de una palabra es un guion (`teórico-práctico`, `-5`), `«»` son comillas latinas y `"“”‘’` las comillas de los tres niveles de la ortografía. Los signos combinantes y los caracteres invisibles de formato (Unicode M y Cf) se descartan de las palabras, pero no se cuentan como signos.
+esTS cuenta con los signos y el patrón de rayas del núcleo, `PUNCTUATION_MARKS` y `DASH_PATTERN` de `anyts.basic_stats`, que siguen la ortografía española: los signos de apertura `¿` y `¡` son de interrogación y de exclamación (`¿Qué?` lleva dos signos de interrogación), `—`, `–` y la barra horizontal `―` son rayas, y también la raya escrita con guiones - una serie de dos o más guiones, un guion tras espacio, al principio de línea o tras un signo de cierre, ante un espacio o entre una letra y un signo de apertura o de cierre (`--Hola --dijo Juan`, `- Se fueron - dijo`, `cuatro.-¿Cinco?`); un guion dentro de una palabra, ante una cifra o al final de línea dentro de una palabra es un guion (`teórico-práctico`, `-5`), `«»` son comillas latinas y `"“”‘’` las comillas de los tres niveles de la ortografía.
 
 === "Código"
 
@@ -251,7 +251,6 @@ Las frecuencias de los signos de puntuación por tipo (`count_punctuations`) por
 Excepciones:
 
 - `SourceTypeError` - un texto que no es una cadena;
-- `SourceError` - sin `n_words`;
 - `ParameterError` - un número de palabras que no es un entero no negativo.
 
 El perfil depende del formato del texto (comillas y rayas tipográficas, signos de apertura), así que conviene leerlo aparte de los rasgos lingüísticos.

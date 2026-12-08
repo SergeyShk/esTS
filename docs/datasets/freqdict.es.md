@@ -81,7 +81,7 @@ El diccionario se recorre por sus registros como `get_records()` sin filtros: `f
 
 Un archivo que no se puede descargar o que no pasa la suma de comprobación dos veces lanza `DownloadError`, y un archivo que no se puede extraer, `DataFileError`.
 
-`check_data()` comprueba que el fichero del diccionario está en su sitio y devuelve `True`; un diccionario sin descargar lanza `DatasetNotFoundError` con las órdenes para descargarlo y nombra un diccionario de otra versión en el directorio, que esta versión de esTS no lee (`freq_dict_v2` de esTS 0.10). Los demás métodos y los atributos de las entradas y las frecuencias lo comprueban por sí mismos.
+`check_data()` comprueba que el fichero del diccionario está en su sitio y devuelve `True`; un diccionario sin descargar lanza `DatasetNotFoundError` con las órdenes para descargarlo y nombra un diccionario de otra versión en el directorio, que esta versión de esTS no lee (`freq_dict_v2`). Los demás métodos y los atributos de las entradas y las frecuencias lo comprueban por sí mismos.
 
 `lookup(lemma)` devuelve la entrada de un lema en cualquier combinación de mayúsculas y minúsculas, `None` para un lema que no está en el diccionario; `ipm(lemma)` devuelve la frecuencia de un lema por millón de palabras, 0 para un lema que no está en el diccionario. El argumento es una clave del diccionario, no una forma: una forma se busca por su clave, `computadoras` por `lemma_key("computadoras")` (`computadora`); el lema de `usted` en esMorph es `tú`, así que `fd.lookup("usted")` es `None`. Lo mismo vale para `in`; [`LexicalStats`](../stats/lexical_stats.md) y [`keyness`](../corpus/keyness.md) pasan a las claves por sí mismos.
 
