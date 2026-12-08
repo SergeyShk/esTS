@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Estadísticas de complejidad léxica - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/lexical_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/stats/lexical_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Estadísticas de complejidad léxica - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/lexical_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2208,7 +2249,7 @@
 </ul>
 <p>En esTS las métricas según el diccionario sin el diccionario descargado lanzan <code>DatasetNotFoundError</code>.</p>
 <p>A diferencia de las <a href="../diversity_stats/">métricas de diversidad léxica</a>, que comparan las palabras de un texto entre sí, aquí las palabras se comparan con las frecuencias de la lengua (<a href="https://doi.org/10.3758/s13428-017-0924-4">TAALES</a>).</p>
-<p>La clase extiende el <code>LexicalStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/lexical_stats/">anyTS</a> con la capa del español: el diccionario es el <a href="../../datasets/freqdict/"><code>FreqDict</code></a> de Google Books Ngram (<code>freq_dict_class</code>), y las posiciones de los lemas y el tamaño de la lista (<code>rank</code>, <code>top_size</code>) salen de la lista integrada de sus 10 000 lemas más frecuentes (<a href="#bands"><code>get_rank</code></a>). Si una palabra es un nombre propio, y si es una palabra con contenido, sale de la anotación, así que la fuente tiene que estar anotada: una cadena recibe los análisis de <a href="https://github.com/SergeyShk/esMorph">esMorph</a> en el contexto de sus oraciones, y un <code>Document</code> debe llevar las categorías gramaticales. Los números (<code>2020</code>, <code>5,5</code>, <code>3.º</code>) no son palabras. Los lemas salen de <a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a> con la categoría gramatical de la palabra, el lema de esMorph en minúsculas, el lematizador con el que se construye el diccionario, no de la anotación; un nombre propio conserva su forma en minúsculas. Una palabra con contenido se define como en <a href="../cohesion_stats/"><code>CohesionStats</code></a>: una de <code>CONTENT_UD_POS</code> (sustantivos, nombres propios, adjetivos, verbos, adverbios) y no demostrativa. La tabla de <code>print_stats</code> lleva las descripciones de <code>LEXICAL_STATS_DESC</code> de <code>ests.constants</code>, con el rango en años de 40.</p>
+<p>La clase extiende el <code>LexicalStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/lexical_stats/">anyTS</a> con la capa del español: el diccionario es el <a href="../../datasets/freqdict/"><code>FreqDict</code></a> de Google Books Ngram (<code>freq_dict_class</code>), y las posiciones de los lemas y el tamaño de la lista (<code>rank</code>, <code>top_size</code>) salen de la lista integrada de sus 10 000 lemas más frecuentes (<a href="#bands"><code>get_rank</code></a>). Si una palabra es un nombre propio, y si es una palabra con contenido, sale de la anotación, así que la fuente tiene que estar anotada: una cadena recibe los análisis de <a href="https://github.com/SergeyShk/esMorph">esMorph</a> en el contexto de sus oraciones, y un <code>Document</code> debe llevar las categorías gramaticales. Los números (<code>2020</code>, <code>5,5</code>, <code>3.º</code>) no son palabras. Los lemas salen de <a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a> con la categoría gramatical de la palabra, el lema de esMorph en minúsculas, el lematizador con el que se construye el diccionario, no de la anotación; un nombre propio conserva su forma en minúsculas. La tabla de <code>print_stats</code> lleva las descripciones de <code>LEXICAL_STATS_DESC</code> de <code>ests.constants</code>, con el rango en años de 40.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Código</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2293,7 +2334,7 @@ Share of abbreviations                           |   0.00
 <tr>
 <td style="text-align: left;"><code>content</code>, <code>proper</code></td>
 <td style="text-align: left;"><code>tuple[bool]</code></td>
-<td style="text-align: left;">Si cada palabra es una palabra de contenido y si es un nombre propio</td>
+<td style="text-align: left;">Si cada palabra es una palabra con contenido y si es un nombre propio</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>keys</code></td>
@@ -2576,8 +2617,8 @@ Share of abbreviations                           |   0.00
 <div class="metric-card">
 <h3 id="proper_abbreviations">Nombres propios y abreviaturas<a class="headerlink" href="#proper_abbreviations" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>p_proper_nouns</code> · <code>p_abbreviations</code></p>
-<p>Las proporciones de los nombres propios y de las abreviaturas entre las palabras. Un nombre propio es una palabra con la etiqueta <code>PROPN</code> de esMorph o de la anotación de un <code>Document</code>. Una abreviatura es una palabra que termina en un punto, o en un punto y una letra volada (<code>ABBREVIATION_ENDINGS</code> de <code>ests.constants</code>). anySeg conserva el punto en las abreviaturas que conoce (<code>Sr.</code>, <code>pág.</code>, <code>EE. UU.</code>, <code>D.ª</code>, <code>n.º</code>) y en las iniciales (<code>J.</code>), así que una inicial cuenta en las dos proporciones; una dirección o un nombre de fichero (<code>www.rae.es</code>, <code>datos.csv</code>) no es una abreviatura. esMorph etiqueta los tratamientos como sustantivos (<code>Sr.</code>, <code>D.ª</code>) y <code>Ud.</code> como pronombre, mientras que <code>D.</code> ante un nombre, como una inicial, es un nombre propio. Al final de una oración, el punto de la abreviatura hace también de punto final y el segmentador lo separa de la palabra (<code>compró pan, leche, etc.</code>), así que también cuenta una palabra que esMorph marca como abreviatura (<code>Abbr=Yes</code>) pegada a ese punto (<code>ests.lexical_stats.is_abbreviation</code>); en los 300 fragmentos de abajo son 37 <code>etc</code> y ninguna otra palabra. Las siglas y los acrónimos (<code>ONU</code>, <code>DNI</code>) no se cuentan, porque ningún signo los distingue: las palabras en mayúsculas del corpus son los nombres de los personajes de las obras de teatro, los títulos de obras y el énfasis, y esMorph también las marca con <code>Abbr=Yes</code>. Por eso una palabra en mayúsculas cuenta ante ese punto solo con un punto dentro o tras otra abreviatura (<code>EE.UU.</code>, <code>EE. UU.</code>). Una abreviatura ante puntos suspensivos (<code>etc...</code>) no se cuenta: ahí también aparece una palabra cortada en un diálogo (<code>tu rep... país</code>).</p>
-<p>En 300 fragmentos del corpus, de unos 15 000 caracteres cada uno, la mediana de la proporción de los nombres propios es del 3,4%, y 141 fragmentos tienen una abreviatura.</p>
+<p>Las proporciones de los nombres propios y de las abreviaturas entre las palabras. Un nombre propio es una palabra con la etiqueta <code>PROPN</code> de esMorph o de la anotación de un <code>Document</code>. Una abreviatura es una palabra que termina en un punto, o en un punto y una letra volada (<code>ABBREVIATION_ENDINGS</code> de <code>ests.constants</code>). anySeg conserva el punto en las abreviaturas que conoce (<code>Sr.</code>, <code>pág.</code>, <code>EE. UU.</code>, <code>D.ª</code>, <code>n.º</code>) y en las iniciales (<code>J.</code>), así que una inicial cuenta en las dos proporciones; una dirección o un nombre de fichero (<code>www.rae.es</code>, <code>datos.csv</code>) no es una abreviatura. esMorph etiqueta los tratamientos como sustantivos (<code>Sr.</code>, <code>D.ª</code>) y <code>Ud.</code> como pronombre, mientras que <code>D.</code> ante un nombre, como una inicial, es un nombre propio. Al final de una oración, el punto de la abreviatura hace también de punto final y el segmentador lo separa de la palabra (<code>compró pan, leche, etc.</code>), así que también cuenta una palabra que esMorph marca como abreviatura (<code>Abbr=Yes</code>) pegada a ese punto (<code>ests.lexical_stats.is_abbreviation</code>). Las siglas y los acrónimos (<code>ONU</code>, <code>DNI</code>) no se cuentan: ningún signo los distingue de las demás palabras en mayúsculas, que esMorph también marca con <code>Abbr=Yes</code>, así que una palabra en mayúsculas cuenta ante ese punto solo con un punto dentro o tras otra abreviatura (<code>EE.UU.</code>, <code>EE. UU.</code>). Una abreviatura ante puntos suspensivos (<code>etc...</code>) no se cuenta.</p>
+<p>En 300 fragmentos del corpus, de unos 15 000 caracteres cada uno, la mediana de la proporción de los nombres propios es del 3,4 %, y 141 fragmentos tienen una abreviatura.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Código</label><label for="__tabbed_6_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2706,7 +2747,7 @@ Share of abbreviations                           |   0.00
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

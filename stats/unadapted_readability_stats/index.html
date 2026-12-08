@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Formulas of other languages - esTS" />
+<meta property="og:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/stats/unadapted_readability_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/stats/unadapted_readability_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Formulas of other languages - esTS" />
+<meta property="twitter:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/stats/unadapted_readability_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with textstat and textacy
   
 
     
@@ -2337,8 +2378,8 @@
 <li><code>SourceTypeError</code> - a source that is neither a string, a <code>Document</code> nor a <code>BasicStats</code> object, basic statistics of another class, an extractor of another type, a source other than basic statistics for a class without <code>basic_stats_class</code>;</li>
 <li><code>SourceError</code> - a source without words or without sentences.</li>
 </ul>
-<p>The class extends the <code>UnadaptedReadabilityStats</code> of the <a href="https://sergeyshk.github.io/anyTS/stats/unadapted_readability_stats/">anyTS</a> core with the <a href="../basic_stats/">basic statistics</a> of esTS, which count the syllables and the letters of Spanish words and take the Spanish <a href="../../extractors/sentences/"><code>SentsExtractor</code></a> and <a href="../../extractors/words/"><code>WordsExtractor</code></a> by default. The <code>print_stats</code> table takes the English descriptions of the core, <code>anyts.constants.UNADAPTED_READABILITY_STATS_DESC</code>.</p>
-<p>The formulas are not calibrated for Spanish. Their values serve to compare Spanish texts with each other and with the results of these formulas in other tools, but they give no Spanish grade: a Spanish word has more syllables than the English ones the formulas were fitted on, so the formulas of syllables read a Spanish text as harder - on 60 windows of 1000 words of the prose of the <a href="../../datasets/spanishliterature/">corpus of literature</a>, with 1.96 syllables per word, the median FORCAST is 13.2 and the median Linsear Write 13.7, against a <a href="../readability_stats/#consensus_grade">consensus grade</a> of 5.0 of the Spanish formulas. These formulas therefore have no reading scales, <code>describe</code> gives <code>None</code> for them, and they do not enter the consensus grade. The formulas with coefficients for Spanish are in <a href="../readability_stats/"><code>ReadabilityStats</code></a>.</p>
+<p>The class extends the <code>UnadaptedReadabilityStats</code> of the <a href="https://sergeyshk.github.io/anyTS/stats/unadapted_readability_stats/">anyTS</a> core with the <a href="../basic_stats/">basic statistics</a> of esTS, which count the syllables and the letters of Spanish words. The <code>print_stats</code> table takes the English descriptions of the core, <code>anyts.constants.UNADAPTED_READABILITY_STATS_DESC</code>.</p>
+<p>The formulas are not calibrated for Spanish. Their values serve to compare Spanish texts with each other and with the results of these formulas in other tools, but they give no Spanish grade: a Spanish word has more syllables than the English ones the formulas were fitted on, so the formulas of syllables read a Spanish text as harder. These formulas therefore have no reading scales, <code>describe</code> gives <code>None</code> for them, and they do not enter the <a href="../readability_stats/#consensus_grade">consensus grade</a>. The formulas with coefficients for Spanish are in <a href="../readability_stats/"><code>ReadabilityStats</code></a>.</p>
 <p>In Spanish the words without syllables are the numbers, the abbreviations without a vowel (<code>D.</code>, <code>Sr.</code>, <code>km</code>) and the interjections without a vowel (<code>pst</code>, <code>sh</code>); the conjunctions <code>y</code> and <code>e</code> and the preposition <code>a</code> have one syllable.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
 <div class="tabbed-content">
@@ -2994,7 +3035,7 @@ r = \frac{\textrm{Easy words} + 3 \times \textrm{Hard words}}{\textrm{Sentences}
 <p>A count that is not an integer or is negative raises <code>ParameterError</code>.</p>
 </div>
 <h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
-<p>The methods <code>get_stats</code>, <code>to_dataframe</code>, <a href="../basic_stats/#by_parts"><code>by_parts</code></a>, <code>print_stats</code> and <code>describe</code> are those of the <a href="https://sergeyshk.github.io/anyTS/stats/stats/">statistics interface</a> of the anyTS core; the formulas have no scales, and <code>describe</code> gives <code>None</code> for any of them.</p>
+<p>The methods <code>get_stats</code>, <code>to_dataframe</code>, <a href="../basic_stats/#by_parts"><code>by_parts</code></a>, <code>print_stats</code> and <code>describe</code> are those of the <a href="https://sergeyshk.github.io/anyTS/stats/stats/">statistics interface</a> of the anyTS core.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Code</label><label for="__tabbed_4_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3086,7 +3127,7 @@ r = \frac{\textrm{Easy words} + 3 \times \textrm{Hard words}}{\textrm{Sentences}
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

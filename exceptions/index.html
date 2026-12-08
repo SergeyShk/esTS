@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://sergeyshk.github.io/esTS/exceptions/">
       
       
-        <link rel="prev" href="../examples/">
+        <link rel="prev" href="../benchmark/">
       
       
         <link rel="next" href="../authors/">
@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Exceptions and logging - esTS" />
+<meta property="og:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/exceptions.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/exceptions/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Exceptions and logging - esTS" />
+<meta property="twitter:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/exceptions.png" />
+</head>
   
   
     
@@ -582,6 +595,34 @@
     
   
     Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with textstat and textacy
   
 
     
@@ -2032,7 +2073,7 @@
 
 <h1 id="exceptions-and-logging">Exceptions and logging<a class="headerlink" href="#exceptions-and-logging" title="Permanent link">&para;</a></h1>
 <h2 id="exceptions">Exceptions<a class="headerlink" href="#exceptions" title="Permanent link">&para;</a></h2>
-<p>All library exceptions inherit the base class <code>EstsError</code> and a built-in Python class, so they can be caught by either, and <code>except ValueError</code> keeps working.</p>
+<p>All library exceptions inherit the base class <code>EstsError</code> and a built-in Python class, so they can be caught by either, for example by <code>except ValueError</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2050,17 +2091,17 @@
 <tr>
 <td style="text-align: left;"><code>SourceTypeError</code></td>
 <td style="text-align: left;"><code>TypeError</code></td>
-<td style="text-align: left;">The source is not a string or a <code>Document</code>; the text of an extractor is not a string; a string, an iterator or an object that is not iterable is passed where a list of words is expected, or the list holds something other than strings, such as the words of a <code>Document</code>; the texts of a visualizer are not lists of words; the frequencies of <code>zipf</code> are not a <code>Counter</code>; the measure of <code>fingerprinting</code> or the tokenizer is not callable, or the tokenizer returns a non-iterable or something other than strings; a path is not a string or a <code>Path</code>; the stopwords or the clichés (style metrics, highlighting) are a string, not a list; a word of the syllables, of the transcription or of the stopwords is not a string; the keywords of <code>keyness_plot</code>, the collocations of <code>collocation_network</code> or the concordances of <code>format_kwic</code> are not a list; the features of <code>compare_corpora</code> or <code>corpus_features</code> are not a function</td>
+<td style="text-align: left;">Data or a hook of a wrong type: the source is neither a string nor a <code>Document</code>, a string is passed where a list of words is expected (<code>stopwords="de"</code>), the frequencies of <code>zipf</code> are not a <code>Counter</code>, the tokenizer is not callable and the like</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>SourceError</code></td>
 <td style="text-align: left;"><code>ValueError</code></td>
-<td style="text-align: left;">The source has no words, sentences, texts or collocations, lacks the annotation a statistic needs (parts of speech, lemmas, dependency parse), or nothing is left after culling; Delta or the principal components get fewer than three texts; a matrix of distances is not square or has an infinite distance; no text of a comparison has a window of enough words; the keyword of <code>wordtree</code> is not found or has no word next to it</td>
+<td style="text-align: left;">The source has no words, sentences, texts or collocations, lacks the annotation a statistic needs (parts of speech, lemmas, dependency parse), has fewer texts than the measure needs, or nothing is left after culling</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ParameterError</code></td>
 <td style="text-align: left;"><code>ValueError</code></td>
-<td style="text-align: left;">Not an integer: a length, window, step, number of items or other count, even a whole float. Out of range: a threshold, window, segment size, number of items, logarithm base, confidence level, number of bootstrap samples or bound of a frequency band (1-10,000); a negative limit of records or length bound of an extractor; parts of <code>dispersion</code> that do not add up to the words; an empty keyword of <code>kwic</code>. Unknown: a preset, scale, metric name, measure, variant, keyword field, genre or part of speech. Highlighting: an unknown layer or one the source does not allow (the syntactic layers and <code>anaphoric_mismo</code> on a <code>Document</code> with a parse but without the lemmas, the verbal nouns on a <code>Document</code> without the parts of speech or the lemmas), layers that are neither a list nor a string, an alliteration threshold outside (0, 1], a number of words of a long sentence or of syllables of a complex word below 1. Plots: the axes are not a matplotlib <code>Axes</code>. A reading ease that is not a finite number (<code>nan</code>, an infinity) converted into a grade; parts of speech of <code>find_connectors</code> that are not as many as the words</td>
+<td style="text-align: left;">An option is of a wrong type or out of range (<code>top_n="5"</code>, <code>mattr_window_len=2.5</code>); an unknown preset, scale, metric, measure, variant, layer of the highlighting and the like</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>UnknownStatError</code></td>
@@ -2075,7 +2116,7 @@
 <tr>
 <td style="text-align: left;"><code>DataFileError</code></td>
 <td style="text-align: left;"><code>ValueError</code></td>
-<td style="text-align: left;">The archive of a dataset is not ZIP or TAR, cannot be extracted, is empty or has paths outside its directory, or its target directory cannot be created; a line of a dataset file cannot be read</td>
+<td style="text-align: left;">The archive of a dataset cannot be extracted or is unsafe, or a line of a dataset file cannot be read</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>DownloadError</code></td>
@@ -2090,10 +2131,6 @@
 </tbody>
 </table>
 <p>The classes are available from <code>ests</code> and from <code>ests.exceptions</code>. They are the classes of the <a href="https://sergeyshk.github.io/anyTS/exceptions/">anyTS</a> core under the same names, <code>EstsError</code> being its <code>anyts.exceptions.AnyTSError</code>: aliases, not subclasses, so <code>except EstsError</code> catches the errors raised by the code of the core too, and a traceback shows <code>anyts.exceptions.SourceTypeError</code>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p><code>DatasetNotFoundError</code> is the first error a new user usually meets: the statistics of <code>LexicalStats</code> by the frequency dictionary and <code>SpanishLiterature().get_texts()</code> before <code>download()</code> raise it with the download command.</p>
-</div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2118,7 +2155,7 @@ SourceTypeError
 </div>
 </div>
 <h2 id="logging">Logging<a class="headerlink" href="#logging" title="Permanent link">&para;</a></h2>
-<p>The library prints nothing on its own: the anyTS core sends messages about downloading and extracting datasets (the <code>download()</code> methods) to the <code>anyts</code> logger at the <code>INFO</code> level. The logger has a <code>NullHandler</code> by default, so the messages are silent; to see them, configure logging in your application:</p>
+<p>The library prints nothing on its own: the anyTS core sends messages about downloading and extracting datasets (the <code>download()</code> methods) to the <code>anyts</code> logger at the <code>INFO</code> level. They are silent by default; to see them, configure logging in your application:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Code</label><label for="__tabbed_2_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2138,7 +2175,7 @@ anyts.datasets: Extracting the archive /tmp/ests_data/spanish_sonnets_v1.tar.xz
 </div>
 </div>
 </div>
-<p>The <code>print_stats()</code> methods of the statistics classes, <code>MorphStats.print_markers()</code> and <code>print_kwic()</code> write to standard output by design; logging does not affect them.</p>
+<p>The <code>print_stats()</code> methods of the statistics classes, <code>MorphStats.print_markers()</code> and <code>print_kwic()</code> write to standard output; logging does not affect them.</p>
 
 
 
@@ -2202,7 +2239,7 @@ anyts.datasets: Extracting the archive /tmp/ests_data/spanish_sonnets_v1.tar.xz
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

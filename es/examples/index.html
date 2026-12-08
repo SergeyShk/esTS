@@ -16,7 +16,7 @@
         <link rel="prev" href="../installation/">
       
       
-        <link rel="next" href="../exceptions/">
+        <link rel="next" href="../benchmark/">
       
       
         
@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Ejemplos - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/examples.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/examples/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Ejemplos - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/examples.png" />
+</head>
   
   
     
@@ -634,10 +647,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#un-texto-con-todas-las-herramientas" class="md-nav__link">
+  <a href="#un-texto-paso-a-paso" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Un texto con todas las herramientas
+        Un texto paso a paso
       
     </span>
   </a>
@@ -692,6 +705,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2022,10 +2063,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#un-texto-con-todas-las-herramientas" class="md-nav__link">
+  <a href="#un-texto-paso-a-paso" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Un texto con todas las herramientas
+        Un texto paso a paso
       
     </span>
   </a>
@@ -2098,9 +2139,9 @@
 
 <h1 id="ejemplos">Ejemplos<a class="headerlink" href="#ejemplos" title="Permanent link">&para;</a></h1>
 <p>Cuadernos de Jupyter en el directorio <a href="https://github.com/SergeyShk/esTS/tree/master/examples">examples/</a> del repositorio, con la biblioteca en funcionamiento sobre sus conjuntos de datos. Cada uno se abre en Google Colab con un botón e instala la biblioteca - esTS 1.0 o posterior; las salidas de todas las celdas se guardan en los archivos, así que los cuadernos se leen sin ejecutarlos. Los cuadernos están en inglés.</p>
-<h2 id="un-texto-con-todas-las-herramientas">Un texto con todas las herramientas<a class="headerlink" href="#un-texto-con-todas-las-herramientas" title="Permanent link">&para;</a></h2>
+<h2 id="un-texto-paso-a-paso">Un texto paso a paso<a class="headerlink" href="#un-texto-paso-a-paso" title="Permanent link">&para;</a></h2>
 <p><a href="https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
-<p><a href="https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb">01_text_walkthrough.ipynb</a> - un cuento de Horacio Quiroga, <em>El almohadón de pluma</em>, analizado con todas las herramientas de la biblioteca - extracción, sílabas, las estadísticas de cada clase, el resaltado, los gráficos y las medidas de corpus - y las mismas clases sobre los 18 cuentos del libro en una tabla.</p>
+<p><a href="https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb">01_text_walkthrough.ipynb</a> - un cuento de Horacio Quiroga, <em>El almohadón de pluma</em>, analizado con las herramientas de la biblioteca - extracción, sílabas, las clases de estadísticas, el resaltado, los gráficos y las medidas de corpus - y las mismas clases sobre los 18 cuentos del libro en una tabla.</p>
 <h2 id="prosistas">Prosistas<a class="headerlink" href="#prosistas" title="Permanent link">&para;</a></h2>
 <p><a href="https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/02_prose_authors.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
 <p><a href="https://github.com/SergeyShk/esTS/blob/master/examples/02_prose_authors.ipynb">02_prose_authors.ipynb</a> - diez prosistas de <code>SpanishLiterature</code>: la Delta de Burrows y la Delta coseno entre sus obras, la atribución de obras apartadas, la Zeta y la ji cuadrado de Kilgarriff para Galdós y Pardo Bazán, la comparación de Galdós y Blasco Ibáñez rasgo por rasgo y las curvas de Mendenhall.</p>
@@ -2114,7 +2155,7 @@
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>sync<span class="w"> </span>--group<span class="w"> </span>examples
 uv<span class="w"> </span>run<span class="w"> </span>jupyter<span class="w"> </span>lab<span class="w"> </span>examples/
 </code></pre></div>
-<p><code>make notebooks</code> vuelve a ejecutar todos los cuadernos, escribe las salidas en los archivos y quita los metadatos de la ejecución; un workflow los ejecuta cada semana y falla cuando se mueve una salida que cita el texto.</p>
+<p><code>make notebooks</code> vuelve a ejecutar todos los cuadernos, escribe las salidas en los archivos y quita los metadatos de la ejecución; un workflow los ejecuta cada semana y falla cuando cambia una salida de texto.</p>
 
 
 
@@ -2178,7 +2219,7 @@ uv<span class="w"> </span>run<span class="w"> </span>jupyter<span class="w"> </s
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

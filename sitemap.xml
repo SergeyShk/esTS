@@ -15,6 +15,13 @@
         <xhtml:link rel="alternate" hreflang="es" href="https://sergeyshk.github.io/esTS/es/authors/"/>
     </url>
     <url>
+        <loc>https://sergeyshk.github.io/esTS/benchmark/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sergeyshk.github.io/esTS/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sergeyshk.github.io/esTS/es/benchmark/"/>
+    </url>
+    <url>
         <loc>https://sergeyshk.github.io/esTS/cli/</loc>
         <lastmod>2026-12-08</lastmod>
         <changefreq>daily</changefreq>
@@ -286,6 +293,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://sergeyshk.github.io/esTS/es/authors/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://sergeyshk.github.io/esTS/authors/"/>
+    </url>
+    <url>
+        <loc>https://sergeyshk.github.io/esTS/es/benchmark/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sergeyshk.github.io/esTS/es/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sergeyshk.github.io/esTS/benchmark/"/>
     </url>
     <url>
         <loc>https://sergeyshk.github.io/esTS/es/cli/</loc>

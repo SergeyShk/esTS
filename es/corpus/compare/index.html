@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Comparación de corpus - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/corpus/compare.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/corpus/compare/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Comparación de corpus - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/corpus/compare.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2215,7 +2256,7 @@ diversity_yule_k              103.620         112.500 -17.620   -2.660   -0.675 
 </div>
 </div>
 <p>Galdós tiene el vocabulario más rico: las medidas basadas en el número de palabras distintas - el TTR y sus transformaciones, MATTR, MTLD, los hápax - distinguen a los autores con una delta cercana a 0,9 o mayor, mientras que la K de Yule, que pondera las palabras frecuentes, da un efecto mediano (0,35), así que la diferencia está sobre todo en el vocabulario raro. Sus palabras y oraciones son más largas, con casi el doble de gerundios entre las formas verbales. Unamuno escribe en diálogo: dos veces y media más rayas y signos de exclamación por cada 1000 palabras, y más negaciones. La cohesión también los distingue (<code>result.filter(like="cohesion_", axis=0)</code>): por cada 1000 palabras Unamuno abre con un conector más del triple de oraciones (<code>cohesion_connectors_inter</code>, 19 frente a 6) - unas 2,3 veces más por oración, ya que sus oraciones son más cortas - y repite más palabras con contenido de una oración en las dos siguientes (0,128 frente a 0,074). Parte de la cohesión sigue la longitud de las oraciones: la ρ de Spearman con <code>sents_mean</code> por ventanas es de 0,75 en Galdós y 0,71 en Unamuno para <code>cohesion_content_overlap_all</code>, la repetición binaria en todos los pares de oraciones, y de -0,49 y -0,59 para los conectores que abren una oración, mientras que la proporción de palabras con contenido repetidas en las dos oraciones siguientes apenas depende de ella (-0,07 y -0,16).</p>
-<p>Los valores p toman las 272 ventanas de seis novelas por independientes (véase el <a href="#statistics">aviso</a> de abajo), y según la misma prueba dos novelas de Galdós, <em>Marianela</em> y <em>Misericordia</em>, difieren en 70 de los 210 rasgos. El intervalo de la diferencia de las medianas remuestrea novelas enteras y es la guía más segura: para la longitud de una oración va de 3,3 a 6,7 palabras, donde las ventanas solas darían de 4,1 a 6,2.</p>
+<p>Los valores p toman las 272 ventanas de seis novelas por independientes (véase el <a href="#statistics">aviso</a> de abajo), y según la misma prueba dos novelas de Galdós, <em>Marianela</em> y <em>Misericordia</em>, difieren en 71 de los 210 rasgos. El intervalo de la diferencia de las medianas remuestrea novelas enteras y es la guía más segura: para la longitud de una oración va de 3,3 a 6,7 palabras, donde las ventanas solas darían de 4,1 a 6,2.</p>
 <h2 id="parametros">Parámetros<a class="headerlink" href="#parametros" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2323,7 +2364,7 @@ diversity_yule_k              103.620         112.500 -17.620   -2.660   -0.675 
 </table>
 <p>Se dejan fuera el tiempo de lectura, que solo sigue el número de palabras de una ventana, y los rasgos que repiten otros: la proporción de palabras únicas de <code>BasicStats</code>, que repite <code>diversity_ttr</code>, sus palabras por oración, que repiten <code>sents_mean</code>, y los marcadores de los modos de <code>get_markers</code>, que repiten <code>morph_mood_*</code>.</p>
 <p>Las categorías gramaticales y los rasgos de un solo valor - polaridad, cortesía, posesivo, reflexivo - son proporciones de todas las palabras (<code>morph_polarity_Neg</code> es la proporción de las negaciones), los demás rasgos, proporciones de las palabras que los llevan (<code>morph_mood_Sub</code> es el subjuntivo entre los modos). Un valor que no aparece en una ventana da 0; un rasgo ausente de la ventana por completo (sin verbos no hay tiempo) da <code>nan</code>. Un valor de varios valores (<code>Case=Acc,Nom</code> de <em>usted</em>) se reparte a partes iguales entre sus partes, así que las proporciones de un rasgo siguen sumando uno.</p>
-<p>La morfología, la cohesión y la sintaxis leen un mismo análisis del texto, el de <a href="../../stats/syntax_stats/#parse_document"><code>parse_document</code></a> - los análisis de esMorph en el contexto de las oraciones y el árbol de esSyntax -, cuyas oraciones son las del grupo <code>sents_</code>, así que la cohesión y la sintaxis cuentan las mismas oraciones que el ritmo. Con <code>syntax=False</code> el texto recibe solo los análisis de esMorph: el grupo <code>syntax_</code> se deja fuera y la cohesión no lee ningún árbol, y <code>functools.partial(text_features, syntax=False)</code> pasado en <code>features</code> compara unas 2,6 veces más rápido (una ventana de 1000 palabras tarda unos 26 ms frente a 67 ms con la sintaxis). Las palabras de una contracción y de un verbo con clíticos son palabras aparte en <code>morph_</code>, como en <code>MorphStats</code> de una cadena.</p>
+<p>La morfología, la cohesión y la sintaxis leen un mismo análisis del texto, el de <a href="../../stats/syntax_stats/#parse_document"><code>parse_document</code></a> - los análisis de esMorph en el contexto de las oraciones y el árbol de esSyntax -, cuyas oraciones son las del grupo <code>sents_</code>, así que la cohesión y la sintaxis cuentan las mismas oraciones que el ritmo. Con <code>syntax=False</code> el texto recibe solo los análisis de esMorph: el grupo <code>syntax_</code> se deja fuera y la cohesión no lee ningún árbol, y <code>functools.partial(text_features, syntax=False)</code> pasado en <code>features</code> compara unas 2,6 veces más rápido. Las palabras de una contracción y de un verbo con clíticos son palabras aparte en <code>morph_</code>, como en <code>MorphStats</code> de una cadena.</p>
 <p>Las proporciones de espacios, letras y signos de puntuación (<code>basic_p_spaces</code>, <code>basic_p_letters</code>, <code>basic_p_punctuations</code>) cuentan los caracteres tal cual: las sangrías, los espacios dobles y los de no separación de los archivos reflejan la composición de una edición y no el texto. En un corpus de fuentes distintas conviene colapsarlos antes, por ejemplo, con <code>re.sub(r"[^\S\n]+", " ", text)</code>.</p>
 <table>
 <thead>
@@ -2494,7 +2535,7 @@ syntax_mean_clause_len                      6.649           5.527   0.921    1.3
 </tr>
 <tr>
 <td style="text-align: left;"><code>median_diff</code>, <code>ci_low</code>, <code>ci_high</code></td>
-<td style="text-align: left;">la diferencia de las medianas y su intervalo bootstrap de percentiles al 95%: ambos conjuntos se remuestrean <code>n_bootstrap</code> veces (<code>bootstrap_median_diff</code>)</td>
+<td style="text-align: left;">la diferencia de las medianas y su intervalo bootstrap de percentiles al 95 %: ambos conjuntos se remuestrean <code>n_bootstrap</code> veces (<code>bootstrap_median_diff</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>cohen_d</code></td>
@@ -2880,7 +2921,7 @@ syntax_mean_clause_len                      6.649           5.527   0.921    1.3
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

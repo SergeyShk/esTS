@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Cohesion statistics - esTS" />
+<meta property="og:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/stats/cohesion_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/stats/cohesion_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Cohesion statistics - esTS" />
+<meta property="twitter:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/stats/cohesion_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with textstat and textacy
   
 
     
@@ -2761,7 +2802,7 @@ Secondary connectors per 1000 words                                |  103.45
 </tbody>
 </table>
 <p>Segments that are a string, an iterator or a segment that is not a list of strings raise <code>SourceTypeError</code>, a span that is not an integer above 0 <code>ParameterError</code>.</p>
-<p>In esTS a string and a <code>Document</code> are split into paragraphs by the line breaks between their tokens (by the blank lines with <code>blank_lines</code>). A text whose lines are wrapped inside its paragraphs, such as the texts of <a href="../../datasets/spanishliterature/"><code>SpanishLiterature</code></a>, needs <code>blank_lines=True</code>, or its lines are compared as paragraphs.</p>
+<p>In esTS a text whose lines are wrapped inside its paragraphs, such as the texts of <a href="../../datasets/spanishliterature/"><code>SpanishLiterature</code></a>, needs <code>blank_lines=True</code>, or its lines are compared as paragraphs.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Code</label><label for="__tabbed_3_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2867,7 +2908,7 @@ Secondary connectors per 1000 words                                |  103.45
 </tr>
 </tbody>
 </table>
-<p>The primary connectors (<code>primary</code>) are conjunctions, conjunctive locutions and adverbs (porque, aunque, además), the secondary ones (<code>secondary</code>) lexicalized phrases (sin embargo, por lo tanto, es decir). <code>si</code> also opens indirect questions, exclamations and hypothetical comparisons - about a third of its occurrences in the corpus of literature - and is no connector after a verb that takes an indirect question, after an opening <code>¡</code> (<a href="#is_connector_blocked"><code>is_connector_blocked</code></a>), and after <code>como</code>, <code>cual</code>, <code>vaya</code> and <code>maldito</code> (<code>CONNECTOR_BLOCKED_BEFORE</code>: <code>como si fuera</code>, <code>vaya si lo sé</code>); the rules find about three quarters of these <code>si</code> and drop 25 % of the conditional connectors of the literature. <code>siempre que</code> is temporal with the indicative and conditional with the subjunctive and is counted in its class of the dictionary. The rules by which a word of the dictionary counts as a connector are those of the <a href="#ConnectorMatcher">matcher</a>.</p>
+<p>The primary connectors (<code>primary</code>) are conjunctions, conjunctive locutions and adverbs (porque, aunque, además), the secondary ones (<code>secondary</code>) lexicalized phrases (sin embargo, por lo tanto, es decir). <code>si</code> also opens indirect questions, exclamations and hypothetical comparisons - about a third of its occurrences in the corpus of literature - and is no connector after a verb that takes an indirect question, after an opening <code>¡</code> (<a href="#is_connector_blocked"><code>is_connector_blocked</code></a>), and after <code>como</code>, <code>cual</code>, <code>vaya</code> and <code>maldito</code> (<code>CONNECTOR_BLOCKED_BEFORE</code>: <code>como si fuera</code>, <code>vaya si lo sé</code>); the rules find about three quarters of these <code>si</code> and drop 25% of the conditional connectors of the literature. <code>siempre que</code> is temporal with the indicative and conditional with the subjunctive and is counted in its class of the dictionary. The rules by which a word of the dictionary counts as a connector are those of the <a href="#ConnectorMatcher">matcher</a>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Code</label><label for="__tabbed_4_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2885,7 +2926,7 @@ Secondary connectors per 1000 words                                |  103.45
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>A marker of one word is counted as a word like any other: the adverb <code>además</code> is a content word of its sentence, so a text that repeats it gains a little overlap from it. The words of a marker of several words count as the marker alone.</p>
+<p>A marker of one word is counted as a word like any other: the adverb <code>además</code> is a content word of its sentence, so a text that repeats it gains a little overlap from it.</p>
 </div>
 </div>
 <h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
@@ -3112,7 +3153,7 @@ WordInfo(lemma='este', noun=False, pronoun=True, demonstrative=True, argument=Fa
 <h2 id="is_connector_blocked">Blocked connectors<a class="headerlink" href="#is_connector_blocked" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_connector_blocked</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
 </code></pre></div>
-<p>Checks whether no connector starts at a word of the tree by the words before it: a <code>si</code> that opens no condition. It is so after a verb of <code>CONNECTOR_QUESTION_VERBS</code> - <code>saber</code>, <code>ver</code>, <code>mirar</code>, <code>preguntar</code>, <code>dudar</code>, <code>ignorar</code>, <code>pensar</code>, <code>averiguar</code>, <code>probar</code>, <code>comprobar</code>, <code>observar</code>, <code>examinar</code>, <code>determinar</code>, <code>decidir</code>, <code>considerar</code>, <code>consultar</code>, <code>investigar</code>, <code>adivinar</code>, and those of the administrative style <code>indicar</code>, <code>señalar</code>, <code>especificar</code>, <code>precisar</code>, <code>verificar</code>, <code>confirmar</code>, <code>aclarar</code>, <code>valorar</code>, <code>evaluar</code>, <code>analizar</code>, <code>establecer</code>, <code>desconocer</code>, <code>manifestar</code>, <code>constar</code> - tagged <code>VERB</code> or <code>AUX</code>, by its lemma (<code>no sé si vendrá</code>, <code>a ver si llega</code>, <code>preguntó si tenía hambre</code>, <code>preguntándose si</code>, <code>la comisión valorará si</code>), or a word that the tagger reads as a proper or a common noun, by the lemma of <code>ests.utils.lemmatize</code> of its token (<code>Confírmenos si desea...</code>); the verb is the first word of the token before <code>si</code>, so that of a verb with clitics, which esMorph splits into words (<code>Indíquenos</code> - <code>Indique</code>, <code>nos</code>), unless the verb has before <code>si</code> the complement the question would fill, so that <code>si</code> is a condition: an object clitic at its end (<code>indíquelo si es necesario</code>), a direct object other than the datives <code>le</code> and <code>les</code> the parser tags as one (<code>lo veré si tengo tiempo</code>, while <code>le preguntaré si puede venir</code> is a question), or the subject of a passive with <code>se</code> or of <code>constar</code> (<code>la solicitud se valorará si cumple los requisitos</code>), the pronominal <code>se</code> of <code>preguntar</code> being none (<code>el juez se preguntaba si...</code>); and after an opening <code>¡</code> (<code>¡Si ya te lo dije!</code>). On a sample of the literature the rule of the verbs was right in all the cases checked, that of <code>¡</code> in about nine of ten; of 22 indirect questions of the administrative style it takes 18, and none of 7 conditions. <code>informar</code>, <code>comunicar</code> and <code>estudiar</code> are left out: after them <code>si</code> often opens a condition (<code>le informaremos si hay cambios</code>). <code>CohesionStats</code> sets <code>connector_blocked</code> of the words of the core by it, and the <a href="../../visualizers/highlight/"><code>connectors</code></a> layer of the highlighting drops the same <code>si</code>; in a <code>Document</code> without a parse, such as that of the highlighting without its syntactic layers, a clitic on the verb is the only complement it sees (<code>indíquelo si es necesario</code>), and without the parts of speech only the <code>si</code> after <code>¡</code> is known.</p>
+<p>Checks whether no connector starts at a word of the tree by the words before it: a <code>si</code> that opens no condition. It is so after a verb of <code>CONNECTOR_QUESTION_VERBS</code> - <code>saber</code>, <code>ver</code>, <code>mirar</code>, <code>preguntar</code>, <code>dudar</code>, <code>ignorar</code>, <code>pensar</code>, <code>averiguar</code>, <code>probar</code>, <code>comprobar</code>, <code>observar</code>, <code>examinar</code>, <code>determinar</code>, <code>decidir</code>, <code>considerar</code>, <code>consultar</code>, <code>investigar</code>, <code>adivinar</code>, and those of the administrative style <code>indicar</code>, <code>señalar</code>, <code>especificar</code>, <code>precisar</code>, <code>verificar</code>, <code>confirmar</code>, <code>aclarar</code>, <code>valorar</code>, <code>evaluar</code>, <code>analizar</code>, <code>establecer</code>, <code>desconocer</code>, <code>manifestar</code>, <code>constar</code> - tagged <code>VERB</code> or <code>AUX</code>, by its lemma (<code>no sé si vendrá</code>, <code>a ver si llega</code>, <code>preguntó si tenía hambre</code>, <code>preguntándose si</code>, <code>la comisión valorará si</code>), or a word that the tagger reads as a proper or a common noun, by the lemma of <code>ests.utils.lemmatize</code> of its token (<code>Confírmenos si desea...</code>); the verb is the first word of the token before <code>si</code>, so that of a verb with clitics, which esMorph splits into words (<code>Indíquenos</code> - <code>Indique</code>, <code>nos</code>), unless the verb has before <code>si</code> the complement the question would fill, so that <code>si</code> is a condition: an object clitic at its end (<code>indíquelo si es necesario</code>), a direct object other than the datives <code>le</code> and <code>les</code> the parser tags as one (<code>lo veré si tengo tiempo</code>, while <code>le preguntaré si puede venir</code> is a question), or the subject of a passive with <code>se</code> or of <code>constar</code> (<code>la solicitud se valorará si cumple los requisitos</code>), the pronominal <code>se</code> of <code>preguntar</code> being none (<code>el juez se preguntaba si...</code>); and after an opening <code>¡</code> (<code>¡Si ya te lo dije!</code>). <code>CohesionStats</code> sets <code>connector_blocked</code> of the words of the core by it, and the <a href="../../visualizers/highlight/"><code>connectors</code></a> layer of the highlighting drops the same <code>si</code>; in a <code>Document</code> without a parse a clitic on the verb is the only complement it sees (<code>indíquelo si es necesario</code>), and without the parts of speech only the <code>si</code> after <code>¡</code> is known.</p>
 <table>
 <thead>
 <tr>
@@ -3212,7 +3253,7 @@ WordInfo(lemma='este', noun=False, pronoun=True, demonstrative=True, argument=Fa
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Métricas de estilo - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/style_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/stats/style_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Métricas de estilo - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/style_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2296,7 +2337,7 @@
 <li><code>SourceError</code> - una fuente sin palabras;</li>
 <li><code>ParameterError</code> - un <code>top_n</code> que no es un entero de al menos uno.</li>
 </ul>
-<p>La clase extiende el <code>StyleStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/style_stats/">anyTS</a> con los ganchos del español, descritos en las tarjetas de las métricas: las palabras vacías, las locuciones prepositivas, las expresiones parentéticas y los clichés contra los que advierten las guías de lenguaje claro en español, que se encuentran con sus contracciones y las formas de sus verbos, y los sustantivos derivados de un verbo entre los sustantivos. Las palabras de una cadena las extrae el <a href="../../extractors/words/"><code>WordsExtractor</code></a> del español y no se lematizan, así que las formas de una palabra cuentan como palabras distintas, como en Advego; para calcular por lemas, pase un <code>WordsExtractor</code> con <code>use_lexemes=True</code> y <code>lowercase=True</code>. La tabla de <code>print_stats</code> toma las descripciones de <code>ests.constants.STYLE_STATS_DESC</code>.</p>
+<p>La clase extiende el <code>StyleStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/style_stats/">anyTS</a> con los ganchos del español, descritos en las tarjetas de las métricas: las palabras vacías, las locuciones prepositivas, las expresiones parentéticas y los clichés contra los que advierten las guías de lenguaje claro en español, que se encuentran con sus contracciones y las formas de sus verbos, y los sustantivos derivados de un verbo entre los sustantivos. Las palabras no se lematizan, así que las formas de una palabra cuentan como palabras distintas, como en Advego; para calcular por lemas, pase un <a href="../../extractors/words/"><code>WordsExtractor</code></a> con <code>use_lexemes=True</code> y <code>lowercase=True</code>. La tabla de <code>print_stats</code> toma las descripciones de <code>ests.constants.STYLE_STATS_DESC</code>.</p>
 <p>Los sustantivos deverbales necesitan las categorías gramaticales y los lemas: un <code>Document</code> da su propia anotación, también cuando un extractor toma su texto, y una cadena recibe los de <a href="https://github.com/SergeyShk/esMorph">esMorph</a> en el contexto de sus oraciones la primera vez que se lee <code>verbal_nouns</code> o <a href="#methods"><code>markers()</code></a>; las demás métricas de una cadena no necesitan análisis. Además de las excepciones anteriores, leer <code>verbal_nouns</code> o <code>markers()</code> lanza <code>SourceError</code> para un <code>Document</code> sin las categorías gramaticales o los lemas.</p>
 <p>Los ejemplos de esta página toman un aviso escrito en estilo administrativo:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Código</label><label for="__tabbed_1_2">Resultado</label></div>
@@ -2513,7 +2554,7 @@ Officialese clichés (per 100 words)       |   8.93
 <p class="metric-meta"><code>academic_nausea</code> · <code>nausea_words()</code> · <a href="https://advego.com/text/seo/">Advego</a></p>
 <div class="signature highlight"><pre><span></span><code><span class="n">calc_academic_nausea</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>La proporción de las apariciones de las <code>top_n</code> palabras significativas más frecuentes entre todas las palabras, en porcentaje. La fórmula exacta de Advego no se ha publicado. Con las palabras vacías, las diez primeras de casi cualquier texto serían <code>de</code>, <code>la</code>, <code>que</code>, <code>el</code>, y su náusea quedaría por encima de la norma. La norma de Advego es 5-15%, para textos de varios cientos de palabras: en un texto corto las diez primeras son una parte grande de las palabras, sea cual sea el estilo.</p>
+<p>La proporción de las apariciones de las <code>top_n</code> palabras significativas más frecuentes entre todas las palabras, en porcentaje. Con las palabras vacías, las diez primeras de casi cualquier texto serían <code>de</code>, <code>la</code>, <code>que</code>, <code>el</code>, y su náusea quedaría por encima de la norma. La norma de Advego es 5-15 %.</p>
 <div class="arithmatex">\[
 100 \cdot \frac{\sum_{w \in \textrm{top}_n} f_w}{\textrm{Número de palabras}}
 \]</div>
@@ -2557,7 +2598,7 @@ Officialese clichés (per 100 words)       |   8.93
 <p>Las <code>top_n</code> palabras más frecuentes sin las palabras vacías, las que cuenta la náusea académica, con sus apariciones: de la más frecuente a la menos y las de igual frecuencia en el orden del texto. Una palabra vacía es una palabra de <code>stopwords</code>, sin distinguir mayúsculas, o, sin la lista, una palabra de <code>is_stopword</code>. Los parámetros y las excepciones son los de <code>calc_academic_nausea</code>.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_stopword</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p>Si una palabra es una palabra vacía, sin distinguir mayúsculas: las 265 formas de <code>ests.constants.STOPWORDS</code> - las clases cerradas de la gramática: artículos y demás determinantes (<code>este</code>, <code>cada</code>, <code>mucho</code>), pronombres (<code>él</code>, <code>cuyo</code>, <code>nadie</code>), preposiciones, conjunciones e interjecciones, con los adverbios que señalan, relacionan o preguntan (<code>aquí</code>, <code>así</code>, <code>dónde</code>) y los que niegan, afirman o focalizan (<code>no</code>, <code>solo</code>, <code>también</code>) - y las expresiones parentéticas de una palabra de <code>PARENTHETICALS</code> (<code>finalmente</code>, <code>naturalmente</code>). Se incluyen las formas de la ortografía antigua (<code>á</code>, <code>ó</code>, <code>tí</code>). <code>StyleStats</code> la usa para la náusea académica sin <code>nausea_stopwords</code> y para el contenido de agua sin <code>stopwords</code>.</p>
+<p>Si una palabra es una palabra vacía, sin distinguir mayúsculas: las 265 formas de <code>ests.constants.STOPWORDS</code> - las clases cerradas de la gramática: artículos y demás determinantes (<code>este</code>, <code>cada</code>, <code>mucho</code>), pronombres (<code>él</code>, <code>cuyo</code>, <code>nadie</code>), preposiciones, conjunciones e interjecciones, con los adverbios que señalan, relacionan o preguntan (<code>aquí</code>, <code>así</code>, <code>dónde</code>) y los que niegan, afirman o focalizan (<code>no</code>, <code>solo</code>, <code>también</code>) - y las expresiones parentéticas de una palabra de <code>PARENTHETICALS</code> (<code>finalmente</code>, <code>naturalmente</code>). Se incluyen las formas de la ortografía antigua (<code>á</code>, <code>ó</code>, <code>tí</code>).</p>
 <table>
 <thead>
 <tr>
@@ -2602,7 +2643,7 @@ Officialese clichés (per 100 words)       |   8.93
 <p class="metric-meta"><code>water</code> · <a href="https://text.ru/seo">Text.ru</a></p>
 <div class="signature highlight"><pre><span></span><code><span class="n">calc_water</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>La proporción de las palabras sin contenido, en porcentaje: las palabras de <code>stopwords</code>, sin distinguir mayúsculas, o, sin la lista, las palabras vacías de <code>is_stopword</code>. Las normas de Text.ru: hasta 15% natural, 15-30% excesivo, más de 30% alto.</p>
+<p>La proporción de las palabras sin contenido, en porcentaje: las palabras de <code>stopwords</code>, sin distinguir mayúsculas, o, sin la lista, las palabras vacías de <code>is_stopword</code>. Las normas de Text.ru: hasta 15 % natural, 15-30 % excesivo, más de 30 % alto.</p>
 <div class="arithmatex">\[
 100 \cdot \frac{\textrm{Número de palabras de agua}}{\textrm{Número de palabras}}
 \]</div>
@@ -2667,7 +2708,7 @@ Officialese clichés (per 100 words)       |   8.93
 </tr>
 </tbody>
 </table>
-<p>Para calcularlo por lemas, extraiga las palabras lematizadas. Las normas de Text.ru: hasta 30% natural, 30-60% optimizado para SEO, más de 60% saturado.</p>
+<p>Las normas de Text.ru: hasta 30 % natural, 30-60 % optimizado para SEO, más de 60 % saturado.</p>
 </div>
 <div class="metric-card">
 <h3 id="zipf_naturalness">Naturalidad según la ley de Zipf<a class="headerlink" href="#zipf_naturalness" title="Permanent link">&para;</a></h3>
@@ -2710,14 +2751,14 @@ Officialese clichés (per 100 words)       |   8.93
 </tbody>
 </table>
 <p>Un <code>top_n</code> que no es un entero de al menos uno lanza <code>ParameterError</code>.</p>
-<p>La distribución ideal es la de la <a href="https://es.wikipedia.org/wiki/Ley_de_Zipf">ley de Zipf</a>; la norma de pr-cy y megaindex es al menos 50%.</p>
+<p>La distribución ideal es la de la <a href="https://es.wikipedia.org/wiki/Ley_de_Zipf">ley de Zipf</a>; la norma de pr-cy y megaindex es al menos 50 %.</p>
 </div>
 <div class="metric-card">
 <h3 id="verbal_nouns">Sustantivos deverbales<a class="headerlink" href="#verbal_nouns" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>verbal_nouns</code></p>
 <div class="signature highlight"><pre><span></span><code><span class="n">calc_verbal_nouns</span><span class="p">(</span><span class="n">nouns</span><span class="p">)</span>
 </code></pre></div>
-<p>La proporción de los sustantivos derivados de un verbo entre los lemas de los sustantivos, en porcentaje; <code>nan</code> sin sustantivos. Un sustantivo es deverbal por su sufijo - <code>-ción</code>, <code>-sión</code>, <code>-miento</code>, <code>-anza</code>, <code>-encia</code>, <code>-ancia</code>, <code>-aje</code>, <code>-dura</code>, <code>-azgo</code> (<code>revisión</code>, <code>nombramiento</code>, <code>aprendizaje</code>) - o es uno de los sustantivos cuya derivación no deja sufijo (<code>uso</code>, <code>pago</code>, <code>envío</code>), como en los predicados escindidos de <a href="../syntax_stats/"><code>SyntaxStats</code></a>. La regla atrapa también sustantivos de otro origen con las mismas terminaciones (<code>ciencia</code>, <code>distancia</code>). La función recibe los lemas de los tokens etiquetados <code>NOUN</code>, no las palabras: un sustantivo y una forma verbal pueden escribirse igual (<code>uso</code>, <code>viaje</code>).</p>
+<p>La proporción de los sustantivos derivados de un verbo entre los lemas de los sustantivos, en porcentaje; <code>nan</code> sin sustantivos. Un sustantivo es deverbal por su sufijo - <code>-ción</code>, <code>-sión</code>, <code>-miento</code>, <code>-anza</code>, <code>-encia</code>, <code>-ancia</code>, <code>-aje</code>, <code>-dura</code>, <code>-azgo</code> (<code>revisión</code>, <code>nombramiento</code>, <code>aprendizaje</code>) - o es uno de los sustantivos cuya derivación no deja sufijo (<code>uso</code>, <code>pago</code>, <code>envío</code>), como en los predicados escindidos de <a href="../syntax_stats/#constructions"><code>SyntaxStats</code></a>. La regla atrapa también sustantivos de otro origen con las mismas terminaciones (<code>ciencia</code>, <code>distancia</code>). La función recibe los lemas de los tokens etiquetados <code>NOUN</code>, no las palabras: un sustantivo y una forma verbal pueden escribirse igual (<code>uso</code>, <code>viaje</code>).</p>
 <table>
 <thead>
 <tr>
@@ -2742,7 +2783,7 @@ Officialese clichés (per 100 words)       |   8.93
 </ul>
 <div class="signature highlight"><pre><span></span><code><span class="n">noun_lemmas</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 </code></pre></div>
-<p>Los lemas de las palabras de un <code>Document</code> etiquetadas <code>NOUN</code>. <code>StyleStats</code> toma así los sustantivos de un <code>Document</code>, y los de una cadena, de los análisis de esMorph en el contexto de sus oraciones.</p>
+<p>Los lemas de las palabras de un <code>Document</code> etiquetadas <code>NOUN</code>.</p>
 <table>
 <thead>
 <tr>
@@ -3145,7 +3186,6 @@ True
 <p><code>keyword_density(*keywords)</code> da la densidad de las palabras y frases clave en porcentaje (<code>calc_keyword_density</code> con el <code>normalize</code> de la clase), y <code>nausea_words()</code>, las palabras significativas más frecuentes de la náusea académica con sus apariciones (<code>find_nausea_words</code>).</p>
 <!-- core: stats/style_stats.md:StyleStats-markers 18537e6 -->
 <p><code>markers()</code> devuelve los marcadores del estilo burocrático encontrados por métrica - <code>verbal_nouns</code>, <code>compound_prepositions</code>, <code>parentheticals</code>, <code>cliches</code> - tal como los escriben las formas, en el orden del texto.</p>
-<p>Una expresión se encuentra con sus contracciones y las formas de su verbo (<a href="#phrase_density"><code>expand_phrases</code></a>). Los sustantivos deverbales necesitan las categorías gramaticales y los lemas, como su métrica, así que una cadena recibe los de esMorph y un <code>Document</code> sin ellos lanza <code>SourceError</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Código</label><label for="__tabbed_7_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3172,8 +3212,8 @@ True
 </div>
 </div>
 </div>
-<p>El aviso de 56 palabras tiene tres locuciones prepositivas, cinco clichés y una expresión parentética, y casi la mitad de sus sustantivos son deverbales. El anafórico <code>de la misma</code>, que las guías también desaconsejan, no se cuenta.</p>
-<p>Los demás métodos - <code>get_stats</code>, <code>to_dataframe</code>, <a href="../basic_stats/#by_parts"><code>by_parts</code></a>, <code>print_stats</code> y <code>describe</code> - son los de la <a href="https://sergeyshk.github.io/anyTS/stats/stats/">interfaz de estadísticas</a> del núcleo anyTS; las métricas de estilo de esTS no tienen escalas, así que <code>describe</code> da <code>None</code> para las métricas de <code>get_stats</code>. El mismo aviso en lenguaje claro:</p>
+<p>El aviso de 56 palabras tiene tres locuciones prepositivas, cinco clichés y una expresión parentética, y la mitad de sus sustantivos son deverbales. El anafórico <code>de la misma</code>, que las guías también desaconsejan, no se cuenta.</p>
+<p>Los demás métodos - <code>get_stats</code>, <code>to_dataframe</code>, <a href="../basic_stats/#by_parts"><code>by_parts</code></a>, <code>print_stats</code> y <code>describe</code> - son los de la <a href="https://sergeyshk.github.io/anyTS/stats/stats/">interfaz de estadísticas</a> del núcleo anyTS. El mismo aviso en lenguaje claro:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Código</label><label for="__tabbed_8_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3264,7 +3304,7 @@ True
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

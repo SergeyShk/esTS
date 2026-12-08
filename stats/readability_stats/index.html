@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Readability metrics - esTS" />
+<meta property="og:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/stats/readability_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/stats/readability_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Readability metrics - esTS" />
+<meta property="twitter:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/stats/readability_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with textstat and textacy
   
 
     
@@ -2395,8 +2436,8 @@
 <li><code>SourceError</code> - a source without words or sentences;</li>
 <li><code>ParameterError</code> - an unknown preset or one that is not a string.</li>
 </ul>
-<p>The metrics assess readability on the side of the language - the complexity of words and syntactic constructions, not the typographic design of the text. They presume that short sentences are easier to read than long ones, long words make reading harder, and low-frequency and unfamiliar words slow a reader down.</p>
-<p>The class extends the <code>ReadabilityStats</code> of the <a href="https://sergeyshk.github.io/anyTS/stats/readability_stats/">anyTS</a> core with the formulas and tables of Spanish, given in the cards of the metrics: the <a href="../basic_stats/">basic statistics</a> of esTS, which take the Spanish <a href="../../extractors/sentences/"><code>SentsExtractor</code></a> and <a href="../../extractors/words/"><code>WordsExtractor</code></a> by default, the coefficient <a href="#presets">presets</a> of the Flesch reading ease, the formulas of Gutiérrez de Polini, Crawford and SOL, the consensus grade over Crawford, SOL and the reading ease, the school stages of Spain, the interpretation scales and the reading speeds of Spanish readers.</p>
+<p>The metrics assess readability on the side of the language - the complexity of words and syntactic constructions, not the typographic design of the text. They presume that short sentences are easier to read than long ones and long words make reading harder.</p>
+<p>The class extends the <code>ReadabilityStats</code> of the <a href="https://sergeyshk.github.io/anyTS/stats/readability_stats/">anyTS</a> core with the formulas and tables of Spanish, given in the cards of the metrics: the <a href="../basic_stats/">basic statistics</a> of esTS, the coefficient <a href="#presets">presets</a> of the Flesch reading ease, the formulas of Gutiérrez de Polini, Crawford and SOL, the consensus grade over Crawford, SOL and the reading ease, the school stages of Spain, the interpretation scales and the reading speeds of Spanish readers.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2493,7 +2534,7 @@ Reading time (min)                    |   0.04
 </tr>
 </tbody>
 </table>
-<p>The formula of Fernández Huerta takes the mean sentence length, with the correction of Law (2011). The table of all coefficients is <code>ests.constants.READABILITY_PRESETS</code>, and the scale of each preset is in <code>PRESET_SCALES</code>. The description of <code>flesch_reading_ease</code> in <code>print_stats</code> and in the report names the formula of the preset (<code>preset_stats_desc</code> of the core, here <code>PRESET_STATS_DESC</code>; a class whose <code>stats_desc</code> leaves the reading ease out keeps its <code>stats_desc</code>, and <code>preset_stats_desc = {}</code> keeps descriptions of one's own).</p>
+<p>The table of all coefficients is <code>ests.constants.READABILITY_PRESETS</code>, and the scale of each preset is in <code>PRESET_SCALES</code>. The description of <code>flesch_reading_ease</code> in <code>print_stats</code> and in the report names the formula of the preset (<code>PRESET_STATS_DESC</code>).</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Code</label><label for="__tabbed_2_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2642,7 +2683,7 @@ c - a \cdot \frac{\textrm{Number of words}}{\textrm{Number of sentences}} - b \c
 </tr>
 </tbody>
 </table>
-<p>The scale of <code>describe_level</code> and <code>describe</code> follows the preset: the attribute <code>preset_level_scales</code> of the core gives for each preset the scale of <code>ests.constants.READING_EASE_SCALES</code> named in <code>PRESET_SCALES</code> - the INFLESZ scale of Barrio-Cantalejo et al. (2008) for <code>general</code> and the bands of Fernández Huerta for <code>classic</code>; a preset that a subclass adds is read by the scales of <code>general</code>. The INFLESZ scale:</p>
+<p>The scale of <code>describe_level</code> and <code>describe</code> is that of the <a href="#presets">preset</a> in <code>ests.constants.READING_EASE_SCALES</code>. The INFLESZ scale:</p>
 <table>
 <thead>
 <tr>
@@ -2681,7 +2722,7 @@ c - a \cdot \frac{\textrm{Number of words}}{\textrm{Number of sentences}} - b \c
 </table>
 <div class="signature highlight"><pre><span></span><code><span class="n">flesch_reading_ease_to_level</span><span class="p">(</span><span class="n">flesch_reading_ease</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s1">'inflesz'</span><span class="p">)</span>
 </code></pre></div>
-<p>The band of a scale of <code>READING_EASE_SCALES</code> for the reading ease: <code>inflesz</code> (above), <code>szigriszt</code> (Szigriszt-Pazos, 1993, integer bands: <code>muy difícil</code> 0-15, <code>árido</code> 16-35, <code>bastante difícil</code> 36-50, <code>normal</code> 51-65, <code>bastante fácil</code> 66-75, <code>fácil</code> 76-85, <code>muy fácil</code> 86-100) and <code>fernandez_huerta</code> (Fernández Huerta, 1959: <code>muy difícil</code> below 30, <code>difícil</code> 30-50, <code>bastante difícil</code> 50-60, <code>normal</code> 60-70, <code>bastante fácil</code> 70-80, <code>fácil</code> 80-90, <code>muy fácil</code> above 90). The <code>describe_level</code> method reads the reading ease of the object by any of them with its <code>scale</code> parameter.</p>
+<p>The band of a scale of <code>READING_EASE_SCALES</code> for the reading ease: <code>inflesz</code> (above), <code>szigriszt</code> (Szigriszt-Pazos, 1993, integer bands: <code>muy difícil</code> 0-15, <code>árido</code> 16-35, <code>bastante difícil</code> 36-50, <code>normal</code> 51-65, <code>bastante fácil</code> 66-75, <code>fácil</code> 76-85, <code>muy fácil</code> 86-100) and <code>fernandez_huerta</code> (Fernández Huerta, 1959: <code>muy difícil</code> below 30, <code>difícil</code> 30-50, <code>bastante difícil</code> 50-60, <code>normal</code> 60-70, <code>bastante fácil</code> 70-80, <code>fácil</code> 80-90, <code>muy fácil</code> above 90).</p>
 <table>
 <thead>
 <tr>
@@ -2865,7 +2906,7 @@ c - a \cdot \frac{\textrm{Number of words}}{\textrm{Number of sentences}} - b \c
 </tbody>
 </table>
 <p>A <code>c_letters</code> that is not a mapping raises <code>SourceTypeError</code>.</p>
-<p>The variance divided by <code>n − 1</code> is the <em>cuasivarianza</em> of the authors, which reproduces the worked example of their manual; <code>ReadabilityStats</code> passes <code>BasicStats.c_letters</code>. The bands of the authors, <code>ests.constants.MU_SCALE</code>, are the scale of <code>describe_level</code> and <code>describe</code>:</p>
+<p>The variance divided by <code>n − 1</code> is the <em>cuasivarianza</em> of the authors; <code>ReadabilityStats</code> passes <code>BasicStats.c_letters</code>. The bands of the authors, <code>ests.constants.MU_SCALE</code>, are the scale of <code>describe_level</code> and <code>describe</code>:</p>
 <table>
 <thead>
 <tr>
@@ -3184,7 +3225,7 @@ b + a \cdot S
 <h3 id="consensus_grade">Consensus grade<a class="headerlink" href="#consensus_grade" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>consensus_grade</code></p>
 <p>The <code>consensus_grade</code> attribute is the median of the values of the grade formulas (<code>grade_stats</code>) rounded half up, together with the reading ease in years of schooling (<code>reading_ease_to_grade</code>), not rounded. A library aligns the bounds of <code>reading_ease_grades</code>, and of each scale of <code>preset_reading_ease_grades</code>, with its scale of the reading ease, so that the consensus grade and <code>describe</code> read the value alike.</p>
-<p>The grade formulas of esTS (<code>ests.constants.READABILITY_GRADE_STATS</code>) are Crawford and SOL. esTS converts the reading ease into years of schooling by the scale of the preset: the attribute <code>preset_reading_ease_grades</code> of the core gives for each preset the bounds of <code>READING_EASE_GRADES</code> and 13 below them, the scale of <code>flesch_reading_ease_to_grade</code>, so the <code>reading_ease_grades</code> of the core are not used.</p>
+<p>The grade formulas of esTS (<code>ests.constants.READABILITY_GRADE_STATS</code>) are Crawford and SOL, and the reading ease is converted by the scale of the preset, as in <code>calc_consensus_grade</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Crawford was fitted on primary school readers and saturates for adult texts; SOL was fitted on health education materials. The consensus grade of a technical text mostly reflects the reading ease band.</p>
@@ -3479,11 +3520,9 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Number of polysyllabic words}}{\textrm{Numbe
 </div>
 <h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
 <p><code>describe_grade(stat)</code> returns the school stage and reader age for the consensus grade or the grade formula <code>stat</code>, <code>consensus_grade</code> by default; a name that is no statistic of the class raises <code>UnknownStatError</code>, another metric <code>ParameterError</code>.</p>
-<p>The grade formulas of esTS are <code>crawford_grade</code> and <code>sol_grade</code>.</p>
 <p><code>describe_level(stat)</code> returns the band of the interpretation scale (<code>level_scale</code>) of the metric <code>stat</code>, <code>flesch_reading_ease</code> by default; a name that is no statistic of the class raises <code>UnknownStatError</code>, a metric without a scale of bands and an undefined value (nan) <code>ParameterError</code>.</p>
-<p>In esTS the metrics with a scale of bands are <code>flesch_reading_ease</code>, <code>mu_index</code> and <code>lix</code>, and <code>describe_level(stat, scale)</code> also takes a <code>scale</code> of <code>READING_EASE_SCALES</code> for the reading ease - <code>inflesz</code>, <code>szigriszt</code> or <code>fernandez_huerta</code> - in place of the scale of the preset, <code>None</code> by default; a scale given for another metric and an unknown scale raise <code>ParameterError</code>. <code>level_scale(stat)</code> returns the scale of a metric as lower bounds and their bands - for the reading ease the scale of the preset - or <code>None</code> for a metric without a scale of bands, RIX included.</p>
+<p>In esTS <code>describe_level(stat, *, scale=None)</code> also takes a <code>scale</code> of <code>READING_EASE_SCALES</code> for the reading ease - <code>inflesz</code>, <code>szigriszt</code> or <code>fernandez_huerta</code> - in place of the scale of the preset; a scale given for another metric and an unknown scale raise <code>ParameterError</code>. <code>level_scale(stat)</code> returns the scale of a metric as lower bounds and their bands - for the reading ease the scale of the preset - or <code>None</code> for a metric without a scale of bands, RIX included.</p>
 <p><code>describe(stat)</code> returns the reading of any metric by its scale: for the consensus grade and a grade formula the school stage and reader age (<code>describe_grade</code>), for a metric with a scale of bands (<code>level_scale</code>) its band, for another metric of <code>grade_scales</code> the stage and age of the years of schooling its scale gives, and <code>None</code> for a metric without a scale or with an undefined value (nan). A name that is neither in <code>stats_desc</code> nor a public property of the class raises <code>UnknownStatError</code>.</p>
-<p>In esTS the grade formulas are read as stages of the Spanish school system, and so is RIX through the grades of Anderson; the formula of Gutiérrez de Polini, the reading time and the formulas of the core with their English coefficients have no scale.</p>
 <p><code>reading_time_by_speed(wpm)</code> returns the reading time of the text in minutes at the speed <code>wpm</code>, words per minute; a speed that is not a positive number raises <code>ParameterError</code>.</p>
 <p><code>reading_time_by_norm(norm)</code> returns the reading times of the text in minutes at the speeds of the norm <code>norm</code> of <code>reading_speed_norms</code>, in their order; an unknown norm raises <code>ParameterError</code>.</p>
 <p>The norms of esTS give the speeds aloud and silently, so the method returns the reading times aloud and silently.</p>
@@ -3533,11 +3572,11 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Number of polysyllabic words}}{\textrm{Numbe
 </div>
 <p>The methods <code>to_dataframe</code> and <a href="../basic_stats/#by_parts"><code>by_parts</code></a> are those of the <a href="https://sergeyshk.github.io/anyTS/stats/stats/">statistics interface</a> of the anyTS core.</p>
 <h2 id="scales">Scales<a class="headerlink" href="#scales" title="Permanent link">&para;</a></h2>
-<p>The <code>describe_level</code> method reads the reading ease, Legibilidad µ and LIX by the scales of bands of their cards, and <code>describe</code> reads any metric: these three by the same scales, the grade formulas, the consensus grade and RIX by the school stages of <a href="#grade_to_age"><code>grade_to_age</code></a>; for a metric without a scale it gives <code>None</code>.</p>
+<p>The scales of bands of the reading ease, Legibilidad µ and LIX are in their cards; <code>describe</code> reads the grade formulas, the consensus grade and RIX by the school stages of <a href="#grade_to_age"><code>grade_to_age</code></a>, and the formula of Gutiérrez de Polini, the reading time and the formulas of the core with their English coefficients have no scale.</p>
 <h3 id="grade_to_age">School stage and age<a class="headerlink" href="#grade_to_age" title="Permanent link">&para;</a></h3>
-<div class="signature highlight"><pre><span></span><code><span class="n">grade_to_age</span><span class="p">(</span><span class="n">grade</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">grade_to_age</span><span class="p">(</span><span class="n">grade</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'primary school, grades 1-3'</span><span class="p">,</span> <span class="s1">'6-9 years'</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">'primary school, grades 4-6'</span><span class="p">,</span> <span class="s1">'9-12 years'</span><span class="p">),</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'ESO'</span><span class="p">,</span> <span class="s1">'12-16 years'</span><span class="p">),</span> <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="s1">'bachillerato'</span><span class="p">,</span> <span class="s1">'16-18 years'</span><span class="p">),</span> <span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="s1">'university'</span><span class="p">,</span> <span class="s1">'18-22 years'</span><span class="p">)),</span> <span class="n">above</span><span class="o">=</span><span class="p">(</span><span class="s1">'postgraduate'</span><span class="p">,</span> <span class="s1">'over 22 years'</span><span class="p">))</span>
 </code></pre></div>
-<p>The stage of the Spanish school system and the reader age by the value of a grade formula, in years of schooling counted from the first year of primary school at the age of six: the value is rounded half up and falls into the first stage whose last year it does not exceed, values below 1 into grades 1-3. The stages are <code>ests.constants.GRADE_AGE_LEVELS</code> and <code>POSTGRADUATE_LEVEL</code>:</p>
+<p>The stage of the Spanish school system and the reader age by the value of a grade formula, in years of schooling counted from the first year of primary school at the age of six: the value is rounded half up and falls into the first stage whose last year it does not exceed, values below 1 into grades 1-3. The default stages are <code>ests.constants.GRADE_AGE_LEVELS</code> and <code>POSTGRADUATE_LEVEL</code>:</p>
 <table>
 <thead>
 <tr>
@@ -3594,6 +3633,18 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Number of polysyllabic words}}{\textrm{Numbe
 <td style="text-align: left;"><code>float</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Value of a grade formula</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>levels</code></td>
+<td style="text-align: left;"><code>list[tuple[int, int, str, str]]</code></td>
+<td style="text-align: left;"><code>GRADE_AGE_LEVELS</code></td>
+<td style="text-align: left;">Stages as the first and the last year, the stage and the age, in ascending order</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>above</code></td>
+<td style="text-align: left;"><code>tuple[str, str]</code></td>
+<td style="text-align: left;"><code>POSTGRADUATE_LEVEL</code></td>
+<td style="text-align: left;">Stage and age above the last stage</td>
 </tr>
 </tbody>
 </table>
@@ -3723,7 +3774,7 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Number of polysyllabic words}}{\textrm{Numbe
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Style metrics - esTS" />
+<meta property="og:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/stats/style_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/stats/style_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Style metrics - esTS" />
+<meta property="twitter:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/stats/style_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with textstat and textacy
   
 
     
@@ -2295,7 +2336,7 @@
 <li><code>SourceError</code> - a source without words;</li>
 <li><code>ParameterError</code> - a <code>top_n</code> that is not an integer of at least one.</li>
 </ul>
-<p>The class extends the <code>StyleStats</code> of the <a href="https://sergeyshk.github.io/anyTS/stats/style_stats/">anyTS</a> core with the hooks of Spanish, given in the cards of the metrics: the stopwords, the compound prepositions, parenthetical expressions and clichés that the Spanish-language guides to plain language warn about, found with their contractions and the forms of their verbs, and the nouns derived from a verb among the nouns. The words of a string are extracted by the Spanish <a href="../../extractors/words/"><code>WordsExtractor</code></a> and are not lemmatized, so the forms of one word count as different words, as in Advego; to compute by lemmas, pass a <code>WordsExtractor</code> with <code>use_lexemes=True</code> and <code>lowercase=True</code>. The <code>print_stats</code> table takes the descriptions of <code>ests.constants.STYLE_STATS_DESC</code>.</p>
+<p>The class extends the <code>StyleStats</code> of the <a href="https://sergeyshk.github.io/anyTS/stats/style_stats/">anyTS</a> core with the hooks of Spanish, given in the cards of the metrics: the stopwords, the compound prepositions, parenthetical expressions and clichés that the Spanish-language guides to plain language warn about, found with their contractions and the forms of their verbs, and the nouns derived from a verb among the nouns. The words are not lemmatized, so the forms of one word count as different words, as in Advego; to compute by lemmas, pass a <a href="../../extractors/words/"><code>WordsExtractor</code></a> with <code>use_lexemes=True</code> and <code>lowercase=True</code>. The <code>print_stats</code> table takes the descriptions of <code>ests.constants.STYLE_STATS_DESC</code>.</p>
 <p>The verbal nouns need the parts of speech and the lemmas: a <code>Document</code> gives its own annotation, also when an extractor takes its text, and a string gets those of <a href="https://github.com/SergeyShk/esMorph">esMorph</a> in the context of its sentences the first time <code>verbal_nouns</code> or <a href="#methods"><code>markers()</code></a> is read - the other metrics of a string need no analysis. Besides the errors above, reading <code>verbal_nouns</code> or <code>markers()</code> raises <code>SourceError</code> for a <code>Document</code> without the parts of speech or the lemmas.</p>
 <p>The examples of this page take a notice written in the administrative style:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
@@ -2508,7 +2549,7 @@ Officialese clichés (per 100 words)       |   8.93
 <p class="metric-meta"><code>academic_nausea</code> · <code>nausea_words()</code> · <a href="https://advego.com/text/seo/">Advego</a></p>
 <div class="signature highlight"><pre><span></span><code><span class="n">calc_academic_nausea</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>The share of the occurrences of the <code>top_n</code> most frequent significant words among all the words, in percent. The exact formula of Advego is not published. With the stopwords the top ten of almost any text would be <code>de</code>, <code>la</code>, <code>que</code>, <code>el</code>, and its nausea above the norm. The norm of Advego is 5-15%, for texts of several hundred words: in a short text the top ten is a large share of the words whatever the style.</p>
+<p>The share of the occurrences of the <code>top_n</code> most frequent significant words among all the words, in percent. With the stopwords the top ten of almost any text would be <code>de</code>, <code>la</code>, <code>que</code>, <code>el</code>, and its nausea above the norm. The norm of Advego is 5-15%.</p>
 <div class="arithmatex">\[
 100 \cdot \frac{\sum_{w \in \textrm{top}_n} f_w}{\textrm{Number of words}}
 \]</div>
@@ -2552,7 +2593,7 @@ Officialese clichés (per 100 words)       |   8.93
 <p>The <code>top_n</code> most frequent words without the stopwords, those the academic nausea counts, with their occurrences: the most frequent first, words of equal frequency in the order of the text. A stopword is a word of <code>stopwords</code>, in any case, or, without the list, a word of <code>is_stopword</code>. The parameters and the errors are those of <code>calc_academic_nausea</code>.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_stopword</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p>Whether a word is a stopword, in any case: the 265 forms of <code>ests.constants.STOPWORDS</code> - the closed classes of the grammar: articles and the other determiners (<code>este</code>, <code>cada</code>, <code>mucho</code>), pronouns (<code>él</code>, <code>cuyo</code>, <code>nadie</code>), prepositions, conjunctions and interjections, with the adverbs that point, relate or ask (<code>aquí</code>, <code>así</code>, <code>dónde</code>) and the ones that negate, affirm or focus (<code>no</code>, <code>solo</code>, <code>también</code>) - and the one-word parenthetical expressions of <code>PARENTHETICALS</code> (<code>finalmente</code>, <code>naturalmente</code>). The forms of the old orthography are included (<code>á</code>, <code>ó</code>, <code>tí</code>). <code>StyleStats</code> takes it for the academic nausea without <code>nausea_stopwords</code> and for the water content without <code>stopwords</code>.</p>
+<p>Whether a word is a stopword, in any case: the 265 forms of <code>ests.constants.STOPWORDS</code> - the closed classes of the grammar: articles and the other determiners (<code>este</code>, <code>cada</code>, <code>mucho</code>), pronouns (<code>él</code>, <code>cuyo</code>, <code>nadie</code>), prepositions, conjunctions and interjections, with the adverbs that point, relate or ask (<code>aquí</code>, <code>así</code>, <code>dónde</code>) and the ones that negate, affirm or focus (<code>no</code>, <code>solo</code>, <code>también</code>) - and the one-word parenthetical expressions of <code>PARENTHETICALS</code> (<code>finalmente</code>, <code>naturalmente</code>). The forms of the old orthography are included (<code>á</code>, <code>ó</code>, <code>tí</code>).</p>
 <table>
 <thead>
 <tr>
@@ -2661,7 +2702,7 @@ Officialese clichés (per 100 words)       |   8.93
 </tr>
 </tbody>
 </table>
-<p>To compute it by lemmas, extract the words with lemmatization. The norms of Text.ru: up to 30% natural, 30-60% SEO-optimized, above 60% spammed.</p>
+<p>The norms of Text.ru: up to 30% natural, 30-60% SEO-optimized, above 60% spammed.</p>
 </div>
 <div class="metric-card">
 <h3 id="zipf_naturalness">Naturalness by Zipf's law<a class="headerlink" href="#zipf_naturalness" title="Permanent link">&para;</a></h3>
@@ -2710,7 +2751,7 @@ Officialese clichés (per 100 words)       |   8.93
 <p class="metric-meta"><code>verbal_nouns</code></p>
 <div class="signature highlight"><pre><span></span><code><span class="n">calc_verbal_nouns</span><span class="p">(</span><span class="n">nouns</span><span class="p">)</span>
 </code></pre></div>
-<p>The share of the nouns derived from a verb among the lemmas of the nouns, in percent; <code>nan</code> without nouns. A noun is derived from a verb by its suffix - <code>-ción</code>, <code>-sión</code>, <code>-miento</code>, <code>-anza</code>, <code>-encia</code>, <code>-ancia</code>, <code>-aje</code>, <code>-dura</code>, <code>-azgo</code> (<code>revisión</code>, <code>nombramiento</code>, <code>aprendizaje</code>) - or is one of the nouns whose derivation leaves no suffix behind (<code>uso</code>, <code>pago</code>, <code>envío</code>), as in the split predicates of <a href="../syntax_stats/"><code>SyntaxStats</code></a>. The rule also catches the nouns of other origins with the same endings (<code>ciencia</code>, <code>distancia</code>). The function takes the lemmas of the tokens tagged <code>NOUN</code>, not the words: a noun and a verb form may be spelt alike (<code>uso</code>, <code>viaje</code>).</p>
+<p>The share of the nouns derived from a verb among the lemmas of the nouns, in percent; <code>nan</code> without nouns. A noun is derived from a verb by its suffix - <code>-ción</code>, <code>-sión</code>, <code>-miento</code>, <code>-anza</code>, <code>-encia</code>, <code>-ancia</code>, <code>-aje</code>, <code>-dura</code>, <code>-azgo</code> (<code>revisión</code>, <code>nombramiento</code>, <code>aprendizaje</code>) - or is one of the nouns whose derivation leaves no suffix behind (<code>uso</code>, <code>pago</code>, <code>envío</code>), as in the split predicates of <a href="../syntax_stats/#constructions"><code>SyntaxStats</code></a>. The rule also catches the nouns of other origins with the same endings (<code>ciencia</code>, <code>distancia</code>). The function takes the lemmas of the tokens tagged <code>NOUN</code>, not the words: a noun and a verb form may be spelt alike (<code>uso</code>, <code>viaje</code>).</p>
 <table>
 <thead>
 <tr>
@@ -2735,7 +2776,7 @@ Officialese clichés (per 100 words)       |   8.93
 </ul>
 <div class="signature highlight"><pre><span></span><code><span class="n">noun_lemmas</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 </code></pre></div>
-<p>The lemmas of the words of a <code>Document</code> tagged <code>NOUN</code>. <code>StyleStats</code> takes the nouns of a <code>Document</code> the same way, and those of a string from the analyses of esMorph in the context of its sentences.</p>
+<p>The lemmas of the words of a <code>Document</code> tagged <code>NOUN</code>.</p>
 <table>
 <thead>
 <tr>
@@ -3135,7 +3176,6 @@ True
 <h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
 <p><code>keyword_density(*keywords)</code> gives the density of keywords and phrases in percent (<code>calc_keyword_density</code> with <code>normalize</code> of the class), <code>nausea_words()</code> the most frequent significant words of the academic nausea with their occurrences (<code>find_nausea_words</code>).</p>
 <p><code>markers()</code> returns the markers of the officialese found by metric - <code>verbal_nouns</code>, <code>compound_prepositions</code>, <code>parentheticals</code>, <code>cliches</code> - as the forms write them, in the order of the text.</p>
-<p>A phrase is found with its contractions and the forms of its verb (<a href="#phrase_density"><code>expand_phrases</code></a>). The verbal nouns need the parts of speech and the lemmas, as their metric does, so a string gets those of esMorph and a <code>Document</code> without them raises <code>SourceError</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Code</label><label for="__tabbed_7_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3162,8 +3202,8 @@ True
 </div>
 </div>
 </div>
-<p>The notice of 56 words has three compound prepositions, five clichés and one parenthetical expression, and almost half of its nouns are derived from a verb. The anaphoric <code>de la misma</code>, which the guides also advise against, is not counted.</p>
-<p>The other methods - <code>get_stats</code>, <code>to_dataframe</code>, <a href="../basic_stats/#by_parts"><code>by_parts</code></a>, <code>print_stats</code> and <code>describe</code> - are those of the <a href="https://sergeyshk.github.io/anyTS/stats/stats/">statistics interface</a> of the anyTS core; the style metrics of esTS have no scales, so <code>describe</code> gives <code>None</code> for the metrics of <code>get_stats</code>. The same notice in plain language:</p>
+<p>The notice of 56 words has three compound prepositions, five clichés and one parenthetical expression, and half of its nouns are derived from a verb. The anaphoric <code>de la misma</code>, which the guides also advise against, is not counted.</p>
+<p>The other methods - <code>get_stats</code>, <code>to_dataframe</code>, <a href="../basic_stats/#by_parts"><code>by_parts</code></a>, <code>print_stats</code> and <code>describe</code> - are those of the <a href="https://sergeyshk.github.io/anyTS/stats/stats/">statistics interface</a> of the anyTS core. The same notice in plain language:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Code</label><label for="__tabbed_8_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3254,7 +3294,7 @@ True
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Lexical sophistication statistics - esTS" />
+<meta property="og:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/stats/lexical_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/stats/lexical_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Lexical sophistication statistics - esTS" />
+<meta property="twitter:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/stats/lexical_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with textstat and textacy
   
 
     
@@ -2207,7 +2248,7 @@
 </ul>
 <p>In esTS the metrics by the dictionary without the dictionary downloaded raise <code>DatasetNotFoundError</code>.</p>
 <p>Unlike the <a href="../diversity_stats/">lexical diversity metrics</a>, which compare the words of a text with each other, here the words are compared with the frequencies of the language (<a href="https://doi.org/10.3758/s13428-017-0924-4">TAALES</a>).</p>
-<p>The class extends the <code>LexicalStats</code> of the <a href="https://sergeyshk.github.io/anyTS/stats/lexical_stats/">anyTS</a> core with the Spanish layer: the dictionary is the Google Books Ngram <a href="../../datasets/freqdict/"><code>FreqDict</code></a> (<code>freq_dict_class</code>), and the ranks of the lemmas and the size of the list (<code>rank</code>, <code>top_size</code>) come from the embedded list of its 10,000 most frequent lemmas (<a href="#bands"><code>get_rank</code></a>). Whether a word is a proper noun, and whether it is a content word, comes from the annotation, so the source has to be annotated: a string gets the analyses of <a href="https://github.com/SergeyShk/esMorph">esMorph</a> in the context of its sentences, and a <code>Document</code> must carry the parts of speech. Numbers (<code>2020</code>, <code>5,5</code>, <code>3.º</code>) are not words. The lemmas come from <a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a> with the part of speech of the word, the lemma of esMorph in lower case, the lemmatizer the dictionary is built with, not from the annotation; a proper noun keeps its lower-case form. A content word is defined as in <a href="../cohesion_stats/"><code>CohesionStats</code></a>: one of <code>CONTENT_UD_POS</code> (nouns, proper nouns, adjectives, verbs, adverbs) and no demonstrative. The <code>print_stats</code> table has the descriptions of <code>LEXICAL_STATS_DESC</code> of <code>ests.constants</code>, with the range in years out of 40.</p>
+<p>The class extends the <code>LexicalStats</code> of the <a href="https://sergeyshk.github.io/anyTS/stats/lexical_stats/">anyTS</a> core with the Spanish layer: the dictionary is the Google Books Ngram <a href="../../datasets/freqdict/"><code>FreqDict</code></a> (<code>freq_dict_class</code>), and the ranks of the lemmas and the size of the list (<code>rank</code>, <code>top_size</code>) come from the embedded list of its 10,000 most frequent lemmas (<a href="#bands"><code>get_rank</code></a>). Whether a word is a proper noun, and whether it is a content word, comes from the annotation, so the source has to be annotated: a string gets the analyses of <a href="https://github.com/SergeyShk/esMorph">esMorph</a> in the context of its sentences, and a <code>Document</code> must carry the parts of speech. Numbers (<code>2020</code>, <code>5,5</code>, <code>3.º</code>) are not words. The lemmas come from <a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a> with the part of speech of the word, the lemma of esMorph in lower case, the lemmatizer the dictionary is built with, not from the annotation; a proper noun keeps its lower-case form. The <code>print_stats</code> table has the descriptions of <code>LEXICAL_STATS_DESC</code> of <code>ests.constants</code>, with the range in years out of 40.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2571,7 +2612,7 @@ Share of abbreviations                           |   0.00
 <div class="metric-card">
 <h3 id="proper_abbreviations">Proper nouns and abbreviations<a class="headerlink" href="#proper_abbreviations" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>p_proper_nouns</code> · <code>p_abbreviations</code></p>
-<p>The shares of the proper nouns and of the abbreviations among the words. A proper noun is a word that esMorph or the annotation of a <code>Document</code> tags <code>PROPN</code>. An abbreviation is a word that ends with a period, or with a period and a raised letter (<code>ABBREVIATION_ENDINGS</code> of <code>ests.constants</code>). anySeg keeps the period in the abbreviations it knows (<code>Sr.</code>, <code>pág.</code>, <code>EE. UU.</code>, <code>D.ª</code>, <code>n.º</code>) and in the initials (<code>J.</code>), so an initial counts in both shares; an address or a file name (<code>www.rae.es</code>, <code>datos.csv</code>) is no abbreviation. esMorph tags the titles as nouns (<code>Sr.</code>, <code>D.ª</code>) and <code>Ud.</code> as a pronoun, while <code>D.</code> before a name, like an initial, is a proper noun. At the end of a sentence the period of an abbreviation is also the final one, and the segmenter splits it off the word (<code>compró pan, leche, etc.</code>), so a word that esMorph marks as an abbreviation (<code>Abbr=Yes</code>) glued to that period counts too (<code>ests.lexical_stats.is_abbreviation</code>); on the 300 fragments below these are 37 <code>etc</code> and no other word. Initialisms and acronyms (<code>ONU</code>, <code>DNI</code>) are not counted, since no sign tells them apart: the words in capitals of the corpus are the names of the characters of the plays, the titles of works and emphasis, and esMorph marks them <code>Abbr=Yes</code> too. So a word in capitals counts before that period only with a period inside or after another abbreviation (<code>EE.UU.</code>, <code>EE. UU.</code>). An abbreviation before an ellipsis (<code>etc...</code>) is not counted: a word cut short in a dialogue stands there too (<code>tu rep... país</code>).</p>
+<p>The shares of the proper nouns and of the abbreviations among the words. A proper noun is a word that esMorph or the annotation of a <code>Document</code> tags <code>PROPN</code>. An abbreviation is a word that ends with a period, or with a period and a raised letter (<code>ABBREVIATION_ENDINGS</code> of <code>ests.constants</code>). anySeg keeps the period in the abbreviations it knows (<code>Sr.</code>, <code>pág.</code>, <code>EE. UU.</code>, <code>D.ª</code>, <code>n.º</code>) and in the initials (<code>J.</code>), so an initial counts in both shares; an address or a file name (<code>www.rae.es</code>, <code>datos.csv</code>) is no abbreviation. esMorph tags the titles as nouns (<code>Sr.</code>, <code>D.ª</code>) and <code>Ud.</code> as a pronoun, while <code>D.</code> before a name, like an initial, is a proper noun. At the end of a sentence the period of an abbreviation is also the final one, and the segmenter splits it off the word (<code>compró pan, leche, etc.</code>), so a word that esMorph marks as an abbreviation (<code>Abbr=Yes</code>) glued to that period counts too (<code>ests.lexical_stats.is_abbreviation</code>). Initialisms and acronyms (<code>ONU</code>, <code>DNI</code>) are not counted: no sign tells them apart from the other words in capitals, which esMorph marks <code>Abbr=Yes</code> too, so a word in capitals counts before that period only with a period inside or after another abbreviation (<code>EE.UU.</code>, <code>EE. UU.</code>). An abbreviation before an ellipsis (<code>etc...</code>) is not counted.</p>
 <p>On 300 fragments of the corpus, about 15,000 characters each, the median share of the proper nouns is 3.4%, and 141 fragments have an abbreviation.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Code</label><label for="__tabbed_6_2">Result</label></div>
 <div class="tabbed-content">
@@ -2700,7 +2741,7 @@ Share of abbreviations                           |   0.00
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

@@ -63,7 +63,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Acerca de - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/index.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Acerca de - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/index.png" />
+</head>
   
   
     
@@ -660,6 +673,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2177,49 +2218,21 @@
 
 <span class="n">text</span> <span class="o">=</span> <span class="s2">"Hay tres clases de mentiras: mentiras, malditas mentiras y estadísticas"</span>
 
-<span class="n">BasicStats</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">get_stats</span><span class="p">()</span>
+<span class="n">bs</span> <span class="o">=</span> <span class="n">BasicStats</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="n">bs</span><span class="o">.</span><span class="n">n_words</span><span class="p">,</span> <span class="n">bs</span><span class="o">.</span><span class="n">n_syllables</span><span class="p">,</span> <span class="n">bs</span><span class="o">.</span><span class="n">n_complex_words</span>
 <span class="n">ReadabilityStats</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">flesch_reading_ease</span>
 <span class="n">DiversityStats</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">ttr</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>{'c_letters': {1: 1, 2: 1, 3: 1, 4: 1, 6: 1, 8: 4, 12: 1},
- 'c_syllables': {1: 4, 2: 1, 3: 4, 5: 1},
- 'n_sents': 1,
- 'n_words': 10,
- 'n_unique_words': 8,
- 'n_long_words': 5,
- 'n_complex_words': 5,
- 'n_simple_words': 5,
- 'n_monosyllable_words': 4,
- 'n_polysyllable_words': 6,
- 'n_chars': 71,
- 'n_letters': 60,
- 'n_spaces': 9,
- 'n_syllables': 23,
- 'n_punctuations': 2,
- 'letters_entropy': 2.5219280948873624,
- 'syllables_entropy': 1.7219280948873623,
- 'c_punctuations': {'comma': 1,
-                    'period': 0,
-                    'question': 0,
-                    'exclamation': 0,
-                    'ellipsis': 0,
-                    'colon': 1,
-                    'semicolon': 0,
-                    'dash': 0,
-                    'hyphen': 0,
-                    'angle_quotes': 0,
-                    'quotes': 0,
-                    'parentheses': 0,
-                    'other': 0}}
+<div class="highlight"><pre><span></span><code>(10, 23, 5)
 53.545000000000016
 0.8
 </code></pre></div>
 </div>
 </div>
 </div>
-<p>Cualquier estadística puede mostrarse en forma legible:</p>
+<p>Las estadísticas de cada oración, línea o párrafo se obtienen como una tabla con <code>BasicStats.by_parts(text, kind="sentences")</code>, y todas las estadísticas de una clase, como un diccionario con <code>get_stats()</code> y como una tabla impresa con <code>print_stats()</code>:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Código</label><label for="__tabbed_2_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2248,66 +2261,7 @@ Entropy of the word lengths in syllables (bits) |   1.72
 </div>
 </div>
 </div>
-<p>Un cuento analizado con todas las herramientas de la biblioteca está en el cuaderno <a href="https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb">examples/01_text_walkthrough.ipynb</a>, que se abre en <a href="https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb">Colab</a>; los cuadernos sobre los prosistas, los sonetos y las medidas de corpus están en la página de <a href="examples/">ejemplos</a>.</p>
-<details class="note">
-<summary>Estructura del proyecto</summary>
-<ul>
-<li><strong>demo</strong> - la demo en Hugging Face Spaces (Gradio)</li>
-<li><strong>docs</strong> - documentación del proyecto</li>
-<li><strong>ests</strong>:<ul>
-<li>basic_stats.py - estadísticas básicas del texto</li>
-<li>cohesion_stats.py - estadísticas de cohesión</li>
-<li>cli.py - el comando ests</li>
-<li>constants.py - constantes de la lengua española y de las métricas</li>
-<li>diversity_stats.py - métricas de diversidad léxica</li>
-<li>exceptions.py - excepciones de la biblioteca</li>
-<li>extractors.py - extractores de oraciones, palabras y N-gramas de caracteres con los tokenizadores del español, los párrafos de un texto</li>
-<li>lexical_stats.py - estadísticas de complejidad léxica</li>
-<li>morph_stats.py - estadísticas morfológicas</li>
-<li>phon_stats.py - fonoestadística</li>
-<li>readability_stats.py - métricas de legibilidad</li>
-<li>report.py - el informe HTML de un texto</li>
-<li>unadapted_readability_stats.py - fórmulas de legibilidad de otros idiomas</li>
-<li>style_stats.py - métricas de estilo</li>
-<li>syllables.py - silabificación y acento</li>
-<li>syntax_stats.py - estadísticas sintácticas</li>
-<li>utils.py - herramientas auxiliares</li>
-<li>verse_stats.py - estadísticas del verso</li>
-<li><strong>corpus</strong> - medidas de corpus:<ul>
-<li>collocations.py - colocaciones y medidas de asociación</li>
-<li>compare.py - comparación de corpus por los rasgos de un texto</li>
-<li>dispersion.py - dispersión de una palabra por las partes de un texto</li>
-<li>keyness.py - palabras clave frente a un corpus de referencia o al diccionario de frecuencias</li>
-<li>kwic.py - concordancia KWIC</li>
-<li>stylometry.py - la Delta de Burrows, Zeta, las palabras funcionales y otras medidas de estilometría</li>
-</ul>
-</li>
-<li><strong>datasets</strong> - conjuntos de datos:<ul>
-<li>freq_dict.py - el diccionario de frecuencias según Google Books Ngram</li>
-<li>spanish_literature.py - el corpus de literatura en español</li>
-<li>spanish_sonnets.py - los sonetos de los siglos XV-XX</li>
-</ul>
-</li>
-<li><strong>resources</strong> - recursos léxicos incluidos (los marcadores del discurso, los 10 000 lemas más frecuentes)</li>
-<li><strong>visualizers</strong> - gráficos:<ul>
-<li>corpus.py - dispersión léxica, gráfico de palabras clave, red de colocaciones</li>
-<li>fingerprinting.py - huella literaria</li>
-<li>highlight.py - resaltado del texto</li>
-<li>sentences.py - longitudes de las oraciones</li>
-<li>stylometry.py - dendrograma, componentes principales, escalamiento, distancias dentro de un autor y entre autores, Delta móvil, marcadores de Zeta, curvas de Mendenhall</li>
-<li>verse.py - ritmo de los versos</li>
-<li>vocabulary.py - crecimiento del vocabulario y espectro de frecuencias</li>
-<li>word_tree.py - árbol de palabras</li>
-<li>zipf.py - ley de Zipf</li>
-</ul>
-</li>
-</ul>
-</li>
-<li><strong>examples</strong> - cuadernos con ejemplos</li>
-<li><strong>scripts</strong> - scripts que construyen los archivos de los conjuntos de datos, traen las páginas de anyTS de la documentación, comprueban las salidas de los cuadernos, comprueban la escansión en sonetos anotados a mano y dibujan la figura del proceso</li>
-<li><strong>tests</strong> - pruebas que reproducen la estructura del paquete</li>
-</ul>
-</details>
+<p>Un cuento analizado con las herramientas de la biblioteca está en el cuaderno <a href="https://github.com/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb">examples/01_text_walkthrough.ipynb</a>, que se abre en <a href="https://colab.research.google.com/github/SergeyShk/esTS/blob/master/examples/01_text_walkthrough.ipynb">Colab</a>; los cuadernos sobre los prosistas, los sonetos y las medidas de corpus están en la página de <a href="examples/">ejemplos</a>.</p>
 
 
 
@@ -2371,7 +2325,7 @@ Entropy of the word lengths in syllables (bits) |   1.72
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

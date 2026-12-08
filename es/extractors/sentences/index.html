@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Extracción de oraciones - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/extractors/sentences.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/extractors/sentences/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Extracción de oraciones - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/extractors/sentences.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2061,11 +2102,7 @@
 <ul>
 <li><code>ParameterError</code> - un límite de longitud que no es un entero, un límite negativo, un mínimo mayor que el máximo.</li>
 </ul>
-<p>La clase extiende el <code>SentsExtractor</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/extractors/sentences/">anyTS</a> con el gancho del español: su tokenizador por defecto, el método <code>sentenize(text)</code>, es el segmentador <a href="https://github.com/SergeyShk/anySeg">anySeg</a> (<code>ests.utils.iter_text_sents</code>).</p>
-<div class="admonition note">
-<p class="admonition-title">Nota</p>
-<p>Una oración termina con un punto, un signo de exclamación o de interrogación o unos puntos suspensivos, seguidos opcionalmente de comillas o paréntesis de cierre, cuando la palabra siguiente empieza por mayúscula, cifra, signo de apertura <code>¿ ¡</code>, comilla o paréntesis de apertura o raya, también una raya pegada al signo cuando le sigue una letra o un signo de apertura en la misma línea (<code>baja.--Tiene</code>, como en las ediciones de Project Gutenberg), mientras que una raya pegada al signo ante un espacio o un salto de línea cierra su parlamento y se queda con él (<code>¡Traidores!--</code>, <code>viuda.-- El niño</code>). Una raya ante una palabra en minúscula abre un inciso del narrador y la oración continúa: <code>¿Vienes? —preguntó él.</code> es una oración, <code>¿Vienes? —Sí.</code> son dos. Las abreviaturas (<code>Sr.</code>, <code>Dra.</code>, <code>p. ej.</code>), las iniciales (<code>J. L. Borges</code>) y los marcadores de lista al principio de la oración o de la línea (<code>1.</code>, <code>IV.</code>) no cierran la oración; una abreviatura que puede cerrarla (<code>etc.</code>, <code>p. m.</code>, <code>EE. UU.</code>) la cierra ante una mayúscula, y su punto sirve de punto final: <code>Llegó a las 5 p. m. Luego se fue.</code> son dos oraciones. Una palabra en minúscula tras puntos suspensivos o signo de exclamación continúa la oración. Una línea en blanco cierra la oración, y también una línea sin signo final ante una línea que empieza por mayúscula, raya o marcador de lista (un título, un elemento de una lista); un salto de línea ante una palabra en minúscula no divide la oración, así que los textos con líneas cortadas se tratan bien.</p>
-</div>
+<p>La clase extiende el <code>SentsExtractor</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/extractors/sentences/">anyTS</a> con el gancho del español: su tokenizador por defecto, el método <code>sentenize(text)</code>, es el segmentador <a href="https://github.com/SergeyShk/anySeg">anySeg</a> (<code>ests.utils.iter_text_sents</code>). Conoce los signos de apertura, la raya de diálogo y las abreviaturas del español: una raya ante una palabra en minúscula abre un inciso del narrador, así que <code>¿Vienes? —preguntó él.</code> es una oración y <code>¿Vienes? —Sí.</code> son dos. Una línea sin signo final ante una línea que empieza por mayúscula (un título, un elemento de una lista) cierra la oración, y un salto de línea ante una palabra en minúscula no.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Código</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2178,7 +2215,7 @@
 </tr>
 </tbody>
 </table>
-<p>En esTS la función se importa de <code>ests.extractors</code>; las palabras de los párrafos dan a <a href="../../corpus/dispersion/"><code>dispersion</code></a> los tamaños de sus partes.</p>
+<p>En esTS la función se importa de <code>ests.extractors</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Código</label><label for="__tabbed_3_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2256,7 +2293,7 @@
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

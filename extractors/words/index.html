@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Word extraction - esTS" />
+<meta property="og:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/extractors/words.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/extractors/words/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Word extraction - esTS" />
+<meta property="twitter:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/extractors/words.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with textstat and textacy
   
 
     
@@ -2064,11 +2105,11 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The segmenter needs no trained model; its tokens follow the conventions of UD for Spanish (AnCora). Punctuation marks, including <code>¿</code> and <code>¡</code>, numbers like <code>1.500,50</code>, <code>3.º</code>, <code>1990-1995</code>, the contractions <code>del</code> and <code>al</code> and abbreviations like <code>Sr.</code>, <code>p.ej.</code> are single tokens; an abbreviation written with spaces is a token for each part (<code>EE.</code>, <code>UU.</code>), and one in capitals keeps its period before capitals or a digit (<code>VÉASE PÁG. 5</code>). The period of an abbreviation that ends a sentence is a token of its own: <code>etc.</code> at the end of a sentence gives the word <code>etc</code>. Words with enclitic pronouns (<code>dámelo</code>) are not split. The dashes of a dialogue glued to the words are split off: <code>--No</code>, <code>sí--dijo</code>, <code>―dijo él―.</code> give the words <code>No</code>, <code>sí</code>, <code>dijo</code>, <code>él</code>, also next to the underscores of italics (<code>--_Siguro_</code>), while a hyphen between letters (<code>franco-alemán</code>) or before a digit (<code>-5</code>) stays in its token; a suffix quoted with its hyphen (<code>-mente</code>) loses it as well, and so does the number of an item of a list (<code>Artículo 1.- El objeto</code> gives the number <code>1</code>). A byte order mark, as in a file read with <code>utf-8</code> instead of <code>utf-8-sig</code>, is no token. A document of <a href="../../stats/syntax_stats/#parse_document"><code>parse_document</code></a> has the same tokens.</p>
+<p>The tokens follow the conventions of UD for Spanish (AnCora): punctuation marks, including <code>¿</code> and <code>¡</code>, numbers like <code>1.500,50</code> and <code>3.º</code>, the contractions <code>del</code> and <code>al</code> and abbreviations like <code>Sr.</code> are single tokens, words with enclitic pronouns (<code>dámelo</code>) are not split, and the dashes of a dialogue glued to the words are split off (<code>--No</code>, <code>sí--dijo</code>). A document of <a href="../../stats/syntax_stats/#parse_document"><code>parse_document</code></a> has the same tokens.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><a href="https://github.com/SergeyShk/esMorph">esMorph</a> works from a dictionary of Wiktionary. The extractor takes every word apart, without its sentence, and gives it the lemma of its first analysis: <code>Tienes</code> - <code>tener</code>, <code>NIÑOS</code> - <code>niño</code>, a verb with clitics is the verb (<code>dámelo</code> - <code>dar</code>), and a proper noun keeps its form (<code>Madrid</code>).</p>
+<p>The extractor takes every word apart, without its sentence, and gives it the lemma of its first analysis by <a href="https://github.com/SergeyShk/esMorph">esMorph</a>: <code>Tienes</code> - <code>tener</code>, <code>NIÑOS</code> - <code>niño</code>, a verb with clitics is the verb (<code>dámelo</code> - <code>dar</code>), and a proper noun keeps its form (<code>Madrid</code>).</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
 <div class="tabbed-content">
@@ -2282,7 +2323,7 @@
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

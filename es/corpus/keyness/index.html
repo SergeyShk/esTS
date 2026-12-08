@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Palabras clave - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/corpus/keyness.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/corpus/keyness/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Palabras clave - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/corpus/keyness.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2247,7 +2288,7 @@
 <p>Extracción de palabras clave (keyness) de un corpus objetivo frente a uno de referencia: las palabras que aparecen significativamente más a menudo en el corpus objetivo que en el de referencia.</p>
 <p>Cada palabra recibe dos valores que <a href="http://eprints.lancs.ac.uk/51449/4/Gabrielatos_Marchi_Keyness.pdf">Gabrielatos y Marchi</a> y <a href="http://cass.lancs.ac.uk/log-ratio-an-informal-introduction/">Hardie</a> recomiendan leer juntos: la razón de verosimilitud <span class="arithmatex">\(G^2\)</span> con su valor p (si hay una diferencia) y Log Ratio (cuán grande es), además de la medida elegida <code>score</code>, que ordena la lista. Las medidas de significación (<span class="arithmatex">\(G^2\)</span>, ji cuadrado, BIC) y ELL, el tamaño del efecto de <span class="arithmatex">\(G^2\)</span>, son negativas cuando la palabra es más frecuente en la referencia; %DIFF, Log Ratio y la razón de momios tienen dirección por construcción.</p>
 <p>La referencia puede ser una lista de palabras, un mapeo de frecuencias (su tamaño es la suma de los recuentos) o una <code>FrequencyReference</code>. Las palabras se comparan tal cual: las mayúsculas y minúsculas, la lematización y las palabras vacías corresponden al extractor de palabras, y los dos corpus tienen que extraerse del mismo modo. Un corpus de varios textos se da como una lista de sus listas de palabras. Con <code>n</code> mayor que 1 las palabras clave son los N-gramas de las palabras de cada texto, unidos por guiones bajos como los N-gramas de <code>WordsExtractor</code> (<em>black_cat</em>), así que un N-grama nunca cruza dos textos; los recuentos y los tamaños son los de los N-gramas, y las frecuencias por millón son por millón de N-gramas. Las frecuencias de N-gramas - una suma de los <code>Counter</code> de los N-gramas de cada texto, o un diccionario de frecuencias de N-gramas - van con <code>n=1</code>: un mapeo y una <code>FrequencyReference</code> se rechazan con <code>n</code> mayor que 1.</p>
-<p>La función envuelve <code>keyness</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/corpus/keyness/">anyTS</a> y admite además como referencia el <a href="../../datasets/freqdict/">diccionario de frecuencias</a> <code>FreqDict</code>; <code>FrequencyReference</code> está en <code>ests.corpus</code> junto a ella. Las palabras se extraen con <a href="../../extractors/words/"><code>WordsExtractor</code></a>; el objetivo también puede ser un texto, que se divide en las palabras de <code>WordsExtractor</code>, analizadas por esMorph en el contexto de sus oraciones.</p>
+<p>La función envuelve <code>keyness</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/corpus/keyness/">anyTS</a> y admite además como referencia el <a href="../../datasets/freqdict/">diccionario de frecuencias</a> <code>FreqDict</code>; <code>FrequencyReference</code> está en <code>ests.corpus</code> junto a ella. Las palabras se extraen con <a href="../../extractors/words/"><code>WordsExtractor</code></a>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Código</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2420,7 +2461,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>key</code></td>
-<td style="text-align: left;"><a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a>: una palabra clave puede llevar la etiqueta de otro lema, <em>Roma</em> se cuenta bajo <code>romo</code></td>
+<td style="text-align: left;"><a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a>: una palabra clave puede llevar la etiqueta de otro lema, <em>Tomás</em> se cuenta bajo <code>tomar</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>keep</code></td>
@@ -2756,7 +2797,7 @@ G^2 = 2 \left(a \ln \frac{a}{E_1} + b \ln \frac{b}{E_2}\right), \quad E_1 = \fra
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

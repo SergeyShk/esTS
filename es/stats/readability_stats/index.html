@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Métricas de legibilidad - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/readability_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/stats/readability_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Métricas de legibilidad - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/readability_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2396,8 +2437,8 @@
 <li><code>SourceError</code> - una fuente sin palabras o sin oraciones;</li>
 <li><code>ParameterError</code> - un preajuste desconocido o que no es una cadena.</li>
 </ul>
-<p>Las métricas evalúan la legibilidad desde el lado de la lengua - la complejidad de las palabras y de las construcciones sintácticas, no el diseño tipográfico del texto. Suponen que las oraciones cortas se leen con más facilidad que las largas, que las palabras largas dificultan la lectura y que el lector se frena ante palabras poco frecuentes o desconocidas.</p>
-<p>La clase extiende el <code>ReadabilityStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/readability_stats/">anyTS</a> con las fórmulas y las tablas del español, descritas en las tarjetas de las métricas: las <a href="../basic_stats/">estadísticas básicas</a> de esTS, que toman por defecto los <a href="../../extractors/sentences/"><code>SentsExtractor</code></a> y <a href="../../extractors/words/"><code>WordsExtractor</code></a> del español, los <a href="#presets">preajustes</a> de coeficientes de la facilidad de lectura de Flesch, las fórmulas de Gutiérrez de Polini, Crawford y SOL, el grado de consenso entre Crawford, SOL y la facilidad de lectura, las etapas escolares de España, las escalas de interpretación y las velocidades de lectura de los lectores en español.</p>
+<p>Las métricas evalúan la legibilidad desde el lado de la lengua - la complejidad de las palabras y de las construcciones sintácticas, no el diseño tipográfico del texto. Suponen que las oraciones cortas se leen con más facilidad que las largas y que las palabras largas dificultan la lectura.</p>
+<p>La clase extiende el <code>ReadabilityStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/readability_stats/">anyTS</a> con las fórmulas y las tablas del español, descritas en las tarjetas de las métricas: las <a href="../basic_stats/">estadísticas básicas</a> de esTS, los <a href="#presets">preajustes</a> de coeficientes de la facilidad de lectura de Flesch, las fórmulas de Gutiérrez de Polini, Crawford y SOL, el grado de consenso entre Crawford, SOL y la facilidad de lectura, las etapas escolares de España, las escalas de interpretación y las velocidades de lectura de los lectores en español.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Código</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2494,7 +2535,7 @@ Reading time (min)                    |   0.04
 </tr>
 </tbody>
 </table>
-<p>La fórmula de Fernández Huerta toma la longitud media de la oración, con la corrección de Law (2011). La tabla de todos los coeficientes es <code>ests.constants.READABILITY_PRESETS</code>, y la escala de cada preajuste está en <code>PRESET_SCALES</code>. La descripción de <code>flesch_reading_ease</code> en <code>print_stats</code> y en el informe nombra la fórmula del preajuste (<code>preset_stats_desc</code> del núcleo, aquí <code>PRESET_STATS_DESC</code>; una clase cuyo <code>stats_desc</code> deja fuera la facilidad de lectura conserva su <code>stats_desc</code>, y <code>preset_stats_desc = {}</code> conserva unas descripciones propias).</p>
+<p>La tabla de todos los coeficientes es <code>ests.constants.READABILITY_PRESETS</code>, y la escala de cada preajuste está en <code>PRESET_SCALES</code>. La descripción de <code>flesch_reading_ease</code> en <code>print_stats</code> y en el informe nombra la fórmula del preajuste (<code>PRESET_STATS_DESC</code>).</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Código</label><label for="__tabbed_2_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2644,7 +2685,7 @@ c - a \cdot \frac{\textrm{Número de palabras}}{\textrm{Número de oraciones}} -
 </tr>
 </tbody>
 </table>
-<p>La escala de <code>describe_level</code> y <code>describe</code> sigue el preajuste: el atributo <code>preset_level_scales</code> del núcleo da para cada preajuste la escala de <code>ests.constants.READING_EASE_SCALES</code> que nombra <code>PRESET_SCALES</code> - la escala INFLESZ de Barrio-Cantalejo et al. (2008) para <code>general</code> y los niveles de Fernández Huerta para <code>classic</code>; un preajuste que añade una subclase se lee con las escalas de <code>general</code>. La escala INFLESZ:</p>
+<p>La escala de <code>describe_level</code> y <code>describe</code> es la del <a href="#presets">preajuste</a> en <code>ests.constants.READING_EASE_SCALES</code>. La escala INFLESZ:</p>
 <table>
 <thead>
 <tr>
@@ -2683,7 +2724,7 @@ c - a \cdot \frac{\textrm{Número de palabras}}{\textrm{Número de oraciones}} -
 </table>
 <div class="signature highlight"><pre><span></span><code><span class="n">flesch_reading_ease_to_level</span><span class="p">(</span><span class="n">flesch_reading_ease</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s1">'inflesz'</span><span class="p">)</span>
 </code></pre></div>
-<p>El nivel de una escala de <code>READING_EASE_SCALES</code> para la facilidad de lectura: <code>inflesz</code> (arriba), <code>szigriszt</code> (Szigriszt-Pazos, 1993, niveles enteros: <code>muy difícil</code> 0-15, <code>árido</code> 16-35, <code>bastante difícil</code> 36-50, <code>normal</code> 51-65, <code>bastante fácil</code> 66-75, <code>fácil</code> 76-85, <code>muy fácil</code> 86-100) y <code>fernandez_huerta</code> (Fernández Huerta, 1959: <code>muy difícil</code> por debajo de 30, <code>difícil</code> 30-50, <code>bastante difícil</code> 50-60, <code>normal</code> 60-70, <code>bastante fácil</code> 70-80, <code>fácil</code> 80-90, <code>muy fácil</code> por encima de 90). El método <code>describe_level</code> lee la facilidad de lectura del objeto con cualquiera de ellas mediante su parámetro <code>scale</code>.</p>
+<p>El nivel de una escala de <code>READING_EASE_SCALES</code> para la facilidad de lectura: <code>inflesz</code> (arriba), <code>szigriszt</code> (Szigriszt-Pazos, 1993, niveles enteros: <code>muy difícil</code> 0-15, <code>árido</code> 16-35, <code>bastante difícil</code> 36-50, <code>normal</code> 51-65, <code>bastante fácil</code> 66-75, <code>fácil</code> 76-85, <code>muy fácil</code> 86-100) y <code>fernandez_huerta</code> (Fernández Huerta, 1959: <code>muy difícil</code> por debajo de 30, <code>difícil</code> 30-50, <code>bastante difícil</code> 50-60, <code>normal</code> 60-70, <code>bastante fácil</code> 70-80, <code>fácil</code> 80-90, <code>muy fácil</code> por encima de 90).</p>
 <table>
 <thead>
 <tr>
@@ -2868,7 +2909,7 @@ c - a \cdot \frac{\textrm{Número de palabras}}{\textrm{Número de oraciones}} -
 </tbody>
 </table>
 <p>Un <code>c_letters</code> que no es un mapeo lanza <code>SourceTypeError</code>.</p>
-<p>La varianza dividida por <code>n − 1</code> es la <em>cuasivarianza</em> de los autores, que reproduce el ejemplo resuelto de su manual; <code>ReadabilityStats</code> pasa <code>BasicStats.c_letters</code>. Los niveles de los autores, <code>ests.constants.MU_SCALE</code>, son la escala de <code>describe_level</code> y <code>describe</code>:</p>
+<p>La varianza dividida por <code>n − 1</code> es la <em>cuasivarianza</em> de los autores; <code>ReadabilityStats</code> pasa <code>BasicStats.c_letters</code>. Los niveles de los autores, <code>ests.constants.MU_SCALE</code>, son la escala de <code>describe_level</code> y <code>describe</code>:</p>
 <table>
 <thead>
 <tr>
@@ -3190,7 +3231,7 @@ b + a \cdot S
 <p class="metric-meta"><code>consensus_grade</code></p>
 <!-- core: stats/readability_stats.md:ReadabilityStats-consensus c4a6ea5 -->
 <p>El atributo <code>consensus_grade</code> es la mediana de los valores de las fórmulas de grado (<code>grade_stats</code>) redondeados al entero más próximo (las mitades hacia arriba), junto con la facilidad de lectura en años de escolaridad (<code>reading_ease_to_grade</code>), sin redondear. Una biblioteca alinea los límites de <code>reading_ease_grades</code>, y de cada escala de <code>preset_reading_ease_grades</code>, con su escala de la facilidad de lectura, para que el grado de consenso y <code>describe</code> lean el valor igual.</p>
-<p>Las fórmulas de grado de esTS (<code>ests.constants.READABILITY_GRADE_STATS</code>) son Crawford y SOL. esTS convierte la facilidad de lectura en años de escolaridad según la escala del preajuste: el atributo <code>preset_reading_ease_grades</code> del núcleo da para cada preajuste los límites de <code>READING_EASE_GRADES</code> y 13 por debajo de ellos, la escala de <code>flesch_reading_ease_to_grade</code>, así que los <code>reading_ease_grades</code> del núcleo no se usan.</p>
+<p>Las fórmulas de grado de esTS (<code>ests.constants.READABILITY_GRADE_STATS</code>) son Crawford y SOL, y la facilidad de lectura se convierte según la escala del preajuste, como en <code>calc_consensus_grade</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Aviso</p>
 <p>Crawford se ajustó con lecturas de primaria y se satura en los textos para adultos; SOL se ajustó con materiales de educación sanitaria. El grado de consenso de un texto técnico refleja sobre todo el nivel de la facilidad de lectura.</p>
@@ -3488,13 +3529,11 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Número de palabras polisílabas}}{\textrm{N
 <h2 id="metodos">Métodos<a class="headerlink" href="#metodos" title="Permanent link">&para;</a></h2>
 <!-- core: stats/readability_stats.md:ReadabilityStats-describe_grade a9e32a9 -->
 <p><code>describe_grade(stat)</code> devuelve la etapa escolar y la edad del lector para el grado de consenso o la fórmula de grado <code>stat</code>, <code>consensus_grade</code> por defecto; un nombre que no es una estadística de la clase lanza <code>UnknownStatError</code>, y otra métrica, <code>ParameterError</code>.</p>
-<p>Las fórmulas de grado de esTS son <code>crawford_grade</code> y <code>sol_grade</code>.</p>
 <!-- core: stats/readability_stats.md:ReadabilityStats-describe_level 58204fe -->
 <p><code>describe_level(stat)</code> devuelve el nivel de la escala de interpretación (<code>level_scale</code>) de la métrica <code>stat</code>, <code>flesch_reading_ease</code> por defecto; un nombre que no es una estadística de la clase lanza <code>UnknownStatError</code>, y una métrica sin escala de niveles y un valor no definido (nan), <code>ParameterError</code>.</p>
-<p>En esTS las métricas con escala de niveles son <code>flesch_reading_ease</code>, <code>mu_index</code> y <code>lix</code>, y <code>describe_level(stat, scale)</code> acepta además una escala <code>scale</code> de <code>READING_EASE_SCALES</code> para la facilidad de lectura - <code>inflesz</code>, <code>szigriszt</code> o <code>fernandez_huerta</code> - en lugar de la escala del preajuste, <code>None</code> por defecto; una escala indicada para otra métrica y una escala desconocida lanzan <code>ParameterError</code>. <code>level_scale(stat)</code> devuelve la escala de una métrica como límites inferiores y sus niveles - para la facilidad de lectura, la escala del preajuste - o <code>None</code> para una métrica sin escala de niveles, RIX incluido.</p>
+<p>En esTS <code>describe_level(stat, *, scale=None)</code> acepta además una escala <code>scale</code> de <code>READING_EASE_SCALES</code> para la facilidad de lectura - <code>inflesz</code>, <code>szigriszt</code> o <code>fernandez_huerta</code> - en lugar de la escala del preajuste; una escala indicada para otra métrica y una escala desconocida lanzan <code>ParameterError</code>. <code>level_scale(stat)</code> devuelve la escala de una métrica como límites inferiores y sus niveles - para la facilidad de lectura, la escala del preajuste - o <code>None</code> para una métrica sin escala de niveles, RIX incluido.</p>
 <!-- core: stats/readability_stats.md:ReadabilityStats-describe 3fed408 -->
 <p><code>describe(stat)</code> devuelve la lectura de cualquier métrica según su escala: para el grado de consenso y una fórmula de grado, la etapa escolar y la edad del lector (<code>describe_grade</code>); para una métrica con escala de niveles (<code>level_scale</code>), su nivel; para otra métrica de <code>grade_scales</code>, la etapa y la edad de los años de escolaridad que da su escala; y <code>None</code> para una métrica sin escala o con un valor no definido (nan). Un nombre que no está en <code>stats_desc</code> ni es una propiedad pública de la clase lanza <code>UnknownStatError</code>.</p>
-<p>En esTS las fórmulas de grado se leen como etapas del sistema educativo español, y también RIX a través de los grados de Anderson; la fórmula de Gutiérrez de Polini, el tiempo de lectura y las fórmulas del núcleo con sus coeficientes ingleses no tienen escala.</p>
 <!-- core: stats/readability_stats.md:ReadabilityStats-reading_time_by_speed 02714c8 -->
 <p><code>reading_time_by_speed(wpm)</code> devuelve el tiempo de lectura del texto en minutos a la velocidad <code>wpm</code>, en palabras por minuto; una velocidad que no es un número positivo lanza <code>ParameterError</code>.</p>
 <!-- core: stats/readability_stats.md:ReadabilityStats-reading_time_by_norm 8a24e05 -->
@@ -3548,11 +3587,11 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Número de palabras polisílabas}}{\textrm{N
 </div>
 <p>Los métodos <code>to_dataframe</code> y <a href="../basic_stats/#by_parts"><code>by_parts</code></a> son los de la <a href="https://sergeyshk.github.io/anyTS/stats/stats/">interfaz de estadísticas</a> del núcleo anyTS.</p>
 <h2 id="scales">Escalas<a class="headerlink" href="#scales" title="Permanent link">&para;</a></h2>
-<p>El método <code>describe_level</code> lee la facilidad de lectura, la Legibilidad µ y LIX con las escalas de niveles de sus tarjetas, y <code>describe</code> lee cualquier métrica: estas tres con las mismas escalas, y las fórmulas de grado, el grado de consenso y RIX con las etapas escolares de <a href="#grade_to_age"><code>grade_to_age</code></a>; para una métrica sin escala da <code>None</code>.</p>
+<p>Las escalas de niveles de la facilidad de lectura, la Legibilidad µ y LIX están en sus tarjetas; <code>describe</code> lee las fórmulas de grado, el grado de consenso y RIX con las etapas escolares de <a href="#grade_to_age"><code>grade_to_age</code></a>, y la fórmula de Gutiérrez de Polini, el tiempo de lectura y las fórmulas del núcleo con sus coeficientes ingleses no tienen escala.</p>
 <h3 id="grade_to_age">Etapa escolar y edad<a class="headerlink" href="#grade_to_age" title="Permanent link">&para;</a></h3>
-<div class="signature highlight"><pre><span></span><code><span class="n">grade_to_age</span><span class="p">(</span><span class="n">grade</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">grade_to_age</span><span class="p">(</span><span class="n">grade</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'primary school, grades 1-3'</span><span class="p">,</span> <span class="s1">'6-9 years'</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">'primary school, grades 4-6'</span><span class="p">,</span> <span class="s1">'9-12 years'</span><span class="p">),</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'ESO'</span><span class="p">,</span> <span class="s1">'12-16 years'</span><span class="p">),</span> <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="s1">'bachillerato'</span><span class="p">,</span> <span class="s1">'16-18 years'</span><span class="p">),</span> <span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="s1">'university'</span><span class="p">,</span> <span class="s1">'18-22 years'</span><span class="p">)),</span> <span class="n">above</span><span class="o">=</span><span class="p">(</span><span class="s1">'postgraduate'</span><span class="p">,</span> <span class="s1">'over 22 years'</span><span class="p">))</span>
 </code></pre></div>
-<p>La etapa del sistema educativo español y la edad del lector según el valor de una fórmula de grado, en años de escolaridad contados desde el primer curso de primaria a los seis años: el valor se redondea al entero más próximo (las mitades hacia arriba) y cae en la primera etapa cuyo último curso no supera, los valores por debajo de 1 en los cursos 1-3. Las etapas son <code>ests.constants.GRADE_AGE_LEVELS</code> y <code>POSTGRADUATE_LEVEL</code>, con etiquetas en inglés (<code>('postgraduate', 'over 22 years')</code>); la tabla las traduce:</p>
+<p>La etapa del sistema educativo español y la edad del lector según el valor de una fórmula de grado, en años de escolaridad contados desde el primer curso de primaria a los seis años: el valor se redondea al entero más próximo (las mitades hacia arriba) y cae en la primera etapa cuyo último curso no supera, los valores por debajo de 1 en los cursos 1-3. Las etapas por defecto son <code>ests.constants.GRADE_AGE_LEVELS</code> y <code>POSTGRADUATE_LEVEL</code>, con etiquetas en inglés (<code>('postgraduate', 'over 22 years')</code>); la tabla las traduce:</p>
 <table>
 <thead>
 <tr>
@@ -3609,6 +3648,18 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Número de palabras polisílabas}}{\textrm{N
 <td style="text-align: left;"><code>float</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Valor de una fórmula de grado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>levels</code></td>
+<td style="text-align: left;"><code>list[tuple[int, int, str, str]]</code></td>
+<td style="text-align: left;"><code>GRADE_AGE_LEVELS</code></td>
+<td style="text-align: left;">Etapas como el primer y el último curso, la etapa y la edad, en orden ascendente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>above</code></td>
+<td style="text-align: left;"><code>tuple[str, str]</code></td>
+<td style="text-align: left;"><code>POSTGRADUATE_LEVEL</code></td>
+<td style="text-align: left;">Etapa y edad por encima de la última etapa</td>
 </tr>
 </tbody>
 </table>
@@ -3739,7 +3790,7 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Número de palabras polisílabas}}{\textrm{N
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

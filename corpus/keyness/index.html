@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Keywords - esTS" />
+<meta property="og:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/corpus/keyness.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/corpus/keyness/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Keywords - esTS" />
+<meta property="twitter:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/corpus/keyness.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with textstat and textacy
   
 
     
@@ -2246,7 +2287,7 @@
 <p>Keyword extraction (keyness) for a target corpus against a reference one: the words that occur significantly more often in the target corpus than in the reference.</p>
 <p>Every word gets two values that <a href="http://eprints.lancs.ac.uk/51449/4/Gabrielatos_Marchi_Keyness.pdf">Gabrielatos and Marchi</a> and <a href="http://cass.lancs.ac.uk/log-ratio-an-informal-introduction/">Hardie</a> recommend reading together: the log-likelihood <span class="arithmatex">\(G^2\)</span> with its p-value (whether there is a difference) and Log Ratio (how large it is), plus the chosen measure <code>score</code>, which sorts the list. The measures of significance (<span class="arithmatex">\(G^2\)</span>, chi-square, BIC) and ELL, the effect size of <span class="arithmatex">\(G^2\)</span>, are negative when the word is more frequent in the reference; %DIFF, Log Ratio and the odds ratio are directional by construction.</p>
 <p>The reference may be a list of words, a mapping of frequencies (its size is the sum of the counts) or a <code>FrequencyReference</code>. Words are compared as they are: case, lemmatization and stop words belong to the word extractor, and both corpora have to be extracted the same way. A corpus of several texts is given as a list of their lists of words. With <code>n</code> above 1 the keywords are the n-grams of the words of every text, joined by underscores as the n-grams of <code>WordsExtractor</code> (<em>black_cat</em>), so an n-gram never runs across two texts; the counts and the sizes are those of the n-grams, and the frequencies per million are per million n-grams. Frequencies of n-grams - a sum of the <code>Counter</code> of the n-grams of every text, or a frequency dictionary of n-grams - go with <code>n=1</code>: a mapping and a <code>FrequencyReference</code> are refused with <code>n</code> above 1.</p>
-<p>The function wraps <code>keyness</code> of the <a href="https://sergeyshk.github.io/anyTS/corpus/keyness/">anyTS</a> core and also takes the <a href="../../datasets/freqdict/">frequency dictionary</a> <code>FreqDict</code> as the reference; <code>FrequencyReference</code> is in <code>ests.corpus</code> next to it. Words are extracted with <a href="../../extractors/words/"><code>WordsExtractor</code></a>; a target may also be a text, which is split into the words of <code>WordsExtractor</code>, analyzed by esMorph in the context of its sentences.</p>
+<p>The function wraps <code>keyness</code> of the <a href="https://sergeyshk.github.io/anyTS/corpus/keyness/">anyTS</a> core and also takes the <a href="../../datasets/freqdict/">frequency dictionary</a> <code>FreqDict</code> as the reference; <code>FrequencyReference</code> is in <code>ests.corpus</code> next to it. Words are extracted with <a href="../../extractors/words/"><code>WordsExtractor</code></a>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2416,7 +2457,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>key</code></td>
-<td style="text-align: left;"><a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a>: a keyword may carry the label of another lemma, <em>Roma</em> is counted under <code>romo</code></td>
+<td style="text-align: left;"><a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a>: a keyword may carry the label of another lemma, <em>Tomás</em> is counted under <code>tomar</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>keep</code></td>
@@ -2742,7 +2783,7 @@ G^2 = 2 \left(a \ln \frac{a}{E_1} + b \ln \frac{b}{E_2}\right), \quad E_1 = \fra
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

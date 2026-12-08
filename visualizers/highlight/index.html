@@ -63,7 +63,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Text highlighting - esTS" />
+<meta property="og:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/visualizers/highlight.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/visualizers/highlight/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Text highlighting - esTS" />
+<meta property="twitter:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/visualizers/highlight.png" />
+</head>
   
   
     
@@ -575,6 +588,34 @@
     
   
     Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with textstat and textacy
   
 
     
@@ -2902,7 +2943,7 @@
 <h3 id="connectors">Connectors<a class="headerlink" href="#connectors" title="Permanent link">&para;</a></h3>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_connector_highlights</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">doc</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>The layer <code>connectors</code>: the connectors of <a href="../../stats/cohesion_stats/#connectors"><code>CohesionStats</code></a> inside every sentence, found by its matcher <a href="../../stats/cohesion_stats/#ConnectorMatcher"><code>SpanishConnectorMatcher</code></a>, a one-word connector checked by its part of speech when the words have it; the note gives the connector, its class and its kind. With the text, the rules of the matcher read no word across a punctuation mark between two words, so <code>así, que</code> is no connector; with the document, no connector starts at a <code>si</code> that opens no condition, as in <code>CohesionStats</code> (<a href="../../stats/cohesion_stats/#is_connector_blocked"><code>is_connector_blocked</code></a>: <code>no sé si vendrá</code>). <code>HighlightedText</code> passes the text of its source and its document, parsed for this layer; the <code>si</code> after <code>¡</code> and those the rules of the matcher drop are none either (<code>¡Si ya te lo dije!</code>, <code>como si fuera</code>).</p>
+<p>The layer <code>connectors</code>: the connectors of <a href="../../stats/cohesion_stats/#connectors"><code>CohesionStats</code></a> inside every sentence, found by its matcher <a href="../../stats/cohesion_stats/#ConnectorMatcher"><code>SpanishConnectorMatcher</code></a>, a one-word connector checked by its part of speech when the words have it; the note gives the connector, its class and its kind. With the text, the rules of the matcher read no word across a punctuation mark between two words, so <code>así, que</code> is no connector; with the document, no connector starts at a <code>si</code> that opens no condition, as in <code>CohesionStats</code> (<a href="../../stats/cohesion_stats/#is_connector_blocked"><code>is_connector_blocked</code></a>: <code>no sé si vendrá</code>). <code>HighlightedText</code> passes the text of its source and its document, parsed for this layer.</p>
 <table>
 <thead>
 <tr>
@@ -2966,7 +3007,7 @@
 <p>The sounds of the stem of a word form: the common start of the <a href="../../stats/phon_stats/#transcribe">transcriptions</a> of the form and of its lemma (<code>cantaban</code> - k a n t a, <code>cogió</code> - k o x). When it is shorter than two sounds, as for the suppletive forms (<code>fue</code> - <code>ser</code>), the stem is the whole form.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">calc_alliteration_runs</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>
 </code></pre></div>
-<p>The runs of <a href="https://sergeyshk.github.io/anyTS/visualizers/highlight/#calc_alliteration_runs"><code>calc_alliteration_runs</code></a> of the core over the stems of <code>get_stem_sounds</code> and the consonant sounds of <code>ALLITERATION_FREQUENCIES</code>, their frequencies in <code>SOUND_FREQUENCIES</code>; the words shorter than three letters, the stopwords and the words without vowels neither break nor continue a run. A run is a triple of the index of its first word, the index after its last word and its sound.</p>
+<p>The runs of <a href="https://sergeyshk.github.io/anyTS/visualizers/highlight/#calc_alliteration_runs"><code>calc_alliteration_runs</code></a> of the core over the stems of <code>get_stem_sounds</code> and the consonant sounds of <code>ALLITERATION_FREQUENCIES</code>, their frequencies in <code>SOUND_FREQUENCIES</code>. A run is a triple of the index of its first word, the index after its last word and its sound.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_alliteration</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">sents</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The layer <code>alliteration</code>: the runs of <code>calc_alliteration_runs</code> inside every sentence, in the whole text without the sentences; the note gives the sound and the letters that write it (<code>alliteration on /b/ (b, v)</code>).</p>
@@ -3105,7 +3146,7 @@
 <h3 id="anaphoric-mismo">Anaphoric el mismo<a class="headerlink" href="#anaphoric-mismo" title="Permanent link">&para;</a></h3>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_anaphoric_mismo</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
 </code></pre></div>
-<p>Checks whether a word is an anaphoric <code>el mismo</code>: a form of <code>mismo</code> that heads a noun phrase of its own with its article (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>, <code>del</code>, <code>al</code>) and no other dependent but a conjunct and a clause after a comma, as an argument of a verb or a noun (<code>se archivó el mismo</code>, <code>la duración del mismo y el precio</code>, <code>contra la misma, que pone fin a la vía administrativa, cabe recurso</code>). The <a href="https://www.rae.es/dpd/mismo">Diccionario panhispánico de dudas</a> takes this use of the administrative and the journalistic style for unnecessary and suggests a demonstrative, a possessive or a personal pronoun instead (<code>su duración</code>, <code>dentro de ella</code>). The identity is no anaphora: <code>el mismo día</code>, <code>es el mismo</code>, <code>lo mismo</code>, <code>él mismo</code>, a form after <code>ser</code>, <code>estar</code>, <code>parecer</code>, <code>permanecer</code> or <code>resultar</code>, by its lemma or that of <code>ests.utils.lemmatize</code> (<code>no parecía la misma</code>, <code>siempre serás el mismo</code>), right before <code>que</code> (<code>el mismo que el año pasado</code>, while <code>del mismo, que...</code> is anaphoric) and before a conjunction and an adjective or a determiner other than an article or a possessive, which share its noun (<code>de la misma o superior categoría</code>, <code>a la misma u otra sede</code>). A parser may attach some anaphoric forms to their article (<code>en la misma hay oficinas</code>): such a form counts when no noun, adjective, numeral or pronoun follows it in its sentence; an adjective whose noun after it disagrees with the form in gender or number is a verb the tagger misread (<code>contra la misma cabe recurso</code>, <code>cabe</code> tagged as an adjective of <code>recurso</code>), while <code>la misma angosta calle</code> stays a noun phrase. A word of a <code>Document</code> without a parse is none. Whitespace and punctuation are no dependents of the form, so a line break after it changes nothing.</p>
+<p>Checks whether a word is an anaphoric <code>el mismo</code>: a form of <code>mismo</code> that heads a noun phrase of its own with its article (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>, <code>del</code>, <code>al</code>) and no other dependent but a conjunct and a clause after a comma, as an argument of a verb or a noun (<code>se archivó el mismo</code>, <code>la duración del mismo y el precio</code>, <code>contra la misma, que pone fin a la vía administrativa, cabe recurso</code>). The <a href="https://www.rae.es/dpd/mismo">Diccionario panhispánico de dudas</a> takes this use of the administrative and the journalistic style for unnecessary and suggests a demonstrative, a possessive or a personal pronoun instead (<code>su duración</code>, <code>dentro de ella</code>). The identity is no anaphora: <code>el mismo día</code>, <code>es el mismo</code>, <code>lo mismo</code>, <code>él mismo</code>, a form after <code>ser</code>, <code>estar</code>, <code>parecer</code>, <code>permanecer</code> or <code>resultar</code>, by its lemma or that of <code>ests.utils.lemmatize</code> (<code>no parecía la misma</code>, <code>siempre serás el mismo</code>), right before <code>que</code> (<code>el mismo que el año pasado</code>, while <code>del mismo, que...</code> is anaphoric) and before a conjunction and an adjective or a determiner other than an article or a possessive, which share its noun (<code>de la misma o superior categoría</code>, <code>a la misma u otra sede</code>). A word of a <code>Document</code> without a parse is none.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_anaphoric_mismo</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 </code></pre></div>
 <p>The layer <code>anaphoric_mismo</code>: every form of <code>is_anaphoric_mismo</code> with its article (<code>la misma</code>, <code>del mismo</code>), the fragment in the note.</p>
@@ -3216,7 +3257,7 @@
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

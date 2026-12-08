@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Estadísticas sintácticas - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/syntax_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/stats/syntax_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Estadísticas sintácticas - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/syntax_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2777,7 +2818,7 @@
 <li><code>SourceTypeError</code> - una fuente que no es ni una cadena ni un <code>Document</code>;</li>
 <li><code>SourceError</code> - una fuente sin palabras; un <code>Document</code> con análisis de dependencias pero sin las categorías gramaticales o los lemas.</li>
 </ul>
-<p>La clase extiende el <code>SyntaxStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/syntax_stats/">anyTS</a> con la capa del español. Las relaciones y los rasgos son los de la anotación de <a href="https://universaldependencies.org/u/dep/">Universal Dependencies</a> de los treebanks AnCora y GSD, con los que se entrena esSyntax, y las estadísticas valen lo que vale el análisis sintáctico: sobre los árboles de referencia del conjunto de prueba de <a href="https://github.com/UniversalDependencies/UD_Spanish-AnCora">AnCora</a> (UD 2.19), con los tokens de la referencia, las estadísticas del corpus se desvían menos de un 5 %, salvo la pasiva (<code>se_passives_per_sent</code> +46 %, <code>p_passive</code> +34 %: esSyntax toma por pasivos muchos <code>se</code> pronominales, como los de <code>se quedó</code> o <code>se va</code>), el <code>se</code> impersonal (−69 %: también toma por pasivos más de la mitad), los raros complementos directos antepuestos al verbo (<code>p_preverbal_objects</code> 0,85 % frente a 0,22 %), la longitud de las cláusulas de gerundio (−11 %), las cadenas de <code>de</code> (+6 %) y las cadenas más largas. Las cláusulas, la pasiva, las negaciones y los predicados escindidos siguen las reglas del español descritas en las tarjetas de las métricas, y esTS añade sus propias métricas de las cadenas de <code>de</code>, las cláusulas de gerundio y las oraciones con <code>se</code>. Las construcciones del estilo administrativo - la pasiva con <code>ser</code> y con <code>se</code>, las cláusulas de participio y de gerundio, las cadenas de <code>de</code>, los predicados escindidos - son aquellas contra las que advierten las guías de lenguaje claro en español. La tabla de <code>print_stats</code> toma las descripciones de <code>SYNTAX_STATS_DESC</code> de <code>ests.constants</code>.</p>
+<p>La clase extiende el <code>SyntaxStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/syntax_stats/">anyTS</a> con la capa del español. Las relaciones son las de la anotación de <a href="https://universaldependencies.org/u/dep/">Universal Dependencies</a> de los treebanks AnCora y GSD, con los que se entrena esSyntax, y las estadísticas valen lo que vale el análisis sintáctico: sobre los árboles de referencia del conjunto de prueba de <a href="https://github.com/UniversalDependencies/UD_Spanish-AnCora">AnCora</a> (UD 2.19), con los tokens de la referencia, las estadísticas del corpus se desvían menos de un 5 %, salvo la pasiva (<code>se_passives_per_sent</code> +46 %, <code>p_passive</code> +34 %) y el <code>se</code> impersonal (−69 %), que esSyntax <a href="#se">confunde</a>, así como los raros complementos directos antepuestos al verbo (<code>p_preverbal_objects</code> 0,85 % frente a 0,22 %), la longitud de las cláusulas de gerundio (−11 %), las cadenas de <code>de</code> (+6 %) y las cadenas más largas. Las cláusulas, la pasiva, las negaciones y los predicados escindidos siguen las reglas del español descritas en las tarjetas de las métricas, y esTS añade sus propias métricas de las cadenas de <code>de</code>, las cláusulas de gerundio y las oraciones con <code>se</code>. Las construcciones del estilo administrativo - la pasiva con <code>ser</code> y con <code>se</code>, las cláusulas de participio y de gerundio, las cadenas de <code>de</code>, los predicados escindidos - son aquellas contra las que advierten las guías de lenguaje claro en español. La tabla de <code>print_stats</code> toma las descripciones de <code>SYNTAX_STATS_DESC</code> de <code>ests.constants</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Código</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3372,7 +3413,7 @@ Ratio of nouns to verbs                                    |   2.67
 <p>Comprueba si un infinitivo bajo <code>xcomp</code> encabeza una cláusula propia: un predicado en forma de infinitivo que completa a su núcleo (<code>quiere salir</code>, <code>le hizo reír</code>, <code>quiere ser médico</code>, <code>quiere ser elegido</code>, <code>cree haber ganado</code>), salvo que los dos formen un solo predicado (<code>is_infinitive_periphrasis</code>: <code>puede salir</code>, <code>parece dormir</code>) o que la palabra que completa no encabece ninguna cláusula (<code>is_clause_head</code>): un infinitivo en una construcción de gerundio o de participio pertenece a ella (<code>intentando salir</code>, <code>destinada a disculpar</code>).</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_infinitive_periphrasis</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
 </code></pre></div>
-<p>Comprueba si un infinitivo forma un solo predicado con su núcleo: un infinitivo bajo <code>xcomp</code> de un verbo de <code>RAISING_VERBS</code>, <code>parecer</code> (<code>parece dormir</code>), o bajo <code>csubj</code> tras él cuando el verbo no tiene un <code>xcomp</code> propio (<code>parece dormir</code> leído como sujeto, mientras que <code>desnudar parecía tolerable</code> y <code>parecía fácil fabricar bombas</code> tienen su predicado), o una perífrasis. En una perífrasis el núcleo es un verbo de <code>INFINITIVE_PERIPHRASES</code> (NGLE, cap. 28) y el infinitivo se une a él por uno de los nexos de ese verbo - un <code>mark</code>, <code>case</code> o <code>cc</code> antes del infinitivo, o la palabra justo anterior, con la grafía antigua <code>á</code> leída como <code>a</code>. Los verbos son <code>poder</code>, <code>soler</code> y <code>deber</code> sin nexo (<code>puede salir</code>, <code>suele salir</code>), <code>deber de</code>, <code>tener que</code>, <code>haber que</code>, <code>haber de</code>, <code>ir a</code>, <code>venir a</code>, <code>pasar a</code>, <code>volver a</code>, <code>tornar a</code>, <code>empezar a</code> y <code>por</code>, <code>comenzar a</code> y <code>por</code>, <code>principiar a</code>, <code>poner a</code>, <code>echar a</code>, <code>romper a</code>, <code>llegar a</code>, <code>alcanzar a</code>, <code>acabar de</code> y <code>por</code>, <code>terminar de</code> y <code>por</code>, <code>dejar de</code>, <code>cesar de</code>, <code>parar de</code>, <code>estar para</code> y <code>por</code>. El lema del núcleo es el del etiquetador, o el de <code>ests.utils.lemmatize</code> cuando el del etiquetador no es ninguno de esos verbos (puede leer un verbo como sustantivo o darle el lema de otro verbo: <code>vayas</code> - <code>vaya</code>, <code>venga</code> - <code>vengar</code>). Un predicado en forma personal, que un analizador puede colgar como <code>xcomp</code> (<code>hay que por el mal olor se puede descasar</code>), no es una perífrasis.</p>
+<p>Comprueba si un infinitivo forma un solo predicado con su núcleo: un infinitivo bajo <code>xcomp</code> de un verbo de <code>RAISING_VERBS</code>, <code>parecer</code> (<code>parece dormir</code>), o bajo <code>csubj</code> tras él cuando el verbo no tiene un <code>xcomp</code> propio (<code>parece dormir</code> leído como sujeto, mientras que <code>desnudar parecía tolerable</code> y <code>parecía fácil fabricar bombas</code> tienen su predicado), o una perífrasis. En una perífrasis el núcleo es un verbo de <code>INFINITIVE_PERIPHRASES</code> (NGLE, cap. 28) y el infinitivo se une a él por uno de los nexos de ese verbo - un <code>mark</code>, <code>case</code> o <code>cc</code> antes del infinitivo, o la palabra justo anterior. Los verbos son <code>poder</code>, <code>soler</code> y <code>deber</code> sin nexo (<code>puede salir</code>, <code>suele salir</code>), <code>deber de</code>, <code>tener que</code>, <code>haber que</code>, <code>haber de</code>, <code>ir a</code>, <code>venir a</code>, <code>pasar a</code>, <code>volver a</code>, <code>tornar a</code>, <code>empezar a</code> y <code>por</code>, <code>comenzar a</code> y <code>por</code>, <code>principiar a</code>, <code>poner a</code>, <code>echar a</code>, <code>romper a</code>, <code>llegar a</code>, <code>alcanzar a</code>, <code>acabar de</code> y <code>por</code>, <code>terminar de</code> y <code>por</code>, <code>dejar de</code>, <code>cesar de</code>, <code>parar de</code>, <code>estar para</code> y <code>por</code>.</p>
 <table>
 <thead>
 <tr>
@@ -3529,7 +3570,7 @@ Ratio of nouns to verbs                                    |   2.67
 \textrm{CT/T} = \frac{\textrm{Unidades T complejas}}{\textrm{Unidades T}}, \quad
 \textrm{CN/C} = \frac{\textrm{Nominales complejos}}{\textrm{Cláusulas de L2SCA}}
 \]</div>
-<p>Las cláusulas y las cláusulas subordinadas son las de las reglas españolas de las tarjetas de arriba, y una perífrasis es un solo sintagma verbal (<code>puede venir</code>). Un analizador puede colgar el infinitivo de una perífrasis como conjunto de su verbo (<code>tiene que venir</code>): queda dentro del sintagma verbal del verbo y no es un sintagma coordinado.</p>
+<p>Las cláusulas y las cláusulas subordinadas son las de las reglas españolas de las tarjetas de arriba, y una perífrasis es un solo sintagma verbal (<code>puede venir</code>, <code>tiene que venir</code>).</p>
 </div>
 <div class="metric-card">
 <h3 id="noun_modifiers">Modificadores de un sustantivo<a class="headerlink" href="#noun_modifiers" title="Permanent link">&para;</a></h3>
@@ -3627,7 +3668,7 @@ Ratio of nouns to verbs                                    |   2.67
 <p>Las cláusulas que encabezan las palabras del gancho <code>is_participle_clause</code>; la longitud de una cláusula es el número de las palabras del sintagma de su núcleo (<code>phrase_len</code>), así que cada una de las cláusulas coordinadas cuenta por separado.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_participle_clause</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
 </code></pre></div>
-<p>Comprueba si una palabra encabeza una cláusula de participio: un participio (<a href="#verb-forms"><code>is_participle</code></a>) que no es el núcleo de la oración, no lleva auxiliar ni cópula (<a href="#verb-forms"><code>has_auxiliary</code></a>) y tiene alguna dependiente con una relación distinta de <code>cc</code>, <code>conj</code>, <code>parataxis</code> y <code>punct</code> (<a href="#valency"><code>calc_valency</code></a>) que no sea la preposición ni el determinante de un participio usado como sustantivo (<code>al herido</code>). <code>la casa, construida por los obreros, se vendió</code> tiene una, mientras que <code>ha pintado</code> y <code>fue construida</code> son predicados. <code>SyntaxStats</code> cuenta las cláusulas de participio con la misma regla.</p>
+<p>Comprueba si una palabra encabeza una cláusula de participio: un participio (<a href="#verb-forms"><code>is_participle</code></a>) que no es el núcleo de la oración, no lleva auxiliar ni cópula (<a href="#verb-forms"><code>has_auxiliary</code></a>) y tiene alguna dependiente con una relación distinta de <code>cc</code>, <code>conj</code>, <code>parataxis</code> y <code>punct</code> (<a href="#valency"><code>calc_valency</code></a>) que no sea la preposición ni el determinante de un participio usado como sustantivo (<code>al herido</code>). <code>la casa, construida por los obreros, se vendió</code> tiene una, mientras que <code>ha pintado</code> y <code>fue construida</code> son predicados.</p>
 <table>
 <thead>
 <tr>
@@ -3767,7 +3808,7 @@ Ratio of nouns to verbs                                    |   2.67
 <p><code>se_passives_per_sent</code> cuenta el <code>se</code> de la pasiva (<code>expl:pass</code>, <code>SE_PASSIVE_DEP</code>: <code>se construyó la casa</code>) por oración, <code>impersonal_se_per_sent</code> el <code>se</code> de una oración impersonal (<code>expl:impers</code>, <code>SE_IMPERSONAL_DEP</code>: <code>se vive bien</code>, <code>aquí se trabaja mucho</code>), tal como los etiqueta el analizador. Un verbo con el <code>se</code> de la pasiva es también una forma pasiva de <code>p_passive</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Aviso</p>
-<p>esSyntax etiqueta casi todo <code>se</code> sin sujeto propio como el <code>se</code> de la pasiva, incluidos el <code>se</code> impersonal de un verbo intransitivo (<code>aquí se trabaja mucho</code>, <code>se vive bien</code>) y el <code>se</code> pronominal de <code>se fue dando un portazo</code>: en el treebank AnCora, del que aprende, el <code>se</code> de la pasiva es seis veces más frecuente que el impersonal. Lea <code>se_passives_per_sent</code> e <code>impersonal_se_per_sent</code> juntas y no por separado.</p>
+<p>esSyntax etiqueta muchos <code>se</code> sin sujeto propio como el <code>se</code> de la pasiva, incluidos el <code>se</code> impersonal de un verbo intransitivo (<code>aquí se trabaja mucho</code>, <code>se vive bien</code>) y el <code>se</code> pronominal (<code>se quedó</code>, <code>se fue dando un portazo</code>): en el treebank AnCora, del que aprende, el <code>se</code> de la pasiva es seis veces más frecuente que el impersonal. Lea <code>se_passives_per_sent</code> e <code>impersonal_se_per_sent</code> juntas y no por separado.</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Código</label><label for="__tabbed_9_2">Resultado</label></div>
 <div class="tabbed-content">
@@ -3790,7 +3831,7 @@ Ratio of nouns to verbs                                    |   2.67
 <p>Los infinitivos (<code>is_infinitive</code> de <code>anyts.utils</code>), las palabras de negación del gancho <code>is_negation</code> y los predicados escindidos del gancho <code>find_split_predicates</code>, por oración.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_negation</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
 </code></pre></div>
-<p>Comprueba si una palabra es una palabra de negación: una palabra con <code>Polarity=Neg</code>, que esMorph da solo a <code>no</code>, o una de <code>NEGATION_WORDS</code> en mayúsculas o minúsculas - <code>no</code>, <code>nunca</code>, <code>jamás</code>, <code>nada</code>, <code>nadie</code>, <code>ninguno</code> con sus formas, <code>tampoco</code>; una conjunción (<code>ni</code> de <code>ni... ni</code>) no lo es. Cuenta cada una de esas palabras, así que la concordancia negativa del español, donde una negación se escribe dos veces (<code>no vino nadie</code>), da dos. <code>SyntaxStats</code> cuenta las negaciones con la misma regla.</p>
+<p>Comprueba si una palabra es una palabra de negación: una palabra con <code>Polarity=Neg</code>, que esMorph da solo a <code>no</code>, o una de <code>NEGATION_WORDS</code> en mayúsculas o minúsculas - <code>no</code>, <code>nunca</code>, <code>jamás</code>, <code>nada</code>, <code>nadie</code>, <code>ninguno</code> con sus formas, <code>tampoco</code>; una conjunción (<code>ni</code> de <code>ni... ni</code>) no lo es. Cuenta cada una de esas palabras, así que la concordancia negativa del español, donde una negación se escribe dos veces (<code>no vino nadie</code>), da dos.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_split_predicates</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span>
 </code></pre></div>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_light_verb</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
@@ -3947,7 +3988,7 @@ Ratio of nouns to verbs                                    |   2.67
 <h2 id="parse_document">Análisis del documento<a class="headerlink" href="#parse_document" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">parse_document</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
 </code></pre></div>
-<p>El análisis que leen <code>SyntaxStats</code>, la cohesión de una cadena y las capas sintácticas del <a href="../../visualizers/highlight/">resaltado</a>: el documento de anySeg con las categorías gramaticales, los rasgos y los lemas de <a href="https://github.com/SergeyShk/esMorph">esMorph</a> en el contexto de la oración y el árbol de dependencias de <a href="https://github.com/SergeyShk/esSyntax">esSyntax</a>. Un token que esMorph lee como varias palabras las recibe (<code>dámelo</code> - <code>da</code>, <code>me</code>, <code>lo</code>), igual que <code>del</code>. Un <code>Document</code> con análisis de dependencias se devuelve tal cual, y uno sin él se analiza como una copia con los mismos tokens y oraciones; la copia del último <code>Document</code> así se guarda, de modo que las clases y el resaltado de un mismo documento lo analizan una sola vez. Un análisis propio es un <code>Document</code> de anySeg leído de CoNLL-U (<code>anyseg.read_conllu</code>) con la anotación de Universal Dependencies. Una fuente que no es ni una cadena ni un <code>Document</code> lanza <code>SourceTypeError</code>; el analizador mismo es <code>ests.utils.get_syntax_parser()</code>, uno por proceso.</p>
+<p>El análisis que leen <code>SyntaxStats</code>, la cohesión de una cadena y las capas sintácticas del <a href="../../visualizers/highlight/">resaltado</a>: el documento de anySeg con las categorías gramaticales, los rasgos y los lemas de <a href="https://github.com/SergeyShk/esMorph">esMorph</a> en el contexto de la oración y el árbol de dependencias de <a href="https://github.com/SergeyShk/esSyntax">esSyntax</a>. Un token que esMorph lee como varias palabras las recibe (<code>dámelo</code> - <code>da</code>, <code>me</code>, <code>lo</code>), igual que <code>del</code>. Un <code>Document</code> con análisis de dependencias se devuelve tal cual, y uno sin él se analiza como una copia con los mismos tokens y oraciones; la copia del último <code>Document</code> así se guarda, de modo que las clases y el resaltado de un mismo documento lo analizan una sola vez. Un análisis propio es un <code>Document</code> de anySeg leído de CoNLL-U (<code>anyseg.read_conllu</code>) con la anotación de Universal Dependencies. Una fuente que no es ni una cadena ni un <code>Document</code> lanza <code>SourceTypeError</code>.</p>
 <table>
 <thead>
 <tr>
@@ -4327,7 +4368,7 @@ Ratio of nouns to verbs                                    |   2.67
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

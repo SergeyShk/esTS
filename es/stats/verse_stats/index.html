@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Estadísticas del verso - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/verse_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/stats/verse_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Estadísticas del verso - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/verse_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2326,7 +2367,7 @@ Share of proparoxytone endings (esdrújula)   |     0.00
 <td style="text-align: left;"><code>seseo</code></td>
 <td style="text-align: left;"><code>bool</code></td>
 <td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">Pronunciar <code>c</code> y <code>z</code> ante <code>e</code> e <code>i</code> como <code>s</code> en la rima, como en Andalucía y en América: <code>voz</code> - <code>dos</code></td>
+<td style="text-align: left;">Pronunciar la <code>z</code>, y la <code>c</code> ante <code>e</code> e <code>i</code>, como <code>s</code> en la rima, como en Andalucía y en América: <code>voz</code> - <code>dos</code></td>
 </tr>
 </tbody>
 </table>
@@ -2368,7 +2409,7 @@ Share of proparoxytone endings (esdrújula)   |     0.00
 <tr>
 <td style="text-align: left;"><code>patterns</code></td>
 <td style="text-align: left;"><code>tuple[str, ...]</code></td>
-<td style="text-align: left;">Esquemas de los versos de <code>+</code> (una sílaba métrica acentuada) y <code>-</code> (una átona), tan largos como el verso en sílabas métricas</td>
+<td style="text-align: left;">Patrones de los versos de <code>+</code> (una sílaba métrica acentuada) y <code>-</code> (una átona), tan largos como el verso en sílabas métricas</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>mean_line_len</code></td>
@@ -2654,9 +2695,9 @@ Share of proparoxytone endings (esdrújula)   |     0.00
 <div class="signature highlight"><pre><span></span><code><span class="n">rhyme_scheme</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">seseo</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <p>El esquema de rima de un poema: los esquemas de las estrofas separados por espacios. El objeto guarda los esquemas por estrofa en <code>rhyme_schemes</code>, la proporción de los versos con rima en <code>p_rhymed</code> y la distribución de los versos con rima por el tipo de la rima, <code>consonante</code> o <code>asonante</code>, en <code>c_rhymes</code>.</p>
-<p>Un verso rima por su terminación desde la última vocal acentuada: en consonante si los sonidos son iguales, en asonante si lo son la vocal acentuada y la última. Los sonidos son los del oído: <code>b</code> y <code>v</code>, <code>c</code> y <code>z</code> (<code>s</code> con <code>seseo</code>), <code>ll</code> e <code>y</code> son un solo sonido, la <code>h</code> es muda, la vibrante simple <code>r</code> y la múltiple <code>rr</code> se distinguen. La asonancia deja fuera las vocales entre la acentuada y la última (<em>pálido</em> - a, o), toma la vocal acentuada de un diptongo (<em>cielo</em> - e, o; <em>gracia</em> - a, a), lee la <code>i</code> y la <code>u</code> finales como <code>e</code> y <code>o</code> (<em>fácil</em> - a, e) y da a una aguda solo su vocal acentuada. Un verso rima con los versos de la ventana de <code>RHYME_WINDOW</code> (4) versos anteriores, por encima de las estrofas, de modo que los cuartetos de un soneto riman ABBA ABBA.</p>
+<p>Un verso rima por su terminación desde la última vocal acentuada: en consonante si los sonidos son iguales, en asonante si lo son la vocal acentuada y la última. Los sonidos son los del oído: <code>b</code> y <code>v</code>, la <code>z</code> y la <code>c</code> ante <code>e</code> e <code>i</code> (<code>s</code> con <code>seseo</code>), <code>ll</code> e <code>y</code> son un solo sonido, la <code>h</code> es muda, la vibrante simple <code>r</code> y la múltiple <code>rr</code> se distinguen. La asonancia deja fuera las vocales entre la acentuada y la última (<em>pálido</em> - a, o), toma la vocal acentuada de un diptongo (<em>cielo</em> - e, o; <em>gracia</em> - a, a), lee la <code>i</code> y la <code>u</code> finales como <code>e</code> y <code>o</code> (<em>fácil</em> - a, e) y da a una aguda solo su vocal acentuada. Un verso rima con otro verso a no más de <code>RHYME_WINDOW</code> (4) versos de distancia, por encima de las estrofas, de modo que los cuartetos de un soneto riman ABBA ABBA; los dos versos de un par cuentan en <code>p_rhymed</code>.</p>
 <p>La asonancia cuenta en dos casos. Un poema cuya rima es la asonancia - al menos un tercio de sus versos sin rima consonante, y al menos cuatro de ellos, comparten una (<code>RHYME_MIN_ASSONANCE</code>, <code>RHYME_MIN_ASSONANT_LINES</code>) - rima por las asonancias de todos sus versos, que abarcan las rimas consonantes de las mismas vocales, como un soneto asonantado. Si no, la asonancia cuenta en versos alternos con versos sin rima entre ellos: una serie de al menos cuatro versos de dos en dos con tres de cada cuatro de los versos intermedios sin rima consonante (<code>RHYME_MIN_FREE</code>), o todos los versos pares de una estrofa de un número par de versos, como el segundo y el cuarto de una copla. Así un romance rima aunque cambie de asonancia de una parte a otra o sus versos asonantes rimen además en consonante de dos en dos. Una asonancia de versos vecinos no es rima: en un soneto de <code>-ado</code> y <code>-ano</code> los dos grupos se mantienen aparte.</p>
-<p>El esquema de rima sigue el uso español: las letras van en el orden de los grupos de rima de todo el poema, mayúsculas para los versos de arte mayor (9 sílabas o más, <code>VERSE_ARTE_MAYOR</code>) y minúsculas para los de arte menor, con un guion para un verso sin rima: un soneto es ABBA ABBA CDC DCD, una redondilla abba, una lira aBabB, un romance -a-a-a-a. Cuando se acaban las 26 letras, se vuelve a tomar la letra de un grupo al que ya no puede unirse ningún verso de la ventana.</p>
+<p>El esquema de rima sigue el uso español: las letras van en el orden de los grupos de rima de todo el poema, mayúsculas para los versos de arte mayor (9 sílabas o más, <code>VERSE_ARTE_MAYOR</code>) y minúsculas para los de arte menor, con un guion para un verso sin rima: un soneto es ABBA ABBA CDC DCD, una redondilla abba, una lira aBabB, un romance -a-a-a-a. Cuando se acaban las 26 letras, se vuelve a tomar la letra de un grupo al que ya no puede unirse ningún verso.</p>
 <table>
 <thead>
 <tr>
@@ -2677,7 +2718,7 @@ Share of proparoxytone endings (esdrújula)   |     0.00
 <td style="text-align: left;"><code>seseo</code></td>
 <td style="text-align: left;"><code>bool</code></td>
 <td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">Pronunciar <code>c</code> y <code>z</code> ante <code>e</code> e <code>i</code> como <code>s</code> en la rima</td>
+<td style="text-align: left;">Pronunciar la <code>z</code>, y la <code>c</code> ante <code>e</code> e <code>i</code>, como <code>s</code> en la rima</td>
 </tr>
 </tbody>
 </table>
@@ -2899,7 +2940,7 @@ Share of proparoxytone endings (esdrújula)   |     0.00
 </div>
 </div>
 <h2 id="metodos">Métodos<a class="headerlink" href="#metodos" title="Permanent link">&para;</a></h2>
-<p><code>accentuate()</code> devuelve el texto con los acentos marcados: se pone un acento agudo (U+0301) tras la vocal acentuada de cada palabra tónica sin tilde; las palabras con tilde la conservan, y las palabras átonas del verso (<code>VERSE_PROCLITICS</code>) quedan sin marca, salvo la última palabra de un verso. Las marcas son caracteres combinantes aparte de las tildes, así que <code>unicodedata.normalize("NFC", ...)</code> las convierte en letras acentuadas. Solo se devuelven los versos con palabras españolas (como en <code>lines</code>), con las estrofas separadas por una línea en blanco. A diferencia de la función <a href="#accentuate"><code>accentuate</code></a>, la última palabra de un verso siempre es tónica.</p>
+<p><code>accentuate()</code> devuelve el texto con los acentos marcados: se pone un acento agudo (U+0301) tras la vocal acentuada de cada palabra tónica sin tilde; las palabras con tilde la conservan, y las palabras átonas del verso (<code>VERSE_PROCLITICS</code>) quedan sin marca, salvo la última palabra de un verso. Las marcas son caracteres combinantes aparte de las tildes, así que <code>unicodedata.normalize("NFC", ...)</code> las convierte en letras acentuadas. Solo se devuelven los versos con palabras españolas (como en <code>lines</code>), con las estrofas separadas por una línea en blanco.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Código</label><label for="__tabbed_9_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2943,12 +2984,12 @@ que a mayór mál pudiéra habér llegádo.
 <li><strong>Sílabas y acentos.</strong> Cada palabra se divide en sílabas con <a href="../../syllables/"><code>syllabify</code></a> y se acentúa por las reglas ortográficas de <a href="../../syllables/#word_stresses"><code>word_stresses</code></a>; un adverbio en <code>-mente</code> tiene dos acentos. Las palabras átonas del verso (<code>VERSE_PROCLITICS</code>) no llevan acento: los artículos, las preposiciones salvo <code>según</code>, las conjunciones, los relativos (<code>que</code>, <code>cual</code>, <code>donde</code>, <code>como</code>, <code>cuanto</code>), los pronombres clíticos (<code>me</code>, <code>te</code>, <code>se</code>, <code>le</code>, <code>nos</code>), los posesivos antepuestos (<code>mi</code>, <code>tu</code>, <code>su</code>, <code>nuestro</code>, <code>vuestro</code>), los tratamientos ante un nombre (<code>don</code>, <code>fray</code>, <code>san</code>), <code>tan</code> y <code>aun</code>; una interjección (<code>oh</code>, <code>ay</code>) es tónica, como en la anotación revisada a mano. La última palabra de un verso siempre es tónica.</li>
 <li><strong>La lectura llana.</strong> La vocal final de una palabra y la primera de la siguiente forman una sílaba - la sinalefa (<em>cuan-do‿a-pe-nas</em>, <em>tie-rra‿y‿a-gua</em>). La <code>h</code> muda la deja pasar (<em>oh‿al-ma</em>), mientras que <code>hi</code> y <code>hu</code> ante vocal (<em>hierba</em>, <em>hueso</em>) e <code>y</code> ante vocal (<em>ya</em>, <em>yo</em>) son consonantes y la impiden; una consonante al final de la palabra la impide también (<em>el | al-ma</em>).</li>
 <li><strong>La ley del acento final.</strong> Un verso cuenta hasta su última sílaba acentuada y una sílaba más: un verso que termina en aguda gana una sílaba (<em>cuan-do‿ha-ce-la-ca-lor</em> - 6 + 1 = 7), uno que termina en esdrújula pierde una (<em>el pá-ja-ro</em> - 3).</li>
-<li><strong>El metro.</strong> El metro de un poema es la medida de la mayoría de las lecturas llanas; en caso de empate, desde tres versos, gana la medida empatada con nombre que deja menos versos fuera de ella. Cada verso se ajusta a él con los menos cambios de su lectura llana: un verso más largo une dos vocales de un hiato en una palabra - la sinéresis (<em>poe-ta</em>), las que tienen una <code>i</code> o una <code>u</code> con tilde (<em>dí-a</em>) al final; uno más corto deshace sus sinalefas desde el final del verso - el hiato, y después divide un diptongo de una sílaba acentuada - la diéresis (<em>su-a-ve</em>, <em>ru-i-do</em>), primero el de una <code>u</code> ante una <code>i</code> (<em>hu-id</em> antes que <em>qui-e-ro</em>). La diéresis escrita marca un hiato (<em>sü-a-ve</em>) que ninguna sinéresis une. Un verso que no alcanza el metro conserva su lectura llana y cuenta como fuera de él. Un poema sin metro ajusta en cambio sus versos a sus medidas comunes, si estas ocupan más de la mitad de los versos.</li>
+<li><strong>El metro.</strong> El metro de un poema es la medida de la mayoría de las lecturas llanas; en caso de empate, desde tres versos, gana la medida empatada con nombre que deja menos versos fuera de ella. Cada verso se ajusta a él con los menos cambios de su lectura llana: un verso más largo une dos vocales de un hiato en una palabra - la sinéresis (<em>poe-ta</em>), las que tienen una <code>i</code> o una <code>u</code> con tilde (<em>dí-a</em>) al final; uno más corto deshace sus sinalefas desde el final del verso - el hiato, y después divide un diptongo de una sílaba acentuada - la diéresis (<em>su-a-ve</em>, <em>ru-i-do</em>), primero el de una <code>u</code> ante una <code>i</code> (<em>hu-id</em> antes que <em>qui-e-ro</em>). La diéresis escrita marca un hiato (<em>sü-a-ve</em>) que ninguna sinéresis une. Un verso que no alcanza el metro conserva su lectura llana y cuenta como fuera de él.</li>
 <li><strong>El verso compuesto.</strong> Un verso compuesto de dos hemistiquios iguales (<code>VERSE_HEMISTICHS</code>: 5 + 5, 6 + 6, 7 + 7, 8 + 8, 9 + 9) se prueba cuando más de la mitad de las lecturas llanas se dividen en sus hemistiquios y su medida es igual a la de la mayoría de los versos o difiere de ella en una sílaba; gana la lectura con menos versos fuera del metro, el verso compuesto en caso de empate. La cesura cae tras una palabra tónica e impide la sinalefa, y cada hemistiquio sigue la ley del acento final por su cuenta: el alejandrino <em>La princesa está pálida | en su silla de oro</em> es 7 + 7.</li>
 </ol>
-<p>Sobre los 60 209 versos de los 4259 sonetos de <a href="../../datasets/spanishsonnets/">SpanishSonnets</a>, la medida de un verso coincide con la escansión automática de DISCO en el 97,0% de los versos y con la de <a href="https://github.com/linhd-postdata/rantanplan">rantanplan</a> 0.7.1, que lee un soneto entero y falla en dos de ellos, en el 98,6% de los versos de los otros 4257, y el acento de una sílaba métrica de los versos de igual medida en el 97,3% y el 99,4%.</p>
-<p>La anotación revisada a mano da la precisión: en los 748 sonetos del <a href="https://github.com/bncolorado/CorpusSonetosSigloDeOro">Corpus de sonetos castellanos del Siglo de Oro</a> de Navarro-Colorado cuya anotación métrica se ha revisado a mano (10 535 versos; la anotación es CC BY-NC 4.0), el número de sílabas métricas es correcto en el 99,8% de los versos, el acento de la décima sílaba en el 99,9% y el patrón entero en el 93,0%, y en los versos de medida correcta el 98,6% de las sílabas métricas tiene el acento de la anotación (<code>scripts/check_scansion.py</code>). La mayoría de los 21 versos de otra medida necesitan una licencia que el ajuste no prueba - una diéresis de una sílaba átona o de un diptongo decreciente (<em>vi-o-len-tas</em>, <em>cru-el-dad</em>), <em>re-hu-sa</em> - o pertenecen a un poema que se queda sin metro, porque más de una décima parte de sus versos quedan fuera de él (<code>VERSE_MAX_DEVIATIONS</code>); los demás tienen 10 o 12 sílabas en la anotación o un hueco en el texto, o son el heptasílabo de un estrambote, que conserva su lectura llana en un soneto de endecasílabos.</p>
-<p>La rima se describe en su <a href="#rhyme_scheme">tarjeta</a>. Frente a la rima automática de DISCO (RhymeTagger), en los 4233 sonetos con todos sus versos etiquetados, el 99,3% de los pares de versos que riman que encontramos son pares suyos, y encontramos el 97,9% de sus pares.</p>
+<p>Sobre los 60 209 versos de los 4259 sonetos de <a href="../../datasets/spanishsonnets/">SpanishSonnets</a>, la medida de un verso coincide con la escansión automática de DISCO en el 97,0 % de los versos y con la de <a href="https://github.com/linhd-postdata/rantanplan">rantanplan</a> 0.7.1, que lee un soneto entero y falla en dos de ellos, en el 98,6 % de los versos de los otros 4257, y el acento de una sílaba métrica de los versos de igual medida en el 97,3 % y el 99,4 %.</p>
+<p>La anotación revisada a mano da la precisión: en los 748 sonetos del <a href="https://github.com/bncolorado/CorpusSonetosSigloDeOro">Corpus de sonetos castellanos del Siglo de Oro</a> de Navarro-Colorado cuya anotación métrica se ha revisado a mano (10 535 versos; la anotación es CC BY-NC 4.0), el número de sílabas métricas es correcto en el 99,8 % de los versos, el acento de la décima sílaba en el 99,9 % y el patrón entero en el 93,0 %, y en los versos de medida correcta el 98,6 % de las sílabas métricas tiene el acento de la anotación (<code>scripts/check_scansion.py</code>). La mayoría de los 21 versos de otra medida necesitan una licencia que el ajuste no prueba - una diéresis de una sílaba átona o de un diptongo decreciente (<em>vi-o-len-tas</em>, <em>cru-el-dad</em>), <em>re-hu-sa</em> - o pertenecen a un poema que se queda sin metro, porque más de una décima parte de sus versos quedan fuera de él (<code>VERSE_MAX_DEVIATIONS</code>); los demás tienen 10 o 12 sílabas en la anotación o un hueco en el texto, o son el heptasílabo de un estrambote, que conserva su lectura llana en un soneto de endecasílabos.</p>
+<p>La rima se describe en su <a href="#rhyme_scheme">tarjeta</a>. Frente a la rima automática de DISCO (RhymeTagger), en los 4233 sonetos con todos sus versos etiquetados, el 99,3 % de los pares de versos que riman que encontramos son pares suyos, y encontramos el 97,9 % de sus pares.</p>
 <h2 id="accentuate">Acentuación<a class="headerlink" href="#accentuate" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">accentuate</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
 </code></pre></div>
@@ -3092,7 +3133,7 @@ que a mayór mál pudiéra habér llegádo.
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Fonoestadística - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/phon_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/stats/phon_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Fonoestadística - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/phon_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2317,7 +2358,7 @@
 <li><code>SourceError</code> - una fuente sin palabras;</li>
 <li><code>ParameterError</code> - una ventana que no es un entero de al menos 2.</li>
 </ul>
-<p>La clase extiende el <code>PhonStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/phon_stats/">anyTS</a> con los sonidos del español. Los sonidos son los de la transcripción de las palabras (<a href="#transcribe"><code>transcribe</code></a>), no sus letras: <code>ch</code>, <code>ll</code>, <code>rr</code> y <code>qu</code> son un sonido, la <code>h</code> y la <code>u</code> de <code>que</code> y <code>gui</code> ninguno, y la <code>x</code> dos. La pronunciación es la del estándar de España: yeísmo (<code>ll</code> e <code>y</code> son un solo sonido) y distinción (<code>c</code> ante <code>e</code> e <code>i</code> y <code>z</code> son θ, distinta de <code>s</code>). Las clases de los sonidos son las constantes de <code>ests.constants</code> de la tabla siguiente. Las sílabas son las de <a href="../../syllables/#syllabify"><code>syllabify</code></a>, por las reglas ortográficas, y un hiato son dos vocales en dos sílabas vecinas de una palabra (<code>po-e-ta</code>, <code>dí-a</code>, <code>bú-ho</code>). Las palabras de una cadena las extrae el <a href="../../extractors/words/"><code>WordsExtractor</code></a> español; sin extractor, las palabras de un <code>Document</code> salen de sus tokens. No hace falta ningún modelo entrenado. La tabla de <code>print_stats</code> lleva las descripciones inglesas del núcleo, <code>anyts.constants.PHON_STATS_DESC</code>.</p>
+<p>La clase extiende el <code>PhonStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/phon_stats/">anyTS</a> con los sonidos del español. Los sonidos son los de la transcripción de las palabras (<a href="#transcribe"><code>transcribe</code></a>), no sus letras: <code>ch</code>, <code>ll</code>, <code>rr</code> y <code>qu</code> son un sonido, la <code>h</code> y la <code>u</code> de <code>que</code> y <code>gui</code> ninguno, y la <code>x</code> dos. La pronunciación es la del estándar de España: yeísmo (<code>ll</code> e <code>y</code> son un solo sonido) y distinción (<code>c</code> ante <code>e</code> e <code>i</code> y <code>z</code> son θ, distinta de <code>s</code>). Las clases de los sonidos son las constantes de <code>ests.constants</code> de la tabla siguiente. Las sílabas son las de <a href="../../syllables/#syllabify"><code>syllabify</code></a>, por las reglas ortográficas. No hace falta ningún modelo entrenado. La tabla de <code>print_stats</code> lleva las descripciones inglesas del núcleo, <code>anyts.constants.PHON_STATS_DESC</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2572,7 +2613,7 @@ Mean length of a syllable (sounds)                    |   2.19
 </tr>
 </tbody>
 </table>
-<p>La pronunciación es la del estándar de España, con yeísmo y distinción. Una regla lee la grafía de una palabra, no su historia: la <code>x</code> de <code>México</code> es k s, como en <code>examen</code>.</p>
+<p>Una regla lee la grafía de una palabra, no su historia: la <code>x</code> de <code>México</code> es k s, como en <code>examen</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2742,7 +2783,7 @@ Mean length of a syllable (sounds)                    |   2.19
 <p class="metric-meta"><code>p_heavy_clusters</code> · <code>c_clusters</code></p>
 <div class="signature highlight"><pre><span></span><code><span class="n">calc_consonant_clusters</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
 </code></pre></div>
-<p>La distribución de los grupos consonánticos de las palabras por longitud, el atributo <code>c_clusters</code>. Un grupo es una secuencia de sonidos consonánticos dentro de una palabra, a través de las sílabas, incluida una consonante suelta entre vocales o en el borde de una palabra: <code>instrumento</code> tiene los grupos n s t r (4), m (1) y n t (2). Los dígrafos son un sonido (<code>calle</code>, <code>perro</code>, <code>chico</code>), y la <code>x</code> son dos (<code>extra</code> - k s t r). <code>p_heavy_clusters</code> es la proporción de los grupos pesados:</p>
+<p>La distribución de los grupos consonánticos de las palabras por longitud, el atributo <code>c_clusters</code>. Un grupo es una secuencia de sonidos consonánticos dentro de una palabra, a través de las sílabas, incluida una consonante suelta entre vocales o en el borde de una palabra: <code>instrumento</code> tiene los grupos n s t r (4), m (1) y n t (2). <code>p_heavy_clusters</code> es la proporción de los grupos pesados:</p>
 <div class="arithmatex">\[
 \frac{\textrm{Número de grupos de 3 consonantes o más}}{\textrm{Número de grupos}}
 \]</div>
@@ -2831,7 +2872,7 @@ Mean length of a syllable (sounds)                    |   2.19
 <p class="metric-meta"><code>p_junction_hiatus</code> · <code>p_junction_clusters</code></p>
 <!-- core: stats/phon_stats.md:PhonStats-junctions f350508 -->
 <p>Una juntura son dos palabras de una oración sin nada más que espacios entre ellas: un signo, como una coma, un salto de línea o el final de una oración, no forma ninguna, y tampoco una palabra solo de consonantes, como una abreviatura que se lee por sus letras, salvo la de una sola consonante. Una juntura tiene un hiato cuando el último sonido de las clases de la primera palabra y el primero de la segunda son vocales, sin que la segunda sea de <code>glides</code>, y un grupo pesado cuando las consonantes del final de la primera palabra y del principio de la segunda, si las dos palabras tienen alguna, suman <code>JUNCTION_CLUSTER_LEN</code> (4) o más. Las proporciones son las de todas las junturas del texto, por los sonidos de <code>transcribe</code>; con un extractor de palabras, las junturas siguen siendo las del documento de la fuente.</p>
-<p>En esTS ninguna vocal es de <code>glides</code>, así que dos vocales que se encuentran entre palabras forman siempre un hiato (<code>la abuela</code>, <code>vio el</code>), también con una <code>h</code> muda entre ellas (<code>la hora</code>), y la <code>x</code> son dos consonantes: <code>fénix brillar</code> junta k s y b r, cuatro. El español lee la mayoría de estas vocales como una sola sílaba, una sinalefa (<code>la‿a-bue-la</code>): en 15 005 versos de los <a href="../../datasets/spanishsonnets/">sonetos</a>, <a href="../verse_stats/"><code>VerseStats</code></a> une el 94% de las vocales que se encuentran entre palabras. Así que <code>p_junction_hiatus</code> es la proporción de las junturas abiertas a una sinalefa, no de los hiatos que se oyen. Una juntura de cuatro consonantes o más es rara en español: en 300 fragmentos del corpus de literatura <code>p_junction_clusters</code> es mayor que 0 en 29, así que los textos se distinguen sobre todo por <code>p_junction_hiatus</code> (mediana 0,198).</p>
+<p>En esTS ninguna vocal es de <code>glides</code>, así que dos vocales que se encuentran entre palabras forman siempre un hiato (<code>la abuela</code>, <code>vio el</code>), también con una <code>h</code> muda entre ellas (<code>la hora</code>), y la <code>x</code> son dos consonantes: <code>fénix brillar</code> junta k s y b r, cuatro. El español lee la mayoría de estas vocales como una sola sílaba, una sinalefa (<code>la‿a-bue-la</code>): en 15 005 versos de los <a href="../../datasets/spanishsonnets/">sonetos</a>, <a href="../verse_stats/"><code>VerseStats</code></a> une el 94 % de las vocales que se encuentran entre palabras. Así que <code>p_junction_hiatus</code> es la proporción de las junturas abiertas a una sinalefa, no de los hiatos que se oyen. Una juntura de cuatro consonantes o más es rara en español: en 300 fragmentos del corpus de literatura <code>p_junction_clusters</code> es mayor que 0 en 29, así que los textos se distinguen sobre todo por <code>p_junction_hiatus</code> (mediana 0,198).</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Código</label><label for="__tabbed_6_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2861,7 +2902,7 @@ Mean length of a syllable (sounds)                    |   2.19
 <p>La entropía de los patrones CV de una lista de palabras: cuanto más alta, más variada la forma fónica de las palabras del texto. Las palabras sin sonidos (números) se omiten; <code>nan</code> para un texto sin otras palabras.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">cv_pattern</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p>El patrón CV de una palabra o de una sílaba: las vocales se escriben V y las consonantes C, sobre los sonidos de la transcripción - <code>queso</code> es CVCV, <code>hora</code> VCV, <code>examen</code> VCCVCVC. Una sílaba se lee como una palabra por sí sola, así que su <code>x</code> inicial es s, como al comienzo de una palabra: <code>xi</code> es CV, mientras que la sílaba <code>xi</code> de <code>México</code> cuenta como CCV en <code>PhonStats</code>.</p>
+<p>El patrón CV de una palabra o de una sílaba: las vocales se escriben V y las consonantes C, sobre los sonidos de la transcripción - <code>queso</code> es CVCV, <code>hora</code> VCV, <code>examen</code> VCCVCVC. Una sílaba se lee como una palabra por sí sola, así que su <code>x</code> inicial es s, como al comienzo de una palabra: <code>xi</code> es CV.</p>
 <table>
 <thead>
 <tr>
@@ -2994,7 +3035,7 @@ P = 1 - \frac{\binom{N-K}{w} + K \binom{N-K}{w-1}}{\binom{N}{w}}
 </tbody>
 </table>
 <p>Unas palabras que no son una lista de cadenas o de colecciones de cadenas y unos rasgos que no son una colección de cadenas lanzan <code>SourceTypeError</code>, y un <code>window_len</code> que no es un entero de al menos 2, <code>ParameterError</code>.</p>
-<p>Con las palabras en orden aleatorio los índices valen 1 de media: los 150 libros del <a href="../../datasets/spanishliterature/">corpus de literatura</a> con sus palabras barajadas dan de 0,98 a 1,02. En los libros tal como están escritos el índice de aliteración queda algo por debajo de 1 tanto en verso como en prosa, de 0,90 a 0,99 con una mediana de 0,95, y el de asonancia cerca de 1, de 0,99 a 1,01: en un libro entero las palabras vecinas comparten una consonante algo menos a menudo que al azar. Los 4259 <a href="../../datasets/spanishsonnets/">sonetos</a> dan medianas de 0,92 y 0,98, con gran dispersión en textos tan cortos (de 0,59 a 1,30 la aliteración). Las repeticiones de un poema son locales, y los lugares donde se agrupan los muestra la capa <code>alliteration</code> del <a href="../../visualizers/highlight/">resaltado</a>.</p>
+<p>En los 150 libros del <a href="../../datasets/spanishliterature/">corpus de literatura</a> el índice de aliteración queda algo por debajo de 1 tanto en verso como en prosa, de 0,90 a 0,99 con una mediana de 0,95, y el de asonancia cerca de 1, de 0,99 a 1,01: en un libro entero las palabras vecinas comparten una consonante algo menos a menudo que al azar. Los 4259 <a href="../../datasets/spanishsonnets/">sonetos</a> dan medianas de 0,92 y 0,98, con gran dispersión en textos tan cortos (de 0,59 a 1,30 la aliteración). Las repeticiones de un poema son locales, y los lugares donde se agrupan los muestra la capa <code>alliteration</code> del <a href="../../visualizers/highlight/">resaltado</a>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Código</label><label for="__tabbed_8_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3151,7 +3192,7 @@ P = 1 - \frac{\binom{N-K}{w} + K \binom{N-K}{w-1}}{\binom{N}{w}}
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

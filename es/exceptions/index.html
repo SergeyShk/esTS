@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://sergeyshk.github.io/esTS/es/exceptions/">
       
       
-        <link rel="prev" href="../examples/">
+        <link rel="prev" href="../benchmark/">
       
       
         <link rel="next" href="../authors/">
@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Excepciones y registro - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/exceptions.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/exceptions/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Excepciones y registro - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/exceptions.png" />
+</head>
   
   
     
@@ -582,6 +595,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2032,7 +2073,7 @@
 
 <h1 id="excepciones-y-registro">Excepciones y registro<a class="headerlink" href="#excepciones-y-registro" title="Permanent link">&para;</a></h1>
 <h2 id="excepciones">Excepciones<a class="headerlink" href="#excepciones" title="Permanent link">&para;</a></h2>
-<p>Todas las excepciones de la biblioteca heredan de la clase base <code>EstsError</code> y de una clase integrada de Python, así que pueden capturarse por cualquiera de las dos, y <code>except ValueError</code> sigue funcionando.</p>
+<p>Todas las excepciones de la biblioteca heredan de la clase base <code>EstsError</code> y de una clase integrada de Python, así que pueden capturarse por cualquiera de las dos, por ejemplo con <code>except ValueError</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2050,17 +2091,17 @@
 <tr>
 <td style="text-align: left;"><code>SourceTypeError</code></td>
 <td style="text-align: left;"><code>TypeError</code></td>
-<td style="text-align: left;">La fuente no es una cadena ni un <code>Document</code>; el texto de un extractor no es una cadena; se pasa una cadena, un iterador o un objeto no iterable donde se espera una lista de palabras, o la lista contiene algo que no son cadenas, como las palabras de un <code>Document</code>; los textos de una visualización no son listas de palabras; las frecuencias de <code>zipf</code> no son un <code>Counter</code>; la medida de <code>fingerprinting</code> o el tokenizador no son invocables, o el tokenizador devuelve un objeto no iterable o algo que no son cadenas; una ruta no es una cadena ni un <code>Path</code>; las palabras vacías o los clichés (métricas de estilo, resaltado) son una cadena y no una lista; una palabra de las sílabas, de la transcripción o de las palabras vacías no es una cadena; las palabras clave de <code>keyness_plot</code>, las colocaciones de <code>collocation_network</code> o las concordancias de <code>format_kwic</code> no son una lista; las características de <code>compare_corpora</code> o <code>corpus_features</code> no son una función</td>
+<td style="text-align: left;">Datos o una función de un tipo erróneo: la fuente no es una cadena ni un <code>Document</code>, se pasa una cadena donde se espera una lista de palabras (<code>stopwords="de"</code>), las frecuencias de <code>zipf</code> no son un <code>Counter</code>, el tokenizador no es invocable, etc.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>SourceError</code></td>
 <td style="text-align: left;"><code>ValueError</code></td>
-<td style="text-align: left;">La fuente no tiene palabras, oraciones, textos ni colocaciones, le falta la anotación que una estadística necesita (categorías gramaticales, lemas, análisis de dependencias) o no queda nada tras el filtrado; Delta o las componentes principales reciben menos de tres textos; una matriz de distancias no es cuadrada o tiene una distancia infinita; ningún texto de una comparación tiene una ventana de palabras suficientes; la palabra clave de <code>wordtree</code> no se encuentra o no tiene ninguna palabra al lado</td>
+<td style="text-align: left;">La fuente no tiene palabras, oraciones, textos ni colocaciones, le falta la anotación que una estadística necesita (categorías gramaticales, lemas, análisis de dependencias), tiene menos textos de los que la medida necesita o no queda nada tras el filtrado</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ParameterError</code></td>
 <td style="text-align: left;"><code>ValueError</code></td>
-<td style="text-align: left;">No es un entero: una longitud, ventana, paso, número de elementos u otro recuento, aunque sea un float sin decimales. Fuera de rango: un umbral, ventana, tamaño de segmento, número de elementos, base del logaritmo, nivel de confianza, número de muestras bootstrap o límite de una banda de frecuencia (1-10 000); un límite de registros o un límite de longitud de un extractor negativo; partes de <code>dispersion</code> que no suman las palabras; una palabra clave de <code>kwic</code> vacía. Desconocidos: un preajuste, escala, nombre de métrica, medida, variante, campo de una palabra clave, género o categoría gramatical. Resaltado: una capa desconocida o que la fuente no admite (las capas sintácticas y <code>anaphoric_mismo</code> en un <code>Document</code> con análisis sintáctico pero sin los lemas, los sustantivos deverbales en un <code>Document</code> sin las categorías gramaticales o sin los lemas), capas que no son una lista ni una cadena, un umbral de la aliteración fuera de (0, 1], un número de palabras de una oración larga o de sílabas de una palabra compleja menor que 1. Gráficos: los ejes no son unos <code>Axes</code> de matplotlib. Una facilidad de lectura que no es un número finito (<code>nan</code>, un infinito) convertida en un grado; categorías gramaticales de <code>find_connectors</code> que no son tantas como las palabras</td>
+<td style="text-align: left;">Una opción es de un tipo erróneo o está fuera de rango (<code>top_n="5"</code>, <code>mattr_window_len=2.5</code>); un preajuste, una escala, una métrica, una medida, una variante o una capa del resaltado desconocidos, etc.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>UnknownStatError</code></td>
@@ -2075,7 +2116,7 @@
 <tr>
 <td style="text-align: left;"><code>DataFileError</code></td>
 <td style="text-align: left;"><code>ValueError</code></td>
-<td style="text-align: left;">El archivo de un conjunto de datos no es ZIP ni TAR, no se puede extraer, está vacío o tiene rutas fuera de su directorio, o su directorio de destino no se puede crear; una línea de un fichero de un conjunto de datos no se puede leer</td>
+<td style="text-align: left;">El archivo de un conjunto de datos no se puede extraer o no es seguro, o una línea de un fichero de un conjunto de datos no se puede leer</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>DownloadError</code></td>
@@ -2090,10 +2131,6 @@
 </tbody>
 </table>
 <p>Las clases están disponibles desde <code>ests</code> y desde <code>ests.exceptions</code>. Son las clases del núcleo <a href="https://sergeyshk.github.io/anyTS/exceptions/">anyTS</a> con los mismos nombres, y <code>EstsError</code> es su <code>anyts.exceptions.AnyTSError</code>: alias, no subclases, así que <code>except EstsError</code> captura también los errores que lanza el código del núcleo, y una traza muestra <code>anyts.exceptions.SourceTypeError</code>.</p>
-<div class="admonition note">
-<p class="admonition-title">Nota</p>
-<p><code>DatasetNotFoundError</code> suele ser el primer error con el que se topa un usuario nuevo: las estadísticas de <code>LexicalStats</code> según el diccionario de frecuencias y <code>SpanishLiterature().get_texts()</code> antes de <code>download()</code> la lanzan con el comando de descarga.</p>
-</div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Código</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2118,7 +2155,7 @@ SourceTypeError
 </div>
 </div>
 <h2 id="registro">Registro<a class="headerlink" href="#registro" title="Permanent link">&para;</a></h2>
-<p>La biblioteca no imprime nada por su cuenta: el núcleo anyTS envía los mensajes sobre la descarga y la extracción de los conjuntos de datos (los métodos <code>download()</code>) al logger <code>anyts</code> con el nivel <code>INFO</code>. Por defecto el logger tiene un <code>NullHandler</code>, así que los mensajes quedan en silencio; para verlos, configure el registro en su aplicación:</p>
+<p>La biblioteca no imprime nada por su cuenta: el núcleo anyTS envía los mensajes sobre la descarga y la extracción de los conjuntos de datos (los métodos <code>download()</code>) al logger <code>anyts</code> con el nivel <code>INFO</code>. Por defecto los mensajes quedan en silencio; para verlos, configure el registro en su aplicación:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Código</label><label for="__tabbed_2_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2138,7 +2175,7 @@ anyts.datasets: Extracting the archive /tmp/ests_data/spanish_sonnets_v1.tar.xz
 </div>
 </div>
 </div>
-<p>Los métodos <code>print_stats()</code> de las clases de estadísticas, <code>MorphStats.print_markers()</code> y <code>print_kwic()</code> escriben en la salida estándar a propósito; el registro no les afecta.</p>
+<p>Los métodos <code>print_stats()</code> de las clases de estadísticas, <code>MorphStats.print_markers()</code> y <code>print_kwic()</code> escriben en la salida estándar; el registro no les afecta.</p>
 
 
 
@@ -2202,7 +2239,7 @@ anyts.datasets: Extracting the archive /tmp/ests_data/spanish_sonnets_v1.tar.xz
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

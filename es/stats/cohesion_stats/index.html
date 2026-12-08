@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Estadísticas de cohesión - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/cohesion_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/stats/cohesion_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Estadísticas de cohesión - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/cohesion_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2764,7 +2805,7 @@ Secondary connectors per 1000 words                                |  103.45
 </tbody>
 </table>
 <p>Unos segmentos que son una cadena, un iterador o un segmento que no es una lista de cadenas lanzan <code>SourceTypeError</code>, y un alcance que no es un entero mayor que 0, <code>ParameterError</code>.</p>
-<p>En esTS una cadena y un <code>Document</code> se dividen en párrafos por los saltos de línea entre sus tokens (por las líneas en blanco con <code>blank_lines</code>). Un texto con líneas cortadas dentro de sus párrafos, como los textos de <a href="../../datasets/spanishliterature/"><code>SpanishLiterature</code></a>, necesita <code>blank_lines=True</code>, o sus líneas se comparan como párrafos.</p>
+<p>En esTS un texto con líneas cortadas dentro de sus párrafos, como los textos de <a href="../../datasets/spanishliterature/"><code>SpanishLiterature</code></a>, necesita <code>blank_lines=True</code>, o sus líneas se comparan como párrafos.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Código</label><label for="__tabbed_3_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2890,7 +2931,7 @@ Secondary connectors per 1000 words                                |  103.45
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Aviso</p>
-<p>Un marcador de una palabra se cuenta como cualquier otra palabra: el adverbio <code>además</code> es una palabra con contenido de su oración, así que un texto que lo repite gana algo de repetición por ello. Las palabras de un marcador de varias palabras cuentan solo como el marcador.</p>
+<p>Un marcador de una palabra se cuenta como cualquier otra palabra: el adverbio <code>además</code> es una palabra con contenido de su oración, así que un texto que lo repite gana algo de repetición por ello.</p>
 </div>
 </div>
 <h2 id="metodos">Métodos<a class="headerlink" href="#metodos" title="Permanent link">&para;</a></h2>
@@ -3120,7 +3161,7 @@ WordInfo(lemma='este', noun=False, pronoun=True, demonstrative=True, argument=Fa
 <h2 id="is_connector_blocked">Conectores bloqueados<a class="headerlink" href="#is_connector_blocked" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_connector_blocked</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
 </code></pre></div>
-<p>Comprueba si ningún conector empieza en una palabra del árbol por las palabras que la preceden: un <code>si</code> que no abre ninguna condición. Es así tras un verbo de <code>CONNECTOR_QUESTION_VERBS</code> - <code>saber</code>, <code>ver</code>, <code>mirar</code>, <code>preguntar</code>, <code>dudar</code>, <code>ignorar</code>, <code>pensar</code>, <code>averiguar</code>, <code>probar</code>, <code>comprobar</code>, <code>observar</code>, <code>examinar</code>, <code>determinar</code>, <code>decidir</code>, <code>considerar</code>, <code>consultar</code>, <code>investigar</code>, <code>adivinar</code>, y los del estilo administrativo <code>indicar</code>, <code>señalar</code>, <code>especificar</code>, <code>precisar</code>, <code>verificar</code>, <code>confirmar</code>, <code>aclarar</code>, <code>valorar</code>, <code>evaluar</code>, <code>analizar</code>, <code>establecer</code>, <code>desconocer</code>, <code>manifestar</code>, <code>constar</code> - etiquetado <code>VERB</code> o <code>AUX</code>, por su lema (<code>no sé si vendrá</code>, <code>a ver si llega</code>, <code>preguntó si tenía hambre</code>, <code>preguntándose si</code>, <code>la comisión valorará si</code>), o una palabra que el etiquetador lee como un nombre propio o común, por el lema de <code>ests.utils.lemmatize</code> de su token (<code>Confírmenos si desea...</code>); el verbo es la primera palabra del token ante <code>si</code>, así que la de un verbo con clíticos, que esMorph divide en palabras (<code>Indíquenos</code> - <code>Indique</code>, <code>nos</code>), salvo que el verbo tenga antes de <code>si</code> el complemento que llenaría la interrogativa, de modo que <code>si</code> es una condición: un clítico de objeto al final (<code>indíquelo si es necesario</code>), un complemento directo que no sea uno de los dativos <code>le</code> y <code>les</code> que el analizador etiqueta así (<code>lo veré si tengo tiempo</code>, mientras que <code>le preguntaré si puede venir</code> es una interrogativa), o el sujeto de una pasiva con <code>se</code> o de <code>constar</code> (<code>la solicitud se valorará si cumple los requisitos</code>), sin contar el <code>se</code> pronominal de <code>preguntar</code> (<code>el juez se preguntaba si...</code>); y tras un <code>¡</code> de apertura (<code>¡Si ya te lo dije!</code>). En una muestra de la literatura la regla de los verbos acertó en todos los casos revisados, la de <code>¡</code> en unos nueve de cada diez; de 22 interrogativas indirectas del estilo administrativo toma 18, y ninguna de 7 condiciones. <code>informar</code>, <code>comunicar</code> y <code>estudiar</code> quedan fuera: tras ellos <code>si</code> abre a menudo una condición (<code>le informaremos si hay cambios</code>). <code>CohesionStats</code> fija con ella el <code>connector_blocked</code> de las palabras del núcleo, y la capa <a href="../../visualizers/highlight/"><code>connectors</code></a> del resaltado descarta los mismos <code>si</code>; en un <code>Document</code> sin análisis sintáctico, como el del resaltado sin sus capas sintácticas, el único complemento que ve es un clítico del verbo (<code>indíquelo si es necesario</code>), y sin las categorías gramaticales solo se conoce el <code>si</code> tras <code>¡</code>.</p>
+<p>Comprueba si ningún conector empieza en una palabra del árbol por las palabras que la preceden: un <code>si</code> que no abre ninguna condición. Es así tras un verbo de <code>CONNECTOR_QUESTION_VERBS</code> - <code>saber</code>, <code>ver</code>, <code>mirar</code>, <code>preguntar</code>, <code>dudar</code>, <code>ignorar</code>, <code>pensar</code>, <code>averiguar</code>, <code>probar</code>, <code>comprobar</code>, <code>observar</code>, <code>examinar</code>, <code>determinar</code>, <code>decidir</code>, <code>considerar</code>, <code>consultar</code>, <code>investigar</code>, <code>adivinar</code>, y los del estilo administrativo <code>indicar</code>, <code>señalar</code>, <code>especificar</code>, <code>precisar</code>, <code>verificar</code>, <code>confirmar</code>, <code>aclarar</code>, <code>valorar</code>, <code>evaluar</code>, <code>analizar</code>, <code>establecer</code>, <code>desconocer</code>, <code>manifestar</code>, <code>constar</code> - etiquetado <code>VERB</code> o <code>AUX</code>, por su lema (<code>no sé si vendrá</code>, <code>a ver si llega</code>, <code>preguntó si tenía hambre</code>, <code>preguntándose si</code>, <code>la comisión valorará si</code>), o una palabra que el etiquetador lee como un nombre propio o común, por el lema de <code>ests.utils.lemmatize</code> de su token (<code>Confírmenos si desea...</code>); el verbo es la primera palabra del token ante <code>si</code>, así que la de un verbo con clíticos, que esMorph divide en palabras (<code>Indíquenos</code> - <code>Indique</code>, <code>nos</code>), salvo que el verbo tenga antes de <code>si</code> el complemento que llenaría la interrogativa, de modo que <code>si</code> es una condición: un clítico de objeto al final (<code>indíquelo si es necesario</code>), un complemento directo que no sea uno de los dativos <code>le</code> y <code>les</code> que el analizador etiqueta así (<code>lo veré si tengo tiempo</code>, mientras que <code>le preguntaré si puede venir</code> es una interrogativa), o el sujeto de una pasiva con <code>se</code> o de <code>constar</code> (<code>la solicitud se valorará si cumple los requisitos</code>), sin contar el <code>se</code> pronominal de <code>preguntar</code> (<code>el juez se preguntaba si...</code>); y tras un <code>¡</code> de apertura (<code>¡Si ya te lo dije!</code>). <code>CohesionStats</code> fija con ella el <code>connector_blocked</code> de las palabras del núcleo, y la capa <a href="../../visualizers/highlight/"><code>connectors</code></a> del resaltado descarta los mismos <code>si</code>; en un <code>Document</code> sin análisis sintáctico el único complemento que ve es un clítico del verbo (<code>indíquelo si es necesario</code>), y sin las categorías gramaticales solo se conoce el <code>si</code> tras <code>¡</code>.</p>
 <table>
 <thead>
 <tr>
@@ -3220,7 +3261,7 @@ WordInfo(lemma='este', noun=False, pronoun=True, demonstrative=True, argument=Fa
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

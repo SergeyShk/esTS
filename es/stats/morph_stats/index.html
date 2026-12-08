@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Estadísticas morfológicas - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/morph_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/stats/morph_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Estadísticas morfológicas - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/morph_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2118,8 +2159,7 @@
 <li><code>SourceTypeError</code> - una fuente que no es ni una cadena ni un <code>Document</code>, un <code>parse</code> que no devuelve un <code>Document</code>, un <code>analyze</code> que no da objetos <code>MorphWord</code>;</li>
 <li><code>SourceError</code> - palabras sin categorías gramaticales, una fuente sin palabras.</li>
 </ul>
-<p>La clase extiende el <code>MorphStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/morph_stats/">anyTS</a> con la capa del español y los <a href="#markers">marcadores del español</a>; las estadísticas se calculan al crear el objeto. En esTS la fuente de datos es un texto o un <code>Document</code>: un texto recibe los análisis de <a href="https://github.com/SergeyShk/esMorph">esMorph</a> en el contexto de sus oraciones, los mismos que da <a href="../syntax_stats/#parse_document"><code>parse_document</code></a>, y un <code>Document</code> debe llevar las categorías gramaticales y los lemas. Las palabras son las del documento con una letra o una cifra: las palabras de una contracción y de un verbo con clíticos son palabras aparte (<code>del</code> - <code>de</code> + <code>el</code>, <code>dámelo</code> - <code>da</code> + <code>me</code> + <code>lo</code>). Las tablas de <code>print_stats</code> y <code>print_markers</code> toman las descripciones de <code>MORPHOLOGY_STATS_DESC</code> y <code>MORPHOLOGY_MARKERS_DESC</code> de <code>ests.constants</code>.</p>
-<p>Además, en esTS un <code>Document</code> sin los lemas lanza <code>SourceError</code>.</p>
+<p>La clase extiende el <code>MorphStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/morph_stats/">anyTS</a> con la capa del español y los <a href="#markers">marcadores del español</a>; las estadísticas se calculan al crear el objeto. Un texto recibe los análisis de <a href="https://github.com/SergeyShk/esMorph">esMorph</a> en el contexto de sus oraciones, los mismos que da <a href="../syntax_stats/#parse_document"><code>parse_document</code></a>, y un <code>Document</code> debe llevar las categorías gramaticales y los lemas: uno sin los lemas lanza <code>SourceError</code>. Un verbo con clíticos da palabras aparte, como una contracción (<code>dámelo</code> - <code>da</code> + <code>me</code> + <code>lo</code>). Las tablas de <code>print_stats</code> y <code>print_markers</code> toman las descripciones de <code>MORPHOLOGY_STATS_DESC</code> y <code>MORPHOLOGY_MARKERS_DESC</code> de <code>ests.constants</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Código</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2216,7 +2256,7 @@ Indicative                    |    1
 </div>
 </div>
 <h2 id="statistics">Estadísticas<a class="headerlink" href="#statistics" title="Permanent link">&para;</a></h2>
-<p>Cada estadística es un atributo del objeto, una tupla de los valores de un rasgo por palabra (<code>None</code> para una palabra a la que el análisis no da ningún valor del rasgo), y <code>get_stats</code> devuelve las distribuciones de sus valores. Los valores son las columnas <code>upos</code> y <code>feats</code> del documento: los análisis de esMorph en el contexto de la oración para una cadena, la anotación de un <code>Document</code>. Las estadísticas son la categoría gramatical y los quince rasgos de <code>MORPHOLOGY_FEATURES</code>; el valor <code>Unknown</code> de las tablas impresas significa que el análisis no dio a la palabra ningún valor del rasgo. Los demás rasgos de la anotación (<code>AdvType</code>, <code>Foreign</code>, <code>NumForm</code>, <code>Number[psor]</code>, <code>PrepCase</code>, <code>Typo</code>, <code>PunctSide</code>, <code>PunctType</code>) no se cuentan, pero quedan en <code>tags</code>.</p>
+<p>Las estadísticas son la categoría gramatical y los quince rasgos de <code>MORPHOLOGY_FEATURES</code>; el valor <code>Unknown</code> de las tablas impresas significa que el análisis no dio a la palabra ningún valor del rasgo. Los demás rasgos de la anotación (<code>Abbr</code>, <code>ExtPos</code>, <code>Foreign</code>, <code>NumForm</code>, <code>Number[psor]</code>, <code>PrepCase</code>, <code>Typo</code>) no se cuentan, pero quedan en <code>tags</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2308,10 +2348,10 @@ Indicative                    |    1
 </tr>
 </tbody>
 </table>
-<p>Un rasgo con varios valores conserva la forma de CoNLL-U: <code>usted</code> tiene <code>case</code> igual a <code>Acc,Nom</code>. <code>print_stats</code> nombra los valores según <code>MORPHOLOGY_STATS_DESC</code> de <code>ests.constants</code>, y un valor así, con los nombres de sus partes unidos por una barra: «Accusative / Nominative».</p>
+<p>Un rasgo con varios valores conserva la forma de CoNLL-U: <code>usted</code> tiene <code>case</code> igual a <code>Acc,Nom</code>, «Accusative / Nominative» en <code>print_stats</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Aviso</p>
-<p>Las estadísticas valen lo que vale la anotación. esMorph analiza un verbo con clíticos como el verbo y sus pronombres (<code>dámelo</code> - el imperativo de <code>dar</code> con <code>me</code> y <code>lo</code>), pero lee como indicativo el imperativo de <code>tú</code> que tiene la forma del indicativo (<code>Abre la ventana</code>): en el conjunto de prueba de <a href="https://github.com/UniversalDependencies/UD_Spanish-AnCora">AnCora</a> encuentra 6 de sus 26 imperativos, de modo que <code>p_imperative</code> se queda corto y <code>p_indicative</code> absorbe las órdenes.</p>
+<p>Las estadísticas valen lo que vale la anotación. esMorph analiza un verbo con clíticos como el verbo y sus pronombres (<code>dámelo</code> - el imperativo de <code>dar</code> con <code>me</code> y <code>lo</code>), pero lee como indicativo el imperativo de <code>tú</code> que tiene la forma del indicativo (<code>Abre la ventana</code>): en el conjunto de prueba de <a href="https://github.com/UniversalDependencies/UD_Spanish-AnCora">AnCora</a> encuentra 8 de sus 26 imperativos, de modo que <code>p_imperative</code> se queda corto y <code>p_indicative</code> absorbe las órdenes.</p>
 </div>
 <div class="metric-card">
 <h3 id="markers">Marcadores del español<a class="headerlink" href="#markers" title="Permanent link">&para;</a></h3>
@@ -2358,10 +2398,10 @@ Indicative                    |    1
 </tr>
 </tbody>
 </table>
-<p>Los cuatro primeros marcadores comparten la base de las formas personales y suman uno salvo que la anotación deje alguna forma personal sin modo o le dé varios (<code>Mood=Ind,Sub</code>, que cuenta en la proporción de cada uno; esMorph no los da). Los tres siguientes comparten la base de todas las formas verbales de verbos y auxiliares: un participio que la anotación etiqueta como adjetivo (<code>la casa pintada</code>) queda fuera de la base, los de los tiempos compuestos y la pasiva (<code>he leído</code>, <code>fue escrito</code>) quedan dentro.</p>
-<p>Los pronombres clíticos (<code>ENCLITICS</code>) van tras el infinitivo, el gerundio y el imperativo (<code>dámelo</code>, <code>escribirle</code>, <code>diciéndole</code>) y ante las otras formas (<code>se lo dijo</code>, <code>me ha visto</code>), y la lengua literaria antigua los pone también tras una forma personal (<code>pasábanse</code>, <code>díjole</code>), así que <code>p_enclitics</code> mide ese registro y las órdenes de un diálogo. Una forma tiene enclíticos cuando el segmentador anySeg divide su token en el verbo y sus pronombres (<code>dale</code> - <code>da</code> + <code>le</code>) o el primer análisis de esMorph como verbo tiene pronombres detrás (<code>pasábanse</code>) (<code>ests.morph_stats.has_enclitics</code>); el imperfecto de subjuntivo en <code>-se</code> (<code>hablase</code>) es una sola palabra. Una forma sigue a proclíticos cuando la palabra anterior es un pronombre clítico que es un token propio (<code>ests.morph_stats.has_proclitics</code>), así que en un tiempo compuesto los pronombres cuentan para el auxiliar (<code>se ha ido</code>). En el corpus de literatura (caracteres 2000 a 22 000 de cada obra) las medianas de <code>p_enclitics</code> son el 8,8 % de las formas verbales en prosa, el 8,2 % en teatro, el 7,7 % en periodismo y el 3,9 % en verso, las de <code>p_proclitics</code> el 18 %, 19 %, 13 % y 12 %.</p>
-<p>La base de <code>p_ser</code> son solo los usos copulativos, leídos de la morfología: <code>ser</code> ante un participio y <code>estar</code> ante un gerundio, con adverbios y pronombres entre ellos, son los auxiliares de la pasiva y de la perífrasis progresiva (<code>fue escrito</code>, <code>es financiado</code>, <code>está cantando</code>) y quedan fuera, mientras que <code>es alta</code>, <code>está cansada</code> y <code>lo importante es que vengas</code> cuentan. La regla no necesita análisis sintáctico, así que un texto y un <code>Document</code> sin análisis sintáctico también tienen el marcador; un participio que el etiquetador lee como adjetivo (<code>fue muy bien recibido</code>) deja su <code>ser</code> como cópula.</p>
-<p>Un diminutivo es un sustantivo, un adjetivo o un adverbio cuyo análisis de esMorph con su categoría gramatical y su lema es el diminutivo de otra palabra (<code>gatito</code> - <code>gato</code>, <code>poquito</code> - <code>poco</code>, <code>ahorita</code> - <code>ahora</code>; <code>ests.morph_stats.is_diminutive</code>), una marca que esMorph toma del Wikcionario. Una forma que el diccionario da como palabra propia no lo es (<code>bolsillo</code>, <code>cigarrillo</code>, <code>tomillo</code>, <code>granito</code>), ni tampoco un diminutivo que le falta (<code>pajarito</code>); de 100 palabras que marca como diminutivos en el corpus de literatura, unas 96 lo son, y los errores son formas con significado propio (<code>patillas</code>, <code>trompetilla</code>, <code>en puntillos</code>). El marcador es raro: según la mediana, el 0,34 % de los sustantivos, adjetivos y adverbios en prosa y el 0,11 % en verso, ninguno en teatro y periodismo (300 fragmentos de <code>SpanishLiterature</code>).</p>
+<p>Los cuatro primeros marcadores comparten la base de las formas personales y suman uno salvo que la anotación deje alguna forma personal sin modo o le dé varios. Los tres siguientes comparten la base de todas las formas verbales de verbos y auxiliares: un participio que la anotación etiqueta como adjetivo (<code>la casa pintada</code>) queda fuera de la base, los de los tiempos compuestos y la pasiva (<code>he leído</code>, <code>fue escrito</code>) quedan dentro.</p>
+<p>Los pronombres clíticos (<code>ENCLITICS</code>) van tras el infinitivo, el gerundio y el imperativo (<code>dámelo</code>, <code>escribirle</code>, <code>diciéndole</code>) y ante las otras formas (<code>se lo dijo</code>, <code>me ha visto</code>), y la lengua literaria antigua los pone también tras una forma personal (<code>pasábanse</code>, <code>díjole</code>), así que <code>p_enclitics</code> mide ese registro y las órdenes de un diálogo. Una forma tiene enclíticos cuando su token reúne el verbo y sus pronombres (<code>dale</code>, <code>pasábanse</code>; <code>ests.morph_stats.has_enclitics</code>), y sigue a proclíticos cuando la palabra anterior es un pronombre clítico que es un token propio (<code>ests.morph_stats.has_proclitics</code>), así que en un tiempo compuesto los pronombres cuentan para el auxiliar (<code>se ha ido</code>). En el corpus de literatura las medianas de <code>p_enclitics</code> son el 8,8 % de las formas verbales en prosa, el 8,2 % en teatro, el 7,7 % en periodismo y el 3,9 % en verso, las de <code>p_proclitics</code> el 18 %, 19 %, 13 % y 12 %.</p>
+<p>La base de <code>p_ser</code> son solo los usos copulativos: <code>ser</code> ante un participio y <code>estar</code> ante un gerundio son los auxiliares de la pasiva y de la perífrasis progresiva (<code>fue escrito</code>, <code>es financiado</code>, <code>está cantando</code>) y quedan fuera, mientras que <code>es alta</code>, <code>está cansada</code> y <code>lo importante es que vengas</code> cuentan.</p>
+<p>Un diminutivo es un sustantivo, un adjetivo o un adverbio que esMorph marca como diminutivo de otra palabra (<code>gatito</code> - <code>gato</code>, <code>poquito</code> - <code>poco</code>, <code>ahorita</code> - <code>ahora</code>; <code>ests.morph_stats.is_diminutive</code>), una marca que toma del Wikcionario. Una forma que el diccionario da como palabra propia no lo es (<code>bolsillo</code>, <code>cigarrillo</code>, <code>tomillo</code>, <code>granito</code>), ni tampoco un diminutivo que le falta (<code>pajarito</code>); de 100 palabras que marca como diminutivos en el corpus de literatura, unas 96 lo son, y los errores son formas con significado propio (<code>patillas</code>, <code>trompetilla</code>, <code>en puntillos</code>). El marcador es raro: según la mediana, el 0,34 % de los sustantivos, adjetivos y adverbios en prosa y el 0,11 % en verso, ninguno en teatro y periodismo.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Código</label><label for="__tabbed_3_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2393,7 +2433,7 @@ Indicative                    |    1
 <p><code>explain_text(*stats, filter_none=False)</code> da cada palabra con los valores de las estadísticas elegidas; <code>filter_none</code> deja fuera los que le faltan a una palabra. Una estadística desconocida lanza <code>UnknownStatError</code>.</p>
 <!-- core: stats/morph_stats.md:MorphStats-print_stats a935578 -->
 <p><code>print_stats(*stats, filter_none=False)</code> muestra una tabla para cada estadística elegida: las descripciones de sus valores desde el más frecuente, con el número de las palabras. Un valor de varios une las descripciones de sus partes con una barra. Una estadística desconocida lanza <code>UnknownStatError</code>.</p>
-<p>El ejemplo del principio de la página muestra dos de las tablas. <code>to_dataframe</code>, <a href="../basic_stats/#by_parts"><code>by_parts</code></a> y <code>describe</code> son los de la <a href="https://sergeyshk.github.io/anyTS/stats/stats/">interfaz de las estadísticas</a> del núcleo anyTS; las estadísticas morfológicas no tienen escalas, así que <code>describe</code> da <code>None</code>.</p>
+<p><code>to_dataframe</code>, <a href="../basic_stats/#by_parts"><code>by_parts</code></a> y <code>describe</code> son los de la <a href="https://sergeyshk.github.io/anyTS/stats/stats/">interfaz de las estadísticas</a> del núcleo anyTS; las estadísticas morfológicas no tienen escalas, así que <code>describe</code> da <code>None</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Código</label><label for="__tabbed_4_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2513,7 +2553,7 @@ Diminutives among the nouns, adjectives and adverbs |   0.00
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

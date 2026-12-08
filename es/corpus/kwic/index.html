@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Concordancia KWIC - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/corpus/kwic.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/corpus/kwic/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Concordancia KWIC - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/corpus/kwic.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2058,7 +2099,7 @@
 <!-- core: corpus/kwic.md:kwic 4d1c4e3 -->
 <p>Una concordancia KWIC (keyword in context) - todas las apariciones de una palabra o de una expresión con su contexto a ambos lados. Las apariciones se buscan entre las palabras del texto por la forma, sin distinguir mayúsculas y minúsculas o distinguiéndolas (<code>ignore_case=False</code>), o por el lema (<code>by_lemma=True</code>); la palabra clave se lematiza como una cadena, así que con un lematizador una expresión puede escribirse en cualquier forma y sin él se da por lemas. Las palabras son las del <a href="https://sergeyshk.github.io/anyTS/document/">documento</a> del texto - los tokens de una cadena, del tokenizador, y los de un <code>Document</code>, los suyos propios - y la palabra clave se divide como una cadena: un tokenizador que divide una cadena como está dividido el documento encuentra lo mismo en ambos. Una palabra tiene una letra o una cifra, así que la puntuación y los símbolos no son palabras; las formas se comparan en la forma compuesta de Unicode (NFC), sin guiones blandos, y las formas y los lemas, sin el punto final de una palabra con una letra: un tokenizador según Universal Dependencies deja el punto de una abreviatura con ella dentro de una oración y lo separa al final, así que la palabra clave <code>Sr.</code> encuentra la palabra de <code>El Sr. García vino</code> y <code>EE. UU.</code> las palabras de <code>Viajó a EE. UU. en mayo</code>.</p>
 <p>Una expresión no cruza el final de una oración o de un párrafo del documento salvo que la palabra clave tenga un signo final o un comienzo de oración en el mismo lugar (<code>U.S. Army</code>). Las oraciones son las de un <code>Document</code>, o las del segmentador de oraciones para una cadena y la palabra clave (por defecto, las de <code>SentsExtractor</code>). El contexto son <code>window</code> palabras a cada lado tal como están escritas, puntuación incluida; los espacios se reducen a uno, y las apariciones no se solapan.</p>
-<p>La función llama al <code>kwic</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/corpus/kwic/">anyTS</a> con los ganchos del español. El texto y la palabra clave se dividen en palabras del mismo modo, con el segmentador <a href="https://github.com/SergeyShk/anySeg">anySeg</a>, y una abreviatura se lematiza sin su punto, ya que el final de una oración lo separa. La puntuación y los símbolos no son palabras de ninguno: <code>¿Dónde</code> encuentra <code>Dónde</code>, <code>20 €</code> encuentra <code>20</code>. Las formas y los lemas se pasan a minúsculas; las tildes forman parte de la forma: <code>solo</code> y <code>sólo</code> son dos formas. Las oraciones de una cadena y de la palabra clave son las de <a href="../../extractors/sentences/"><code>SentsExtractor</code></a>: unos puntos suspensivos o una exclamación seguidos de una palabra en minúscula no terminan la oración, así que <code>honrado piensa</code> encuentra <code>honrado... piensa</code>.</p>
+<p>La función llama al <code>kwic</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/corpus/kwic/">anyTS</a> con los ganchos del español. El texto y la palabra clave se dividen en palabras del mismo modo, con el segmentador <a href="https://github.com/SergeyShk/anySeg">anySeg</a>: <code>¿Dónde</code> encuentra <code>Dónde</code>, <code>20 €</code> encuentra <code>20</code>. Las tildes forman parte de la forma: <code>solo</code> y <code>sólo</code> son dos formas. Las oraciones de una cadena y de la palabra clave son las de <a href="../../extractors/sentences/"><code>SentsExtractor</code></a>: unos puntos suspensivos o una exclamación seguidos de una palabra en minúscula no terminan la oración, así que <code>honrado piensa</code> encuentra <code>honrado... piensa</code>.</p>
 <p>Por lema, una palabra del texto se encuentra por el lema de <code>ests.utils.lemmatize</code> con su categoría gramatical - el de <a href="https://github.com/SergeyShk/esMorph">esMorph</a> en el contexto de su oración para una cadena, el de sus etiquetas para un <code>Document</code> -, una palabra de un <code>Document</code> sin categorías gramaticales por su primer análisis, y una palabra de la palabra clave, que no tiene contexto, por los lemas de todos sus análisis, así que una expresión se da por lemas - <code>mirar a el pájaro</code> - o tal como se escribe: <code>gatos</code> se encuentra por <code>gato</code>. En <code>Mi amigo vino con una botella de vino</code> el primer <code>vino</code> es el verbo, así que <code>venir</code> lo encuentra y <code>vino</code> encuentra los dos.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Código</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
@@ -2275,7 +2316,7 @@
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

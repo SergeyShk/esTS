@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Fórmulas de otros idiomas - esTS" />
+<meta property="og:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/unadapted_readability_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/es/stats/unadapted_readability_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Fórmulas de otros idiomas - esTS" />
+<meta property="twitter:description" content="Biblioteca para extraer estadísticas de textos en español" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/es/stats/unadapted_readability_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación con textstat y textacy
   
 
     
@@ -2338,8 +2379,8 @@
 <li><code>SourceTypeError</code> - una fuente que no es ni una cadena, ni un <code>Document</code>, ni un objeto <code>BasicStats</code>, unas estadísticas básicas de otra clase, un extractor de otro tipo, una fuente distinta de unas estadísticas básicas pasada a una clase sin <code>basic_stats_class</code>;</li>
 <li><code>SourceError</code> - una fuente sin palabras o sin oraciones.</li>
 </ul>
-<p>La clase extiende el <code>UnadaptedReadabilityStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/unadapted_readability_stats/">anyTS</a> con las <a href="../basic_stats/">estadísticas básicas</a> de esTS, que cuentan las sílabas y las letras de las palabras españolas y toman por defecto los <a href="../../extractors/sentences/"><code>SentsExtractor</code></a> y <a href="../../extractors/words/"><code>WordsExtractor</code></a> del español. La tabla de <code>print_stats</code> lleva las descripciones inglesas del núcleo, <code>anyts.constants.UNADAPTED_READABILITY_STATS_DESC</code>.</p>
-<p>Las fórmulas no están calibradas para el español. Sus valores sirven para comparar textos españoles entre sí y con los resultados de estas fórmulas en otras herramientas, pero no dan un grado español: una palabra española tiene más sílabas que las inglesas con que se ajustaron las fórmulas, así que las fórmulas que cuentan sílabas leen un texto español como más difícil - en 60 ventanas de 1000 palabras de la prosa del <a href="../../datasets/spanishliterature/">corpus de literatura</a>, con 1,96 sílabas por palabra, la mediana de FORCAST es 13,2 y la de Linsear Write 13,7, frente a un <a href="../readability_stats/#consensus_grade">grado de consenso</a> de 5,0 de las fórmulas españolas. Por eso estas fórmulas no tienen escalas de lectura, <code>describe</code> da <code>None</code> para ellas y no entran en el grado de consenso. Las fórmulas con coeficientes para el español están en <a href="../readability_stats/"><code>ReadabilityStats</code></a>.</p>
+<p>La clase extiende el <code>UnadaptedReadabilityStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/unadapted_readability_stats/">anyTS</a> con las <a href="../basic_stats/">estadísticas básicas</a> de esTS, que cuentan las sílabas y las letras de las palabras españolas. La tabla de <code>print_stats</code> lleva las descripciones inglesas del núcleo, <code>anyts.constants.UNADAPTED_READABILITY_STATS_DESC</code>.</p>
+<p>Las fórmulas no están calibradas para el español. Sus valores sirven para comparar textos españoles entre sí y con los resultados de estas fórmulas en otras herramientas, pero no dan un grado español: una palabra española tiene más sílabas que las inglesas con que se ajustaron las fórmulas, así que las fórmulas que cuentan sílabas leen un texto español como más difícil. Por eso estas fórmulas no tienen escalas de lectura, <code>describe</code> da <code>None</code> para ellas y no entran en el <a href="../readability_stats/#consensus_grade">grado de consenso</a>. Las fórmulas con coeficientes para el español están en <a href="../readability_stats/"><code>ReadabilityStats</code></a>.</p>
 <p>En español las palabras sin sílabas son los números, las abreviaturas sin vocal (<code>D.</code>, <code>Sr.</code>, <code>km</code>) y las interjecciones sin vocal (<code>pst</code>, <code>sh</code>); las conjunciones <code>y</code> y <code>e</code>, así como la preposición <code>a</code>, tienen una sílaba.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Código</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
@@ -3009,7 +3050,7 @@ r = \frac{\textrm{Palabras fáciles} + 3 \times \textrm{Palabras difíciles}}{\t
 <p>Un recuento que no es un entero no negativo lanza <code>ParameterError</code>.</p>
 </div>
 <h2 id="metodos">Métodos<a class="headerlink" href="#metodos" title="Permanent link">&para;</a></h2>
-<p>Los métodos <code>get_stats</code>, <code>to_dataframe</code>, <a href="../basic_stats/#by_parts"><code>by_parts</code></a>, <code>print_stats</code> y <code>describe</code> son los de la <a href="https://sergeyshk.github.io/anyTS/stats/stats/">interfaz de estadísticas</a> del núcleo anyTS; las fórmulas no tienen escalas, y <code>describe</code> da <code>None</code> para cualquiera de ellas.</p>
+<p>Los métodos <code>get_stats</code>, <code>to_dataframe</code>, <a href="../basic_stats/#by_parts"><code>by_parts</code></a>, <code>print_stats</code> y <code>describe</code> son los de la <a href="https://sergeyshk.github.io/anyTS/stats/stats/">interfaz de estadísticas</a> del núcleo anyTS.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Código</label><label for="__tabbed_4_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3101,7 +3142,7 @@ r = \frac{\textrm{Palabras fáciles} + 3 \times \textrm{Palabras difíciles}}{\t
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   

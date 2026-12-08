@@ -65,7 +65,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Syntactic statistics - esTS" />
+<meta property="og:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="og:image" content="https://sergeyshk.github.io/esTS/assets/images/social/stats/syntax_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/esTS/stats/syntax_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Syntactic statistics - esTS" />
+<meta property="twitter:description" content="A library for extracting statistics from texts in Spanish" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/esTS/assets/images/social/stats/syntax_stats.png" />
+</head>
   
   
     
@@ -577,6 +590,34 @@
     
   
     Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with textstat and textacy
   
 
     
@@ -2777,7 +2818,7 @@
 <li><code>SourceTypeError</code> - a source that is neither a string nor a <code>Document</code>;</li>
 <li><code>SourceError</code> - a source without words; a <code>Document</code> with a dependency parse but without the parts of speech or the lemmas.</li>
 </ul>
-<p>The class extends the <code>SyntaxStats</code> of the <a href="https://sergeyshk.github.io/anyTS/stats/syntax_stats/">anyTS</a> core with the Spanish layer. The relations and features are those of the <a href="https://universaldependencies.org/u/dep/">Universal Dependencies</a> annotation of the treebanks AnCora and GSD, which esSyntax is trained on, and the statistics are as good as the parse: on the gold trees of the test set of <a href="https://github.com/UniversalDependencies/UD_Spanish-AnCora">AnCora</a> (UD 2.19), with the tokens of the gold standard, the statistics over the corpus move within ±5% but for the passive (<code>se_passives_per_sent</code> +46%, <code>p_passive</code> +34%: esSyntax reads many a pronominal <code>se</code>, as in <code>se quedó</code> or <code>se va</code>, as that of a passive), the impersonal <code>se</code> (−69%: it reads more than half of them as passive too), the rare objects before their verb (<code>p_preverbal_objects</code> 0.85% against 0.22%), the length of the gerund clauses (−11%), the chains of <code>de</code> (+6%) and the longest chains. The clauses, the passive, the negations and the split predicates follow the rules of Spanish given in the cards of the metrics, and esTS adds its own metrics of the chains of <code>de</code>, the gerund clauses and the sentences with <code>se</code>. The constructions of the administrative style - the passive with <code>ser</code> and with <code>se</code>, the participial and gerund clauses, the chains of <code>de</code>, the split predicates - are the ones the Spanish-language guides to plain language (<em>lenguaje claro</em>) warn about. The <code>print_stats</code> table takes the descriptions of <code>SYNTAX_STATS_DESC</code> of <code>ests.constants</code>.</p>
+<p>The class extends the <code>SyntaxStats</code> of the <a href="https://sergeyshk.github.io/anyTS/stats/syntax_stats/">anyTS</a> core with the Spanish layer. The relations are those of the <a href="https://universaldependencies.org/u/dep/">Universal Dependencies</a> annotation of the treebanks AnCora and GSD, which esSyntax is trained on, and the statistics are as good as the parse: on the gold trees of the test set of <a href="https://github.com/UniversalDependencies/UD_Spanish-AnCora">AnCora</a> (UD 2.19), with the tokens of the gold standard, the statistics over the corpus move within ±5% but for the passive (<code>se_passives_per_sent</code> +46%, <code>p_passive</code> +34%) and the impersonal <code>se</code> (−69%), which esSyntax <a href="#se">confuses</a>, as well as the rare objects before their verb (<code>p_preverbal_objects</code> 0.85% against 0.22%), the length of the gerund clauses (−11%), the chains of <code>de</code> (+6%) and the longest chains. The clauses, the passive, the negations and the split predicates follow the rules of Spanish given in the cards of the metrics, and esTS adds its own metrics of the chains of <code>de</code>, the gerund clauses and the sentences with <code>se</code>. The constructions of the administrative style - the passive with <code>ser</code> and with <code>se</code>, the participial and gerund clauses, the chains of <code>de</code>, the split predicates - are the ones the Spanish-language guides to plain language (<em>lenguaje claro</em>) warn about. The <code>print_stats</code> table takes the descriptions of <code>SYNTAX_STATS_DESC</code> of <code>ests.constants</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3368,7 +3409,7 @@ Ratio of nouns to verbs                                    |   2.67
 <p>Checks whether an infinitive under <code>xcomp</code> heads a clause of its own: a predicate in the form of an infinitive that completes its head (<code>quiere salir</code>, <code>le hizo reír</code>, <code>quiere ser médico</code>, <code>quiere ser elegido</code>, <code>cree haber ganado</code>), unless the two make one predicate (<code>is_infinitive_periphrasis</code>: <code>puede salir</code>, <code>parece dormir</code>) or the word it completes heads no clause (<code>is_clause_head</code>): an infinitive in a gerund or participial phrase belongs to that phrase (<code>intentando salir</code>, <code>destinada a disculpar</code>).</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_infinitive_periphrasis</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
 </code></pre></div>
-<p>Checks whether an infinitive makes one predicate with its head: an infinitive under <code>xcomp</code> of a verb of <code>RAISING_VERBS</code>, <code>parecer</code> (<code>parece dormir</code>), or under <code>csubj</code> after it when the verb has no <code>xcomp</code> of its own (<code>parece dormir</code> read as a subject, while <code>desnudar parecía tolerable</code> and <code>parecía fácil fabricar bombas</code> have their predicate), or a periphrasis. In a periphrasis the head is a verb of <code>INFINITIVE_PERIPHRASES</code> (NGLE, ch. 28) and the infinitive is linked to it by one of the words of that verb - a <code>mark</code>, <code>case</code> or <code>cc</code> before the infinitive, or the word right before it, the old spelling <code>á</code> read as <code>a</code>. The verbs are <code>poder</code>, <code>soler</code> and <code>deber</code> with no word (<code>puede salir</code>, <code>suele salir</code>), <code>deber de</code>, <code>tener que</code>, <code>haber que</code>, <code>haber de</code>, <code>ir a</code>, <code>venir a</code>, <code>pasar a</code>, <code>volver a</code>, <code>tornar a</code>, <code>empezar a</code> and <code>por</code>, <code>comenzar a</code> and <code>por</code>, <code>principiar a</code>, <code>poner a</code>, <code>echar a</code>, <code>romper a</code>, <code>llegar a</code>, <code>alcanzar a</code>, <code>acabar de</code> and <code>por</code>, <code>terminar de</code> and <code>por</code>, <code>dejar de</code>, <code>cesar de</code>, <code>parar de</code>, <code>estar para</code> and <code>por</code>. The lemma of the head is that of the tagger, or of <code>ests.utils.lemmatize</code> when the tagger gives none of these verbs (it can read a verb as a noun or give it the lemma of another verb: <code>vayas</code> - <code>vaya</code>, <code>venga</code> - <code>vengar</code>). A finite predicate, which a parser may attach as <code>xcomp</code> (<code>hay que por el mal olor se puede descasar</code>), is no periphrasis.</p>
+<p>Checks whether an infinitive makes one predicate with its head: an infinitive under <code>xcomp</code> of a verb of <code>RAISING_VERBS</code>, <code>parecer</code> (<code>parece dormir</code>), or under <code>csubj</code> after it when the verb has no <code>xcomp</code> of its own (<code>parece dormir</code> read as a subject, while <code>desnudar parecía tolerable</code> and <code>parecía fácil fabricar bombas</code> have their predicate), or a periphrasis. In a periphrasis the head is a verb of <code>INFINITIVE_PERIPHRASES</code> (NGLE, ch. 28) and the infinitive is linked to it by one of the words of that verb - a <code>mark</code>, <code>case</code> or <code>cc</code> before the infinitive, or the word right before it. The verbs are <code>poder</code>, <code>soler</code> and <code>deber</code> with no word (<code>puede salir</code>, <code>suele salir</code>), <code>deber de</code>, <code>tener que</code>, <code>haber que</code>, <code>haber de</code>, <code>ir a</code>, <code>venir a</code>, <code>pasar a</code>, <code>volver a</code>, <code>tornar a</code>, <code>empezar a</code> and <code>por</code>, <code>comenzar a</code> and <code>por</code>, <code>principiar a</code>, <code>poner a</code>, <code>echar a</code>, <code>romper a</code>, <code>llegar a</code>, <code>alcanzar a</code>, <code>acabar de</code> and <code>por</code>, <code>terminar de</code> and <code>por</code>, <code>dejar de</code>, <code>cesar de</code>, <code>parar de</code>, <code>estar para</code> and <code>por</code>.</p>
 <table>
 <thead>
 <tr>
@@ -3524,7 +3565,7 @@ Ratio of nouns to verbs                                    |   2.67
 \textrm{CT/T} = \frac{\textrm{Complex T-units}}{\textrm{T-units}}, \quad
 \textrm{CN/C} = \frac{\textrm{Complex nominals}}{\textrm{Clauses of L2SCA}}
 \]</div>
-<p>The clauses and the subordinate clauses are those of the Spanish rules of the cards above, and a periphrasis is one verb phrase (<code>puede venir</code>). A parser may attach the infinitive of a periphrasis as a conjunct of its verb (<code>tiene que venir</code>): it stays inside the verb phrase of the verb and is no coordinate phrase.</p>
+<p>The clauses and the subordinate clauses are those of the Spanish rules of the cards above, and a periphrasis is one verb phrase (<code>puede venir</code>, <code>tiene que venir</code>).</p>
 </div>
 <div class="metric-card">
 <h3 id="noun_modifiers">Modifiers of a noun<a class="headerlink" href="#noun_modifiers" title="Permanent link">&para;</a></h3>
@@ -3619,7 +3660,7 @@ Ratio of nouns to verbs                                    |   2.67
 <p>The clauses headed by the words of the hook <code>is_participle_clause</code>; the length of a clause is the number of the words of the phrase of its head (<code>phrase_len</code>), so each of the homogeneous clauses counts alone.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_participle_clause</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
 </code></pre></div>
-<p>Checks whether a word heads a participial clause: a participle (<a href="#verb-forms"><code>is_participle</code></a>) that is not the head of the sentence, carries no auxiliary or copula (<a href="#verb-forms"><code>has_auxiliary</code></a>) and has a dependent besides <code>cc</code>, <code>conj</code>, <code>parataxis</code> and <code>punct</code> (<a href="#valency"><code>calc_valency</code></a>) and besides the preposition and the determiner of a participle used as a noun (<code>al herido</code>). <code>la casa, construida por los obreros, se vendió</code> has one, while <code>ha pintado</code> and <code>fue construida</code> are predicates. <code>SyntaxStats</code> counts the participial clauses by the same rule.</p>
+<p>Checks whether a word heads a participial clause: a participle (<a href="#verb-forms"><code>is_participle</code></a>) that is not the head of the sentence, carries no auxiliary or copula (<a href="#verb-forms"><code>has_auxiliary</code></a>) and has a dependent besides <code>cc</code>, <code>conj</code>, <code>parataxis</code> and <code>punct</code> (<a href="#valency"><code>calc_valency</code></a>) and besides the preposition and the determiner of a participle used as a noun (<code>al herido</code>). <code>la casa, construida por los obreros, se vendió</code> has one, while <code>ha pintado</code> and <code>fue construida</code> are predicates.</p>
 <table>
 <thead>
 <tr>
@@ -3759,7 +3800,7 @@ Ratio of nouns to verbs                                    |   2.67
 <p><code>se_passives_per_sent</code> counts the <code>se</code> of the passive (<code>expl:pass</code>, <code>SE_PASSIVE_DEP</code>: <code>se construyó la casa</code>) per sentence, <code>impersonal_se_per_sent</code> the <code>se</code> of an impersonal sentence (<code>expl:impers</code>, <code>SE_IMPERSONAL_DEP</code>: <code>se vive bien</code>, <code>aquí se trabaja mucho</code>), as the parser labels them. A verb with the <code>se</code> of the passive is a passive form of <code>p_passive</code> too.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>esSyntax labels nearly every <code>se</code> without a subject of its own as the <code>se</code> of the passive, the impersonal <code>se</code> of an intransitive verb (<code>aquí se trabaja mucho</code>, <code>se vive bien</code>) and the pronominal <code>se</code> of <code>se fue dando un portazo</code> included: the treebank AnCora it learns from has six times more <code>se</code> of the passive than impersonal ones. Read <code>se_passives_per_sent</code> and <code>impersonal_se_per_sent</code> together rather than apart.</p>
+<p>esSyntax labels many a <code>se</code> without a subject of its own as the <code>se</code> of the passive, the impersonal <code>se</code> of an intransitive verb (<code>aquí se trabaja mucho</code>, <code>se vive bien</code>) and the pronominal <code>se</code> (<code>se quedó</code>, <code>se fue dando un portazo</code>) included: the treebank AnCora it learns from has six times more <code>se</code> of the passive than impersonal ones. Read <code>se_passives_per_sent</code> and <code>impersonal_se_per_sent</code> together rather than apart.</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Code</label><label for="__tabbed_9_2">Result</label></div>
 <div class="tabbed-content">
@@ -3781,7 +3822,7 @@ Ratio of nouns to verbs                                    |   2.67
 <p>The infinitives (<code>is_infinitive</code> of <code>anyts.utils</code>), the words of negation of the hook <code>is_negation</code> and the split predicates of the hook <code>find_split_predicates</code>, per sentence.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_negation</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
 </code></pre></div>
-<p>Checks whether a word is a word of negation: a word with <code>Polarity=Neg</code>, which esMorph gives to <code>no</code> alone, or one of <code>NEGATION_WORDS</code> in any case - <code>no</code>, <code>nunca</code>, <code>jamás</code>, <code>nada</code>, <code>nadie</code>, <code>ninguno</code> with its forms, <code>tampoco</code>; a conjunction (<code>ni</code> of <code>ni... ni</code>) is none. Every such word counts, so the negative concord of Spanish, where one negation is written twice (<code>no vino nadie</code>), gives two. <code>SyntaxStats</code> counts the negations by the same rule.</p>
+<p>Checks whether a word is a word of negation: a word with <code>Polarity=Neg</code>, which esMorph gives to <code>no</code> alone, or one of <code>NEGATION_WORDS</code> in any case - <code>no</code>, <code>nunca</code>, <code>jamás</code>, <code>nada</code>, <code>nadie</code>, <code>ninguno</code> with its forms, <code>tampoco</code>; a conjunction (<code>ni</code> of <code>ni... ni</code>) is none. Every such word counts, so the negative concord of Spanish, where one negation is written twice (<code>no vino nadie</code>), gives two.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_split_predicates</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span>
 </code></pre></div>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_light_verb</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
@@ -3935,7 +3976,7 @@ Ratio of nouns to verbs                                    |   2.67
 <h2 id="parse_document">Document parse<a class="headerlink" href="#parse_document" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">parse_document</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
 </code></pre></div>
-<p>The parse that <code>SyntaxStats</code>, the cohesion of a string and the syntactic layers of the <a href="../../visualizers/highlight/">highlighting</a> read: the document of anySeg with the parts of speech, the features and the lemmas of <a href="https://github.com/SergeyShk/esMorph">esMorph</a> in the context of the sentence and the dependency tree of <a href="https://github.com/SergeyShk/esSyntax">esSyntax</a>. A token that esMorph reads as several words gets them (<code>dámelo</code> - <code>da</code>, <code>me</code>, <code>lo</code>), as <code>del</code> does. A <code>Document</code> with a dependency parse is returned as it is, one without it is parsed as a copy with the same tokens and sentences; the copy of the last such <code>Document</code> is kept, so that the classes and the highlighting of one document parse it once. A parse of one's own is a <code>Document</code> of anySeg read from CoNLL-U (<code>anyseg.read_conllu</code>) with the annotation of Universal Dependencies. A source that is neither a string nor a <code>Document</code> raises <code>SourceTypeError</code>; the parser itself is <code>ests.utils.get_syntax_parser()</code>, one per process.</p>
+<p>The parse that <code>SyntaxStats</code>, the cohesion of a string and the syntactic layers of the <a href="../../visualizers/highlight/">highlighting</a> read: the document of anySeg with the parts of speech, the features and the lemmas of <a href="https://github.com/SergeyShk/esMorph">esMorph</a> in the context of the sentence and the dependency tree of <a href="https://github.com/SergeyShk/esSyntax">esSyntax</a>. A token that esMorph reads as several words gets them (<code>dámelo</code> - <code>da</code>, <code>me</code>, <code>lo</code>), as <code>del</code> does. A <code>Document</code> with a dependency parse is returned as it is, one without it is parsed as a copy with the same tokens and sentences; the copy of the last such <code>Document</code> is kept, so that the classes and the highlighting of one document parse it once. A parse of one's own is a <code>Document</code> of anySeg read from CoNLL-U (<code>anyseg.read_conllu</code>) with the annotation of Universal Dependencies. A source that is neither a string nor a <code>Document</code> raises <code>SourceTypeError</code>.</p>
 <table>
 <thead>
 <tr>
@@ -4304,7 +4345,7 @@ Ratio of nouns to verbs                                    |   2.67
       
       
     
-    <a href="https://www.linkedin.com/in/kouki91/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   
