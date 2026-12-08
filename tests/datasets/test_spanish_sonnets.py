@@ -221,6 +221,8 @@ def test_authors(dataset, records):
         ({"author": "garcilaso"}, 0),
         ({"author": "R. Darío"}, 140),
         ({"author": "J. S. Chocano"}, 130),
+        # "juan Martín del Barrio" of DISCO
+        ({"author": "J. Barrio"}, 1),
         ({"title": "AMOR"}, 85),
     ],
 )
@@ -265,7 +267,7 @@ def test_broken_line(tmp_path):
     dataset = SpanishSonnets(data_dir=tmp_path)
     folder = tmp_path / ROOT
     folder.mkdir()
-    record = {"id": "1", "meter": ["-+"], "rhyme": ["A"]}
+    record = {"id": "1", "author": "Rubén Darío", "meter": ["-+"], "rhyme": ["A"]}
     folder.joinpath(module.FILENAME).write_text(
         json.dumps(record) + "\n{broken\n", encoding="utf-8"
     )

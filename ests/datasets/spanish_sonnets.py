@@ -39,6 +39,8 @@ FILENAME = "sonnets.jsonl"
 # Periods of the subcorpora of DISCO, in the order of the records
 PERIODS = ("15th-17th", "18th", "19th", "20th")
 GENDERS = ("F", "M")
+# Typos of the names of DISCO
+AUTHOR_FIXES = {"juan Martín del Barrio": "Juan Martín del Barrio"}
 DEFAULT_DATASET_DIR = DEFAULT_DATA_DIR.joinpath("texts")
 
 
@@ -291,6 +293,7 @@ class SpanishSonnets(Dataset):
                     record = json.loads(line)
                 except json.JSONDecodeError as e:
                     raise DataFileError(f"Line {number} of {self._filepath} cannot be read") from e
+                record["author"] = AUTHOR_FIXES.get(record["author"], record["author"])
                 record["meter"] = tuple(record["meter"])
                 record["rhyme"] = tuple(record["rhyme"])
                 yield record
