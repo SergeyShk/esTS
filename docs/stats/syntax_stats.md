@@ -617,7 +617,7 @@ The verb forms of `p_passive` are the words tagged `VERB`.
 `se_passives_per_sent` counts the `se` of the passive (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`) per sentence, `impersonal_se_per_sent` the `se` of an impersonal sentence (`expl:impers`, `SE_IMPERSONAL_DEP`: `se vive bien`, `aquí se trabaja mucho`), as the parser labels them. A verb with the `se` of the passive is a passive form of `p_passive` too.
 
 !!! warning "Warning"
-    esSyntax seldom recognizes the impersonal `se` of an intransitive verb (`aquí se trabaja mucho`, `se vive bien`) and reads it as the `se` of the passive or of a pronominal verb: the treebank AnCora it learns from has six times more `se` of the passive than impersonal ones. A pronominal `se` (`se despierta`) is sometimes read as that of the passive too. Read `se_passives_per_sent` and `impersonal_se_per_sent` together rather than apart.
+    esSyntax seldom recognizes the impersonal `se` of an intransitive verb (`aquí se trabaja mucho`, `se vive bien`) and reads it as passive or pronominal: the treebank AnCora it learns from has six times more `se` of the passive than impersonal ones. A passive and a pronominal `se` are at times confused (`el aumento se analizó`, `se secó el río`). Read `se_passives_per_sent` and `impersonal_se_per_sent` together rather than apart.
 
 === "Code"
 

@@ -678,7 +678,7 @@ Las formas verbales de `p_passive` son las palabras etiquetadas `VERB`.
 `se_passives_per_sent` cuenta el `se` de la pasiva (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`) por oración, `impersonal_se_per_sent` el `se` de una oración impersonal (`expl:impers`, `SE_IMPERSONAL_DEP`: `se vive bien`, `aquí se trabaja mucho`), tal como los etiqueta el analizador. Un verbo con el `se` de la pasiva es también una forma pasiva de `p_passive`.
 
 !!! warning "Aviso"
-    esSyntax rara vez reconoce el `se` impersonal de un verbo intransitivo (`aquí se trabaja mucho`, `se vive bien`) y lo lee como el `se` de la pasiva o de un verbo pronominal: en el treebank AnCora, del que aprende, el `se` de la pasiva es seis veces más frecuente que el impersonal. Un `se` pronominal (`se despierta`) también se lee a veces como el de la pasiva. Lea `se_passives_per_sent` e `impersonal_se_per_sent` juntas y no por separado.
+    esSyntax apenas reconoce el `se` impersonal de un verbo intransitivo (`aquí se trabaja mucho`, `se vive bien`), que lee como pasivo o pronominal: en el treebank AnCora, del que aprende, el `se` pasivo es seis veces más frecuente que el impersonal. El `se` pasivo y el pronominal se confunden a veces (`el aumento se analizó`, `se secó el río`). Lea `se_passives_per_sent` e `impersonal_se_per_sent` juntas y no por separado.
 
 === "Código"
 
