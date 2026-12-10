@@ -27,12 +27,12 @@ Las palabras las extrae [`WordsExtractor`](../extractors/words.md): en minúscul
 
 ## Diagrama de palabras clave { #keyness_plot }
 
-<!-- core: visualizers/corpus.md:keyness_plot 962250f -->
+<!-- core: visualizers/corpus.md:keyness_plot af4af79 -->
 ``` {.python .signature}
 keyness_plot(positive, negative=(), *, top_n=20, labels=None, field='score', log=False, ax=None, messages=None)
 ```
 
-Barras horizontales divergentes: las palabras de `positive` a la derecha, las de `negative` (el resultado de `keyness` con `positive=False`) a la izquierda, `top_n` por lado. La longitud de una barra es el valor absoluto del campo `field` (`score`, `g2`, `log_ratio`), así que el lado lo fija la lista, no el signo de la medida; las palabras con un valor indefinido o infinito se omiten. Para la razón de momios (de 0 a infinito, uno - momios iguales) `log=True` representa el valor absoluto de $\log_2$ del valor, simétrico en torno a uno.
+Barras horizontales divergentes: las palabras de `positive` a la derecha, las de `negative` (el resultado de `keyness` con `positive=False`) a la izquierda, `top_n` por lado. La longitud de una barra, leída en el eje a ambos lados, es el valor absoluto del campo `field` (`score`, `g2`, `log_ratio`), así que el lado lo fija la lista, no el signo de la medida; las palabras con un valor indefinido o infinito se omiten. Para la razón de momios (de 0 a infinito, uno - momios iguales) `log=True` representa el valor absoluto de $\log_2$ del valor, simétrico en torno a uno.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |

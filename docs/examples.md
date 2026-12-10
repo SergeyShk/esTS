@@ -32,5 +32,3 @@ Jupyter notebooks in the [examples/](https://github.com/SergeyShk/esTS/tree/mast
 uv sync --group examples
 uv run jupyter lab examples/
 ```
-
-`make notebooks` runs every notebook again, writes the outputs into the files and strips the metadata of the run; a workflow runs them every week and fails when a text output has changed.

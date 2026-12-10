@@ -226,13 +226,13 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
 
     def __init__(self, source: str | Document):
         super().__init__(source)
-        words = [token for sent in self.sents for token in sent]
+        words = [word for sent in self.sents for word in sent]
         de_chains = [length for sent in self.sents for length in _calc_de_chains(sent)]
         self.n_de_chains = len(de_chains)
-        gerund_clauses = [_phrase_len(token) for token in words if _is_gerund_clause(token)]
+        gerund_clauses = [_phrase_len(word) for word in words if _is_gerund_clause(word)]
         self.n_gerund_clauses = len(gerund_clauses)
-        self.n_se_passives = sum(1 for token in words if token.deprel == SE_PASSIVE_DEP)
-        self.n_impersonal_se = sum(1 for token in words if token.deprel == SE_IMPERSONAL_DEP)
+        self.n_se_passives = sum(1 for word in words if word.deprel == SE_PASSIVE_DEP)
+        self.n_impersonal_se = sum(1 for word in words if word.deprel == SE_IMPERSONAL_DEP)
         self.de_chains_per_sent = self.n_de_chains / self.n_sents
         self.max_de_chain_len = max(de_chains, default=0)
         self.gerund_clauses_per_sent = self.n_gerund_clauses / self.n_sents
@@ -244,25 +244,25 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
         """The document of anySeg with the parse of esMorph and esSyntax (parse_document)"""
         return parse_document(source)
 
-    def is_infinitive_periphrasis(self, token: TreeWord) -> bool:
+    def is_infinitive_periphrasis(self, word: TreeWord) -> bool:
         """Infinitive of one predicate with its verb by the Spanish rules (is_infinitive_periphrasis)"""
-        return _is_infinitive_periphrasis(token)
+        return _is_infinitive_periphrasis(word)
 
-    def is_subordinating_mark(self, token: TreeWord) -> bool:
+    def is_subordinating_mark(self, word: TreeWord) -> bool:
         """Subordinating conjunction of a conjunct or a parataxis (is_subordinating_mark)"""
-        return _is_subordinating_mark(token)
+        return _is_subordinating_mark(word)
 
-    def verb_form(self, token: TreeWord) -> str:
+    def verb_form(self, word: TreeWord) -> str:
         """Verb form of a word, of an auxiliary without one by its ending (verb_form)"""
-        return _verb_form(token)
+        return _verb_form(word)
 
-    def is_passive(self, token: TreeWord) -> bool:
+    def is_passive(self, word: TreeWord) -> bool:
         """Passive with ser or with se (is_passive)"""
-        return _is_passive(token)
+        return _is_passive(word)
 
-    def is_agentless(self, token: TreeWord) -> bool:
+    def is_agentless(self, word: TreeWord) -> bool:
         """Passive form with no complement of por (is_agentless)"""
-        return _is_agentless(token)
+        return _is_agentless(word)
 
     def find_split_predicates(self, words: Sequence[TreeWord]) -> list[tuple[TreeWord, TreeWord]]:
         """Split predicates of a light verb and a verbal noun (find_split_predicates)"""
@@ -270,61 +270,61 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
 
 
 @_takes_word
-def is_participle(token: TreeWord) -> bool:
+def is_participle(word: TreeWord) -> bool:
     """
-    Checking whether a token is a participle
+    Checking whether a word is a participle
 
     Description:
         A word with VerbForm=Part, whatever its part of speech: a tagger may tag
         a participle that modifies a noun (la casa pintada) as an adjective
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    return _has_feature(token, "VerbForm", "Part")
+    return _has_feature(word, "VerbForm", "Part")
 
 
 @_takes_word
-def is_gerund(token: TreeWord) -> bool:
+def is_gerund(word: TreeWord) -> bool:
     """
-    Checking whether a token is a gerund
+    Checking whether a word is a gerund
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    return _has_feature(token, "VerbForm", "Ger")
+    return _has_feature(word, "VerbForm", "Ger")
 
 
 @_takes_word
-def is_negation(token: TreeWord) -> bool:
+def is_negation(word: TreeWord) -> bool:
     """
-    Checking whether a token is a word of negation
+    Checking whether a word is a negation
 
     Description:
         A word with Polarity=Neg or one of NEGATION_WORDS; the conjunction ni
         is not. Every such word counts, so no vino nadie gives two
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    if token.upos in ("CCONJ", "SCONJ"):
+    if word.upos in ("CCONJ", "SCONJ"):
         return False
-    return _has_feature(token, "Polarity", "Neg") or fold_form(token.form) in NEGATION_WORDS
+    return _has_feature(word, "Polarity", "Neg") or fold_form(word.form) in NEGATION_WORDS
 
 
 @_takes_word
-def is_clause_head(token: TreeWord) -> bool:
+def is_clause_head(word: TreeWord) -> bool:
     """
-    Checking whether a token heads a clause
+    Checking whether a word heads a clause
 
     Description:
         The is_clause_head of the core with the Spanish rules of
@@ -334,28 +334,28 @@ def is_clause_head(token: TreeWord) -> bool:
         complements, or an infinitive clause (is_infinitive_clause: quiere
         salir). The form of a predicate (predicate_form) decides: a participle
         or a gerund is counted apart (llegando tarde, habiendo llegado tarde),
-        an infinitive under acl is no clause (el deseo de irse), and había
-        llegado and estaba cantando are finite. A parataxis or a conj of the
-        head of a clause counts only as a predicate (is_predicate), so that
-        parentheticals such as por ejemplo are no clauses, and an infinitive a
-        parser attaches as conj or csubj to the verb of its periphrasis (hay que
-        salir, llega a convertirse) is none
+        an infinitive under acl without a relative is no clause (el deseo de
+        irse), and había llegado and estaba cantando are finite. A parataxis or
+        a conj of the head of a clause counts only as a predicate
+        (is_predicate), so that parentheticals such as por ejemplo are no
+        clauses, and an infinitive a parser attaches as conj or csubj to the
+        verb of its periphrasis (hay que salir, llega a convertirse) is none
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
     return _core_is_clause_head(
-        token, is_infinitive_periphrasis=_is_infinitive_periphrasis, verb_form=_verb_form
+        word, is_infinitive_periphrasis=_is_infinitive_periphrasis, verb_form=_verb_form
     )
 
 
 @_takes_word
-def is_subordinate_clause_head(token: TreeWord) -> bool:
+def is_subordinate_clause_head(word: TreeWord) -> bool:
     """
-    Checking whether a token heads a subordinate clause
+    Checking whether a word heads a subordinate clause
 
     Description:
         The is_subordinate_clause_head of the core over is_clause_head and
@@ -368,13 +368,13 @@ def is_subordinate_clause_head(token: TreeWord) -> bool:
         (is_infinitive_clause_head)
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
     return _core_is_subordinate_clause_head(
-        token,
+        word,
         is_clause_head=_is_clause_head,
         verb_form=_verb_form,
         is_subordinating_mark=_is_subordinating_mark,
@@ -382,9 +382,9 @@ def is_subordinate_clause_head(token: TreeWord) -> bool:
 
 
 @_takes_word
-def is_infinitive_clause_head(token: TreeWord) -> bool:
+def is_infinitive_clause_head(word: TreeWord) -> bool:
     """
-    Checking whether a token heads an infinitive clause
+    Checking whether a word heads an infinitive clause
 
     Description:
         The is_infinitive_clause_head of the core over is_clause_head and
@@ -395,13 +395,13 @@ def is_infinitive_clause_head(token: TreeWord) -> bool:
         finite conjunct (quiero salir y que vengas) is none
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
     return _core_is_infinitive_clause_head(
-        token,
+        word,
         is_clause_head=_is_clause_head,
         verb_form=_verb_form,
         is_subordinating_mark=_is_subordinating_mark,
@@ -409,7 +409,7 @@ def is_infinitive_clause_head(token: TreeWord) -> bool:
 
 
 @_takes_word
-def is_subordinating_mark(token: TreeWord) -> bool:
+def is_subordinating_mark(word: TreeWord) -> bool:
     """
     Checking whether a mark is a subordinating conjunction
 
@@ -420,19 +420,19 @@ def is_subordinating_mark(token: TreeWord) -> bool:
         que lo calló), while sino porque does not
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    if not _core_is_subordinating_mark(token, subordinating_marks=SUBORDINATING_MARKS):
+    if not _core_is_subordinating_mark(word, subordinating_marks=SUBORDINATING_MARKS):
         return False
-    if token.form.lower() != "que":
+    if word.form.lower() != "que":
         return True
     before = [
-        word.form.lower()
-        for word in token.tree.words[max(token.index - 2, 0) : token.index]
-        if not is_punctuation(word.form)
+        previous.form.lower()
+        for previous in word.tree.words[max(word.index - 2, 0) : word.index]
+        if not is_punctuation(previous.form)
     ]
     return not any(
         " ".join(before[-n:]) in NON_SUBORDINATING_PREV_PHRASES for n in range(1, len(before) + 1)
@@ -440,7 +440,7 @@ def is_subordinating_mark(token: TreeWord) -> bool:
 
 
 @_takes_word
-def is_infinitive_clause(token: TreeWord) -> bool:
+def is_infinitive_clause(word: TreeWord) -> bool:
     """
     Checking whether an infinitive under xcomp heads a clause of its own
 
@@ -455,13 +455,13 @@ def is_infinitive_clause(token: TreeWord) -> bool:
         clause
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
     return _core_is_infinitive_clause(
-        token,
+        word,
         is_infinitive_periphrasis=_is_infinitive_periphrasis,
         is_clause_head=_is_clause_head,
         verb_form=_verb_form,
@@ -469,7 +469,7 @@ def is_infinitive_clause(token: TreeWord) -> bool:
 
 
 @_takes_word
-def is_infinitive_periphrasis(token: TreeWord) -> bool:
+def is_infinitive_periphrasis(word: TreeWord) -> bool:
     """
     Checking whether an infinitive makes one predicate with its head
 
@@ -485,91 +485,90 @@ def is_infinitive_periphrasis(token: TreeWord) -> bool:
         predicate a parser attaches as xcomp (que se puede descasar) is no periphrasis
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    if _predicate_form(token) == "Fin":
+    if _predicate_form(word) == "Fin":
         return False
-    if _head_verb(token, RAISING_VERBS) in RAISING_VERBS and _is_raised(token):
+    if _head_verb(word, RAISING_VERBS) in RAISING_VERBS and _is_raised(word):
         return True
-    allowed = INFINITIVE_PERIPHRASES.get(_head_verb(token, INFINITIVE_PERIPHRASES))
+    allowed = INFINITIVE_PERIPHRASES.get(_head_verb(word, INFINITIVE_PERIPHRASES))
     if allowed is None:
         return False
     links: set[str | None] = {
         _linking_word(child)
-        for child in token.children
-        if child.index < token.index and _base_dep(child) in LINKING_DEPS
+        for child in word.children
+        if child.index < word.index and _base_dep(child) in LINKING_DEPS
     }
     # A parser reads the old spelling á as a dependent of the head; the head of a root is itself
-    if token.index - 1 > (token.head or token).index:
-        previous = _linking_word(token.tree.words[token.index - 1])
+    if word.index - 1 > (word.head or word).index:
+        previous = _linking_word(word.tree.words[word.index - 1])
         if previous in LINKING_WORDS:
             links.add(previous)
     return bool(allowed & (links or {None}))
 
 
-def _is_raised(token: TreeWord) -> bool:
+def _is_raised(word: TreeWord) -> bool:
     """An infinitive that takes the place of the predicate of its raising verb: under xcomp, or
     under csubj right after the verb with no xcomp (parece dormir; me parece bien ir has its
     predicate bien)"""
-    if _base_dep(token) == "xcomp":
+    if _base_dep(word) == "xcomp":
         return True
-    head = token.head or token
+    head = word.head or word
     children = _get_children(head)
     return (
-        _base_dep(token) == "csubj"
-        and head.index < token.index
+        _base_dep(word) == "csubj"
+        and head.index < word.index
         and not any(_base_dep(child) == "xcomp" for child in children)
-        and not any(head.index < child.index < token.index for child in children)
+        and not any(head.index < child.index < word.index for child in children)
     )
 
 
-def _head_verb(token: TreeWord, verbs: Collection[str]) -> str:
+def _head_verb(word: TreeWord, verbs: Collection[str]) -> str:
     """
-    Lemma of the head of a token looked up among some verbs
+    Lemma of the head of a word looked up among some verbs
 
     Description:
         The lemma of the head; when it is none of the verbs, the lemma of
         lemmatize, since the tagger can read a verb as a noun or give it the
         lemma of another verb (vayas - vaya, venga - vengar)
     """
-    head = token.head or token
+    head = word.head or word
     lemma = (head.lemma or "").lower()
     return lemma if lemma in verbs else lemmatize(head.form.lower())
 
 
-def _linking_word(token: TreeWord) -> str:
+def _linking_word(word: TreeWord) -> str:
     """Text of a word that may link an infinitive, the old spelling á read as a"""
-    return fold_form(token.form).replace("á", "a")
+    return fold_form(word.form).replace("á", "a")
 
 
 @_takes_word
-def is_de_modifier(token: TreeWord) -> bool:
+def is_de_modifier(word: TreeWord) -> bool:
     """
-    Checking whether a token is a complement introduced by de
+    Checking whether a word is a complement introduced by de
 
     Description:
         A word with the relation nmod whose preposition is de or its contraction
         del: el uso del agua, but not la vuelta al campo
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    if _base_dep(token) != "nmod":
+    if _base_dep(word) != "nmod":
         return False
     return any(
-        child.deprel == "case" and child.form.lower() in DE_PREPOSITIONS
-        for child in token.children
+        child.deprel == "case" and child.form.lower() in DE_PREPOSITIONS for child in word.children
     )
 
 
 @_takes_words
-def calc_de_chains(tokens: Iterable[TreeWord]) -> list[int]:
+def calc_de_chains(words: Iterable[TreeWord]) -> list[int]:
     """
     Computing the lengths of the chains of de
 
@@ -579,18 +578,18 @@ def calc_de_chains(tokens: Iterable[TreeWord]) -> list[int]:
         of complements in the longest branch
 
     Arguments:
-        tokens (list[TreeWord]): Words of the tree
+        words (list[TreeWord]): Words of the tree
 
     Returns:
         list[int]: Lengths of the chains in the order of the words
     """
-    return _calc_modifier_chains(tokens, _is_de_modifier)
+    return _calc_modifier_chains(words, _is_de_modifier)
 
 
 @_takes_word
-def is_participle_clause(token: TreeWord) -> bool:
+def is_participle_clause(word: TreeWord) -> bool:
     """
-    Checking whether a token heads a participial clause
+    Checking whether a word heads a participial clause
 
     Description:
         A participle that is not the head of the sentence, has no auxiliary (ha
@@ -600,21 +599,21 @@ def is_participle_clause(token: TreeWord) -> bool:
         the core with the hook verb_form
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    return _core_is_participle_clause(token, verb_form=_verb_form)
+    return _core_is_participle_clause(word, verb_form=_verb_form)
 
 
 _core_is_participle_clause = unchecked(anyts.syntax_stats.is_participle_clause)
 
 
 @_takes_word
-def is_gerund_clause(token: TreeWord) -> bool:
+def is_gerund_clause(word: TreeWord) -> bool:
     """
-    Checking whether a token heads a gerund clause
+    Checking whether a word heads a gerund clause
 
     Description:
         A predicate in the form of a gerund (predicate_form: llegando tarde,
@@ -625,36 +624,37 @@ def is_gerund_clause(token: TreeWord) -> bool:
         Llegando tarde, se fue and Se fue, dejando la puerta abierta head clauses
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    if _predicate_form(token) != "Ger" or _is_root(token):
+    if _predicate_form(word) != "Ger" or _is_root(word):
         return False
-    head = token.head
+    head = word.head
     if (
-        token.deprel in PERIPHRASIS_DEPS
+        word.deprel in PERIPHRASIS_DEPS
         and head is not None
-        and head.index < token.index
+        and head.index < word.index
         and (head.lemma or "").lower() in GERUND_PERIPHRASIS_VERBS
         and not any(
-            is_punctuation(word.form) for word in token.tree.words[head.index + 1 : token.index]
+            is_punctuation(between.form)
+            for between in word.tree.words[head.index + 1 : word.index]
         )
     ):
         return False
-    return _valency(token) > 0
+    return _valency(word) > 0
 
 
-def _valency(token: TreeWord) -> int:
+def _valency(word: TreeWord) -> int:
     """Valency of a predicate without its auxiliaries and copulas"""
-    return _calc_valency(token) - sum(
-        1 for child in token.children if _base_dep(child) in AUXILIARY_DEPS
+    return _calc_valency(word) - sum(
+        1 for child in word.children if _base_dep(child) in AUXILIARY_DEPS
     )
 
 
 @_takes_word
-def predicate_form(token: TreeWord) -> str:
+def predicate_form(word: TreeWord) -> str:
     """
     Getting the verb form of a predicate
 
@@ -671,16 +671,16 @@ def predicate_form(token: TreeWord) -> str:
         with the hook verb_form
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         str: Fin, Inf, Ger or Part, an empty string for a word with no verb form
     """
-    return _core_predicate_form(token, verb_form=_verb_form)
+    return _core_predicate_form(word, verb_form=_verb_form)
 
 
 @_takes_word
-def is_predicate(token: TreeWord) -> bool:
+def is_predicate(word: TreeWord) -> bool:
     """
     Checking whether a word can be the predicate of its clause
 
@@ -689,19 +689,19 @@ def is_predicate(token: TreeWord) -> bool:
         core with the hook verb_form
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    return _core_is_predicate(token, verb_form=_verb_form)
+    return _core_is_predicate(word, verb_form=_verb_form)
 
 
 _core_is_predicate = unchecked(anyts.syntax_stats.is_predicate)
 
 
 @_takes_word
-def verb_form(token: TreeWord) -> str:
+def verb_form(word: TreeWord) -> str:
     """
     Getting the verb form of a word
 
@@ -712,46 +712,46 @@ def verb_form(token: TreeWord) -> str:
         (predicate_form, is_predicate, is_clause_head, is_participle_clause)
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         str: Fin, Inf, Ger or Part, an empty string for a word with no verb form
     """
-    form = token.feats.get("VerbForm", "").split(",")[0]
-    if form or _base_dep(token) not in AUXILIARY_DEPS:
+    form = word.feats.get("VerbForm", "").split(",")[0]
+    if form or _base_dep(word) not in AUXILIARY_DEPS:
         return form
-    return _auxiliary_form(token)
+    return _auxiliary_form(word)
 
 
 _verb_form = unchecked(verb_form)
 
 
-def _auxiliary_form(token: TreeWord) -> str:
+def _auxiliary_form(word: TreeWord) -> str:
     """Verb form of an auxiliary the tagger leaves without one, by its ending"""
-    word = token.form.lower()
-    if lemmatize(word) not in AUXILIARY_VERBS:
+    text = word.form.lower()
+    if lemmatize(text) not in AUXILIARY_VERBS:
         return ""
-    return next((form for form, ending in NONFINITE_ENDINGS if ending.search(word)), "Fin")
+    return next((form for form, ending in NONFINITE_ENDINGS if ending.search(text)), "Fin")
 
 
 @_takes_word
-def has_auxiliary(token: TreeWord) -> bool:
+def has_auxiliary(word: TreeWord) -> bool:
     """
-    Checking whether a token carries an auxiliary or a copula
+    Checking whether a word carries an auxiliary or a copula
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    return any(_base_dep(child) in AUXILIARY_DEPS for child in token.children)
+    return any(_base_dep(child) in AUXILIARY_DEPS for child in word.children)
 
 
 @_takes_word
-def is_passive(token: TreeWord) -> bool:
+def is_passive(word: TreeWord) -> bool:
     """
-    Checking whether a token is a passive verb form
+    Checking whether a word is a passive verb form
 
     Description:
         A verb that is a participle with the auxiliary ser, as aux or cop (la
@@ -760,85 +760,85 @@ def is_passive(token: TreeWord) -> bool:
         (la casa construida por los obreros) is a participial clause instead
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    if token.upos != "VERB":
+    if word.upos != "VERB":
         return False
-    if any(child.deprel == SE_PASSIVE_DEP for child in token.children):
+    if any(child.deprel == SE_PASSIVE_DEP for child in word.children):
         return True
-    if not _is_participle(token):
+    if not _is_participle(word):
         return False
     return any(
         _base_dep(child) in AUXILIARY_DEPS and child.lemma == PASSIVE_AUX
-        for child in token.children
+        for child in word.children
     )
 
 
 @_takes_word
-def is_agentless(token: TreeWord) -> bool:
+def is_agentless(word: TreeWord) -> bool:
     """
-    Checking whether a token is a passive form with no agent
+    Checking whether a word is a passive form with no agent
 
     Description:
         A passive form with no complement introduced by por: la casa fue
         construida, but not la casa fue construida por los obreros
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    if not _is_passive(token):
+    if not _is_passive(word):
         return False
-    return not any(_is_agent(child) for child in _get_children(token))
+    return not any(_is_agent(child) for child in _get_children(word))
 
 
 @_takes_word
-def is_agent(token: TreeWord) -> bool:
+def is_agent(word: TreeWord) -> bool:
     """
-    Checking whether a token is the agent of a passive
+    Checking whether a word is the agent of a passive
 
     Description:
         A complement whose preposition is por, whatever its relation: a parser
         may give obl in place of obl:agent
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
     return any(
         child.deprel == "case" and child.form.lower() == AGENT_PREPOSITION
-        for child in token.children
+        for child in word.children
     )
 
 
 @_takes_word
-def is_light_verb(token: TreeWord) -> bool:
+def is_light_verb(word: TreeWord) -> bool:
     """
-    Checking whether a token is a light verb
+    Checking whether a word is a light verb
 
     Description:
         A verb with a lemma of LIGHT_VERBS (hacer, dar, tomar, realizar...)
 
     Arguments:
-        token (TreeWord): TreeWord
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    return token.upos == "VERB" and (token.lemma or "").lower() in LIGHT_VERBS
+    return word.upos == "VERB" and (word.lemma or "").lower() in LIGHT_VERBS
 
 
 @_takes_word
-def is_split_predicate_noun(token: TreeWord, verb: TreeWord) -> bool:
+def is_split_predicate_noun(word: TreeWord, verb: TreeWord) -> bool:
     """
-    Checking whether a token can be the nominal part of a split predicate
+    Checking whether a word can be the nominal part of a split predicate
 
     Description:
         A noun with a lemma derived from a verb (is_verbal_noun: revisión, uso),
@@ -846,22 +846,22 @@ def is_split_predicate_noun(token: TreeWord, verb: TreeWord) -> bool:
         (cabo with llevar, parte with tomar)
 
     Arguments:
-        token (TreeWord): TreeWord
-        verb (TreeWord): Verb the token depends on
+        word (TreeWord): Word of the tree
+        verb (TreeWord): Verb the word depends on
 
     Returns:
         bool: Result of the check
     """
-    if token.upos != "NOUN":
+    if word.upos != "NOUN":
         return False
-    lemma = (token.lemma or "").lower()
+    lemma = (word.lemma or "").lower()
     if is_verbal_noun(lemma):
         return True
     return (verb.lemma or "").lower() in SPLIT_PREDICATE_NOUNS.get(lemma, ())
 
 
 @_takes_words
-def find_split_predicates(tokens: Iterable[TreeWord]) -> list[tuple[TreeWord, TreeWord]]:
+def find_split_predicates(words: Iterable[TreeWord]) -> list[tuple[TreeWord, TreeWord]]:
     """
     Finding the split predicates
 
@@ -876,22 +876,22 @@ def find_split_predicates(tokens: Iterable[TreeWord]) -> list[tuple[TreeWord, Tr
         PREPOSITIONAL_LIGHT_VERBS; the agent of a passive is always left out
 
     Arguments:
-        tokens (list[TreeWord]): Words of the tree
+        words (list[TreeWord]): Words of the tree
 
     Returns:
         list[tuple[TreeWord, TreeWord]]: Pairs of verb and noun in the order of the words
     """
     pairs = []
-    for token in _get_words(tokens):
-        if not _is_light_verb(token):
+    for word in _get_words(words):
+        if not _is_light_verb(word):
             continue
         candidates = [
             child
-            for child in _get_children(token)
-            if _is_split_predicate_noun(child, token) and _is_nominal_part(child, token)
+            for child in _get_children(word)
+            if _is_split_predicate_noun(child, word) and _is_nominal_part(child, word)
         ]
         if candidates:
-            pairs.append((token, min(candidates, key=_nominal_part_rank)))
+            pairs.append((word, min(candidates, key=_nominal_part_rank)))
     return pairs
 
 

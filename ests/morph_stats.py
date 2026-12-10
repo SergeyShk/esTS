@@ -43,7 +43,7 @@ AUXILIARY_GAP_POS = ("ADV", "PRON", "PART")
 
 
 @_takes_word
-def is_auxiliary(token: TreeWord) -> bool:
+def is_auxiliary(word: TreeWord) -> bool:
     """
     Checking whether a word of the tree is an auxiliary and not a copula
 
@@ -58,7 +58,7 @@ def is_auxiliary(token: TreeWord) -> bool:
         copula
 
     Arguments:
-        token (TreeWord): Word of the tree
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
@@ -72,21 +72,22 @@ def is_auxiliary(token: TreeWord) -> bool:
         >>> [word.form for word in tree.words if is_auxiliary(word)]
         ['fue']
     """
-    form = COPULA_AUXILIARY_FORMS.get(token.lemma or "")
-    if form is None or token.upos not in VERBAL_POS:
+    form = COPULA_AUXILIARY_FORMS.get(word.lemma or "")
+    if form is None or word.upos not in VERBAL_POS:
         return False
-    words = token.tree.words
-    for index in range(token.index + 1, len(words)):
-        word = words[index]
-        if word.sentence != token.sentence:
+    words = word.tree.words
+    for index in range(word.index + 1, len(words)):
+        following = words[index]
+        if following.sentence != word.sentence:
             return False
-        if word.upos not in AUXILIARY_GAP_POS:
-            return word.upos in VERBAL_POS and form in word.feats.get("VerbForm", "").split(",")
+        if following.upos not in AUXILIARY_GAP_POS:
+            verb_forms = following.feats.get("VerbForm", "").split(",")
+            return following.upos in VERBAL_POS and form in verb_forms
     return False
 
 
 @_takes_word
-def has_enclitics(token: TreeWord) -> bool:
+def has_enclitics(word: TreeWord) -> bool:
     """
     Checking whether a verb form of the tree carries enclitic pronouns
 
@@ -99,7 +100,7 @@ def has_enclitics(token: TreeWord) -> bool:
         Document give the same
 
     Arguments:
-        token (TreeWord): Word of the tree
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
@@ -112,9 +113,9 @@ def has_enclitics(token: TreeWord) -> bool:
         >>> [word.form for word in get_tree(document).words if has_enclitics(word)]
         ['Da', 'leer']
     """
-    if token.upos not in VERBAL_POS:
+    if word.upos not in VERBAL_POS:
         return False
-    return _verb_with_pronouns(token.tree.text[token.start : token.end].lower())
+    return _verb_with_pronouns(word.tree.text[word.start : word.end].lower())
 
 
 @lru_cache(maxsize=65536)
@@ -128,7 +129,7 @@ def _verb_with_pronouns(text: str) -> bool:
 
 
 @_takes_word
-def is_diminutive(token: TreeWord) -> bool:
+def is_diminutive(word: TreeWord) -> bool:
     """
     Checking whether a word of the tree is a diminutive
 
@@ -139,7 +140,7 @@ def is_diminutive(token: TreeWord) -> bool:
         its own is none (bolsillo, cigarrillo, tomillo, granito)
 
     Arguments:
-        token (TreeWord): Word of the tree
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
@@ -152,9 +153,9 @@ def is_diminutive(token: TreeWord) -> bool:
         >>> [word.form for word in get_tree(document).words if is_diminutive(word)]
         ['gatito', 'poquito']
     """
-    if token.upos not in DIMINUTIVE_POS:
+    if word.upos not in DIMINUTIVE_POS:
         return False
-    return _diminutive_of(token.form.lower(), token.upos, (token.lemma or "").lower()) is not None
+    return _diminutive_of(word.form.lower(), word.upos, (word.lemma or "").lower()) is not None
 
 
 @lru_cache(maxsize=65536)
@@ -169,7 +170,7 @@ def _diminutive_of(form: str, pos: str, lemma: str) -> str | None:
 
 
 @_takes_word
-def has_proclitics(token: TreeWord) -> bool:
+def has_proclitics(word: TreeWord) -> bool:
     """
     Checking whether a verb form of the tree comes after proclitic pronouns
 
@@ -181,7 +182,7 @@ def has_proclitics(token: TreeWord) -> bool:
         (se ha ido)
 
     Arguments:
-        token (TreeWord): Word of the tree
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
@@ -194,14 +195,14 @@ def has_proclitics(token: TreeWord) -> bool:
         >>> [word.form for word in get_tree(document).words if has_proclitics(word)]
         ['dijo', 'sabía', 'ha']
     """
-    if token.upos not in VERBAL_POS or not token.index:
+    if word.upos not in VERBAL_POS or not word.index:
         return False
-    previous = token.tree.words[token.index - 1]
+    previous = word.tree.words[word.index - 1]
     return (
-        previous.sentence == token.sentence
+        previous.sentence == word.sentence
         and previous.upos == "PRON"
         and previous.form.lower() in ENCLITICS
-        and token.tree.text[previous.start : previous.end].lower() == previous.form.lower()
+        and word.tree.text[previous.start : previous.end].lower() == previous.form.lower()
     )
 
 

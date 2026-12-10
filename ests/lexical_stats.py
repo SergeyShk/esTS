@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 import anyts
 import anyts.lexical_stats
-from anyts.constants import FREQUENCY_BANDS as FREQUENCY_BANDS
+from anyts.constants import FREQUENCY_BANDS as FREQUENCY_BANDS, MESSAGES
 from anyts.document import get_tree
 from anyts.lexical_stats import LexicalWord
 from anyts.utils import check_word, fold_form, has_words, is_number, unchecked
@@ -35,7 +35,7 @@ def _without_period(word: str) -> str:
 
 
 @_takes_word
-def is_abbreviation(token: TreeWord) -> bool:
+def is_abbreviation(word: TreeWord) -> bool:
     """
     Checking whether a word of the tree is an abbreviation
 
@@ -49,15 +49,15 @@ def is_abbreviation(token: TreeWord) -> bool:
         punctuation mark is none
 
     Arguments:
-        token (TreeWord): Word of the tree
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
 
     Example:
-        >>> from anyts.document import get_tree
         >>> from ests.lexical_stats import is_abbreviation
         >>> from ests import parse_document
+        >>> from ests.utils import get_tree
         >>> tree = get_tree(parse_document("El Sr. Pérez compró pan, leche, etc. PURA. ¡Ay!"))
         >>> [word.form for word in tree.words if is_abbreviation(word)]
         ['Sr.', 'etc']
@@ -65,23 +65,23 @@ def is_abbreviation(token: TreeWord) -> bool:
         >>> [word.form for word in tree.words if is_abbreviation(word)]
         ['EE.', 'UU']
     """
-    if not has_words(token.form):
+    if not has_words(word.form):
         return False
-    if token.form.endswith(ABBREVIATION_ENDINGS):
+    if word.form.endswith(ABBREVIATION_ENDINGS):
         return True
-    if token.feats.get("Abbr") != "Yes":
+    if word.feats.get("Abbr") != "Yes":
         return False
-    words = token.tree.words
-    if token.form.isupper() and "." not in token.form:
-        previous = words[token.index - 1].form if token.index else ""
+    words = word.tree.words
+    if word.form.isupper() and "." not in word.form:
+        previous = words[word.index - 1].form if word.index else ""
         if not (has_words(previous) and previous.endswith(ABBREVIATION_ENDINGS)):
             return False
-    following = words[token.index + 1] if token.index + 1 < len(words) else None
+    following = words[word.index + 1] if word.index + 1 < len(words) else None
     return (
         following is not None
         and following.form == "."
-        and following.start == token.end
-        and following.sentence == token.sentence
+        and following.start == word.end
+        and following.sentence == word.sentence
     )
 
 
@@ -305,7 +305,9 @@ def get_rank(lemma: str) -> int | None:
     return load_top_lemmas().get(fold_form(lemma))
 
 
-def calc_surprisal(lemmas: Sequence[str], freq_dict: FreqDict) -> float:
+def calc_surprisal(
+    lemmas: Sequence[str], freq_dict: FreqDict, *, messages: Mapping[str, str] | None = None
+) -> float:
     """
     Computing the mean surprisal of the words by the unigram model of the frequency dictionary
 
@@ -318,6 +320,8 @@ def calc_surprisal(lemmas: Sequence[str], freq_dict: FreqDict) -> float:
     Arguments:
         lemmas (list[str]): Keys of the words (lemma_key)
         freq_dict (FreqDict): Frequency dictionary
+        messages (dict[str, str]): Messages of the errors by key; None - MESSAGES of
+            the core
 
     Returns:
         float: Mean surprisal in bits, nan for an empty list
@@ -326,9 +330,10 @@ def calc_surprisal(lemmas: Sequence[str], freq_dict: FreqDict) -> float:
         SourceTypeError: If the lemmas are not a list of strings or the dictionary is not
             a FreqDict
     """
+    messages = {**MESSAGES, **(messages or {})}
     if not isinstance(freq_dict, FreqDict):
-        raise SourceTypeError("The frequency dictionary must be a FreqDict")
-    return anyts.lexical_stats.calc_surprisal(lemmas, freq_dict)
+        raise SourceTypeError(messages["freq_dict_type"].format(expected="FreqDict"))
+    return anyts.lexical_stats.calc_surprisal(lemmas, freq_dict, messages=messages)
 
 
 # The functions of the module without the check of the word, for the words of its trees

@@ -15,7 +15,7 @@ Excepciones:
 - `SourceError` - una fuente sin palabras;
 - `ParameterError` - un umbral que no es un entero de al menos uno, un `normalize` que no es un `bool`.
 
-La clase extiende el `BasicStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/basic_stats/) con los ganchos del español: las sílabas de una palabra se cuentan con [`count_syllables`](../syllables.md#count_syllables), y una cadena la segmenta anySeg (`ests.utils.get_document`), como en los [`SentsExtractor`](../extractors/sentences.md) y [`WordsExtractor`](../extractors/words.md) del español. Los indicadores ordinales `º` y `ª` son letras (`3.º` es una palabra de una letra). Un documento de [`parse_document`](syntax_stats.md#parse_document) tiene las palabras y las oraciones de su cadena. Las estadísticas se calculan al crear el objeto.
+La clase extiende el `BasicStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/basic_stats/) con los ganchos del español: las sílabas de una palabra se cuentan con [`count_syllables`](../syllables.md#count_syllables), y una cadena la segmenta anySeg (`ests.utils.get_document`), como en los [`SentsExtractor`](../extractors/sentences.md) y [`WordsExtractor`](../extractors/words.md) del español. Los indicadores ordinales `º` y `ª` son letras (`3.º` es una palabra de una letra). Un documento de [`parse_document`](syntax_stats.md#parse_document) tiene las palabras y las oraciones de su cadena. Las estadísticas se calculan al crear el objeto; la tabla de `print_stats` lleva las descripciones inglesas del núcleo, `anyts.constants.BASIC_STATS_DESC`.
 
 === "Código"
 
@@ -197,9 +197,9 @@ Las partes de una clase son sus `part_kinds`: `CohesionStats`, cuyos enlaces van
 
 ## Signos de puntuación { #count_punctuations }
 
-<!-- core: stats/basic_stats.md:count_punctuations 4816f27 -->
+<!-- core: stats/basic_stats.md:count_punctuations 906eb2b -->
 ``` {.python .signature}
-count_punctuations(text, *, marks=PUNCTUATION_MARKS, dash_pattern=DASH_PATTERN)
+count_punctuations(text, *, marks=PUNCTUATION_MARKS, dash_pattern=DASH_PATTERN, messages=None)
 ```
 
 Cuenta los signos de puntuación por tipo, la distribución de `c_punctuations`: comas, puntos, signos de interrogación y de exclamación, puntos suspensivos, dos puntos, puntos y comas, rayas, guiones, comillas latinas, comillas, paréntesis y otros signos. Primero se cuentan las rayas escritas con guiones (`dash_pattern`), luego los puntos suspensivos - `…`, tres o más puntos, o dos tras `?` y `!`, un solo signo cuyos puntos no se cuentan como puntos (`¿Quién?..` es una interrogación y unos puntos suspensivos) - y después cada signo por su tipo en `marks`; cualquier otro carácter de las categorías Unicode P y S es otro signo (`§`, `€`, `°`).
@@ -209,6 +209,7 @@ Cuenta los signos de puntuación por tipo, la distribución de `c_punctuations`:
 | `text` | `str` | - | Cadena de texto |
 | `marks` | `dict[str, str]` | `PUNCTUATION_MARKS` | Tipo de cada signo, uno de `PUNCTUATION_TYPES` |
 | `dash_pattern` | `Pattern` | `DASH_PATTERN` | Rayas escritas con guiones |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un signo de `marks` que no es un solo carácter o tiene un tipo desconocido lanza `ParameterError`; un texto que no es una cadena, unos `marks` que no son un mapeo y un `dash_pattern` que no es una expresión regular compilada lanzan `SourceTypeError`.
 

@@ -201,9 +201,9 @@ $$
 <!-- core: stats/cohesion_stats.md:CohesionStats-forward_overlap 7779dcb -->
 La repetición contigua de TAACO, por los lemas de los sustantivos, de los argumentos y de las palabras con contenido: la proporción de los lemas distintos de una oración repetidos en una de las dos oraciones siguientes (`adjacent_overlap_2_*_sent`), y de un párrafo repetidos en el párrafo siguiente (`adjacent_overlap_*_para`), sobre todas las oraciones o párrafos que los tienen (`calc_forward_overlap`). A diferencia de la repetición binaria, un par de segmentos cuenta por la proporción de los lemas que comparten. Un párrafo es una línea del texto, como en TAACO, o una parte entre líneas en blanco con `blank_lines`, para un texto con líneas cortadas dentro de sus párrafos; una palabra que lleva `paragraph_start` abre uno, también dentro de una oración, como cuando un parser une un título a la oración siguiente. Un párrafo sin palabras con contenido, como el número de un capítulo, se une al siguiente, o al anterior si es el último.
 
-<!-- core: stats/cohesion_stats.md:calc_forward_overlap 51a7fa7 -->
+<!-- core: stats/cohesion_stats.md:calc_forward_overlap d49ede9 -->
 ``` {.python .signature}
-calc_forward_overlap(sets, *, span=1)
+calc_forward_overlap(sets, *, span=1, messages=None)
 ```
 
 La proporción de los elementos de un segmento repetidos en los siguientes: los elementos distintos de cada segmento seguido de `span` segmentos que están en alguno de ellos, entre los elementos distintos de esos segmentos; `nan` con no más segmentos que `span` o con segmentos sin elementos.
@@ -216,6 +216,7 @@ $$
 | :-------- | :--- | :---------- | :---------- |
 | `sets` | `list[set[str]]` | - | Elementos de cada segmento |
 | `span` | `int` | `1` | Número $k$ de los segmentos siguientes con los que se compara un segmento |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Unos segmentos que son una cadena, un iterador o un segmento que no es una lista de cadenas lanzan `SourceTypeError`, y un alcance que no es un entero mayor que 0, `ParameterError`.
 
@@ -502,21 +503,21 @@ Busca los conectores de una oración con el método `find` de `SpanishConnectorM
 ## Rasgos de las palabras { #token_info }
 
 ``` {.python .signature}
-token_info(token)
+token_info(word)
 ```
 
 Los rasgos de una palabra del árbol (`TreeWord` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/document/)) para las estadísticas de cohesión según su anotación de Universal Dependencies, por la tabla de las clases de palabras: una tupla con nombre `WordInfo` con `lemma` (el lema de la palabra en minúscula), `noun`, `pronoun`, `demonstrative`, `argument`, `content`, `tense` y `mood` (el primer valor de `Tense` y de `Mood`, `None` sin él). [`LexicalStats`](lexical_stats.md) toma de ella sus palabras con contenido.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `token` | `TreeWord` | - | Palabra del árbol |
+| `word` | `TreeWord` | - | Palabra del árbol |
 
 === "Código"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
     from ests.cohesion_stats import token_info
+    from ests.utils import get_tree
 
     words = get_tree(parse_document("Mi hermano miraba este libro.")).words
     token_info(words[2])
@@ -533,21 +534,21 @@ Los rasgos de una palabra del árbol (`TreeWord` del núcleo [anyTS](https://ser
 ## Conectores bloqueados { #is_connector_blocked }
 
 ``` {.python .signature}
-is_connector_blocked(token)
+is_connector_blocked(word)
 ```
 
 Comprueba si ningún conector empieza en una palabra del árbol por las palabras que la preceden: un `si` que no abre ninguna condición. Es así tras un verbo de `CONNECTOR_QUESTION_VERBS` - `saber`, `ver`, `mirar`, `preguntar`, `dudar`, `ignorar`, `pensar`, `averiguar`, `probar`, `comprobar`, `observar`, `examinar`, `determinar`, `decidir`, `considerar`, `consultar`, `investigar`, `adivinar`, y los del estilo administrativo `indicar`, `señalar`, `especificar`, `precisar`, `verificar`, `confirmar`, `aclarar`, `valorar`, `evaluar`, `analizar`, `establecer`, `desconocer`, `manifestar`, `constar` - etiquetado `VERB` o `AUX`, por su lema (`no sé si vendrá`, `a ver si llega`, `preguntó si tenía hambre`, `preguntándose si`, `la comisión valorará si`), o una palabra que el etiquetador lee como un nombre propio o común, por el lema de `ests.utils.lemmatize` de su token (`Confírmenos si desea...`); el verbo es la primera palabra del token ante `si`, así que la de un verbo con clíticos, que esMorph divide en palabras (`Indíquenos` - `Indique`, `nos`), salvo que el verbo tenga antes de `si` el complemento que llenaría la interrogativa, de modo que `si` es una condición: un clítico de objeto al final (`indíquelo si es necesario`), un complemento directo que no sea uno de los dativos `le` y `les` que el analizador etiqueta así (`lo veré si tengo tiempo`, mientras que `le preguntaré si puede venir` es una interrogativa), o el sujeto de una pasiva con `se` o de `constar` (`la solicitud se valorará si cumple los requisitos`), sin contar el `se` pronominal de `preguntar` (`el juez se preguntaba si...`); y tras un `¡` de apertura (`¡Si ya te lo dije!`). `CohesionStats` fija con ella el `connector_blocked` de las palabras del núcleo, y la capa [`connectors`](../visualizers/highlight.md) del resaltado descarta los mismos `si`; en un `Document` sin análisis sintáctico el único complemento que ve es un clítico del verbo (`indíquelo si es necesario`), y sin las categorías gramaticales solo se conoce el `si` tras `¡`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `token` | `TreeWord` | - | Palabra del árbol |
+| `word` | `TreeWord` | - | Palabra del árbol |
 
 === "Código"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
     from ests.cohesion_stats import is_connector_blocked
+    from ests.utils import get_tree
 
     text = "No sé si vendrá. Si llueve, me quedo. ¡Si ya te lo dije!"
     words = get_tree(parse_document(text)).words

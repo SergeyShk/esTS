@@ -564,7 +564,7 @@ La capa `split_predicates`: los pares de un verbo de apoyo y un sustantivo de [`
 ### El mismo anafórico { #anaphoric-mismo }
 
 ``` {.python .signature}
-is_anaphoric_mismo(token)
+is_anaphoric_mismo(word)
 ```
 
 Comprueba si una palabra es un `el mismo` anafórico: una forma de `mismo` que encabeza un sintagma nominal propio con su artículo (`el`, `la`, `los`, `las`, `del`, `al`) y sin otro dependiente que un conjunto y una cláusula tras una coma, como argumento de un verbo o de un sustantivo (`se archivó el mismo`, `la duración del mismo y el precio`, `contra la misma, que pone fin a la vía administrativa, cabe recurso`). El [Diccionario panhispánico de dudas](https://www.rae.es/dpd/mismo) tiene por innecesario este uso del estilo administrativo y periodístico y propone en su lugar un demostrativo, un posesivo o un pronombre personal (`su duración`, `dentro de ella`). La identidad no es anáfora: `el mismo día`, `es el mismo`, `lo mismo`, `él mismo`, una forma tras `ser`, `estar`, `parecer`, `permanecer` o `resultar`, por su lema o el de `ests.utils.lemmatize` (`no parecía la misma`, `siempre serás el mismo`), justo ante `que` (`el mismo que el año pasado`, mientras que `del mismo, que...` es anafórico) y ante una conjunción y un adjetivo o un determinante que no es un artículo ni un posesivo, que comparten su sustantivo (`de la misma o superior categoría`, `a la misma u otra sede`). Una palabra de un `Document` sin análisis no lo es.
@@ -577,14 +577,14 @@ La capa `anaphoric_mismo`: cada forma de `is_anaphoric_mismo` con su artículo (
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `token` | `TreeWord` | - | Palabra del árbol |
+| `word` | `TreeWord` | - | Palabra del árbol |
 | `doc` | `Document` | - | Documento con análisis de dependencias, categorías gramaticales y lemas |
 
 === "Código"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
+    from ests.utils import get_tree
     from ests.visualizers.highlight import find_anaphoric_mismo, is_anaphoric_mismo
 
     text = "Se recibió la solicitud el mismo día, y se procedió al estudio de la misma."

@@ -590,9 +590,11 @@ def test_anaphoric_mismo_before_an_adjective(gender, expected):
 
 
 def test_anaphoric_mismo_without_a_parse():
-    """A Document of the segmenter alone has no anaphora, as for the other syntactic layers"""
+    """A Document of the segmenter alone has no anaphora; the layer asks for its parse, as the
+    other syntactic layers"""
     document = get_document("se archivó el mismo")
-    assert find_anaphoric_mismo(document) == []
+    with pytest.raises(SourceError, match=r"parse_document$"):
+        find_anaphoric_mismo(document)
     assert not any(is_anaphoric_mismo(word) for word in get_tree(document).words)
 
 

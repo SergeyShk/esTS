@@ -271,9 +271,9 @@ La incrustación a la izquierda de Coh-Metrix (SYNLE): el número de las palabra
 `verb_valency`
 { .metric-meta }
 
-<!-- core: stats/syntax_stats.md:calc_valency ad471db -->
+<!-- core: stats/syntax_stats.md:calc_valency 662b8a4 -->
 ``` {.python .signature}
-calc_valency(word)
+calc_valency(word, *, messages=None)
 ```
 
 La valencia de una palabra: el número de sus palabras dependientes (`get_children`), sin las relaciones `cc`, `conj`, `parataxis` y `punct` ni sus subtipos (`parataxis:discourse`) (`anyts.constants.VALENCY_IGNORED_DEPS`).
@@ -281,6 +281,7 @@ La valencia de una palabra: el número de sus palabras dependientes (`get_childr
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `word` | `TreeWord` | - | Palabra del árbol |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un verbo en forma personal es una palabra etiquetada `VERB` con `VerbForm=Fin` (`is_finite_verb` de `anyts.utils`). esMorph etiqueta el participio de un tiempo compuesto o de la pasiva con `ser` (`ha llegado`, `fue construida`) como el verbo y su auxiliar como `AUX`, así que esos predicados quedan fuera.
 
@@ -305,26 +306,26 @@ Una cadena de coordinación es un grupo de palabras unidas por `conj`: `manzanas
 { .metric-meta }
 
 ``` {.python .signature}
-is_clause_head(token)
+is_clause_head(word)
 ```
 
-Comprueba si una palabra encabeza una cláusula: el núcleo de la oración o, según la forma de su predicado ([`predicate_form`](#verb-forms)), una palabra con `ccomp`, `advcl`, `acl` (incluida una oración de relativo), `csubj` o `parataxis` (`anyts.constants.CLAUSE_DEPS`). Un predicado en forma personal encabeza su cláusula (`dijo que había llegado`, `estaba cantando`, `los regalos que te van a dar`, `sé que os habéis posado`), también bajo `xcomp`, que un analizador puede dar a algunos complementos en forma personal; un predicado en forma de participio o de gerundio no encabeza una cláusula de esa clase - esos predicados se cuentan aparte (`llegando tarde`, `habiendo llegado tarde`) -, ni tampoco uno en forma de infinitivo bajo `acl` (`el deseo de irse`, `el miedo de ser robado`). Bajo `xcomp` un infinitivo encabeza una cláusula según `is_infinitive_clause`, y un adjetivo predicativo (`parece cansado`) no encabeza ninguna. Un inciso (`parataxis`) y un predicado coordinado (`conj` del núcleo de una cláusula) cuentan solo cuando pueden ser un predicado ([`is_predicate`](#is_predicate)), de modo que incisos como `por ejemplo` no son cláusulas; un infinitivo que un analizador cuelga como `conj` o `csubj` del verbo de su perífrasis (`hay que salir`, `llega a convertirse`) forma un solo predicado con él (`is_infinitive_periphrasis`). Es el [`is_clause_head`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#clauses) del núcleo anyTS con las reglas españolas de `is_infinitive_periphrasis` y `predicate_form`.
+Comprueba si una palabra encabeza una cláusula: el núcleo de la oración o, según la forma de su predicado ([`predicate_form`](#verb-forms)), una palabra con `ccomp`, `advcl`, `acl` (incluida una oración de relativo), `csubj` o `parataxis` (`anyts.constants.CLAUSE_DEPS`). Un predicado en forma personal encabeza su cláusula (`dijo que había llegado`, `estaba cantando`, `los regalos que te van a dar`, `sé que os habéis posado`), también bajo `xcomp`, que un analizador puede dar a algunos complementos en forma personal; un predicado en forma de participio o de gerundio no encabeza una cláusula de esa clase - esos predicados se cuentan aparte (`llegando tarde`, `habiendo llegado tarde`) -, ni tampoco uno en forma de infinitivo bajo `acl` sin relativo (`el deseo de irse`, `el miedo de ser robado`). Bajo `xcomp` un infinitivo encabeza una cláusula según `is_infinitive_clause`, y un adjetivo predicativo (`parece cansado`) no encabeza ninguna. Un inciso (`parataxis`) y un predicado coordinado (`conj` del núcleo de una cláusula) cuentan solo cuando pueden ser un predicado ([`is_predicate`](#is_predicate)), de modo que incisos como `por ejemplo` no son cláusulas; un infinitivo que un analizador cuelga como `conj` o `csubj` del verbo de su perífrasis (`hay que salir`, `llega a convertirse`) forma un solo predicado con él (`is_infinitive_periphrasis`). Es el [`is_clause_head`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#clauses) del núcleo anyTS con las reglas españolas de `is_infinitive_periphrasis` y `predicate_form`.
 
 ``` {.python .signature}
-is_infinitive_clause(token)
+is_infinitive_clause(word)
 ```
 
 Comprueba si un infinitivo bajo `xcomp` encabeza una cláusula propia: un predicado en forma de infinitivo que completa a su núcleo (`quiere salir`, `le hizo reír`, `quiere ser médico`, `quiere ser elegido`, `cree haber ganado`), salvo que los dos formen un solo predicado (`is_infinitive_periphrasis`: `puede salir`, `parece dormir`) o que la palabra que completa no encabece ninguna cláusula (`is_clause_head`): un infinitivo en una construcción de gerundio o de participio pertenece a ella (`intentando salir`, `destinada a disculpar`).
 
 ``` {.python .signature}
-is_infinitive_periphrasis(token)
+is_infinitive_periphrasis(word)
 ```
 
 Comprueba si un infinitivo forma un solo predicado con su núcleo: un infinitivo bajo `xcomp` de un verbo de `RAISING_VERBS`, `parecer` (`parece dormir`), o bajo `csubj` tras él cuando el verbo no tiene un `xcomp` propio (`parece dormir` leído como sujeto, mientras que `desnudar parecía tolerable` y `parecía fácil fabricar bombas` tienen su predicado), o una perífrasis. En una perífrasis el núcleo es un verbo de `INFINITIVE_PERIPHRASES` (NGLE, cap. 28) y el infinitivo se une a él por uno de los nexos de ese verbo - un `mark`, `case` o `cc` antes del infinitivo, o la palabra justo anterior. Los verbos son `poder`, `soler` y `deber` sin nexo (`puede salir`, `suele salir`), `deber de`, `tener que`, `haber que`, `haber de`, `ir a`, `venir a`, `pasar a`, `volver a`, `tornar a`, `empezar a` y `por`, `comenzar a` y `por`, `principiar a`, `poner a`, `echar a`, `romper a`, `llegar a`, `alcanzar a`, `acabar de` y `por`, `terminar de` y `por`, `dejar de`, `cesar de`, `parar de`, `estar para` y `por`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `token` | `TreeWord` | - | Palabra del árbol |
+| `word` | `TreeWord` | - | Palabra del árbol |
 
 La longitud media de una cláusula es el número de las palabras entre el número de las cláusulas.
 
@@ -338,33 +339,33 @@ La longitud media de una cláusula es el número de las palabras entre el númer
 { .metric-meta }
 
 ``` {.python .signature}
-is_subordinate_clause_head(token)
+is_subordinate_clause_head(word)
 ```
 
 Comprueba si una palabra encabeza una cláusula subordinada: un núcleo de cláusula (`is_clause_head`) cuyo predicado no es un infinitivo, con `ccomp`, `advcl`, `acl` o `csubj` (`anyts.constants.SUBORDINATE_CLAUSE_DEPS`) o bajo `xcomp`, o un predicado coordinado de una cláusula subordinada, por la relación de la primera palabra de su cadena de conjuntos hacia arriba. También es subordinada una cláusula bajo `conj` o `parataxis` con una conjunción subordinante (`is_subordinating_mark`), con sus conjuntos que tienen sujeto propio: un analizador puede unir una cláusula tras `y`, `pero` o `sino` como conjunto de la cláusula anterior (`sino porque le había cobrado afición`, `quiero salir y que vengas`). Una cláusula de infinitivo (`quiere salir`, `salió para ayudar`) se cuenta aparte, entre las [cláusulas de infinitivo](#infinitive_clauses).
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `token` | `TreeWord` | - | Palabra del árbol |
+| `word` | `TreeWord` | - | Palabra del árbol |
 
 `p_complex_sents` es la proporción de las oraciones con al menos una cláusula subordinada.
 
 ``` {.python .signature}
-is_subordinating_mark(token)
+is_subordinating_mark(word)
 ```
 
 Comprueba si una palabra con la relación `mark` es una conjunción subordinante: una de `SUBORDINATING_MARKS` con las palabras de su expresión fija (`que`, `si`, `como`, `cuando`, `porque`, `aunque`, `ya que`, `puesto que`), pero no `que` tras `sino`, que coordina (`no lo dijo, sino que lo calló`). esSyntax analiza `para que`, `sin que` y `hasta que` con una marca `que` propia. Las preposiciones quedan fuera: `a` y `de` ante un infinitivo forman sobre todo una perífrasis (`iba a preparar`, `ha de vivir`). Es el gancho `is_subordinating_mark` del `SyntaxStats` del núcleo anyTS.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `token` | `TreeWord` | - | Palabra del árbol |
+| `word` | `TreeWord` | - | Palabra del árbol |
 
 === "Código"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
     from ests.syntax_stats import is_clause_head, is_subordinate_clause_head
+    from ests.utils import get_tree
 
     doc = parse_document("Él quiere salir, pero tiene que quedarse porque parece cansado.")
     words = get_tree(doc).words
@@ -395,21 +396,21 @@ Comprueba si una palabra con la relación `mark` es una conjunción subordinante
 { .metric-meta }
 
 ``` {.python .signature}
-is_infinitive_clause_head(token)
+is_infinitive_clause_head(word)
 ```
 
 Comprueba si una palabra encabeza una cláusula de infinitivo: un núcleo de cláusula (`is_clause_head`) cuyo propio predicado es un infinitivo bajo `xcomp`, `ccomp`, `advcl` o `csubj` (`quiere salir`, `le pidió salir`, `salió para ayudar`, `es difícil decirlo`), un infinitivo bajo `conj` o `parataxis` con una conjunción subordinante, o un conjunto en infinitivo de uno; un conjunto en forma personal de un infinitivo (`quiero salir y que vengas`) no lo es. Estas cláusulas se cuentan entre las cláusulas, pero no entre las subordinadas: las gramáticas toman un complemento de infinitivo por parte de una oración simple, y las correlaciones publicadas de la subordinación se obtuvieron para las subordinadas en forma personal. Es el [`is_infinitive_clause_head`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#infinitive_clauses) del núcleo anyTS sobre `is_clause_head`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `token` | `TreeWord` | - | Palabra del árbol |
+| `word` | `TreeWord` | - | Palabra del árbol |
 
 === "Código"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
     from ests.syntax_stats import is_clause_head, is_infinitive_clause_head
+    from ests.utils import get_tree
 
     doc = parse_document("Quiere salir y volver, pero intentando salir se cayó.")
     words = get_tree(doc).words
@@ -460,9 +461,9 @@ Las cláusulas y las cláusulas subordinadas son las de las reglas españolas de
 `modifiers_per_noun`
 { .metric-meta }
 
-<!-- core: stats/syntax_stats.md:count_noun_modifiers cf97360 -->
+<!-- core: stats/syntax_stats.md:count_noun_modifiers 37090e1 -->
 ``` {.python .signature}
-count_noun_modifiers(word)
+count_noun_modifiers(word, *, messages=None)
 ```
 
 Cuenta los modificadores de un sintagma nominal: las palabras dependientes (`get_children`) con las relaciones `amod`, `det`, `nmod`, `nummod`, `acl` y sus subtipos (`anyts.constants.NOUN_MODIFIER_DEPS`); `conj` y `appos` no son modificadores.
@@ -470,6 +471,7 @@ Cuenta los modificadores de un sintagma nominal: las palabras dependientes (`get
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `word` | `TreeWord` | - | Palabra del árbol |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Los sustantivos son las palabras etiquetadas `NOUN` o `PROPN`: `la nueva casa de mi padre` da a `casa` tres modificadores, `la`, `nueva` y `padre`.
 
@@ -497,30 +499,30 @@ Las cadenas de `de` de esTS ([`de_chains_per_sent`](#de_chains)) se cuentan apar
 { .metric-meta }
 
 ``` {.python .signature}
-calc_de_chains(tokens)
+calc_de_chains(words)
 ```
 
 Las longitudes de las cadenas de `de` en el orden de las palabras: las cadenas de [`calc_modifier_chains`](#calc_modifier_chains) cuyos modificadores son complementos con `de`; `el aumento de la eficiencia del uso de los recursos` es una cadena de longitud 3, y un complemento suelto (`el uso del agua`) no es una cadena.
 
 ``` {.python .signature}
-is_de_modifier(token)
+is_de_modifier(word)
 ```
 
 Comprueba si una palabra es un complemento introducido por `de`: una palabra con la relación `nmod` cuya preposición (`case`) es `de` o su contracción `del` (`DE_PREPOSITIONS`): `el uso del agua`, pero no `la vuelta al campo`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `tokens` | `list[TreeWord]` | - | Palabras del árbol (`calc_de_chains`) |
-| `token` | `TreeWord` | - | Palabra del árbol (`is_de_modifier`) |
+| `words` | `list[TreeWord]` | - | Palabras del árbol (`calc_de_chains`) |
+| `word` | `TreeWord` | - | Palabra del árbol (`is_de_modifier`) |
 
 `max_de_chain_len` es la cadena más larga del texto, 0 sin cadenas.
 
 === "Código"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
     from ests.syntax_stats import calc_de_chains
+    from ests.utils import get_tree
 
     calc_de_chains(
         get_tree(
@@ -548,21 +550,21 @@ Comprueba si una palabra es un complemento introducido por `de`: una palabra con
 Las cláusulas que encabezan las palabras del gancho `is_participle_clause`; la longitud de una cláusula es el número de las palabras del sintagma de su núcleo (`phrase_len`), así que cada una de las cláusulas coordinadas cuenta por separado.
 
 ``` {.python .signature}
-is_participle_clause(token)
+is_participle_clause(word)
 ```
 
 Comprueba si una palabra encabeza una cláusula de participio: un participio ([`is_participle`](#verb-forms)) que no es el núcleo de la oración, no lleva auxiliar ni cópula ([`has_auxiliary`](#verb-forms)) y tiene alguna dependiente con una relación distinta de `cc`, `conj`, `parataxis` y `punct` ([`calc_valency`](#valency)) que no sea la preposición ni el determinante de un participio usado como sustantivo (`al herido`). `la casa, construida por los obreros, se vendió` tiene una, mientras que `ha pintado` y `fue construida` son predicados.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `token` | `TreeWord` | - | Palabra del árbol |
+| `word` | `TreeWord` | - | Palabra del árbol |
 
 === "Código"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
     from ests.syntax_stats import is_participle_clause, phrase_len
+    from ests.utils import get_tree
 
     doc = parse_document("La casa, construida por los obreros en 1900, fue vendida.")
     words = get_tree(doc).words
@@ -585,21 +587,21 @@ Comprueba si una palabra encabeza una cláusula de participio: un participio ([`
 { .metric-meta }
 
 ``` {.python .signature}
-is_gerund_clause(token)
+is_gerund_clause(word)
 ```
 
 Comprueba si una palabra encabeza una cláusula de gerundio: un predicado en forma de gerundio ([`predicate_form`](#verb-forms)), simple o compuesta (`llegando tarde`, `habiendo llegado tarde`, `siendo elegido presidente`), que no es el núcleo de la oración y tiene al menos una dependiente además de sus auxiliares y cópulas ([`calc_valency`](#valency)). Las perífrasis quedan fuera: una con un auxiliar en forma personal (`está cantando`) es un predicado en forma personal, y un gerundio colgado como `xcomp` o `advcl` de un verbo de `GERUND_PERIPHRASIS_VERBS` - `quedar`, `llevar`, `seguir`, `venir`, `ir`, `andar`, `continuar`, `acabar` - tras él, sin puntuación entre ambos, no encabeza ninguna cláusula (`sigue trabajando`, `acabó reconociendo`), mientras que uno delante de él o tras una coma sí (`Llegando tarde, se fue`, `Se fue, dejando la puerta abierta`). La longitud de una cláusula es el número de las palabras del sintagma del gerundio ([`phrase_len`](#get_children)), así que cada una de las cláusulas coordinadas cuenta por separado.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `token` | `TreeWord` | - | Palabra del árbol |
+| `word` | `TreeWord` | - | Palabra del árbol |
 
 === "Código"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
     from ests.syntax_stats import is_gerund_clause
+    from ests.utils import get_tree
 
     doc = parse_document("Llegando tarde, encontró la puerta cerrada y siguió trabajando.")
     words = get_tree(doc).words
@@ -622,35 +624,35 @@ Comprueba si una palabra encabeza una cláusula de gerundio: un predicado en for
 { .metric-meta }
 
 ``` {.python .signature}
-is_passive(token)
+is_passive(word)
 ```
 
 Comprueba si una palabra es una forma verbal pasiva: un verbo (`VERB`) que es un participio con el auxiliar `ser` (`PASSIVE_AUX`) como `aux` o `cop` - `la casa fue construida`, también cuando un analizador lee el auxiliar como cópula, `el proyecto es financiado` - o que lleva el `se` de la pasiva (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`). Un participio que modifica a un sustantivo (`la casa construida por los obreros`) es en cambio una cláusula de participio.
 
 ``` {.python .signature}
-is_agentless(token)
+is_agentless(word)
 ```
 
 Comprueba si una forma pasiva no tiene agente: ninguna de sus dependientes es de `is_agent` - `la casa fue construida`, pero no `la casa fue construida por los obreros`. Una palabra que no es una forma pasiva (`is_passive`) da `False`.
 
 ``` {.python .signature}
-is_agent(token)
+is_agent(word)
 ```
 
 Comprueba si una palabra es el agente de una pasiva: un complemento cuya preposición (`case`) es `por` (`AGENT_PREPOSITION`), sea cual sea su relación, `obl:agent` u `obl`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `token` | `TreeWord` | - | Palabra del árbol |
+| `word` | `TreeWord` | - | Palabra del árbol |
 
 Las formas verbales de `p_passive` son las palabras etiquetadas `VERB`.
 
 === "Código"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
     from ests.syntax_stats import is_agentless, is_passive
+    from ests.utils import get_tree
 
     doc = parse_document(
         "La casa fue construida por los obreros y el proyecto es financiado por el Estado. "
@@ -706,37 +708,37 @@ Las formas verbales de `p_passive` son las palabras etiquetadas `VERB`.
 Los infinitivos (`is_infinitive` de `anyts.utils`), las palabras de negación del gancho `is_negation` y los predicados escindidos del gancho `find_split_predicates`, por oración.
 
 ``` {.python .signature}
-is_negation(token)
+is_negation(word)
 ```
 
 Comprueba si una palabra es una palabra de negación: una palabra con `Polarity=Neg`, que esMorph da solo a `no`, o una de `NEGATION_WORDS` en mayúsculas o minúsculas - `no`, `nunca`, `jamás`, `nada`, `nadie`, `ninguno` con sus formas, `tampoco`; una conjunción (`ni` de `ni... ni`) no lo es. Cuenta cada una de esas palabras, así que la concordancia negativa del español, donde una negación se escribe dos veces (`no vino nadie`), da dos.
 
 ``` {.python .signature}
-find_split_predicates(tokens)
+find_split_predicates(words)
 ```
 
 ``` {.python .signature}
-is_light_verb(token)
+is_light_verb(word)
 ```
 
 ``` {.python .signature}
-is_split_predicate_noun(token, verb)
+is_split_predicate_noun(word, verb)
 ```
 
 Los predicados escindidos, pares de un verbo y un sustantivo en el orden de las palabras, sustituyen un verbo por un verbo soporte y un sustantivo: `hacer una revisión` en lugar de `revisar`. Un verbo soporte (`is_light_verb`) es un `VERB` con un lema de `LIGHT_VERBS` - `hacer`, `dar`, `tomar`, `tener`, `poner`, `llevar`, `prestar`, `efectuar`, `realizar`, `proceder`, `proporcionar`, `ejercer`. Su parte nominal (`is_split_predicate_noun`) es un `NOUN` cuyo lema deriva de un verbo, según la regla de los [sustantivos deverbales](style_stats.md#verbal_nouns) (`revisión`, `decisión`, `uso`), o uno de los sustantivos de `SPLIT_PREDICATE_NOUNS` - `cabo`, `cargo`, `caso`, `comienzo`, `cuenta`, `efecto`, `fin`, `gala`, `hincapié`, `lugar`, `manifiesto`, `marcha`, `parte` - con un verbo `verb` de su expresión fija (`llevar a cabo`, `tomar parte`, `poner de manifiesto`, `tener lugar`), de modo que `poner en primer lugar la seguridad` no lo es. Un verbo toma como mucho una parte nominal, preferida por relación en el orden `compound`, `obj`, `nsubj` (solo con el `se` de la pasiva: `se tomó la decisión`), `iobj`, `nmod`, `obl`. Un complemento con preposición es la parte nominal solo en una expresión fija (`poner de manifiesto`) o con un verbo de `PREPOSITIONAL_LIGHT_VERBS`, `proceder` (`se procedió a la votación`); el agente de una pasiva nunca lo es. Los pares hallados están en el atributo `split_predicates`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `token` | `TreeWord` | - | Palabra del árbol |
-| `tokens` | `list[TreeWord]` | - | Palabras del árbol (`find_split_predicates`) |
+| `word` | `TreeWord` | - | Palabra del árbol |
+| `words` | `list[TreeWord]` | - | Palabras del árbol (`find_split_predicates`) |
 | `verb` | `TreeWord` | - | Verbo del que depende el sustantivo (`is_split_predicate_noun`) |
 
 === "Código"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
     from ests.syntax_stats import find_split_predicates, is_negation
+    from ests.utils import get_tree
 
     doc = parse_document(
         "Se procedió a la votación y el comité tomó parte en la revisión. "
@@ -871,7 +873,7 @@ Los métodos `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts),
     (None, None)
     ```
 
-Las funciones trabajan con las palabras del árbol de un documento (`TreeWord`, `get_tree` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/document/)): las funciones `calc_*` y `find_*` y `dependency_triples` reciben una lista de ellas, las funciones `is_*`, `has_*` y `count_*` una sola palabra, y `calc_edit_distance` y `calc_multiset_similarity` listas de los elementos de las oraciones; las palabras de una lista son las que tienen una letra o una cifra (`get_words`). Las funciones del árbol de dependencias vienen del núcleo, las de las construcciones del español son propias de esTS. Un valor que no es un `TreeWord`, como una palabra de un `Document`, o una secuencia con uno lanza `SourceTypeError` en todas ellas salvo `calc_edit_distance` y `calc_multiset_similarity`, que reciben elementos cualesquiera, y también en las funciones de una palabra de la morfología (`is_auxiliary`, `has_enclitics`, `has_proclitics`, `is_diminutive`), de la complejidad léxica (`is_abbreviation`), de la cohesión (`is_connector_blocked`, `token_info`) y del resaltado (`is_anaphoric_mismo`). Las palabras del árbol de un texto son `get_tree(parse_document(text)).words`, con `get_tree` de `anyts.document` y [`parse_document`](#parse_document) de `ests`.
+Las funciones trabajan con las palabras del árbol de un documento (`TreeWord` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/document/)): las funciones `calc_*` y `find_*` y `dependency_triples` reciben una lista de ellas, las funciones `is_*`, `has_*` y `count_*` una sola palabra, y `calc_edit_distance` y `calc_multiset_similarity` listas de los elementos de las oraciones; las palabras de una lista son las que tienen una letra o una cifra (`get_words`). Las funciones del árbol de dependencias vienen del núcleo, las de las construcciones del español son propias de esTS. Un valor que no es un `TreeWord`, como una palabra de un `Document`, o una secuencia con uno lanza `SourceTypeError` en todas ellas salvo `calc_edit_distance` y `calc_multiset_similarity`, que reciben elementos cualesquiera, y también en las funciones de una palabra de la morfología (`is_auxiliary`, `has_enclitics`, `has_proclitics`, `is_diminutive`), de la complejidad léxica (`is_abbreviation`), de la cohesión (`is_connector_blocked`, `token_info`) y del resaltado (`is_anaphoric_mismo`). Las palabras del árbol de un texto son `get_tree(parse_document(text)).words`, con `get_tree` de `ests.utils` y [`parse_document`](#parse_document) de `ests`.
 
 ## Análisis del documento { #parse_document }
 
@@ -906,9 +908,9 @@ El análisis que leen `SyntaxStats`, la cohesión de una cadena y las capas sint
 
 ## Palabras de una secuencia { #get_words }
 
-<!-- core: stats/syntax_stats.md:get_words bf0ccab -->
+<!-- core: stats/syntax_stats.md:get_words 1b25a49 -->
 ``` {.python .signature}
-get_words(words)
+get_words(words, *, messages=None)
 ```
 
 Las palabras de una secuencia de palabras del árbol en su orden: las que tienen una letra o una cifra, así que los signos de puntuación y los símbolos se descartan.
@@ -916,12 +918,13 @@ Las palabras de una secuencia de palabras del árbol en su orden: las que tienen
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `words` | `list[TreeWord]` | - | Palabras del árbol, como las de una oración |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 ## Relación base { #base_dep }
 
-<!-- core: stats/syntax_stats.md:base_dep bce7c64 -->
+<!-- core: stats/syntax_stats.md:base_dep 9a89a2d -->
 ``` {.python .signature}
-base_dep(word)
+base_dep(word, *, messages=None)
 ```
 
 La relación de una palabra sin su subtipo, que Universal Dependencies separa con dos puntos: `nsubj:pass` da `nsubj`, `expl:pass` da `expl`; una palabra sin relación da una cadena vacía.
@@ -929,12 +932,13 @@ La relación de una palabra sin su subtipo, que Universal Dependencies separa co
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `word` | `TreeWord` | - | Palabra del árbol |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 ## Palabras dependientes { #get_children }
 
-<!-- core: stats/syntax_stats.md:get_children fb62782 -->
+<!-- core: stats/syntax_stats.md:get_children 33644c9 -->
 ``` {.python .signature}
-get_children(word)
+get_children(word, *, messages=None)
 ```
 
 Las palabras dependientes de una palabra, sin los signos de puntuación ni los símbolos.
@@ -942,66 +946,67 @@ Las palabras dependientes de una palabra, sin los signos de puntuación ni los s
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `word` | `TreeWord` | - | Palabra del árbol |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
-<!-- core: stats/syntax_stats.md:subtree_len b6a3e96 -->
+<!-- core: stats/syntax_stats.md:subtree_len 0c1731c -->
 ``` {.python .signature}
-subtree_len(word)
+subtree_len(word, *, messages=None)
 ```
 
-El número de palabras del subárbol de una palabra: la propia palabra y todas sus dependientes directas e indirectas, sin la puntuación; el argumento es el de `get_children`.
+El número de palabras del subárbol de una palabra: la propia palabra y todas sus dependientes directas e indirectas, sin la puntuación; los argumentos son los de `get_children`.
 
-<!-- core: stats/syntax_stats.md:phrase_len 1eb9059 -->
+<!-- core: stats/syntax_stats.md:phrase_len 724384f -->
 ``` {.python .signature}
-phrase_len(word)
+phrase_len(word, *, messages=None)
 ```
 
-El número de palabras del sintagma de una palabra (`get_phrase`), sin la puntuación; el argumento es el de `get_children`.
+El número de palabras del sintagma de una palabra (`get_phrase`), sin la puntuación; los argumentos son los de `get_children`.
 
-<!-- core: stats/syntax_stats.md:get_phrase c7b1434 -->
+<!-- core: stats/syntax_stats.md:get_phrase 88cd1f5 -->
 ``` {.python .signature}
-get_phrase(word)
+get_phrase(word, *, messages=None)
 ```
 
-Las palabras del sintagma de una palabra en el orden del texto: su subárbol (`get_subtree`) sin sus elementos coordinados ni sus conjunciones coordinantes (`conj`, `cc`, `anyts.constants.PHRASE_SKIPPED_DEPS`) con sus subárboles, así que cada uno de los sintagmas coordinados (*alzando la espada y empezando a blandirla*) queda aparte; el argumento es el de `get_children`.
+Las palabras del sintagma de una palabra en el orden del texto: su subárbol (`get_subtree`) sin sus elementos coordinados ni sus conjunciones coordinantes (`conj`, `cc`, `anyts.constants.PHRASE_SKIPPED_DEPS`) con sus subárboles, así que cada uno de los sintagmas coordinados (*alzando la espada y empezando a blandirla*) queda aparte; los argumentos son los de `get_children`.
 
 ## Formas verbales { #verb-forms }
 
 ``` {.python .signature}
-predicate_form(token)
+predicate_form(word)
 ```
 
 La forma verbal de un predicado por las formas (`VerbForm`) de sus auxiliares y cópulas (`aux`, `cop`): un auxiliar en forma personal hace el predicado personal (`había llegado`, `estaba cantando`); si no, decide el primer auxiliar (`de haber matado` es un infinitivo, `siendo elegido` un gerundio), y sin auxiliares la propia palabra. Un auxiliar en participio cuenta como forma personal: `sido` y `estado` siguen a una forma de `haber`, que un analizador puede colgar de otra palabra (`hubieras sido albañil`); un auxiliar sin forma según `verb_form` se omite. Es el `predicate_form` del núcleo anyTS con el gancho `verb_form`. La forma es `'Fin'`, `'Inf'`, `'Ger'` o `'Part'`, una cadena vacía para una palabra sin forma verbal.
 
 ``` {.python .signature}
-verb_form(token)
+verb_form(word)
 ```
 
 La forma verbal de una palabra por la que el núcleo anyTS lee predicados, cláusulas y cláusulas de participio: el rasgo `VerbForm`. Un auxiliar o una cópula que el etiquetador deja sin él, como un infinitivo leído como sustantivo (`el ser saludado`), se lee por su terminación cuando es un verbo de `AUXILIARY_VERBS` - un infinitivo en `-r` y un gerundio en `-ndo`, con enclíticos detrás (`ENCLITICS`), una forma personal en otro caso - y queda sin forma cuando no lo es (la grafía antigua `á`). Es el gancho `verb_form` de `SyntaxStats`.
 
 ``` {.python .signature}
-is_participle(token)
+is_participle(word)
 ```
 
 ``` {.python .signature}
-is_gerund(token)
+is_gerund(word)
 ```
 
 ``` {.python .signature}
-has_auxiliary(token)
+has_auxiliary(word)
 ```
 
 `is_participle` comprueba si un token es un participio (`VerbForm=Part`) sea cual sea su categoría, porque esMorph etiqueta como adjetivo un participio que modifica a un sustantivo (`la casa pintada`); `is_gerund`, si es un gerundio (`VerbForm=Ger`); `has_auxiliary`, si lleva un auxiliar o una cópula (`aux`, `cop`).
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `token` | `TreeWord` | - | Palabra del árbol |
+| `word` | `TreeWord` | - | Palabra del árbol |
 
 === "Código"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
     from ests.syntax_stats import is_participle, predicate_form
+    from ests.utils import get_tree
 
     doc = parse_document(
         "Dijo que había llegado tarde. Lo acusan de haber matado al rey siendo elegido presidente."
@@ -1019,20 +1024,20 @@ has_auxiliary(token)
 ## Predicado de una cláusula { #is_predicate }
 
 ``` {.python .signature}
-is_predicate(token)
+is_predicate(word)
 ```
 
 Comprueba si una palabra puede ser el predicado de su cláusula: un verbo (`VERB`, un `AUX` con forma verbal según `verb_form`), una palabra con sujeto propio (`nsubj`, `csubj` y sus subtipos) o con cópula (`cop`), de modo que el predicado nominal de una cláusula sin sujeto (`es alto`) pasa y un adverbio parentético (`por ejemplo`) no. Es el [`is_predicate`](https://sergeyshk.github.io/anyTS/stats/syntax_stats/#is_predicate) del núcleo anyTS con el gancho `verb_form`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `token` | `TreeWord` | - | Palabra del árbol |
+| `word` | `TreeWord` | - | Palabra del árbol |
 
 ## Cadenas de modificadores { #calc_modifier_chains }
 
-<!-- core: stats/syntax_stats.md:calc_modifier_chains a9096ac -->
+<!-- core: stats/syntax_stats.md:calc_modifier_chains ed88753 -->
 ``` {.python .signature}
-calc_modifier_chains(words, is_modifier)
+calc_modifier_chains(words, is_modifier, *, messages=None)
 ```
 
 Las longitudes de las cadenas de modificadores encajados, en el orden de las palabras. Una cadena son dos o más modificadores, cada uno colgado del anterior, como los complementos de `the increase of the efficiency of the use of resources` (longitud 3); la comprobación `is_modifier` de una lengua dice qué es un modificador (un complemento con preposición, un sustantivo en genitivo). Una cadena empieza en un modificador cuyo núcleo no lo es, y su longitud es el número de modificadores de su rama más larga. Los enlaces son los de `get_children`: la puntuación no es un enlace.
@@ -1041,14 +1046,15 @@ Las longitudes de las cadenas de modificadores encajados, en el orden de las pal
 | :-------- | :--- | :---------- | :---------- |
 | `words` | `list[TreeWord]` | - | Palabras del árbol, como las de una oración |
 | `is_modifier` | `Callable[[TreeWord], bool]` | - | Si una palabra es un modificador de la cadena |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Una comprobación que no es invocable lanza `SourceTypeError`.
 
 ## Complementos con preposición { #is_prep_complement }
 
-<!-- core: stats/syntax_stats.md:is_prep_complement dbd41f7 -->
+<!-- core: stats/syntax_stats.md:is_prep_complement fd8405c -->
 ``` {.python .signature}
-is_prep_complement(word)
+is_prep_complement(word, *, messages=None)
 ```
 
 Comprueba si una palabra es un complemento con preposición: una palabra con la relación `nmod` u `obl` o un subtipo de ellas (`anyts.constants.PREP_COMPLEMENT_DEPS`), o un predicado con cópula o con sujeto propio fuera de una oración de relativo (`acl`), como un predicado nominal de una lengua que omite la cópula en presente, que tiene una dependiente de la relación `case` que es una adposición (`ADP`) o empieza una de varias palabras (`fixed`: *in front of*). Un sustantivo en un caso sin preposición y un marcador posesivo no lo son.
@@ -1056,12 +1062,13 @@ Comprueba si una palabra es un complemento con preposición: una palabra con la 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `word` | `TreeWord` | - | Palabra del árbol |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 ## Ternas de dependencias { #dependency_triples }
 
-<!-- core: stats/syntax_stats.md:dependency_triples 2cc48fb -->
+<!-- core: stats/syntax_stats.md:dependency_triples 2ba493a -->
 ``` {.python .signature}
-dependency_triples(words)
+dependency_triples(words, *, messages=None)
 ```
 
 Las ternas de dependencias de las palabras de una oración (`get_words`), en su orden: la categoría gramatical del núcleo de una palabra - la palabra más cercana por encima de ella a través de la puntuación -, su relación sin subtipo (`base_dep`) y su propia categoría gramatical, como `("NOUN", "amod", "ADJ")` para *a red house*. El núcleo de la oración, y una palabra sin ninguna palabra por encima, dan un núcleo vacío y la relación `root`, sea cual sea su etiqueta.
@@ -1069,14 +1076,15 @@ Las ternas de dependencias de las palabras de una oración (`get_words`), en su 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `words` | `list[TreeWord]` | - | Palabras del árbol de una oración |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Unas palabras que no son una lista de objetos `TreeWord` lanzan `SourceTypeError`.
 
 ## Distancia de edición y semejanza de multiconjuntos { #calc_edit_distance }
 
-<!-- core: stats/syntax_stats.md:calc_edit_distance c75df9c -->
+<!-- core: stats/syntax_stats.md:calc_edit_distance f739872 -->
 ``` {.python .signature}
-calc_edit_distance(sents)
+calc_edit_distance(sents, *, messages=None)
 ```
 
 La distancia de edición media de los elementos de oraciones contiguas: la distancia de Levenshtein de cada dos - el menor número de inserciones, supresiones y sustituciones que convierten una en la otra - entre el número de los elementos de la más larga, 0 para secuencias iguales y 1 para las que no tienen ningún elemento en común; `nan` con menos de dos oraciones.
@@ -1084,12 +1092,13 @@ La distancia de edición media de los elementos de oraciones contiguas: la dista
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `sents` | `list[list]` | - | Elementos de cada oración, como sus categorías gramaticales |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Unas oraciones que no son una lista de listas, o unos elementos que no se pueden hashear, lanzan `SourceTypeError`.
 
-<!-- core: stats/syntax_stats.md:calc_multiset_similarity 3c6c790 -->
+<!-- core: stats/syntax_stats.md:calc_multiset_similarity c9fe64e -->
 ``` {.python .signature}
-calc_multiset_similarity(sents)
+calc_multiset_similarity(sents, *, messages=None)
 ```
 
 La semejanza media de los multiconjuntos de los elementos de oraciones contiguas: la semejanza de Jaccard ponderada de cada dos - los elementos que comparten, cada uno tantas veces como lo tiene la oración que menos lo tiene, entre los elementos de ambas, cada uno tantas veces como lo tiene la oración que más lo tiene -, 1 para multiconjuntos iguales y para dos vacíos, 0 para disjuntos; `nan` con menos de dos oraciones. Un mapeo se lee por sus claves, como un conjunto.
@@ -1097,5 +1106,6 @@ La semejanza media de los multiconjuntos de los elementos de oraciones contiguas
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `sents` | `list[list]` | - | Elementos de cada oración, como sus ternas de dependencias |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Unas oraciones que no son una lista de colecciones, o unos elementos que no se pueden hashear, lanzan `SourceTypeError`.

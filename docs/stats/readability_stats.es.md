@@ -17,7 +17,7 @@ Excepciones:
 
 Las métricas evalúan la legibilidad desde el lado de la lengua - la complejidad de las palabras y de las construcciones sintácticas, no el diseño tipográfico del texto. Suponen que las oraciones cortas se leen con más facilidad que las largas y que las palabras largas dificultan la lectura.
 
-La clase extiende el `ReadabilityStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/readability_stats/) con las fórmulas y las tablas del español, descritas en las tarjetas de las métricas: las [estadísticas básicas](basic_stats.md) de esTS, los [preajustes](#presets) de coeficientes de la facilidad de lectura de Flesch, las fórmulas de Gutiérrez de Polini, Crawford y SOL, el grado de consenso entre Crawford, SOL y la facilidad de lectura, las etapas escolares de España, las escalas de interpretación y las velocidades de lectura de los lectores en español.
+La clase extiende el `ReadabilityStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/readability_stats/) con las fórmulas y las tablas del español, descritas en las tarjetas de las métricas: las [estadísticas básicas](basic_stats.md) de esTS, los [preajustes](#presets) de coeficientes de la facilidad de lectura de Flesch, las fórmulas de Gutiérrez de Polini, Crawford y SOL, el grado de consenso entre Crawford, SOL y la facilidad de lectura, las etapas escolares de España, las escalas de interpretación y las velocidades de lectura de los lectores en español. La tabla de `print_stats` toma las descripciones de `READABILITY_STATS_DESC` de `ests.constants`.
 
 === "Código"
 
@@ -263,9 +263,9 @@ Fuente: Crawford, A. N. Fórmula y gráfico para determinar la comprensibilidad 
 `mu_index` · Muñoz Baquedano y Muñoz Urra, 2006
 { .metric-meta }
 
-<!-- core: stats/readability_stats.md:calc_mu_index 8da809c -->
+<!-- core: stats/readability_stats.md:calc_mu_index a2820ac -->
 ``` {.python .signature}
-calc_mu_index(c_letters)
+calc_mu_index(c_letters, *, messages=None)
 ```
 
 La media del número de letras por palabra dividida por su varianza muestral, por 100; no hay coeficientes que ajustar. Las palabras sin letras (los números) quedan fuera; con menos de dos palabras o sin variabilidad el índice no está definido (`nan`).
@@ -279,6 +279,7 @@ donde $x_i$ es el número de letras de una palabra y $n$ el número de palabras.
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
 | `c_letters` | `dict[int, int]` | - | Distribución de las palabras por número de letras |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un `c_letters` que no es un mapeo lanza `SourceTypeError`.
 
@@ -586,7 +587,7 @@ Fuentes: Brysbaert, M. How many words do we read per minute? A review and meta-a
 { .metric-meta }
 
 ``` {.python .signature}
-calc_smog_index(n_complex, n_sents, *, a=1.043, b=30, c=3.1291)
+calc_smog_index(n_complex, n_sents, *, a=1.043, b=30, c=3.1291, messages=None)
 ```
 
 <!-- core: stats/readability_stats.md:calc_smog_index 8eac9a0 -->
@@ -607,6 +608,7 @@ El índice está ajustado para el inglés y queda fuera de `get_stats`; para el 
 | `a` | `float` | `1.043` | Coeficiente a, ante la raíz cuadrada |
 | `b` | `float` | `30` | Coeficiente b, el número de oraciones de la muestra |
 | `c` | `float` | `3.1291` | Coeficiente c, la constante |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 </div>
 
@@ -728,9 +730,9 @@ Excepciones:
 
 ### Nivel de una escala { #scale_level }
 
-<!-- core: stats/readability_stats.md:scale_level ad443b9 -->
+<!-- core: stats/readability_stats.md:scale_level 17d8100 -->
 ``` {.python .signature}
-scale_level(value, scale)
+scale_level(value, scale, *, messages=None)
 ```
 
 El nivel de una escala para un valor: la escala se da como los límites inferiores de sus niveles en orden descendente, el valor cae en el primer nivel cuyo límite alcanza, y el nivel más bajo queda abierto por debajo.
@@ -739,6 +741,7 @@ El nivel de una escala para un valor: la escala se da como los límites inferior
 | :-------- | :--- | :------ | :---------- |
 | `value` | `float` | - | Valor de una métrica |
 | `scale` | `list[tuple[float, Any]]` | - | Límites inferiores y sus niveles en orden descendente |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un valor que no es un número finito y una escala vacía, que no es una lista de pares de un límite inferior finito y un nivel o con límites que no descienden lanzan `ParameterError`.
 

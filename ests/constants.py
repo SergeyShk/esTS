@@ -498,7 +498,7 @@ CONNECTOR_CLASSES = {
 }
 # Kinds of the discourse markers: conjunctions, conjunctive locutions and adverbs
 # against the lexicalized phrases (sin embargo, por lo tanto, es decir)
-CONNECTOR_TYPES = {"primary": "primary", "secondary": "secondary"}
+CONNECTOR_KINDS = {"primary": "primary", "secondary": "secondary"}
 # Parts of speech allowed for single markers on top of CONNECTOR_POS of anyts.constants:
 # the gerunds of the reformulative markers
 CONNECTOR_POS_EXTRA = {

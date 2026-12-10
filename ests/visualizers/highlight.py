@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 import anyts.visualizers.highlight
 from anyts.constants import ALLITERATION_MIN_WORD_LEN, ALLITERATION_THRESHOLD, AUXILIARY_DEPS
-from anyts.document import TreeWord, get_tree
+from anyts.document import TreeWord
 from anyts.syntax_stats import base_dep, get_children, get_phrase, get_words, is_root, phrase_len
 from anyts.utils import (
     check_words,
@@ -31,7 +31,7 @@ from ..cohesion_stats import CohesionStats, is_connector_blocked
 from ..constants import (
     COMPOUND_PREPOSITIONS,
     CONNECTOR_CLASSES,
-    CONNECTOR_TYPES,
+    CONNECTOR_KINDS,
     HIGHLIGHT_COMPLEX_SYL_FACTOR,
     HIGHLIGHT_DEFAULT_LAYERS,
     HIGHLIGHT_LAYER_ANNOTATIONS,
@@ -68,6 +68,7 @@ from ..utils import (
     _annotate_text,
     _takes_word,
     get_document,
+    get_tree,
     is_verbal_noun,
     lemmatize,
     parse_document,
@@ -623,7 +624,7 @@ def find_connector_highlights(
         CohesionStats.connector_matcher(),
         note=lambda connector: (
             f"connector «{connector.text}»: {CONNECTOR_CLASSES[connector.cls]}, "
-            f"{CONNECTOR_TYPES[connector.kind]}"
+            f"{CONNECTOR_KINDS[connector.kind]}"
         ),
         text=text,
         blocked=None if doc is None else _blocked_words(doc),
@@ -847,9 +848,9 @@ def find_split_predicate_highlights(doc: Document) -> list[Highlight]:
 
 
 @_takes_word
-def is_anaphoric_mismo(token: TreeWord) -> bool:
+def is_anaphoric_mismo(word: TreeWord) -> bool:
     """
-    Checking whether a token is an anaphoric el mismo
+    Checking whether a word is an anaphoric el mismo
 
     Description:
         A form of MISMO_FORMS that heads a noun phrase of its own with an
@@ -865,51 +866,51 @@ def is_anaphoric_mismo(token: TreeWord) -> bool:
         when no noun, adjective, numeral or pronoun follows it in its
         sentence, an adjective whose noun disagrees with the form being a verb
         (contra la misma cabe recurso). The identity of el mismo día, es el
-        mismo, lo mismo and él mismo is no anaphora; a token without a parse is
+        mismo, lo mismo and él mismo is no anaphora; a word without a parse is
         none
 
     Arguments:
-        token (TreeWord): Word of the tree
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Result of the check
     """
-    if token.form.lower() not in MISMO_FORMS or not token.deprel:
+    if word.form.lower() not in MISMO_FORMS or not word.deprel:
         return False
-    words = token.tree.words
-    sent_end = token.tree.sentences[token.sentence][-1].index + 1
-    after = list(islice(words[token.index + 1 : sent_end], 2))
+    words = word.tree.words
+    sent_end = word.tree.sentences[word.sentence][-1].index + 1
+    after = list(islice(words[word.index + 1 : sent_end], 2))
     if after and after[0].form.lower() == MISMO_COMPARATIVE:
         return False
     if len(after) == 2 and after[0].upos == "CCONJ" and _is_modifier(after[1]):
         return False
-    children = _get_children(token)
+    children = _get_children(word)
     if any(
         child.form.lower() in MISMO_ARTICLES and _base_dep(child) in NP_DEPS for child in children
     ):
         # A clause after a comma explains the noun phrase (contra la misma, que pone fin a...)
         explained = bool(after) and after[0].form == ","
-        if _base_dep(token) not in ARGUMENT_DEPS or any(
+        if _base_dep(word) not in ARGUMENT_DEPS or any(
             _base_dep(child) not in NP_DEPS | {"conj"}
             and not (explained and _base_dep(child) == "acl")
             for child in children
         ):
             return False
         # The head of a root is itself
-        head = token.head or token
+        head = word.head or word
         return not (
-            _base_dep(token) in ("nsubj", "obj")
-            and head.index < token.index
+            _base_dep(word) in ("nsubj", "obj")
+            and head.index < word.index
             and PREDICATIVE_VERBS & {head.lemma or "", lemmatize(head.form.lower())}
         )
-    head = token.head or token
-    if children or head.index != token.index - 1 or head.form.lower() not in MISMO_ARTICLES:
+    head = word.head or word
+    if children or head.index != word.index - 1 or head.form.lower() not in MISMO_ARTICLES:
         return False
     following = next(
-        (word for word in words[token.index + 1 : sent_end] if not is_punctuation(word.form)),
+        (other for other in words[word.index + 1 : sent_end] if not is_punctuation(other.form)),
         None,
     )
-    return following is None or not _is_nominal(following, token)
+    return following is None or not _is_nominal(following, word)
 
 
 def _is_nominal(word: TreeWord, form: TreeWord) -> bool:

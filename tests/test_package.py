@@ -10,6 +10,8 @@ from pathlib import Path
 from types import ModuleType
 
 import pytest
+from packaging.requirements import Requirement
+from packaging.version import Version
 
 import ests
 
@@ -210,10 +212,16 @@ def test_wheel_contents(tmp_path):
 
 
 def test_citation_version():
-    """The version of CITATION.cff is that of the package"""
+    """The version of CITATION.cff is that of the package, of a dev version the last release
+    before it"""
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    version = Version(project["version"])
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    assert f"\nversion: {project['version']}\n" in citation
+    cited = Version(re.search(r"^version: (\S+)$", citation, re.MULTILINE)[1])
+    if version.is_devrelease:
+        assert not cited.is_prerelease and cited < version
+    else:
+        assert cited == version
 
 
 @pytest.mark.parametrize("page", ["installation.md", "installation.es.md"])
@@ -337,8 +345,18 @@ def test_source_type_message(name):
         getattr(ests, name)(5)
 
 
+def test_demo_gradio_version():
+    """The Space installs Gradio by sdk_version, which meets the requirement of demo/requirements.txt"""
+    readme = (ROOT / "demo" / "README.md").read_text(encoding="utf-8")
+    sdk_version = re.search(r"^sdk_version: (\S+)$", readme, re.MULTILINE)[1]
+    requirements = (ROOT / "demo" / "requirements.txt").read_text(encoding="utf-8").split("\n")
+    (gradio,) = (Requirement(line) for line in requirements if line.startswith("gradio"))
+    assert gradio.specifier.contains(sdk_version)
+
+
 def test_demo_computes_its_examples(monkeypatch, freq_dict):
-    """The demo computes every example and a text of long runs of marks, gradio stubbed"""
+    """The demo computes every example, a text without Spanish words and a text of long runs of
+    marks, gradio stubbed"""
     import importlib.util
     import time
     from unittest.mock import MagicMock
@@ -353,7 +371,9 @@ def test_demo_computes_its_examples(monkeypatch, freq_dict):
     spec.loader.exec_module(app)
     for text in app.EXAMPLES.values():
         result = app.compute(text, app.DEFAULT_LAYERS)
-        assert result["summary"] and not result["lexical"].empty
+        assert result["readable"] and not result["lexical"].empty
+    result = app.compute("Привет, мир!", app.DEFAULT_LAYERS)
+    assert not result["readable"] and result["summary"] == app.NO_WORDS_NOTE
     # A long run of marks is segmented and parsed at once
     text = "Hola, " + "!?" * 5000 + " " + "_" * 5000 + " mundo."
     start = time.perf_counter()
