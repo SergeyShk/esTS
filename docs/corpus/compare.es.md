@@ -69,7 +69,7 @@ Galdós frente a Unamuno, tres novelas de cada uno del [corpus de literatura](..
                             median_Galdós  median_Unamuno  ci_low  ci_high  cohen_d  cliff_delta    auc  p_holm
     basic_letters_per_word          4.441           4.130   0.243    0.358    1.695        0.784  0.892     0.0
     readability_lix                38.482          29.858   7.094   11.176    1.093        0.696  0.848     0.0
-    morph_p_gerund                  0.069           0.037   0.031    0.034    1.497        0.721  0.861     0.0
+    morph_p_gerund                  0.068           0.036   0.031    0.034    1.505        0.724  0.862     0.0
     morph_polarity_Neg              0.018           0.028  -0.011   -0.009   -1.125       -0.556  0.222     0.0
     sents_mean                     16.393          11.494   3.321    6.688    0.845        0.615  0.808     0.0
     punct_dash                     19.000          46.000 -39.000  -14.000   -1.287       -0.605  0.197     0.0
@@ -78,9 +78,9 @@ Galdós frente a Unamuno, tres novelas de cada uno del [corpus de literatura](..
     {'n_Galdós': 155, 'n_Unamuno': 117, 'n_texts_Galdós': 3, 'n_texts_Unamuno': 3}
     ```
 
-Galdós tiene el vocabulario más rico: las medidas basadas en el número de palabras distintas - el TTR y sus transformaciones, MATTR, MTLD, los hápax - distinguen a los autores con una delta cercana a 0,9 o mayor, mientras que la K de Yule, que pondera las palabras frecuentes, da un efecto mediano (0,35), así que la diferencia está sobre todo en el vocabulario raro. Sus palabras y oraciones son más largas, con casi el doble de gerundios entre las formas verbales. Unamuno escribe en diálogo: dos veces y media más rayas y signos de exclamación por cada 1000 palabras, y más negaciones. La cohesión también los distingue (`result.filter(like="cohesion_", axis=0)`): por cada 1000 palabras Unamuno abre con un conector más del triple de oraciones (`cohesion_connectors_inter`, 19 frente a 6) - unas 2,3 veces más por oración, ya que sus oraciones son más cortas - y repite más palabras con contenido de una oración en las dos siguientes (0,128 frente a 0,074). Parte de la cohesión sigue la longitud de las oraciones: la ρ de Spearman con `sents_mean` por ventanas es de 0,75 en Galdós y 0,71 en Unamuno para `cohesion_content_overlap_all`, la repetición binaria en todos los pares de oraciones, y de -0,49 y -0,59 para los conectores que abren una oración, mientras que la proporción de palabras con contenido repetidas en las dos oraciones siguientes apenas depende de ella (-0,07 y -0,16).
+Galdós tiene el vocabulario más rico: las medidas basadas en el número de palabras distintas - el TTR y sus transformaciones, MATTR, MTLD, los hápax - distinguen a los autores con una delta cercana a 0,9 o mayor, mientras que la K de Yule, que pondera las palabras frecuentes, da un efecto mediano (0,35), así que la diferencia está sobre todo en el vocabulario raro. Sus palabras y oraciones son más largas, con casi el doble de gerundios entre las formas verbales. Unamuno escribe en diálogo: dos veces y media más rayas y signos de exclamación por cada 1000 palabras, y más negaciones. La cohesión también los distingue (`result.filter(like="cohesion_", axis=0)`): por cada 1000 palabras Unamuno abre con un conector más del triple de oraciones (`cohesion_connectors_inter`, 19 frente a 6) - unas 2,3 veces más por oración, ya que sus oraciones son más cortas - y repite más palabras con contenido de una oración en las dos siguientes (0,128 frente a 0,074). Parte de la cohesión sigue la longitud de las oraciones: la ρ de Spearman con `sents_mean` por ventanas es de 0,75 en Galdós y 0,71 en Unamuno para `cohesion_content_overlap_all`, la repetición binaria en todos los pares de oraciones, y de -0,49 y -0,59 para los conectores que abren una oración, mientras que la proporción de palabras con contenido repetidas en las dos oraciones siguientes apenas depende de ella (-0,08 y -0,16).
 
-Los valores p toman las 272 ventanas de seis novelas por independientes (véase el [aviso](#statistics) de abajo), y según la misma prueba dos novelas de Galdós, *Marianela* y *Misericordia*, difieren en 71 de los 210 rasgos. El intervalo de la diferencia de las medianas remuestrea novelas enteras y es la guía más segura: para la longitud de una oración va de 3,3 a 6,7 palabras, donde las ventanas solas darían de 4,1 a 6,2.
+Los valores p toman las 272 ventanas de seis novelas por independientes (véase el [aviso](#statistics) de abajo), y según la misma prueba dos novelas de Galdós, *Marianela* y *Misericordia*, difieren en 69 de los 210 rasgos. El intervalo de la diferencia de las medianas remuestrea novelas enteras y es la guía más segura: para la longitud de una oración va de 3,3 a 6,7 palabras, donde las ventanas solas darían de 4,1 a 6,2.
 
 ## Parámetros
 
@@ -169,11 +169,11 @@ Los rasgos sintácticos están entre los rasgos por defecto, con el prefijo `syn
 
     ```
                                         median_Galdós  median_Unamuno  ci_low  ci_high  cohen_d  cliff_delta    auc  p_holm
-    syntax_gerund_clauses_per_sent              0.169           0.061   0.088    0.127    1.505        0.844  0.922     0.0
-    syntax_complex_nominals_per_clause          0.826           0.509   0.252    0.376    1.193        0.707  0.854     0.0
-    syntax_tree_depth                           3.955           3.046   0.724    1.121    1.019        0.653  0.826     0.0
-    syntax_subtrees_per_sent                    6.787           4.553   1.518    2.825    0.931        0.652  0.826     0.0
-    syntax_mean_clause_len                      6.649           5.527   0.921    1.357    1.094        0.646  0.823     0.0
+    syntax_gerund_clauses_per_sent              0.169           0.057   0.092    0.127    1.489        0.839  0.920     0.0
+    syntax_complex_nominals_per_clause          0.835           0.503   0.250    0.373    1.226        0.721  0.861     0.0
+    syntax_subtrees_per_sent                    6.763           4.552   1.555    2.887    0.930        0.652  0.826     0.0
+    syntax_tree_depth                           3.967           3.000   0.761    1.154    1.021        0.650  0.825     0.0
+    syntax_mean_clause_len                      6.671           5.489   0.839    1.379    1.086        0.645  0.822     0.0
     ```
 
 ## Comparación de tablas de rasgos { #compare_features }

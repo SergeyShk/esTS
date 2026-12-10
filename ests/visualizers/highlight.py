@@ -151,7 +151,7 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
         ... )
         >>> ht = highlight(text)
         >>> ht.counts
-        {'long_sents': 0, 'complex_words': 1, 'passive': 0, 'de_chains': 0, 'split_predicates': 1, 'cliches': 2}
+        {'long_sents': 0, 'complex_words': 1, 'passive': 1, 'de_chains': 0, 'split_predicates': 1, 'cliches': 2}
         >>> ht = highlight(text, layers=["cliches", "compound_prepositions"])
         >>> ht.highlights[0]
         Highlight(start=3, end=13, layer='cliches', note='cliché: «proceder a»')

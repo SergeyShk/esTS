@@ -11,7 +11,7 @@ Raises:
 - `SourceTypeError` - a source that is neither a string nor a `Document`;
 - `SourceError` - a source without words; a `Document` with a dependency parse but without the parts of speech or the lemmas.
 
-The class extends the `SyntaxStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) core with the Spanish layer. The relations are those of the [Universal Dependencies](https://universaldependencies.org/u/dep/) annotation of the treebanks AnCora and GSD, which esSyntax is trained on, and the statistics are as good as the parse: on the gold trees of the test set of [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) (UD 2.19), with the tokens of the gold standard, the statistics over the corpus move within ±5% but for the passive (`se_passives_per_sent` +46%, `p_passive` +34%) and the impersonal `se` (−69%), which esSyntax [confuses](#se), as well as the rare objects before their verb (`p_preverbal_objects` 0.85% against 0.22%), the length of the gerund clauses (−11%), the chains of `de` (+6%) and the longest chains. The clauses, the passive, the negations and the split predicates follow the rules of Spanish given in the cards of the metrics, and esTS adds its own metrics of the chains of `de`, the gerund clauses and the sentences with `se`. The constructions of the administrative style - the passive with `ser` and with `se`, the participial and gerund clauses, the chains of `de`, the split predicates - are the ones the Spanish-language guides to plain language (*lenguaje claro*) warn about. The `print_stats` table takes the descriptions of `SYNTAX_STATS_DESC` of `ests.constants`.
+The class extends the `SyntaxStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) core with the Spanish layer. The relations are those of the [Universal Dependencies](https://universaldependencies.org/u/dep/) annotation of the treebanks AnCora and GSD, which esSyntax is trained on, and the statistics are as good as the parse: on the gold trees of the test set of [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) (UD 2.19), with the tokens of the gold standard, the statistics over the corpus move within ±5% but for the passive (`se_passives_per_sent` +11%, `p_passive` +9%) and the impersonal `se` (−69%), which esSyntax [confuses](#se), as well as the rare objects before their verb (`p_preverbal_objects` 0.85% against 0.22%), the length of the participial clauses (+8%), the spread of the dependency distances (`std_dependency_distance` −6%), the chains of `de` (+7%) and the longest chains. The clauses, the passive, the negations and the split predicates follow the rules of Spanish given in the cards of the metrics, and esTS adds its own metrics of the chains of `de`, the gerund clauses and the sentences with `se`. The constructions of the administrative style - the passive with `ser` and with `se`, the participial and gerund clauses, the chains of `de`, the split predicates - are the ones the Spanish-language guides to plain language (*lenguaje claro*) warn about. The `print_stats` table takes the descriptions of `SYNTAX_STATS_DESC` of `ests.constants`.
 
 === "Code"
 
@@ -617,7 +617,7 @@ The verb forms of `p_passive` are the words tagged `VERB`.
 `se_passives_per_sent` counts the `se` of the passive (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`) per sentence, `impersonal_se_per_sent` the `se` of an impersonal sentence (`expl:impers`, `SE_IMPERSONAL_DEP`: `se vive bien`, `aquí se trabaja mucho`), as the parser labels them. A verb with the `se` of the passive is a passive form of `p_passive` too.
 
 !!! warning "Warning"
-    esSyntax labels many a `se` without a subject of its own as the `se` of the passive, the impersonal `se` of an intransitive verb (`aquí se trabaja mucho`, `se vive bien`) and the pronominal `se` (`se quedó`, `se fue dando un portazo`) included: the treebank AnCora it learns from has six times more `se` of the passive than impersonal ones. Read `se_passives_per_sent` and `impersonal_se_per_sent` together rather than apart.
+    esSyntax seldom recognizes the impersonal `se` of an intransitive verb (`aquí se trabaja mucho`, `se vive bien`) and reads it as the `se` of the passive or of a pronominal verb: the treebank AnCora it learns from has six times more `se` of the passive than impersonal ones. A pronominal `se` (`se despierta`) is sometimes read as that of the passive too. Read `se_passives_per_sent` and `impersonal_se_per_sent` together rather than apart.
 
 === "Code"
 
@@ -629,7 +629,7 @@ The verb forms of `p_passive` are the words tagged `VERB`.
 === "Result"
 
     ```
-    (1.0, 0.0)
+    (0.5, 0.0)
     ```
 
 </div>

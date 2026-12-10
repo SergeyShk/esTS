@@ -104,8 +104,8 @@ def test_get_stats(ss):
 
 def test_get_stats_values(ss):
     stats = ss.get_stats()
-    assert stats["mean_dependency_distance"] == pytest.approx(43 / 18)
-    assert stats["tree_depth"] == 4
+    assert stats["mean_dependency_distance"] == pytest.approx(39 / 18)
+    assert stats["tree_depth"] == 4.5
     assert stats["clauses_per_sent"] == 2
     assert stats["p_complex_sents"] == 0.5
     assert stats["noun_verb_ratio"] == 0.6
@@ -117,7 +117,7 @@ def test_print_stats(ss, capsys):
     assert [cell.strip() for cell in out[0].split("|")] == ["Statistic", "Value"]
     assert set(out[1]) == {"-"}
     assert len(out) == len(SYNTAX_STATS_DESC) + 2
-    assert [cell.strip() for cell in out[2].split("|")] == ["Mean dependency distance", "2.39"]
+    assert [cell.strip() for cell in out[2].split("|")] == ["Mean dependency distance", "2.17"]
 
 
 def test_document_source(ss):

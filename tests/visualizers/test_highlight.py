@@ -178,7 +178,7 @@ def test_tree_layers_analyze_a_string_once(monkeypatch):
     monkeypatch.setattr(
         importlib.import_module("ests.visualizers.highlight"), "_annotate_text", annotate
     )
-    assert highlight(text).counts["passive"] == 2
+    assert highlight(text).counts["passive"] == 3
 
 
 @pytest.mark.parametrize(
@@ -208,7 +208,7 @@ def test_counts(ht):
 
 def test_counts_all_layers(doc):
     counts = highlight(doc, layers="all").counts
-    assert counts["passive"] == 2
+    assert counts["passive"] == 3
     assert counts["participle_clauses"] == 1
     assert counts["de_chains"] == 1
     assert counts["split_predicates"] == 1
@@ -400,8 +400,13 @@ def test_connectors_si_without_a_condition():
 
 def test_passive(doc):
     ht = highlight(doc, layers="passive")
-    assert spans(ht, "passive") == ["fue aprobado", "Se revisaron"]
-    assert [h.note for h in ht.highlights] == ["passive with ser, no agent", "passive with se"]
+    # esSyntax reads the impersonal se of se procedió as that of a passive
+    assert spans(ht, "passive") == ["fue aprobado", "Se revisaron", "se procedió"]
+    assert [h.note for h in ht.highlights] == [
+        "passive with ser, no agent",
+        "passive with se",
+        "passive with se",
+    ]
 
 
 def test_passive_with_an_agent():
