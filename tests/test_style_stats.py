@@ -245,11 +245,10 @@ def test_verbal_nouns(ss):
     nfd = [unicodedata.normalize("NFD", lemma) for lemma in ("revisión", "envío")]
     assert calc_verbal_nouns(nfd) == 100.0
     assert isnan(calc_verbal_nouns([]))
-    # revisión x2, nombramiento, comisión, votación, uso among the 14 nouns, decir of es decir
-    # among them
+    # revisión x2, nombramiento, comisión, votación, uso among the 13 nouns
     assert [noun for noun, _ in ss.nouns()].count("revisión") == 2
-    assert len(ss.nouns()) == 14
-    assert ss.verbal_nouns == pytest.approx(100 * 6 / 14)
+    assert len(ss.nouns()) == 13
+    assert ss.verbal_nouns == pytest.approx(100 * 6 / 13)
     assert StyleStats(parse_document(text)).verbal_nouns == ss.verbal_nouns
 
 

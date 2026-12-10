@@ -146,17 +146,17 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
     Example:
         >>> from ests.visualizers import highlight
         >>> text = (
-        ...     "Se procedió a la revisión del expediente en el marco del plan a la mayor "
-        ...     "brevedad. Sin embargo, el gato duerme."
+        ...     "La comisión procedió a la revisión del expediente en el marco del plan a "
+        ...     "la mayor brevedad. Sin embargo, el gato duerme."
         ... )
         >>> ht = highlight(text)
         >>> ht.counts
         {'long_sents': 0, 'complex_words': 1, 'passive': 0, 'de_chains': 0, 'split_predicates': 1, 'cliches': 2}
         >>> ht = highlight(text, layers=["cliches", "compound_prepositions"])
         >>> ht.highlights[0]
-        Highlight(start=3, end=13, layer='cliches', note='cliché: «proceder a»')
+        Highlight(start=12, end=22, layer='cliches', note='cliché: «proceder a»')
         >>> highlight(text, layers="parentheticals").to_html(legend=False, css=False)
-        '<div class="ests-highlight"><div class="ests-highlight-text">Se procedió ... <span class="ests-hl ests-hl-parentheticals" title="parenthetical expression: «sin embargo»">Sin embargo</span>, el gato duerme.</div></div>'
+        '<div class="ests-highlight"><div class="ests-highlight-text">La comisión procedió ... <span class="ests-hl ests-hl-parentheticals" title="parenthetical expression: «sin embargo»">Sin embargo</span>, el gato duerme.</div></div>'
 
     Arguments:
         source (str|Document): Data source (a string or a Document)

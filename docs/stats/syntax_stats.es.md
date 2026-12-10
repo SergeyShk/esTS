@@ -11,7 +11,7 @@ Excepciones:
 - `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`;
 - `SourceError` - una fuente sin palabras; un `Document` con análisis de dependencias pero sin las categorías gramaticales o los lemas.
 
-La clase extiende el `SyntaxStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) con la capa del español. Las relaciones son las de la anotación de [Universal Dependencies](https://universaldependencies.org/u/dep/) de los treebanks AnCora y GSD, con los que se entrena esSyntax, y las estadísticas valen lo que vale el análisis sintáctico: sobre los árboles de referencia del conjunto de prueba de [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) (UD 2.19), con los tokens de la referencia, las estadísticas del corpus se desvían menos de un 5 %, salvo la pasiva (`se_passives_per_sent` +46 %, `p_passive` +34 %) y el `se` impersonal (−69 %), que esSyntax [confunde](#se), así como los raros complementos directos antepuestos al verbo (`p_preverbal_objects` 0,85 % frente a 0,22 %), la longitud de las cláusulas de gerundio (−11 %), las cadenas de `de` (+6 %) y las cadenas más largas. Las cláusulas, la pasiva, las negaciones y los predicados escindidos siguen las reglas del español descritas en las tarjetas de las métricas, y esTS añade sus propias métricas de las cadenas de `de`, las cláusulas de gerundio y las oraciones con `se`. Las construcciones del estilo administrativo - la pasiva con `ser` y con `se`, las cláusulas de participio y de gerundio, las cadenas de `de`, los predicados escindidos - son aquellas contra las que advierten las guías de lenguaje claro en español. La tabla de `print_stats` toma las descripciones de `SYNTAX_STATS_DESC` de `ests.constants`.
+La clase extiende el `SyntaxStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/syntax_stats/) con la capa del español. Las relaciones son las de la anotación de [Universal Dependencies](https://universaldependencies.org/u/dep/) de los treebanks AnCora y GSD, con los que se entrena esSyntax, y las estadísticas valen lo que vale el análisis sintáctico: sobre los árboles de referencia del conjunto de prueba de [AnCora](https://github.com/UniversalDependencies/UD_Spanish-AnCora) (UD 2.19), con los tokens de la referencia, las estadísticas del corpus se desvían menos de un 5 %, salvo la pasiva (`se_passives_per_sent` +11 %, `p_passive` +9 %) y el `se` impersonal (−69 %), que esSyntax [confunde](#se), así como los raros complementos directos antepuestos al verbo (`p_preverbal_objects` 0,85 % frente a 0,22 %), la longitud de las cláusulas de participio (+8 %), la dispersión de las distancias de dependencia (`std_dependency_distance` −6 %), las cadenas de `de` (+7 %) y las cadenas más largas. Las cláusulas, la pasiva, las negaciones y los predicados escindidos siguen las reglas del español descritas en las tarjetas de las métricas, y esTS añade sus propias métricas de las cadenas de `de`, las cláusulas de gerundio y las oraciones con `se`. Las construcciones del estilo administrativo - la pasiva con `ser` y con `se`, las cláusulas de participio y de gerundio, las cadenas de `de`, los predicados escindidos - son aquellas contra las que advierten las guías de lenguaje claro en español. La tabla de `print_stats` toma las descripciones de `SYNTAX_STATS_DESC` de `ests.constants`.
 
 === "Código"
 
@@ -678,7 +678,7 @@ Las formas verbales de `p_passive` son las palabras etiquetadas `VERB`.
 `se_passives_per_sent` cuenta el `se` de la pasiva (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`) por oración, `impersonal_se_per_sent` el `se` de una oración impersonal (`expl:impers`, `SE_IMPERSONAL_DEP`: `se vive bien`, `aquí se trabaja mucho`), tal como los etiqueta el analizador. Un verbo con el `se` de la pasiva es también una forma pasiva de `p_passive`.
 
 !!! warning "Aviso"
-    esSyntax etiqueta muchos `se` sin sujeto propio como el `se` de la pasiva, incluidos el `se` impersonal de un verbo intransitivo (`aquí se trabaja mucho`, `se vive bien`) y el `se` pronominal (`se quedó`, `se fue dando un portazo`): en el treebank AnCora, del que aprende, el `se` de la pasiva es seis veces más frecuente que el impersonal. Lea `se_passives_per_sent` e `impersonal_se_per_sent` juntas y no por separado.
+    esSyntax apenas reconoce el `se` impersonal de un verbo intransitivo (`aquí se trabaja mucho`, `se vive bien`), que lee como pasivo o pronominal: en el treebank AnCora, del que aprende, el `se` pasivo es seis veces más frecuente que el impersonal. El `se` pasivo y el pronominal se confunden a veces (`el aumento se analizó`, `se secó el río`). Lea `se_passives_per_sent` e `impersonal_se_per_sent` juntas y no por separado.
 
 === "Código"
 
@@ -690,7 +690,7 @@ Las formas verbales de `p_passive` son las palabras etiquetadas `VERB`.
 === "Resultado"
 
     ```
-    (1.0, 0.0)
+    (0.5, 0.0)
     ```
 
 </div>

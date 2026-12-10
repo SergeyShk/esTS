@@ -114,7 +114,7 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
         >>> ss.n_sents, ss.n_words
         (2, 20)
         >>> round(ss.mean_dependency_distance, 2)
-        2.39
+        2.17
         >>> ss.c_deps["obl:agent"]
         1
 

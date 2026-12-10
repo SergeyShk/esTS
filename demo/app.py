@@ -136,12 +136,12 @@ EXAMPLES = {
     ),
     "Officialese": (
         "El proyecto, elaborado durante el verano, fue aprobado por el consejo sin debate. "
-        "El aumento de la eficiencia del uso de los recursos públicos se analizó, siguiendo "
+        "Se analizó el aumento de la eficiencia del uso de los recursos públicos, siguiendo "
         "las normas del reglamento. Los representantes de los ministerios regionales no "
         "consiguieron hacer una revisión conjunta de las cuestiones de financiación y de reparto "
         "de responsabilidades entre los organismos, puesto que cada uno de ellos defendía su "
-        "propia interpretación de las disposiciones del acuerdo. En el marco de la reunión se "
-        "procedió a la votación, y la decisión quedó aplazada hasta la próxima sesión.\n\n"
+        "propia interpretación de las disposiciones del acuerdo. En el marco de la reunión la "
+        "mesa procedió a la votación, y la decisión quedó aplazada hasta la próxima sesión.\n\n"
         "Como resultado de la reunión, se adoptó la decisión de llevar a cabo consultas "
         "adicionales con la participación de los representantes de los organismos interesados "
         "a efectos de la elaboración de una posición común sobre la cuestión del reparto de "

@@ -36,7 +36,7 @@ text = (
     "El informe elaborado por la comisión fue aprobado ayer. "
     "Se revisaron los expedientes, siendo necesario hacer una revisión del aumento de la "
     "eficiencia del uso de los recursos. "
-    "Sin embargo, a efectos del cobro se procedió al cierre a la mayor brevedad."
+    "Sin embargo, a efectos del cobro el juez procedió al cierre a la mayor brevedad."
 )
 gerund = (
     "Los técnicos revisaron el informe durante la mañana, analizando con cuidado los datos "
