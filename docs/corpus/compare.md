@@ -80,7 +80,7 @@ Galdós against Unamuno, three novels each from the [corpus of literature](../da
 
 Galdós has the richer vocabulary: the measures built on the number of distinct words - TTR and its transformations, MATTR, MTLD, the hapaxes - tell the authors apart with a delta near or above 0.9, while Yule's K, which weighs the frequent words, gives a medium effect (0.35), so the difference lies mostly in the rare vocabulary. His words and sentences are longer, with nearly twice as many gerunds among the verb forms. Unamuno writes in dialogue: two and a half times as many dashes and exclamation marks per 1000 words, and more negations. The cohesion tells them apart as well (`result.filter(like="cohesion_", axis=0)`): per 1000 words Unamuno opens more than three times as many sentences with a connector (`cohesion_connectors_inter`, 19 against 6) - about 2.3 times as many per sentence, his sentences being shorter - and he repeats more of the content words of a sentence in the next two (0.128 against 0.074). Part of the cohesion follows the length of the sentences: Spearman's ρ with `sents_mean` over the windows is 0.75 for Galdós and 0.71 for Unamuno for `cohesion_content_overlap_all`, the binary overlap of all the pairs of sentences, and -0.49 and -0.59 for the connectors opening a sentence, while the share of the content words repeated in the next two sentences is hardly tied to it (-0.08 and -0.16).
 
-The p-values take the 272 windows of six novels for independent (see the [warning](#statistics) below), and by the same test two novels of Galdós, *Marianela* and *Misericordia*, differ in 69 of the 210 features. The interval of the difference of the medians resamples whole novels and is the safer guide: for the length of a sentence it spans 3.3 to 6.7 words, where the windows alone would give 4.1 to 6.2.
+The p-values take the 272 windows of six novels for independent (see the [warning](#statistics) below), and by the same test two novels of Galdós, *Marianela* and *Misericordia*, differ in 68 of the 210 features. The interval of the difference of the medians resamples whole novels and is the safer guide: for the length of a sentence it spans 3.3 to 6.7 words, where the windows alone would give 4.1 to 6.2.
 
 ## Parameters
 
@@ -170,10 +170,10 @@ The syntactic features are among the default ones, with the prefix `syntax_`:
     ```
                                         median_Galdós  median_Unamuno  ci_low  ci_high  cohen_d  cliff_delta    auc  p_holm
     syntax_gerund_clauses_per_sent              0.169           0.057   0.092    0.127    1.489        0.839  0.920     0.0
-    syntax_complex_nominals_per_clause          0.835           0.503   0.250    0.373    1.226        0.721  0.861     0.0
+    syntax_complex_nominals_per_clause          0.835           0.503   0.250    0.373    1.227        0.723  0.861     0.0
     syntax_subtrees_per_sent                    6.763           4.552   1.555    2.887    0.930        0.652  0.826     0.0
     syntax_tree_depth                           3.967           3.000   0.761    1.154    1.021        0.650  0.825     0.0
-    syntax_mean_clause_len                      6.671           5.460   0.839    1.369    1.086        0.645  0.822     0.0
+    syntax_mean_clause_len                      6.656           5.460   0.818    1.369    1.089        0.646  0.823     0.0
     ```
 
 ## Comparison of feature tables { #compare_features }
