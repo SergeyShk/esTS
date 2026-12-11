@@ -101,6 +101,21 @@ def test_keyness_freq_dict_context(freq_dict):
     assert (by_texts["venir"], by_texts["vino"]) == (1, 1)
 
 
+def test_keyness_freq_dict_lemmatize(freq_dict):
+    """A target of lemmas is looked up as it is, where lemma_key would take a noun for a verb"""
+    assert [k.word for k in keyness(["cuenta"], freq_dict)] == ["contar"]
+    lemmas = keyness(["Cuenta", "2020"], freq_dict, lemmatize=False)
+    assert [k.word for k in lemmas] == ["cuenta"]
+    assert lemmas[0].freq_reference == pytest.approx(
+        freq_dict.word_ipm["cuenta"] * CORPUS_SIZE / 1e6
+    )
+    assert keyness("Me di cuenta.", freq_dict, lemmatize=False) == keyness(
+        ["Me", "di", "cuenta"], freq_dict, lemmatize=False
+    )
+    # Without the dictionary the words are compared as they are
+    assert keyness(target, reference, lemmatize=False) == keyness(target, reference)
+
+
 def test_keyness_against_the_frequency_dictionary_in_nfd(freq_dict):
     """The words of a text in NFD are those of the dictionary in NFC (fold_form)"""
     text = "El niño leyó el análisis de Tomás. Pasó un año."

@@ -36,6 +36,7 @@ def keyness(
     positive: bool = True,
     top_n: int | None = None,
     n: int = 1,
+    lemmatize: bool = True,
     messages: Mapping[str, str] | None = None,
 ) -> list[Keyword]:
     """
@@ -54,15 +55,16 @@ def keyness(
         A target text is split into the words of WordsExtractor, analyzed by
         esMorph in the context of its sentences. The reference may be a list of
         words, their frequencies (the size is their sum), FreqDict or a
-        FrequencyReference. Against FreqDict the target is to be word forms, not
-        lemmas, in their case and with the stop words kept (a name in lower case
-        may be read as another word in context: carolina - carolino); the forms
-        not made of the letters of WORD_PATTERN are left out, and both sides go
-        to keys by lemma_key, so the keywords are lemmas, some with the label of
-        another lemma (Tomás - tomar). The words of a text, or of every list of
-        words, take the lemma of their part of speech by esMorph in context
-        (vino de Rioja - vino, vino a casa - venir), a proper noun and the words
-        of frequencies the key of a word alone, to which the rows of the proper
+        FrequencyReference. Against FreqDict the target is to be word forms in
+        their case and with the stop words kept (a name in lower case may be read
+        as another word in context: carolina - carolino), or lemmas with
+        lemmatize=False, looked up in lower case as they are; the words not made
+        of the letters of WORD_PATTERN are left out, and the word forms go to keys
+        by lemma_key, so the keywords are lemmas, some with the label of another
+        lemma (Tomás - tomar). The words of a text, or of every list of words,
+        take the lemma of their part of speech by esMorph in context (vino de
+        Rioja - vino, vino a casa - venir), a proper noun and the words of
+        frequencies the key of a word alone, to which the rows of the proper
         nouns go. The reference frequency of a key is its ipm times CORPUS_SIZE;
         a word out of the dictionary gets its least frequency, an upper bound,
         so it may be a positive keyword but never a negative one
@@ -89,6 +91,7 @@ def keyness(
         top_n (int): Number of keywords; None - all of them
         n (int): Length of the n-grams of the words of every text, joined by
             underscores as the n-grams of WordsExtractor; 1 - the words
+        lemmatize (bool): Target of word forms, False - of lemmas (only with FreqDict)
         messages (dict[str, str]): Messages of the errors by key; None - MESSAGES of
             the core
 
@@ -132,10 +135,10 @@ def keyness(
                 f"corpora, not n={n}"
             )
         keys = None
-        if not isinstance(target, Mapping):
+        if lemmatize and not isinstance(target, Mapping):
             tags_of = context if context is not None else _target_tags(_target_texts(target))
             keys = _dictionary_keys(tags_of)
-        reference = _frequency_reference(reference, keys)
+        reference = _frequency_reference(reference, lemma_key if lemmatize else fold_form, keys)
     return anyts.corpus.keyness(
         target,
         reference,
@@ -193,15 +196,17 @@ def _dictionary_keys(
 
 
 def _frequency_reference(
-    freq_dict: FreqDict, keys: Callable[[Sequence[str]], list[str]] | None
+    freq_dict: FreqDict,
+    key: Callable[[str], str],
+    keys: Callable[[Sequence[str]], list[str]] | None,
 ) -> FrequencyReference:
     """The reference corpus of the frequency dictionary, as the docstring of keyness describes it"""
     size = float(CORPUS_SIZE)
     return FrequencyReference(
-        {key: ipm * size / 1e6 for key, ipm in freq_dict.word_ipm.items()},
+        {lemma: ipm * size / 1e6 for lemma, ipm in freq_dict.word_ipm.items()},
         size,
         freq_dict.min_ipm * size / 1e6,
-        lemma_key,
+        key,
         _is_dictionary_word,
         keys,
     )
