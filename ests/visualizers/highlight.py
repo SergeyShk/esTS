@@ -35,6 +35,7 @@ from ..constants import (
     CONNECTOR_CLASSES,
     CONNECTOR_KINDS,
     CONTEXT_BREAKS,
+    ENCLITICS,
     HIGHLIGHT_COMPLEX_SYL_FACTOR,
     HIGHLIGHT_DEFAULT_LAYERS,
     HIGHLIGHT_LAYER_ANNOTATIONS,
@@ -49,6 +50,7 @@ from ..constants import (
     OFFICIALESE_CLICHES,
     PARENTHETICALS,
     PASSIVE_AUX,
+    PREDICATIVE_OBJECT_VERBS,
     PREDICATIVE_VERBS,
     SE_PASSIVE_DEP,
     SET_OFF_PARENTHETICALS,
@@ -904,11 +906,13 @@ def is_anaphoric_mismo(word: TreeWord) -> bool:
         clause after a comma, as an argument (se archivó el mismo, la duración
         del mismo y el precio, contra la misma, que pone fin...), but not as the
         subject or the object after a verb of PREDICATIVE_VERBS by its lemma or
-        that of lemmatize, where it means the same one (no parecía la misma,
-        serás el mismo), right before que (el mismo que el año pasado) or before
-        a conjunction and an adjective or a determiner that shares its noun (de
-        la misma o distinta categoría), nor in the idiom en las mismas with a
-        verb of MISMO_IDIOM_VERBS (seguimos en las mismas). A parser may attach
+        that of lemmatize, or as the object after a verb of
+        PREDICATIVE_OBJECT_VERBS with a clitic pronoun, where it means the same
+        one (no parecía la misma, serás el mismo, no le creían el mismo), right
+        before que (el mismo que el año pasado) or before a conjunction and an
+        adjective or a determiner that shares its noun (de la misma o distinta
+        categoría), nor in the idiom en las mismas with a verb of
+        MISMO_IDIOM_VERBS (seguimos en las mismas). A parser may attach
         some of them to their article (en la misma hay oficinas): such a form
         counts when no noun, adjective, numeral or pronoun follows it in its
         sentence, an adjective whose noun disagrees with the form being a verb
@@ -945,16 +949,21 @@ def is_anaphoric_mismo(word: TreeWord) -> bool:
             return False
         # The head of a root is itself
         head = word.head or word
+        lemmas = {head.lemma or "", lemmatize(head.form.lower())}
         if (
             word.form.lower() == "mismas"
             and any(child.form.lower() == "en" for child in children)
-            and MISMO_IDIOM_VERBS & {head.lemma or "", lemmatize(head.form.lower())}
+            and MISMO_IDIOM_VERBS & lemmas
         ):
             return False
+        if head.index > word.index or _base_dep(word) not in ("nsubj", "obj"):
+            return True
+        if PREDICATIVE_VERBS & lemmas:
+            return False
         return not (
-            _base_dep(word) in ("nsubj", "obj")
-            and head.index < word.index
-            and PREDICATIVE_VERBS & {head.lemma or "", lemmatize(head.form.lower())}
+            _base_dep(word) == "obj"
+            and PREDICATIVE_OBJECT_VERBS & lemmas
+            and any(_is_object_clitic(child) for child in head.children)
         )
     head = word.head or word
     if children or head.index != word.index - 1 or head.form.lower() not in MISMO_ARTICLES:
@@ -964,6 +973,11 @@ def is_anaphoric_mismo(word: TreeWord) -> bool:
         None,
     )
     return following is None or not _is_nominal(following, word)
+
+
+def _is_object_clitic(word: TreeWord) -> bool:
+    """Whether a word is a clitic pronoun of a person, not the se of a pronominal or a passive verb"""
+    return word.upos == "PRON" and fold_form(word.form) in ENCLITICS and _base_dep(word) != "expl"
 
 
 def _is_nominal(word: TreeWord, form: TreeWord) -> bool:

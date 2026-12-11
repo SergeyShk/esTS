@@ -27,6 +27,7 @@ from .constants import (
     CONNECTOR_ONLY_AFTER,
     CONNECTOR_PARCELLATION,
     CONNECTOR_POS_EXTRA,
+    CONNECTOR_PREPOSITIONS,
     CONNECTOR_PRONOMINAL_VERBS,
     CONNECTOR_QUESTION_VERBS,
     CONNECTOR_SPLIT_BY_MARKS,
@@ -380,7 +381,8 @@ def is_connector_blocked(word: TreeWord) -> bool:
         object clitic, a direct object other than a dative, the subject of a
         passive with se or of constar (indíquelo si es necesario, lo veré si
         tengo tiempo, la solicitud se valorará si cumple); after a preposition
-        other than por (sobre si iría, en si misma); after an opening ¡, alone
+        other than those of CONNECTOR_PREPOSITIONS (sobre si iría, en si misma,
+        while hasta si es preciso is a condition); after an opening ¡, alone
         or with pero (¡Si ya te lo dije!, ¡Pero si es un folletín!); and in a
         clause coordinated with one whose si opens none (no sé si fue o si
         vino); a si after como or vaya is dropped by the matcher itself
@@ -413,8 +415,7 @@ def is_connector_blocked(word: TreeWord) -> bool:
     if opening.form == "¡" or _is_coordinated_question(word):
         return True
     if previous.upos == "ADP":
-        # por si opens a condition of a purpose (por si llueve)
-        return previous.form.lower() != "por"
+        return previous.form.lower() not in CONNECTOR_PREPOSITIONS
     if previous.upos in ("VERB", "AUX"):
         lemmas = {(previous.lemma or "").lower()}
     elif previous.upos in ("PROPN", "NOUN"):

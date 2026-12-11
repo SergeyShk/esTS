@@ -303,6 +303,8 @@ def test_de_chains_skip_punctuation():
         ("El proyecto es financiado por la Unión Europea", ["financiado"]),
         ("La casa está construida", []),
         ("Los niños juegan", []),
+        ("Su eslavismo era tan pronunciado que hasta profetizó la guerra", []),
+        ("No eran conocidos más que por sus versos", ["conocidos"]),
     ],
 )
 def test_passive(text, expected):
@@ -314,16 +316,16 @@ def test_passive(text, expected):
     [
         (["es", "financiado"], ["cop", "ROOT"], ["ser", "financiar"], True),
         (
-            ["soy", "tan", "aficionado"],
+            ["era", "tan", "pronunciado"],
             ["cop", "advmod", "ROOT"],
-            ["ser", "tan", "aficionar"],
+            ["ser", "tanto", "pronunciar"],
             False,
         ),
         (["es", "haber", "metido"], ["cop", "aux", "ROOT"], ["ser", "haber", "meter"], False),
         (
             ["fue", "muy", "criticada"],
             ["aux:pass", "advmod", "ROOT"],
-            ["ser", "muy", "criticar"],
+            ["ser", "mucho", "criticar"],
             True,
         ),
     ],
@@ -336,19 +338,6 @@ def test_passive_with_a_copula(forms, deps, lemmas, expected):
         forms, [last] * len(forms), deps, pos, lemmas, [""] * last + ["VerbForm=Part"]
     )
     assert is_passive(tree(document)[last]) is expected
-
-
-def test_passive_with_a_copula_and_más_que():
-    """más after the participle is no degree adverb of it (no eran conocidos más que por...)"""
-    document = parsed(
-        ["eran", "conocidos", "más"],
-        [1, 1, 1],
-        ["cop", "ROOT", "advmod"],
-        ["AUX", "VERB", "ADV"],
-        ["ser", "conocer", "más"],
-        ["", "VerbForm=Part", ""],
-    )
-    assert is_passive(tree(document)[1])
 
 
 @pytest.mark.parametrize(

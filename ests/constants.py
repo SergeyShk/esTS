@@ -291,7 +291,7 @@ AGENT_PREPOSITION = "por"
 # Auxiliary of the periphrastic passive (fue construida), the se of the passive
 # (se construyó la casa) and the se of an impersonal sentence (se vive bien)
 PASSIVE_AUX = "ser"
-# A participle under a copula with these adverbs is an adjective (soy tan aficionado)
+# A participle under a copula with these adverbs before it is an adjective (era tan pronunciado)
 DEGREE_ADVERBS = frozenset({"muy", "más", "tan", "menos", "bastante"})
 SE_PASSIVE_DEP = "expl:pass"
 SE_IMPERSONAL_DEP = "expl:impers"
@@ -672,6 +672,8 @@ CONNECTOR_QUESTION_VERBS = frozenset(
 CONNECTOR_OBJECT_CLITICS = ("lo", "la", "los", "las")
 CONNECTOR_DATIVE_CLITICS = frozenset({"le", "les"})
 CONNECTOR_PRONOMINAL_VERBS = frozenset({"preguntar"})
+# Prepositions after which si still opens a condition (por si llueve, hasta si es preciso)
+CONNECTOR_PREPOSITIONS = frozenset({"por", "hasta", "excepto", "salvo"})
 # Markers counted only at the start of a sentence or after these words (y encima llueve)
 CONNECTOR_ONLY_AFTER = {"encima": frozenset({"y", "e", "ni", "pero"})}
 # Markers not counted at the start of a sentence, where they open a reply (Pues bien...)
@@ -1315,13 +1317,10 @@ PREDICATIVE_VERBS = frozenset(
         "semejar",
         "permanecer",
         "resultar",
-        "creer",
-        "encontrar",
-        "hallar",
-        "ver",
-        "volver",
     }
 )
+# Verbs whose object after a clitic pronoun of theirs means the same one (no le creían el mismo)
+PREDICATIVE_OBJECT_VERBS = frozenset({"creer", "encontrar", "hallar", "ver", "volver"})
 # The idiom estar en las mismas, no headway, refers to nothing
 MISMO_IDIOM_VERBS = frozenset({"estar", "seguir", "quedar"})
 # Number of words from which a sentence is long, by the Spanish-language guides to plain language

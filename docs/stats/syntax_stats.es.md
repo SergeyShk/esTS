@@ -627,7 +627,7 @@ Comprueba si una palabra encabeza una cláusula de gerundio: un predicado en for
 is_passive(word)
 ```
 
-Comprueba si una palabra es una forma verbal pasiva: un verbo (`VERB`) que es un participio con el auxiliar `ser` (`PASSIVE_AUX`) como `aux` o `cop` - `la casa fue construida`, también cuando un analizador lee el auxiliar como cópula, `el proyecto es financiado`, salvo que el participio lleve delante un adverbio de grado (`DEGREE_ADVERBS`: `soy tan aficionado`) o `haber` (`es haberme metido`) - o que lleva el `se` de la pasiva (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`). Un participio que modifica a un sustantivo (`la casa construida por los obreros`) es en cambio una cláusula de participio.
+Comprueba si una palabra es una forma verbal pasiva: un verbo (`VERB`) que es un participio con el auxiliar `ser` (`PASSIVE_AUX`) como `aux` o `cop` - `la casa fue construida`, también cuando un analizador lee el auxiliar como cópula, `el proyecto es financiado`, salvo que el participio lleve delante un adverbio de grado (`DEGREE_ADVERBS`: `era tan pronunciado`) o `haber` (`es haberme metido`) - o que lleva el `se` de la pasiva (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`). Un participio que modifica a un sustantivo (`la casa construida por los obreros`) es en cambio una cláusula de participio.
 
 ``` {.python .signature}
 is_agentless(word)

@@ -760,7 +760,7 @@ def is_passive(word: TreeWord) -> bool:
         the passive (se construyó la casa). A participle that modifies a noun
         (la casa construida por los obreros) is a participial clause instead,
         and one with a copula and an adverb of DEGREE_ADVERBS before it or the
-        auxiliary haber is none (soy tan aficionado, es haberme metido)
+        auxiliary haber is none (era tan pronunciado, es haberme metido)
 
     Arguments:
         word (TreeWord): Word of the tree
@@ -782,7 +782,7 @@ def is_passive(word: TreeWord) -> bool:
         or (
             _base_dep(child) == "advmod"
             and child.index < word.index
-            and (child.lemma or "").lower() in DEGREE_ADVERBS
+            and fold_form(child.form) in DEGREE_ADVERBS
         )
         for child in word.children
     )

@@ -540,11 +540,13 @@ def test_is_connector_blocked():
         ("Si llueve y si hace frío, me quedo.", [False, False]),
         ("Hablaron sobre si iría. Lo hará por si llueve.", [True, False]),
         ("¡Pero si es un folletín! Pero si llueve, me quedo.", [True, False]),
+        ("Sabía traerlo al orden, y hasta si era preciso, obligarle a callar.", [False]),
+        ("El contrato se prorrogará, excepto si alguna de las partes lo denuncia.", [False]),
     ],
 )
 def test_is_connector_blocked_in_context(text, blocked):
-    """A si after decir, after a preposition but por, after ¡ with pero, or coordinated
-    with a blocked si opens no condition"""
+    """A si after decir, after a preposition of no condition, after ¡ with pero, or
+    coordinated with a blocked si opens no condition"""
     words = tree(parse_document(text))
     assert [is_connector_blocked(word) for word in words if word.form.lower() == "si"] == blocked
 

@@ -539,6 +539,11 @@ def test_split_predicates(doc):
         ("Se archivó el mismo y tres días después se notificó.", ["el mismo"]),
         ("Los socios no tomaron parte en las mismas.", ["las mismas"]),
         ("El mantenimiento del mismo y su reparación corresponden al titular.", ["del mismo"]),
+        ("Se recibió el expediente y se encuentra el mismo en tramitación.", ["el mismo"]),
+        ("Revisado el vehículo, se encontró el mismo en perfecto estado.", ["el mismo"]),
+        ("Recibido el escrito, vuelve el mismo al servicio de origen.", ["el mismo"]),
+        ("Se remitió el informe al pleno, que vio el mismo en la sesión.", ["el mismo"]),
+        ("Se recibió el recurso y se vio el mismo en la sesión del lunes.", ["el mismo"]),
         # The identity, the emphasis and the adjective are no anaphora
         ("Llegaron el mismo día.", []),
         ("Este informe es el mismo que enviaste ayer.", []),
