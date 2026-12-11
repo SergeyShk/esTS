@@ -18,6 +18,7 @@ from anyts.datasets import (
 
 from ..constants import DEFAULT_DATA_DIR, USER_AGENT
 from ..exceptions import DataFileError, DatasetNotFoundError, ParameterError
+from .spanish_literature import _fold_title
 
 NAME = "spanish_sonnets"
 VERSION = 1
@@ -198,7 +199,7 @@ class SpanishSonnets(Dataset):
             period (str): Period from PERIODS
             author (str): Author (the words of the name or the name with initials,
                 regardless of case and accents)
-            title (str): Title (a substring, regardless of case and accents)
+            title (str): Title (a substring, regardless of case, accents and punctuation)
             country (str): Country of birth (a substring of the name in Spanish,
                 regardless of case and accents)
             gender (str): Gender of the author, F or M
@@ -248,7 +249,7 @@ class SpanishSonnets(Dataset):
             period (str): Period from PERIODS
             author (str): Author (the words of the name or the name with initials,
                 regardless of case and accents)
-            title (str): Title (a substring, regardless of case and accents)
+            title (str): Title (a substring, regardless of case, accents and punctuation)
             country (str): Country of birth (a substring of the name in Spanish,
                 regardless of case and accents)
             gender (str): Gender of the author, F or M
@@ -340,7 +341,7 @@ class SpanishSonnets(Dataset):
             # A Spanish name is shortened by its last surname, so no middle word is skipped
             filters.append(name_filter("author", author, skip_middle=False))
         if title is not None:
-            filters.append(substring_filter("title", title))
+            filters.append(substring_filter("title", title, fold=_fold_title))
         if country is not None:
             filters.append(substring_filter("country", country))
         filters.extend(length_filters(min_len, max_len))

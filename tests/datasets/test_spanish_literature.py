@@ -271,6 +271,9 @@ def test_texts_are_clean(records):
         ({"author": "B. Pérez Galdós"}, 21),
         ({"author": "Galdós Benito"}, 21),
         ({"title": "NIEBLA"}, 1),
+        ({"title": "Cuentos de amor"}, 2),
+        ({"title": "Cuentos de amor, de locura y de muerte"}, 1),
+        ({"title": "De tal palo tal astilla"}, 1),
     ],
 )
 def test_filters(dataset, filters, expected):

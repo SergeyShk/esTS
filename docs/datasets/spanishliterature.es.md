@@ -236,7 +236,7 @@ Un archivo que no se puede descargar o que no pasa la suma de comprobación dos 
 | :-------- | :--- | :---------- | :---------- |
 | `genre` | `str` | `None` | Género: `prose`, `poems`, `drama` o `publicism` |
 | `author` | `str` | `None` | Autor: las palabras del nombre o el nombre con iniciales, sin distinguir mayúsculas ni tildes |
-| `title` | `str` | `None` | Título: una subcadena, sin distinguir mayúsculas ni tildes |
+| `title` | `str` | `None` | Título: una subcadena, sin distinguir mayúsculas, tildes ni signos de puntuación |
 | `country` | `str` | `None` | País: una subcadena del nombre en español, sin distinguir mayúsculas ni tildes |
 | `year_from` | `int` | `None` | Primer año de la primera publicación |
 | `year_to` | `int` | `None` | Último año de la primera publicación |

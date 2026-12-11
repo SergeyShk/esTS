@@ -226,6 +226,9 @@ def test_authors(dataset, records):
         # Not "Ángela de Mendoza": the first surname is not skipped
         ({"author": "A. Hurtado de Mendoza"}, 13),
         ({"title": "AMOR"}, 85),
+        # "Perdido ando , señora" of DISCO
+        ({"title": "Perdido ando, señora"}, 1),
+        ({"title": "¡Celos!"}, 18),
     ],
 )
 def test_filters(dataset, filters, expected):
