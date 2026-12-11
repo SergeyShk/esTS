@@ -98,7 +98,7 @@ El índice de la sílaba tónica de una palabra, contado desde cero como en [`sy
 | cualquier otra palabra lleva el acento en la última sílaba | pa-**pel**, re-**loj**, ro-**bots**, U-ru-**guay** |
 | un monosílabo lleva el acento en su única sílaba | rey, y |
 
-Las formas con pronombres enclíticos llevan la tilde según las mismas reglas (`dí-ga-me-lo`). En un adverbio en `-mente` y en un compuesto con guion el acento principal es el último de [`word_stresses`](#word_stresses) (`fá-cil-men-te` - 2).
+Las formas con pronombres enclíticos llevan la tilde según las mismas reglas (`dí-ga-me-lo`). En un adverbio en `-mente` y en un compuesto con guion el acento principal es el último de [`word_stresses`](#word_stresses) (`fá-cil-men-te` - 2). La palabra se toma fuera de contexto: una palabra átona en el habla (`de`, `que`) recibe un acento por las mismas reglas, mientras que las [estadísticas del verso](stats/verse_stats.md#algorithm) dejan átonas esas palabras.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |

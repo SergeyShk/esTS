@@ -177,6 +177,7 @@ WORDS = [
     # Compounds, foreign letters, case
     ("teórico-práctico", "te-ó-ri-co-prác-ti-co", [1, 4]),
     ("socio-económico", "so-cio-e-co-nó-mi-co", [0, 4]),
+    ("lógico-matemáticamente", "ló-gi-co-ma-te-má-ti-ca-men-te", [0, 5, 8]),
     ("d'Alcalà", "al-ca-là", [2]),
     ("François", "fran-çois", [0]),
     ("Björk", "björk", [0]),
@@ -222,6 +223,7 @@ def test_words(word, syllables, stresses):
         ("murciélago", "esdrújula"),
         ("teórico-práctico", "esdrújula"),
         ("dígamelo", "sobresdrújula"),
+        ("llévesemelo", "sobresdrújula"),
         ("sh", None),
     ],
 )
