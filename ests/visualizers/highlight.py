@@ -6,6 +6,7 @@ from collections.abc import Callable, Collection, Iterable, Sequence
 from itertools import islice
 from typing import TYPE_CHECKING
 
+import anyts.document
 import anyts.visualizers.highlight
 from anyts.constants import ALLITERATION_MIN_WORD_LEN, ALLITERATION_THRESHOLD, AUXILIARY_DEPS
 from anyts.document import TreeWord
@@ -633,7 +634,9 @@ def find_connector_highlights(
 
 def _blocked_words(doc: Document) -> Callable[[Word], bool]:
     """Whether no connector starts at a word of a document, by the position of its token"""
-    starts = frozenset(word.start for word in get_tree(doc).words if _is_connector_blocked(word))
+    # Without a parse the parts of speech block a connector, as in CohesionStats
+    tree = anyts.document.get_tree(doc)
+    starts = frozenset(word.start for word in tree.words if _is_connector_blocked(word))
     return lambda word: word.start in starts
 
 

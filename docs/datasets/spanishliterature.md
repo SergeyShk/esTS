@@ -17,7 +17,7 @@ By the country of the author (Juan Ruiz de Alarcón, born in Mexico, counts for 
 
 The texts are the transcriptions of [Project Gutenberg](https://www.gutenberg.org), cut to the text of the author: what the editors and the transcribers added (title pages, tables of contents, introductions, notes, footnotes, advertisements) and the markup of the transcription are removed, while the prologues, dedications and notes of the authors stay. Works in several volumes are joined in one text. The years are those of the first publication (`1605`-`1615` for the two parts of Don Quijote); the files are named after the numbers of the books of Project Gutenberg.
 
-The archive (19 MB) is kept in the repository of the library and downloaded once into the data directory.
+The archive (19 MB) is kept in the repository of the library and downloaded once into the data directory. The class, like the other datasets of esTS, inherits `Dataset` of `anyts.datasets`.
 
 ??? info "The 150 works"
 

@@ -53,7 +53,7 @@ jobs:
           ls deps
       - name: Check wheel install
         run: >-
-          uv run --isolated --no-project --find-links deps --with dist/*.whl python -c
+          uv run --isolated --no-project --find-links deps --with dist/*.whl python -P -c
           "import ests; from ests.lexical_stats import get_rank; get_rank('casa');
           ests.CohesionStats('El gato duerme. El gato come.').get_stats(); ests.StyleStats('El gato duerme.').get_stats();
           ests.SyntaxStats('El gato duerme.').get_stats()"

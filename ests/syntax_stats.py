@@ -334,7 +334,7 @@ def is_clause_head(word: TreeWord) -> bool:
         complements, or an infinitive clause (is_infinitive_clause: quiere
         salir). The form of a predicate (predicate_form) decides: a participle
         or a gerund is counted apart (llegando tarde, habiendo llegado tarde),
-        an infinitive under acl without a relative is no clause (el deseo de
+        an infinitive under acl, not acl:relcl, is no clause (el deseo de
         irse), and había llegado and estaba cantando are finite. A parataxis or
         a conj of the head of a clause counts only as a predicate
         (is_predicate), so that parentheticals such as por ejemplo are no

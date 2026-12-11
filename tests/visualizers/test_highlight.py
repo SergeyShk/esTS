@@ -14,7 +14,7 @@ from ests.constants import (
     HIGHLIGHT_LAYERS_DESC,
 )
 from ests.exceptions import ParameterError, SourceError, SourceTypeError
-from ests.utils import get_document, iter_text_words, parse_document
+from ests.utils import get_document, get_morph_analyzer, iter_text_words, parse_document
 from ests.visualizers import Highlight, HighlightedText, highlight
 from ests.visualizers.highlight import (
     calc_alliteration_runs,
@@ -384,6 +384,15 @@ def test_connectors_pos():
         for word, pos in zip(words, ["ADV", "VERB", "VERB", "VERB"], strict=True)
     ]
     assert find_connector_highlights(tagged, sents) == []
+
+
+def test_connectors_without_a_parse():
+    """A document without a parse blocks a connector by its part of speech, as CohesionStats"""
+    text = "¡Si ya te lo dije! No sé si vendrá. Sin embargo, llueve."
+    words = [Word(*word) for word in iter_text_words(text)]
+    doc = get_morph_analyzer().annotate(get_document(text))
+    highlights = find_connector_highlights(words, [Sent(0, len(text), len(words))], doc=doc)
+    assert [text[h.start : h.end] for h in highlights] == ["Sin embargo"]
 
 
 def test_connectors_si_without_a_condition():
