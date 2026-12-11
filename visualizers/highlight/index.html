@@ -2339,7 +2339,7 @@
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><code>rare_words</code></td>
-<td style="text-align: left;">Words with a lemma beyond the embedded top 10000; numbers, words with a hyphen or a digit and stopwords are not highlighted</td>
+<td style="text-align: left;">Words with a lemma beyond the embedded top 10000, as <code>p_beyond_top10000</code> counts them</td>
 <td style="text-align: left;"><a href="../../stats/lexical_stats/">LexicalStats</a></td>
 </tr>
 <tr>
@@ -2794,7 +2794,7 @@
 <h3 id="single-words">Single words<a class="headerlink" href="#single-words" title="Permanent link">&para;</a></h3>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_rare_words</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 </code></pre></div>
-<p>The layer <code>rare_words</code>: the words whose key (<a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a>) is beyond the 10,000 most frequent lemmas (<a href="../../stats/lexical_stats/#bands"><code>get_rank</code></a>), as <code>p_beyond_top10000</code> of <code>LexicalStats</code> counts them: by the lemma with the part of speech of the word, and a word tagged <code>PROPN</code> keeps its form. Only the words of two Spanish letters or more that are not stopwords are looked at.</p>
+<p>The layer <code>rare_words</code>: the words whose key (<a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a>) is beyond the 10,000 most frequent lemmas (<a href="../../stats/lexical_stats/#bands"><code>get_rank</code></a>), as <code>p_beyond_top10000</code> of <code>LexicalStats</code> counts them: by the lemma with the part of speech of the word, a word tagged <code>PROPN</code> keeping its form, without the numbers, the abbreviations with a period and the single letters.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_stopwords</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The layer <code>stopwords</code>: the words of <code>stopwords</code> in any case or, without the list, the stopwords of <a href="../../stats/style_stats/#academic_nausea"><code>is_stopword</code></a>.</p>
@@ -2860,9 +2860,9 @@
 <div class="signature highlight"><pre><span></span><code><span class="n">find_cliches</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">cliches</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sents</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The layer <code>cliches</code>: the phrases of <code>cliches</code>, of <code>OFFICIALESE_CLICHES</code> if not given, in their context as in <code>StyleStats</code> (<a href="../../stats/style_stats/#phrase_density"><code>is_cliche_in_context</code></a>): <code>sírvase</code> only before an infinitive of its sentence.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">find_parentheticals</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">find_parentheticals</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">sents</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>The layer <code>parentheticals</code>: the phrases of <code>PARENTHETICALS</code>.</p>
+<p>The layer <code>parentheticals</code>: the phrases of <code>PARENTHETICALS</code>; with the text, <code>francamente</code> and <code>naturalmente</code> only set off, as in <a href="../../stats/style_stats/#parentheticals"><code>StyleStats</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -2914,6 +2914,12 @@
 <td style="text-align: left;"><code>list[Sent]</code></td>
 <td style="text-align: left;"><code>None</code></td>
 <td style="text-align: left;">Sentences with their positions; without them the text is one sentence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Text of the words, for the punctuation marks between them</td>
 </tr>
 </tbody>
 </table>
@@ -3110,6 +3116,11 @@
 </tr>
 </tbody>
 </table>
+<p>Raises:</p>
+<ul>
+<li><code>SourceTypeError</code> - a <code>doc</code> that is not a <code>Document</code>;</li>
+<li><code>SourceError</code> - a <code>Document</code> without a dependency parse.</li>
+</ul>
 <div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Code</label><label for="__tabbed_9_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3146,7 +3157,7 @@
 <h3 id="anaphoric-mismo">Anaphoric el mismo<a class="headerlink" href="#anaphoric-mismo" title="Permanent link">&para;</a></h3>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_anaphoric_mismo</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p>Checks whether a word is an anaphoric <code>el mismo</code>: a form of <code>mismo</code> that heads a noun phrase of its own with its article (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>, <code>del</code>, <code>al</code>) and no other dependent but a conjunct and a clause after a comma, as an argument of a verb or a noun (<code>se archivó el mismo</code>, <code>la duración del mismo y el precio</code>, <code>contra la misma, que pone fin a la vía administrativa, cabe recurso</code>). The <a href="https://www.rae.es/dpd/mismo">Diccionario panhispánico de dudas</a> takes this use of the administrative and the journalistic style for unnecessary and suggests a demonstrative, a possessive or a personal pronoun instead (<code>su duración</code>, <code>dentro de ella</code>). The identity is no anaphora: <code>el mismo día</code>, <code>es el mismo</code>, <code>lo mismo</code>, <code>él mismo</code>, a form after <code>ser</code>, <code>estar</code>, <code>parecer</code>, <code>permanecer</code> or <code>resultar</code>, by its lemma or that of <code>ests.utils.lemmatize</code> (<code>no parecía la misma</code>, <code>siempre serás el mismo</code>), right before <code>que</code> (<code>el mismo que el año pasado</code>, while <code>del mismo, que...</code> is anaphoric) and before a conjunction and an adjective or a determiner other than an article or a possessive, which share its noun (<code>de la misma o superior categoría</code>, <code>a la misma u otra sede</code>). A word of a <code>Document</code> without a parse is none.</p>
+<p>Checks whether a word is an anaphoric <code>el mismo</code>: a form of <code>mismo</code> that heads a noun phrase of its own with its article (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>, <code>del</code>, <code>al</code>) and no other dependent but a conjunct and a clause after a comma, as an argument of a verb or a noun (<code>se archivó el mismo</code>, <code>la duración del mismo y el precio</code>, <code>contra la misma, que pone fin a la vía administrativa, cabe recurso</code>). The <a href="https://www.rae.es/dpd/mismo">Diccionario panhispánico de dudas</a> takes this use of the administrative and the journalistic style for unnecessary and suggests a demonstrative, a possessive or a personal pronoun instead (<code>su duración</code>, <code>dentro de ella</code>). The identity is no anaphora: <code>el mismo día</code>, <code>es el mismo</code>, <code>lo mismo</code>, <code>él mismo</code>, a form after a verb of <code>PREDICATIVE_VERBS</code>, by its lemma or that of <code>ests.utils.lemmatize</code> (<code>no parecía la misma</code>), the object of a verb of <code>PREDICATIVE_OBJECT_VERBS</code> with a clitic pronoun (<code>si te encuentro la misma</code>), <code>en las mismas</code> after <code>estar</code>, <code>seguir</code> or <code>quedar</code>, right before <code>que</code> (<code>el mismo que el año pasado</code>, while <code>del mismo, que...</code> is anaphoric) and before a conjunction and an adjective or a determiner other than an article or a possessive, which share its noun (<code>de la misma o superior categoría</code>, <code>a la misma u otra sede</code>). A word of a <code>Document</code> without a parse is none.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_anaphoric_mismo</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 </code></pre></div>
 <p>The layer <code>anaphoric_mismo</code>: every form of <code>is_anaphoric_mismo</code> with its article (<code>la misma</code>, <code>del mismo</code>), the fragment in the note.</p>
@@ -3174,6 +3185,11 @@
 </tr>
 </tbody>
 </table>
+<p>Raises:</p>
+<ul>
+<li><code>SourceTypeError</code> - a <code>doc</code> that is not a <code>Document</code>;</li>
+<li><code>SourceError</code> - a <code>Document</code> without a dependency parse.</li>
+</ul>
 <div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Code</label><label for="__tabbed_10_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">

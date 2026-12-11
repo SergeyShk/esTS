@@ -2340,7 +2340,7 @@
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><code>rare_words</code></td>
-<td style="text-align: left;">Palabras con un lema fuera del top 10000 incorporado; no se resaltan los números, las palabras con guion o con cifras ni las palabras vacías</td>
+<td style="text-align: left;">Palabras con un lema fuera del top 10000 incorporado, como las cuenta <code>p_beyond_top10000</code></td>
 <td style="text-align: left;"><a href="../../stats/lexical_stats/">LexicalStats</a></td>
 </tr>
 <tr>
@@ -2803,7 +2803,7 @@
 <h3 id="single-words">Palabras sueltas<a class="headerlink" href="#single-words" title="Permanent link">&para;</a></h3>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_rare_words</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 </code></pre></div>
-<p>La capa <code>rare_words</code>: las palabras cuya clave (<a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a>) queda fuera de los 10 000 lemas más frecuentes (<a href="../../stats/lexical_stats/#bands"><code>get_rank</code></a>), como las cuenta <code>p_beyond_top10000</code> de <code>LexicalStats</code>: por el lema con la categoría gramatical de la palabra, y una palabra etiquetada <code>PROPN</code> conserva su forma. Solo se miran las palabras de dos letras españolas o más que no son palabras vacías.</p>
+<p>La capa <code>rare_words</code>: las palabras cuya clave (<a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a>) queda fuera de los 10 000 lemas más frecuentes (<a href="../../stats/lexical_stats/#bands"><code>get_rank</code></a>), como las cuenta <code>p_beyond_top10000</code> de <code>LexicalStats</code>: por el lema con la categoría gramatical de la palabra, una palabra etiquetada <code>PROPN</code> conserva su forma, y sin los números, las abreviaturas con punto ni las letras sueltas.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_stopwords</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La capa <code>stopwords</code>: las palabras de <code>stopwords</code> sin distinguir mayúsculas y minúsculas o, sin la lista, las palabras vacías de <a href="../../stats/style_stats/#academic_nausea"><code>is_stopword</code></a>.</p>
@@ -2869,9 +2869,9 @@
 <div class="signature highlight"><pre><span></span><code><span class="n">find_cliches</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">cliches</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sents</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La capa <code>cliches</code>: las expresiones de <code>cliches</code>, de <code>OFFICIALESE_CLICHES</code> si no se da, en su contexto como en <code>StyleStats</code> (<a href="../../stats/style_stats/#phrase_density"><code>is_cliche_in_context</code></a>): <code>sírvase</code> solo ante un infinitivo de su oración.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">find_parentheticals</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">find_parentheticals</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">sents</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>La capa <code>parentheticals</code>: las expresiones de <code>PARENTHETICALS</code>.</p>
+<p>La capa <code>parentheticals</code>: las expresiones de <code>PARENTHETICALS</code>; con el texto, <code>francamente</code> y <code>naturalmente</code> solo aisladas, como en <a href="../../stats/style_stats/#parentheticals"><code>StyleStats</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -2923,6 +2923,12 @@
 <td style="text-align: left;"><code>list[Sent]</code></td>
 <td style="text-align: left;"><code>None</code></td>
 <td style="text-align: left;">Oraciones con sus posiciones; sin ellas el texto es una sola oración</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Texto de las palabras, para los signos de puntuación entre ellas</td>
 </tr>
 </tbody>
 </table>
@@ -3119,6 +3125,11 @@
 </tr>
 </tbody>
 </table>
+<p>Excepciones:</p>
+<ul>
+<li><code>SourceTypeError</code> - un <code>doc</code> que no es un <code>Document</code>;</li>
+<li><code>SourceError</code> - un <code>Document</code> sin análisis de dependencias.</li>
+</ul>
 <div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Código</label><label for="__tabbed_9_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3155,7 +3166,7 @@
 <h3 id="anaphoric-mismo">El mismo anafórico<a class="headerlink" href="#anaphoric-mismo" title="Permanent link">&para;</a></h3>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_anaphoric_mismo</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p>Comprueba si una palabra es un <code>el mismo</code> anafórico: una forma de <code>mismo</code> que encabeza un sintagma nominal propio con su artículo (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>, <code>del</code>, <code>al</code>) y sin otro dependiente que un conjunto y una cláusula tras una coma, como argumento de un verbo o de un sustantivo (<code>se archivó el mismo</code>, <code>la duración del mismo y el precio</code>, <code>contra la misma, que pone fin a la vía administrativa, cabe recurso</code>). El <a href="https://www.rae.es/dpd/mismo">Diccionario panhispánico de dudas</a> tiene por innecesario este uso del estilo administrativo y periodístico y propone en su lugar un demostrativo, un posesivo o un pronombre personal (<code>su duración</code>, <code>dentro de ella</code>). La identidad no es anáfora: <code>el mismo día</code>, <code>es el mismo</code>, <code>lo mismo</code>, <code>él mismo</code>, una forma tras <code>ser</code>, <code>estar</code>, <code>parecer</code>, <code>permanecer</code> o <code>resultar</code>, por su lema o el de <code>ests.utils.lemmatize</code> (<code>no parecía la misma</code>, <code>siempre serás el mismo</code>), justo ante <code>que</code> (<code>el mismo que el año pasado</code>, mientras que <code>del mismo, que...</code> es anafórico) y ante una conjunción y un adjetivo o un determinante que no es un artículo ni un posesivo, que comparten su sustantivo (<code>de la misma o superior categoría</code>, <code>a la misma u otra sede</code>). Una palabra de un <code>Document</code> sin análisis no lo es.</p>
+<p>Comprueba si una palabra es un <code>el mismo</code> anafórico: una forma de <code>mismo</code> que encabeza un sintagma nominal propio con su artículo (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>, <code>del</code>, <code>al</code>) y sin otro dependiente que un conjunto y una cláusula tras una coma, como argumento de un verbo o de un sustantivo (<code>se archivó el mismo</code>, <code>la duración del mismo y el precio</code>, <code>contra la misma, que pone fin a la vía administrativa, cabe recurso</code>). El <a href="https://www.rae.es/dpd/mismo">Diccionario panhispánico de dudas</a> tiene por innecesario este uso del estilo administrativo y periodístico y propone en su lugar un demostrativo, un posesivo o un pronombre personal (<code>su duración</code>, <code>dentro de ella</code>). La identidad no es anáfora: <code>el mismo día</code>, <code>es el mismo</code>, <code>lo mismo</code>, <code>él mismo</code>, una forma tras un verbo de <code>PREDICATIVE_VERBS</code>, por su lema o el de <code>ests.utils.lemmatize</code> (<code>no parecía la misma</code>), el complemento directo de un verbo de <code>PREDICATIVE_OBJECT_VERBS</code> con un pronombre clítico (<code>si te encuentro la misma</code>), <code>en las mismas</code> tras <code>estar</code>, <code>seguir</code> o <code>quedar</code>, justo ante <code>que</code> (<code>el mismo que el año pasado</code>, mientras que <code>del mismo, que...</code> es anafórico) y ante una conjunción y un adjetivo o un determinante que no es un artículo ni un posesivo, que comparten su sustantivo (<code>de la misma o superior categoría</code>, <code>a la misma u otra sede</code>). Una palabra de un <code>Document</code> sin análisis no lo es.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_anaphoric_mismo</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 </code></pre></div>
 <p>La capa <code>anaphoric_mismo</code>: cada forma de <code>is_anaphoric_mismo</code> con su artículo (<code>la misma</code>, <code>del mismo</code>), el fragmento en la nota.</p>
@@ -3183,6 +3194,11 @@
 </tr>
 </tbody>
 </table>
+<p>Excepciones:</p>
+<ul>
+<li><code>SourceTypeError</code> - un <code>doc</code> que no es un <code>Document</code>;</li>
+<li><code>SourceError</code> - un <code>Document</code> sin análisis de dependencias.</li>
+</ul>
 <div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Código</label><label for="__tabbed_10_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">

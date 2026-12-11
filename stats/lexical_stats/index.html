@@ -2565,7 +2565,7 @@ Share of abbreviations                           |   0.00
 <div class="arithmatex">\[
 \frac{\textrm{Number of words with a rank up to } N}{\textrm{Number of words}}
 \]</div>
-<p>This builds a frequency band profile in the manner of the Lexical Frequency Profile. The bands take the lower-case form of a proper noun: a proper noun whose form is a common lemma gets its rank (<code>Gobierno</code> 106), while the names and their inflected parts (<code>Madrid</code>, <code>Estados</code>) fall beyond the top 10000, so a text full of names has a greater share there.</p>
+<p>This builds a frequency band profile in the manner of the Lexical Frequency Profile. The bands take the lower-case form of a proper noun: a proper noun whose form is a common lemma gets its rank (<code>Gobierno</code> 106), while the names and their inflected parts (<code>Madrid</code>, <code>Estados</code>) fall beyond the top 10000, so a text full of names has a greater share there. The abbreviations with a period and the single letters outside the list (<code>D.</code>, <code>Sr.</code>, <code>x</code>) are in no band and out of the whole.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">get_rank</span><span class="p">(</span><span class="n">lemma</span><span class="p">)</span>
 </code></pre></div>
 <p>The rank of a lemma by the embedded list, <code>None</code> for a lemma outside the list; the lemma may be in any case. A lemma that is not a string, such as a word of a <code>Document</code> in place of its <code>lemma</code>, raises <code>SourceTypeError</code>.</p>

@@ -3758,7 +3758,7 @@ Ratio of nouns to verbs                                    |   2.67
 <p class="metric-meta"><code>p_passive</code> · <code>p_agentless_passive</code></p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_passive</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p>Checks whether a word is a passive verb form: a verb (<code>VERB</code>) that is a participle with the auxiliary <code>ser</code> (<code>PASSIVE_AUX</code>) as <code>aux</code> or <code>cop</code> - <code>la casa fue construida</code>, also when a parser reads the auxiliary as a copula, <code>el proyecto es financiado</code> - or that carries the <code>se</code> of the passive (<code>expl:pass</code>, <code>SE_PASSIVE_DEP</code>: <code>se construyó la casa</code>). A participle that modifies a noun (<code>la casa construida por los obreros</code>) is a participial clause instead.</p>
+<p>Checks whether a word is a passive verb form: a verb (<code>VERB</code>) that is a participle with the auxiliary <code>ser</code> (<code>PASSIVE_AUX</code>) as <code>aux</code> or <code>cop</code> - <code>la casa fue construida</code>, also when a parser reads the auxiliary as a copula, <code>el proyecto es financiado</code>, unless the participle has a degree adverb before it (<code>DEGREE_ADVERBS</code>: <code>era tan pronunciado</code>) or <code>haber</code> (<code>es haberme metido</code>) - or that carries the <code>se</code> of the passive (<code>expl:pass</code>, <code>SE_PASSIVE_DEP</code>: <code>se construyó la casa</code>). A participle that modifies a noun (<code>la casa construida por los obreros</code>) is a participial clause instead.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_agentless</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Checks whether a passive form has no agent: none of its dependents is one of <code>is_agent</code> - <code>la casa fue construida</code>, but not <code>la casa fue construida por los obreros</code>. A word that is no passive form (<code>is_passive</code>) gives <code>False</code>.</p>
@@ -3839,7 +3839,7 @@ Ratio of nouns to verbs                                    |   2.67
 </code></pre></div>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_light_verb</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_split_predicate_noun</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="n">verb</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_split_predicate_noun</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">verb</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The split predicates, pairs of a verb and a noun in the order of the words, replace a verb with a light verb and a noun: <code>hacer una revisión</code> instead of <code>revisar</code>. A light verb (<code>is_light_verb</code>) is a <code>VERB</code> with a lemma of <code>LIGHT_VERBS</code> - <code>hacer</code>, <code>dar</code>, <code>tomar</code>, <code>tener</code>, <code>poner</code>, <code>llevar</code>, <code>prestar</code>, <code>efectuar</code>, <code>realizar</code>, <code>proceder</code>, <code>proporcionar</code>, <code>ejercer</code>. Its nominal part (<code>is_split_predicate_noun</code>) is a <code>NOUN</code> whose lemma is derived from a verb, by the rule of the <a href="../style_stats/#verbal_nouns">verbal nouns</a> (<code>revisión</code>, <code>decisión</code>, <code>uso</code>), or one of the nouns of <code>SPLIT_PREDICATE_NOUNS</code> - <code>cabo</code>, <code>cargo</code>, <code>caso</code>, <code>comienzo</code>, <code>cuenta</code>, <code>efecto</code>, <code>fin</code>, <code>gala</code>, <code>hincapié</code>, <code>lugar</code>, <code>manifiesto</code>, <code>marcha</code>, <code>parte</code> - with a verb <code>verb</code> of its fixed expression (<code>llevar a cabo</code>, <code>tomar parte</code>, <code>poner de manifiesto</code>, <code>tener lugar</code>), so <code>poner en primer lugar la seguridad</code> is none. A verb takes one nominal part at most, preferred by relation in the order <code>compound</code>, <code>obj</code>, <code>nsubj</code> (only with the <code>se</code> of the passive: <code>se tomó la decisión</code>), <code>iobj</code>, <code>nmod</code>, <code>obl</code>. A complement with a preposition is the nominal part only in a fixed expression (<code>poner de manifiesto</code>) or with a verb of <code>PREPOSITIONAL_LIGHT_VERBS</code>, <code>proceder</code> (<code>se procedió a la votación</code>); the agent of a passive never is. The pairs found are in the attribute <code>split_predicates</code>.</p>
 <table>
@@ -3867,8 +3867,8 @@ Ratio of nouns to verbs                                    |   2.67
 <tr>
 <td style="text-align: left;"><code>verb</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
-<td style="text-align: left;">-</td>
-<td style="text-align: left;">Verb the noun depends on (<code>is_split_predicate_noun</code>)</td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Light verb (<code>is_split_predicate_noun</code>); without it the fixed expression is not checked</td>
 </tr>
 </tbody>
 </table>

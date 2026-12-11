@@ -2570,7 +2570,7 @@ Share of abbreviations                           |   0.00
 <div class="arithmatex">\[
 \frac{\textrm{Número de palabras con una posición hasta } N}{\textrm{Número de palabras}}
 \]</div>
-<p>Así se construye un perfil de bandas de frecuencia a la manera del Lexical Frequency Profile. Las bandas toman la forma en minúsculas de un nombre propio: un nombre propio cuya forma es un lema común recibe su posición (<code>Gobierno</code> 106), mientras que los nombres y sus partes flexionadas (<code>Madrid</code>, <code>Estados</code>) quedan fuera del top 10000, así que un texto lleno de nombres tiene una proporción mayor ahí.</p>
+<p>Así se construye un perfil de bandas de frecuencia a la manera del Lexical Frequency Profile. Las bandas toman la forma en minúsculas de un nombre propio: un nombre propio cuya forma es un lema común recibe su posición (<code>Gobierno</code> 106), mientras que los nombres y sus partes flexionadas (<code>Madrid</code>, <code>Estados</code>) quedan fuera del top 10000, así que un texto lleno de nombres tiene una proporción mayor ahí. Las abreviaturas con punto y las letras sueltas fuera de la lista (<code>D.</code>, <code>Sr.</code>, <code>x</code>) no están en ninguna banda ni en el total.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">get_rank</span><span class="p">(</span><span class="n">lemma</span><span class="p">)</span>
 </code></pre></div>
 <p>La posición de un lema según la lista integrada, <code>None</code> para un lema fuera de la lista; el lema puede ir en cualquier caja. Un lema que no es una cadena, como una palabra de un <code>Document</code> en lugar de su <code>lemma</code>, lanza <code>SourceTypeError</code>.</p>

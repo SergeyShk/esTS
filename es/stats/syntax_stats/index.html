@@ -3766,7 +3766,7 @@ Ratio of nouns to verbs                                    |   2.67
 <p class="metric-meta"><code>p_passive</code> · <code>p_agentless_passive</code></p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_passive</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p>Comprueba si una palabra es una forma verbal pasiva: un verbo (<code>VERB</code>) que es un participio con el auxiliar <code>ser</code> (<code>PASSIVE_AUX</code>) como <code>aux</code> o <code>cop</code> - <code>la casa fue construida</code>, también cuando un analizador lee el auxiliar como cópula, <code>el proyecto es financiado</code> - o que lleva el <code>se</code> de la pasiva (<code>expl:pass</code>, <code>SE_PASSIVE_DEP</code>: <code>se construyó la casa</code>). Un participio que modifica a un sustantivo (<code>la casa construida por los obreros</code>) es en cambio una cláusula de participio.</p>
+<p>Comprueba si una palabra es una forma verbal pasiva: un verbo (<code>VERB</code>) que es un participio con el auxiliar <code>ser</code> (<code>PASSIVE_AUX</code>) como <code>aux</code> o <code>cop</code> - <code>la casa fue construida</code>, también cuando un analizador lee el auxiliar como cópula, <code>el proyecto es financiado</code>, salvo que el participio lleve delante un adverbio de grado (<code>DEGREE_ADVERBS</code>: <code>era tan pronunciado</code>) o <code>haber</code> (<code>es haberme metido</code>) - o que lleva el <code>se</code> de la pasiva (<code>expl:pass</code>, <code>SE_PASSIVE_DEP</code>: <code>se construyó la casa</code>). Un participio que modifica a un sustantivo (<code>la casa construida por los obreros</code>) es en cambio una cláusula de participio.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_agentless</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si una forma pasiva no tiene agente: ninguna de sus dependientes es de <code>is_agent</code> - <code>la casa fue construida</code>, pero no <code>la casa fue construida por los obreros</code>. Una palabra que no es una forma pasiva (<code>is_passive</code>) da <code>False</code>.</p>
@@ -3848,7 +3848,7 @@ Ratio of nouns to verbs                                    |   2.67
 </code></pre></div>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_light_verb</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_split_predicate_noun</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="n">verb</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_split_predicate_noun</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">verb</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Los predicados escindidos, pares de un verbo y un sustantivo en el orden de las palabras, sustituyen un verbo por un verbo soporte y un sustantivo: <code>hacer una revisión</code> en lugar de <code>revisar</code>. Un verbo soporte (<code>is_light_verb</code>) es un <code>VERB</code> con un lema de <code>LIGHT_VERBS</code> - <code>hacer</code>, <code>dar</code>, <code>tomar</code>, <code>tener</code>, <code>poner</code>, <code>llevar</code>, <code>prestar</code>, <code>efectuar</code>, <code>realizar</code>, <code>proceder</code>, <code>proporcionar</code>, <code>ejercer</code>. Su parte nominal (<code>is_split_predicate_noun</code>) es un <code>NOUN</code> cuyo lema deriva de un verbo, según la regla de los <a href="../style_stats/#verbal_nouns">sustantivos deverbales</a> (<code>revisión</code>, <code>decisión</code>, <code>uso</code>), o uno de los sustantivos de <code>SPLIT_PREDICATE_NOUNS</code> - <code>cabo</code>, <code>cargo</code>, <code>caso</code>, <code>comienzo</code>, <code>cuenta</code>, <code>efecto</code>, <code>fin</code>, <code>gala</code>, <code>hincapié</code>, <code>lugar</code>, <code>manifiesto</code>, <code>marcha</code>, <code>parte</code> - con un verbo <code>verb</code> de su expresión fija (<code>llevar a cabo</code>, <code>tomar parte</code>, <code>poner de manifiesto</code>, <code>tener lugar</code>), de modo que <code>poner en primer lugar la seguridad</code> no lo es. Un verbo toma como mucho una parte nominal, preferida por relación en el orden <code>compound</code>, <code>obj</code>, <code>nsubj</code> (solo con el <code>se</code> de la pasiva: <code>se tomó la decisión</code>), <code>iobj</code>, <code>nmod</code>, <code>obl</code>. Un complemento con preposición es la parte nominal solo en una expresión fija (<code>poner de manifiesto</code>) o con un verbo de <code>PREPOSITIONAL_LIGHT_VERBS</code>, <code>proceder</code> (<code>se procedió a la votación</code>); el agente de una pasiva nunca lo es. Los pares hallados están en el atributo <code>split_predicates</code>.</p>
 <table>
@@ -3876,8 +3876,8 @@ Ratio of nouns to verbs                                    |   2.67
 <tr>
 <td style="text-align: left;"><code>verb</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
-<td style="text-align: left;">-</td>
-<td style="text-align: left;">Verbo del que depende el sustantivo (<code>is_split_predicate_noun</code>)</td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Verbo soporte (<code>is_split_predicate_noun</code>); sin él no se comprueba la expresión fija</td>
 </tr>
 </tbody>
 </table>
