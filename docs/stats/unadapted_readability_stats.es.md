@@ -131,9 +131,9 @@ Aquí ASL es el número medio de palabras por oración y ASW el número medio de
 `forcast` · Caylor et al., 1973
 { .metric-meta }
 
-<!-- core: stats/unadapted_readability_stats.md:calc_forcast f1c7568 -->
+<!-- core: stats/unadapted_readability_stats.md:calc_forcast 1375cf1 -->
 ``` {.python .signature}
-calc_forcast(n_monosyllable_words, n_words)
+calc_forcast(n_monosyllable_words, n_words, *, messages=None)
 ```
 
 El grado de Caylor et al. (1973) para textos técnicos: 20 menos la décima parte de las palabras monosílabas por cada 150 palabras, de 5 (todas las palabras monosílabas) a 20; `nan` sin palabras.
@@ -146,6 +146,7 @@ $$
 | :-------- | :--- | :------ | :---------- |
 | `n_monosyllable_words` | `int` | - | Número de palabras monosílabas |
 | `n_words` | `int` | - | Número de palabras |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un recuento que no es un entero no negativo y más palabras monosílabas que palabras lanzan `ParameterError`.
 
@@ -158,9 +159,9 @@ Un recuento que no es un entero no negativo y más palabras monosílabas que pal
 `linsear_write`
 { .metric-meta }
 
-<!-- core: stats/unadapted_readability_stats.md:calc_linsear_write fe19083 -->
+<!-- core: stats/unadapted_readability_stats.md:calc_linsear_write deb2005 -->
 ``` {.python .signature}
-calc_linsear_write(n_easy_words, n_hard_words, n_sents)
+calc_linsear_write(n_easy_words, n_hard_words, n_sents, *, messages=None)
 ```
 
 El grado de Linsear Write en la forma de textstat; la Lensear Write Formula de O'Hayre (1966) es otra fórmula, de las palabras monosílabas y las oraciones de una muestra de 100 palabras. Una palabra fácil, de dos sílabas como mucho, pesa 1 y una difícil 3; su suma por oración $r$ se divide entre 2 por encima de 20 y, en otro caso, pierde 2 antes de dividirse entre 2. Se calcula sobre todo el texto en lugar de una muestra de 100 palabras; `nan` sin oraciones.
@@ -174,6 +175,7 @@ $$
 | `n_easy_words` | `int` | - | Número de palabras de una o dos sílabas |
 | `n_hard_words` | `int` | - | Número de palabras de tres o más sílabas |
 | `n_sents` | `int` | - | Número de oraciones |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un recuento que no es un entero no negativo lanza `ParameterError`.
 
@@ -186,9 +188,9 @@ Un recuento que no es un entero no negativo lanza `ParameterError`.
 `powers_sumner_kearl` · [Powers et al., 1958](https://doi.org/10.1037/h0043254)
 { .metric-meta }
 
-<!-- core: stats/unadapted_readability_stats.md:calc_powers_sumner_kearl 700718e -->
+<!-- core: stats/unadapted_readability_stats.md:calc_powers_sumner_kearl 44f8797 -->
 ``` {.python .signature}
-calc_powers_sumner_kearl(n_syllables, n_words, n_sents)
+calc_powers_sumner_kearl(n_syllables, n_words, n_sents, *, messages=None)
 ```
 
 El nuevo cálculo de la fórmula de Flesch de Powers, Sumner y Kearl (1958) como grado, para textos de primaria; `nan` sin palabras o sin oraciones.
@@ -202,6 +204,7 @@ $$
 | `n_syllables` | `int` | - | Número de sílabas |
 | `n_words` | `int` | - | Número de palabras |
 | `n_sents` | `int` | - | Número de oraciones |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un recuento que no es un entero no negativo lanza `ParameterError`.
 
@@ -214,9 +217,9 @@ Un recuento que no es un entero no negativo lanza `ParameterError`.
 `eflaw` · McAlpine, 2005
 { .metric-meta }
 
-<!-- core: stats/unadapted_readability_stats.md:calc_eflaw d9e0be5 -->
+<!-- core: stats/unadapted_readability_stats.md:calc_eflaw d4956e0 -->
 ``` {.python .signature}
-calc_eflaw(n_mini_words, n_words, n_sents)
+calc_eflaw(n_mini_words, n_words, n_sents, *, messages=None)
 ```
 
 La puntuación de McAlpine (2005) para los lectores del inglés como lengua extranjera: las palabras y las minipalabras, de una a tres letras (`mini_word_letters`), por oración; 20 o menos es muy fácil, 30 o más, confuso. `nan` sin oraciones.
@@ -230,6 +233,7 @@ $$
 | `n_mini_words` | `int` | - | Número de palabras de una a tres letras |
 | `n_words` | `int` | - | Número de palabras |
 | `n_sents` | `int` | - | Número de oraciones |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un recuento que no es un entero no negativo lanza `ParameterError`.
 
@@ -242,9 +246,9 @@ Un recuento que no es un entero no negativo lanza `ParameterError`.
 `wiener_sachtextformel_1` · `wiener_sachtextformel_2` · `wiener_sachtextformel_3` · `wiener_sachtextformel_4` · Bamberger y Vanecek, 1984
 { .metric-meta }
 
-<!-- core: stats/unadapted_readability_stats.md:calc_wiener_sachtextformel 98b62e9 -->
+<!-- core: stats/unadapted_readability_stats.md:calc_wiener_sachtextformel d1a7415 -->
 ``` {.python .signature}
-calc_wiener_sachtextformel(n_complex, n_long_words, n_monosyllable_words, n_words, n_sents, *, variant=1)
+calc_wiener_sachtextformel(n_complex, n_long_words, n_monosyllable_words, n_words, n_sents, *, variant=1, messages=None)
 ```
 
 Las cuatro fórmulas de Bamberger y Vanecek (1984) para textos de no ficción en alemán, un grado de 4 a 15, según los porcentajes de palabras de tres o más sílabas (MS), de más de seis letras (IW) y de una sílaba (ES) y la longitud media de la oración (SL); `nan` sin palabras o sin oraciones. Una variante que no es un entero de 1 a 4 lanza `ParameterError`.
@@ -261,6 +265,7 @@ $$
 | `n_words` | `int` | - | Número de palabras |
 | `n_sents` | `int` | - | Número de oraciones |
 | `variant` | `int` | `1` | Variante de la fórmula, de 1 a 4 |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un recuento que no es un entero no negativo lanza `ParameterError`.
 
@@ -273,9 +278,9 @@ Un recuento que no es un entero no negativo lanza `ParameterError`.
 `dickes_steiwer` · Dickes y Steiwer, 1977
 { .metric-meta }
 
-<!-- core: stats/unadapted_readability_stats.md:calc_dickes_steiwer e11c627 -->
+<!-- core: stats/unadapted_readability_stats.md:calc_dickes_steiwer 4833ea8 -->
 ``` {.python .signature}
-calc_dickes_steiwer(n_letters, n_words, n_sents, n_types)
+calc_dickes_steiwer(n_letters, n_words, n_sents, n_types, *, messages=None)
 ```
 
 La fórmula corta de Dickes y Steiwer (1977) para el alemán, tal como la dan Bamberger y Vanecek (1984), según las letras por palabra, las palabras por oración y la proporción de lexemas entre las palabras (TTR), sin sílabas; un valor mayor indica un texto más fácil. `nan` sin palabras o sin oraciones. Esa proporción baja con la longitud de un texto, así que se comparan los valores de textos de igual longitud.
@@ -290,6 +295,7 @@ $$
 | `n_words` | `int` | - | Número de palabras |
 | `n_sents` | `int` | - | Número de oraciones |
 | `n_types` | `int` | - | Número de palabras distintas |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un recuento que no es un entero no negativo lanza `ParameterError`.
 
@@ -302,9 +308,9 @@ Un recuento que no es un entero no negativo lanza `ParameterError`.
 `gulpease` · Lucisano y Piemontese, 1988
 { .metric-meta }
 
-<!-- core: stats/unadapted_readability_stats.md:calc_gulpease 837f4d6 -->
+<!-- core: stats/unadapted_readability_stats.md:calc_gulpease 7291f07 -->
 ``` {.python .signature}
-calc_gulpease(n_letters, n_words, n_sents)
+calc_gulpease(n_letters, n_words, n_sents, *, messages=None)
 ```
 
 El índice de Lucisano y Piemontese (1988) para el italiano, por letras en lugar de sílabas: cerca de 0 para los textos más difíciles y de 100 para los más fáciles, más allá de esos valores para los textos extremos; por debajo de 80 un texto es difícil para un lector de primaria, por debajo de 40 para un lector con estudios secundarios. `nan` sin palabras.
@@ -318,6 +324,7 @@ $$
 | `n_letters` | `int` | - | Número de letras de las palabras |
 | `n_words` | `int` | - | Número de palabras |
 | `n_sents` | `int` | - | Número de oraciones |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un recuento que no es un entero no negativo lanza `ParameterError`.
 
@@ -330,9 +337,9 @@ Un recuento que no es un entero no negativo lanza `ParameterError`.
 `fucks` · Fucks, 1955
 { .metric-meta }
 
-<!-- core: stats/unadapted_readability_stats.md:calc_fucks 17d3ed9 -->
+<!-- core: stats/unadapted_readability_stats.md:calc_fucks 8ca009a -->
 ``` {.python .signature}
-calc_fucks(n_syllables, n_sents)
+calc_fucks(n_syllables, n_sents, *, messages=None)
 ```
 
 La característica de estilo de Fucks (1955): la longitud media de la palabra en sílabas por la longitud media de la oración en palabras, es decir, las sílabas por oración; `nan` sin oraciones.
@@ -345,6 +352,7 @@ $$
 | :-------- | :--- | :------ | :---------- |
 | `n_syllables` | `int` | - | Número de sílabas |
 | `n_sents` | `int` | - | Número de oraciones |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un recuento que no es un entero no negativo lanza `ParameterError`.
 
@@ -357,9 +365,9 @@ Un recuento que no es un entero no negativo lanza `ParameterError`.
 `strain_index` · Nathaniel, 2009
 { .metric-meta }
 
-<!-- core: stats/unadapted_readability_stats.md:calc_strain_index 8373447 -->
+<!-- core: stats/unadapted_readability_stats.md:calc_strain_index ae2c57d -->
 ``` {.python .signature}
-calc_strain_index(n_syllables, n_sents)
+calc_strain_index(n_syllables, n_sents, *, messages=None)
 ```
 
 El índice de Nathaniel (2009): las sílabas de tres oraciones divididas entre 10, aquí las de tres oraciones de media en todo el texto, con lo que es 0,3 veces el índice de Fucks; `nan` sin oraciones.
@@ -372,6 +380,7 @@ $$
 | :-------- | :--- | :------ | :---------- |
 | `n_syllables` | `int` | - | Número de sílabas |
 | `n_sents` | `int` | - | Número de oraciones |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un recuento que no es un entero no negativo lanza `ParameterError`.
 
@@ -384,9 +393,9 @@ Un recuento que no es un entero no negativo lanza `ParameterError`.
 `elf` · [Fang, 1966](https://doi.org/10.1080/08838156609363529)
 { .metric-meta }
 
-<!-- core: stats/unadapted_readability_stats.md:calc_elf 59941bf -->
+<!-- core: stats/unadapted_readability_stats.md:calc_elf f0b93c1 -->
 ``` {.python .signature}
-calc_elf(n_syllables, n_syllabic_words, n_sents)
+calc_elf(n_syllables, n_syllabic_words, n_sents, *, messages=None)
 ```
 
 La fórmula de Fang (1966) para textos leídos en voz alta: las sílabas que pasan de una por palabra, por oración, sin que una palabra sin sílabas (un número) añada ninguna; 12 o menos es fácil de escuchar. `nan` sin oraciones.
@@ -400,6 +409,7 @@ $$
 | `n_syllables` | `int` | - | Número de sílabas |
 | `n_syllabic_words` | `int` | - | Número de palabras de una o más sílabas |
 | `n_sents` | `int` | - | Número de oraciones |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un recuento que no es un entero no negativo lanza `ParameterError`.
 
@@ -412,9 +422,9 @@ Un recuento que no es un entero no negativo lanza `ParameterError`.
 `wheeler_smith` · Wheeler y Smith, 1954
 { .metric-meta }
 
-<!-- core: stats/unadapted_readability_stats.md:calc_wheeler_smith 7c17af5 -->
+<!-- core: stats/unadapted_readability_stats.md:calc_wheeler_smith 736dd08 -->
 ``` {.python .signature}
-calc_wheeler_smith(n_polysyllable_words, n_sents)
+calc_wheeler_smith(n_polysyllable_words, n_sents, *, messages=None)
 ```
 
 El índice de Wheeler y Smith (1954) para textos de primaria: la longitud media de la oración por la proporción de palabras de dos o más sílabas, por 10: diez veces el número de esas palabras por oración; cuenta oraciones donde el original cuenta unidades terminadas por cualquier signo final. `nan` sin oraciones.
@@ -427,6 +437,7 @@ $$
 | :-------- | :--- | :------ | :---------- |
 | `n_polysyllable_words` | `int` | - | Número de palabras de dos o más sílabas |
 | `n_sents` | `int` | - | Número de oraciones |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Un recuento que no es un entero no negativo lanza `ParameterError`.
 

@@ -3,8 +3,9 @@ from __future__ import annotations
 import functools
 from collections.abc import Callable, Iterable, Iterator
 from functools import lru_cache
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
+import anyts.document
 import esmorph
 import essyntax
 from anyseg import Document, Segmenter
@@ -20,7 +21,10 @@ from anyts.utils import (
 )
 
 from .constants import VERBAL_NOUN_LEMMAS, VERBAL_NOUN_SUFFIXES
-from .exceptions import SourceTypeError
+from .exceptions import SourceError, SourceTypeError
+
+if TYPE_CHECKING:
+    from anyts.document import Tree
 
 # The segmenter of Spanish into tokens and sentences
 SEGMENTER = Segmenter("es")
@@ -269,6 +273,35 @@ def _copy_tokens(document: Document) -> Document:
         [token.end for token in tokens],
         sentence_starts=starts,
     )
+
+
+def get_tree(document: Document) -> Tree:
+    """
+    Getting the dependency tree of a document
+
+    Description:
+        The tree of the document of the anyTS core (anyts.document.get_tree) when
+        the document has a dependency parse; an empty document has an empty tree
+
+    Arguments:
+        document (Document): Document of anySeg with a dependency parse (parse_document)
+
+    Returns:
+        Tree: Tree of the document
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
+
+    Example:
+        >>> from ests.utils import get_tree, parse_document
+        >>> [(word.form, word.deprel) for word in get_tree(parse_document("El gato duerme.")).words]
+        [('El', 'det'), ('gato', 'nsubj'), ('duerme', 'root'), ('.', 'punct')]
+    """
+    tree = anyts.document.get_tree(document)
+    if tree.words and not any(document.column("deprel")):
+        raise SourceError(f"{MESSAGES['no_parse']}, for example from parse_document")
+    return tree
 
 
 def _check_text(text: object) -> None:

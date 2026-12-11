@@ -32,5 +32,3 @@ Cuadernos de Jupyter en el directorio [examples/](https://github.com/SergeyShk/e
 uv sync --group examples
 uv run jupyter lab examples/
 ```
-
-`make notebooks` vuelve a ejecutar todos los cuadernos, escribe las salidas en los archivos y quita los metadatos de la ejecución; un workflow los ejecuta cada semana y falla cuando cambia una salida de texto.

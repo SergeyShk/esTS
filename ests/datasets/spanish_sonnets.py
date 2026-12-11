@@ -337,7 +337,8 @@ class SpanishSonnets(Dataset):
                 raise ParameterError(f"Unknown gender {gender}, expected one of {GENDERS}")
             filters.append(lambda record: record["gender"] == gender)
         if author is not None:
-            filters.append(name_filter("author", author))
+            # A Spanish name is shortened by its last surname, so no middle word is skipped
+            filters.append(name_filter("author", author, skip_middle=False))
         if title is not None:
             filters.append(substring_filter("title", title))
         if country is not None:

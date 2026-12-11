@@ -6,7 +6,7 @@ BasicStats(source, *, sents_extractor=None, words_extractor=None, normalize=Fals
 
 --8<-- "stats/basic_stats.md:BasicStats"
 
-The class extends the `BasicStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/basic_stats/) core with the hooks of Spanish: the syllables of a word are counted by [`count_syllables`](../syllables.md#count_syllables), and a string is segmented by anySeg (`ests.utils.get_document`), as in the Spanish [`SentsExtractor`](../extractors/sentences.md) and [`WordsExtractor`](../extractors/words.md). The ordinal indicators `º` and `ª` are letters (`3.º` is a one-letter word). A document of [`parse_document`](syntax_stats.md#parse_document) has the words and the sentences of its string. The statistics are computed when the object is created.
+The class extends the `BasicStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/basic_stats/) core with the hooks of Spanish: the syllables of a word are counted by [`count_syllables`](../syllables.md#count_syllables), and a string is segmented by anySeg (`ests.utils.get_document`), as in the Spanish [`SentsExtractor`](../extractors/sentences.md) and [`WordsExtractor`](../extractors/words.md). The ordinal indicators `º` and `ª` are letters (`3.º` is a one-letter word). A document of [`parse_document`](syntax_stats.md#parse_document) has the words and the sentences of its string. The statistics are computed when the object is created; the `print_stats` table has the English descriptions of the core, `anyts.constants.BASIC_STATS_DESC`.
 
 === "Code"
 

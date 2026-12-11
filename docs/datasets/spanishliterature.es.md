@@ -17,7 +17,7 @@ Por el país del autor (Juan Ruiz de Alarcón, nacido en México, cuenta para M�
 
 Los textos son las transcripciones del [Proyecto Gutenberg](https://www.gutenberg.org), recortadas al texto del autor: se quita lo que añadieron los editores y los transcriptores (portadas, índices, introducciones, notas, notas al pie, anuncios) y el marcado de la transcripción, mientras que los prólogos, las dedicatorias y las notas de los autores se quedan. Las obras en varios tomos se unen en un solo texto. Los años son los de la primera publicación (`1605`-`1615` para las dos partes del Quijote); los ficheros llevan los números de los libros del Proyecto Gutenberg.
 
-El archivo (19 MB) se guarda en el repositorio de la biblioteca y se descarga una vez en el directorio de datos.
+El archivo (19 MB) se guarda en el repositorio de la biblioteca y se descarga una vez en el directorio de datos. La clase, como los demás conjuntos de datos de esTS, hereda `Dataset` de `anyts.datasets`.
 
 ??? info "Las 150 obras"
 

@@ -63,7 +63,7 @@ wheels = [
 
 [[package]]
 name = "anyts"
-version = "1.0.0.dev15"
+version = "1.0.0.dev18"
 source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "anyseg" },
@@ -73,9 +73,9 @@ dependencies = [
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/68/99/10d200967b899e2e74f597cb16bf9e2e8d315952fef8a86a5de8e27e2507/anyts-1.0.0.dev15.tar.gz", hash = "sha256:790a80315f3aa69cade4f134bfbaee42ac31db31456b873d48d72d800d02f28b", size = 223252, upload-time = "2026-12-08T01:23:53.618Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/97/04/95c9f8d162eedefdca096ac705c0ae42d0e1b016c90e32d3f1cd8751944e/anyts-1.0.0.dev18.tar.gz", hash = "sha256:7a6c188c439d29100c3bc7aa56e12a0a3692d59f80af964a7a7b413e08a8cbcf", size = 225332, upload-time = "2026-12-11T01:06:18.554Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/74/81/8580a8fc52e957d4dbd6cac226d551cd24c8b4ca05778bd36d0fb0f88cba/anyts-1.0.0.dev15-py3-none-any.whl", hash = "sha256:3fd609c73348b65a72a30693f9b43d337fbbba6576ede70cb0121a05fe4447cd", size = 249638, upload-time = "2026-12-08T01:23:52.159Z" },
+    { url = "https://test-files.pythonhosted.org/packages/50/b2/8215174ef75de82c6c3daea04aad85830f15a520b643df9acf95a5d98c66/anyts-1.0.0.dev18-py3-none-any.whl", hash = "sha256:ed01341bda7f8ab8a27862bf7c3af66839f54dbff7a0063934072f4be55f8579", size = 252056, upload-time = "2026-12-11T01:06:16.676Z" },
 ]
 
 [package.optional-dependencies]
@@ -2833,7 +2833,7 @@ wheels = [
 
 [[package]]
 name = "pyests"
-version = "1.0.0.dev10"
+version = "1.0.0.dev11"
 source = { editable = "." }
 dependencies = [
     { name = "anyseg" },
@@ -2891,7 +2891,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "anyseg", specifier = ">=0.6.0.dev7,<0.7", index = "https://test.pypi.org/simple/" },
-    { name = "anyts", specifier = ">=1.0.0.dev15,<1.1", index = "https://test.pypi.org/simple/" },
+    { name = "anyts", specifier = ">=1.0.0.dev18,<1.1", index = "https://test.pypi.org/simple/" },
     { name = "anyts", extras = ["viz"], marker = "extra == 'viz'", index = "https://test.pypi.org/simple/" },
     { name = "esmorph", specifier = ">=0.8.0.dev6,<0.9", index = "https://test.pypi.org/simple/" },
     { name = "essyntax", specifier = ">=0.3.0.dev4,<0.4", index = "https://test.pypi.org/simple/" },

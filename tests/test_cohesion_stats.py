@@ -16,10 +16,10 @@ from ests.cohesion_stats import (
 from ests.constants import (
     COHESION_STATS_DESC,
     CONNECTOR_CLASSES,
+    CONNECTOR_KINDS,
     CONNECTOR_PARCELLATION,
     CONNECTOR_SPLIT_BY_MARKS,
     CONNECTOR_SUBORDINATORS,
-    CONNECTOR_TYPES,
 )
 from ests.exceptions import ParameterError, SourceError, SourceTypeError
 from ests.utils import get_document, parse_document
@@ -259,7 +259,7 @@ def test_load_connectors():
     assert len(connectors) == 273
     assert connectors["sin embargo"] == ("adversative", "secondary")
     assert all(cls in CONNECTOR_CLASSES for cls, _ in connectors.values())
-    assert all(kind in CONNECTOR_TYPES for _, kind in connectors.values())
+    assert all(kind in CONNECTOR_KINDS for _, kind in connectors.values())
 
 
 def test_load_connectors_cached():

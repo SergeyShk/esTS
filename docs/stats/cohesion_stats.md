@@ -447,21 +447,21 @@ Searches a sentence for connectors with the `find` method of `SpanishConnectorMa
 ## Word features { #token_info }
 
 ``` {.python .signature}
-token_info(token)
+token_info(word)
 ```
 
 The features of a word of the tree (`TreeWord` of the [anyTS](https://sergeyshk.github.io/anyTS/document/) core) for the cohesion statistics by its Universal Dependencies annotation, after the table of the classes of words: a `WordInfo` named tuple with `lemma` (the lemma of the word in lower case), `noun`, `pronoun`, `demonstrative`, `argument`, `content`, `tense` and `mood` (the first value of `Tense` and of `Mood`, `None` without it). [`LexicalStats`](lexical_stats.md) takes its content words from it.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `token` | `TreeWord` | - | Word of the tree |
+| `word` | `TreeWord` | - | Word of the tree |
 
 === "Code"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
     from ests.cohesion_stats import token_info
+    from ests.utils import get_tree
 
     words = get_tree(parse_document("Mi hermano miraba este libro.")).words
     token_info(words[2])
@@ -478,21 +478,21 @@ The features of a word of the tree (`TreeWord` of the [anyTS](https://sergeyshk.
 ## Blocked connectors { #is_connector_blocked }
 
 ``` {.python .signature}
-is_connector_blocked(token)
+is_connector_blocked(word)
 ```
 
 Checks whether no connector starts at a word of the tree by the words before it: a `si` that opens no condition. It is so after a verb of `CONNECTOR_QUESTION_VERBS` - `saber`, `ver`, `mirar`, `preguntar`, `dudar`, `ignorar`, `pensar`, `averiguar`, `probar`, `comprobar`, `observar`, `examinar`, `determinar`, `decidir`, `considerar`, `consultar`, `investigar`, `adivinar`, and those of the administrative style `indicar`, `señalar`, `especificar`, `precisar`, `verificar`, `confirmar`, `aclarar`, `valorar`, `evaluar`, `analizar`, `establecer`, `desconocer`, `manifestar`, `constar` - tagged `VERB` or `AUX`, by its lemma (`no sé si vendrá`, `a ver si llega`, `preguntó si tenía hambre`, `preguntándose si`, `la comisión valorará si`), or a word that the tagger reads as a proper or a common noun, by the lemma of `ests.utils.lemmatize` of its token (`Confírmenos si desea...`); the verb is the first word of the token before `si`, so that of a verb with clitics, which esMorph splits into words (`Indíquenos` - `Indique`, `nos`), unless the verb has before `si` the complement the question would fill, so that `si` is a condition: an object clitic at its end (`indíquelo si es necesario`), a direct object other than the datives `le` and `les` the parser tags as one (`lo veré si tengo tiempo`, while `le preguntaré si puede venir` is a question), or the subject of a passive with `se` or of `constar` (`la solicitud se valorará si cumple los requisitos`), the pronominal `se` of `preguntar` being none (`el juez se preguntaba si...`); and after an opening `¡` (`¡Si ya te lo dije!`). `CohesionStats` sets `connector_blocked` of the words of the core by it, and the [`connectors`](../visualizers/highlight.md) layer of the highlighting drops the same `si`; in a `Document` without a parse a clitic on the verb is the only complement it sees (`indíquelo si es necesario`), and without the parts of speech only the `si` after `¡` is known.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `token` | `TreeWord` | - | Word of the tree |
+| `word` | `TreeWord` | - | Word of the tree |
 
 === "Code"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
     from ests.cohesion_stats import is_connector_blocked
+    from ests.utils import get_tree
 
     text = "No sé si vendrá. Si llueve, me quedo. ¡Si ya te lo dije!"
     words = get_tree(parse_document(text)).words

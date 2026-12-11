@@ -14,7 +14,7 @@ from ests.constants import (
     HIGHLIGHT_LAYERS_DESC,
 )
 from ests.exceptions import ParameterError, SourceError, SourceTypeError
-from ests.utils import get_document, iter_text_words, parse_document
+from ests.utils import get_document, get_morph_analyzer, iter_text_words, parse_document
 from ests.visualizers import Highlight, HighlightedText, highlight
 from ests.visualizers.highlight import (
     calc_alliteration_runs,
@@ -386,6 +386,15 @@ def test_connectors_pos():
     assert find_connector_highlights(tagged, sents) == []
 
 
+def test_connectors_without_a_parse():
+    """A document without a parse blocks a connector by its part of speech, as CohesionStats"""
+    text = "¡Si ya te lo dije! No sé si vendrá. Sin embargo, llueve."
+    words = [Word(*word) for word in iter_text_words(text)]
+    doc = get_morph_analyzer().annotate(get_document(text))
+    highlights = find_connector_highlights(words, [Sent(0, len(text), len(words))], doc=doc)
+    assert [text[h.start : h.end] for h in highlights] == ["Sin embargo"]
+
+
 def test_connectors_si_without_a_condition():
     """The layer drops the si of CohesionStats that opens no condition"""
     text = "No sé si vendrá. Si llueve, me quedo. ¡Si ya te lo dije!"
@@ -590,9 +599,11 @@ def test_anaphoric_mismo_before_an_adjective(gender, expected):
 
 
 def test_anaphoric_mismo_without_a_parse():
-    """A Document of the segmenter alone has no anaphora, as for the other syntactic layers"""
+    """A Document of the segmenter alone has no anaphora; the layer asks for its parse, as the
+    other syntactic layers"""
     document = get_document("se archivó el mismo")
-    assert find_anaphoric_mismo(document) == []
+    with pytest.raises(SourceError, match=r"parse_document$"):
+        find_anaphoric_mismo(document)
     assert not any(is_anaphoric_mismo(word) for word in get_tree(document).words)
 
 

@@ -152,9 +152,9 @@ Las palabras raras bajan la cobertura y la frecuencia logarítmica y suben la so
 `surprisal` · `perplexity`
 { .metric-meta }
 
-<!-- core: stats/lexical_stats.md:calc_surprisal 0ce80d8 -->
+<!-- core: stats/lexical_stats.md:calc_surprisal 1a4c3e2 -->
 ``` {.python .signature}
-calc_surprisal(lemmas, freq_dict)
+calc_surprisal(lemmas, freq_dict, *, messages=None)
 ```
 
 La sorpresa media de las palabras según el modelo de unigramas de un diccionario de frecuencias, en bits; una palabra fuera del diccionario recibe su frecuencia más baja `min_ipm`. La perplejidad es 2 elevado a ella.
@@ -167,6 +167,7 @@ $$
 | :-------- | :--- | :---------- | :---------- |
 | `lemmas` | `list[str]` | - | Claves de las palabras en el diccionario |
 | `freq_dict` | `FrequencyDictionary` | - | Diccionario de frecuencias |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Sin palabras da `nan`; unas claves que no son una lista de cadenas y un diccionario sin `ipm` y `min_ipm` lanzan `SourceTypeError`, una frecuencia más baja que no es mayor que cero, `ParameterError`.
 

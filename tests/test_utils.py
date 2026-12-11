@@ -9,12 +9,13 @@ from anyts.utils import has_words, is_punctuation
 
 import ests
 from ests import BasicStats, CohesionStats, parse_document
-from ests.exceptions import SourceTypeError
+from ests.exceptions import SourceError, SourceTypeError
 from ests.lexical_stats import get_rank
 from ests.utils import (
     _annotate_text,
     get_document,
     get_syntax_parser,
+    get_tree,
     is_verbal_noun,
     iter_text_sents,
     iter_text_words,
@@ -22,6 +23,19 @@ from ests.utils import (
     lemmatize,
 )
 from ests.visualizers import sentence_lengths
+
+
+def test_get_tree():
+    """The tree of a document with a dependency parse; a document without it asks for one"""
+    tree = get_tree(parse_document("El gato duerme."))
+    assert [word.deprel for word in tree.words] == ["det", "nsubj", "root", "punct"]
+    assert get_tree(parse_document("")).words == ()
+    with pytest.raises(SourceTypeError, match=r"^A Document of anySeg is expected, not str$"):
+        get_tree("El gato duerme.")
+    with pytest.raises(
+        SourceError, match=r"^The data source has no dependency parse.*parse_document$"
+    ):
+        get_tree(get_document("El gato duerme."))
 
 
 def split_sents(text):

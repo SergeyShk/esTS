@@ -370,7 +370,7 @@ def find_connectors(
 
 
 @_takes_word
-def is_connector_blocked(token: TreeWord) -> bool:
+def is_connector_blocked(word: TreeWord) -> bool:
     """
     Checking whether no connector starts at a word of the tree by the words before it
 
@@ -389,22 +389,22 @@ def is_connector_blocked(token: TreeWord) -> bool:
         (Confírmenos)
 
     Arguments:
-        token (TreeWord): Word of the tree
+        word (TreeWord): Word of the tree
 
     Returns:
         bool: Whether no connector starts at the word
 
     Example:
-        >>> from anyts.document import get_tree
         >>> from ests.cohesion_stats import is_connector_blocked
         >>> from ests import parse_document
+        >>> from ests.utils import get_tree
         >>> tree = get_tree(parse_document("No sé si vendrá. Si llueve, me quedo."))
         >>> [is_connector_blocked(word) for word in tree.words if word.form.lower() == "si"]
         [True, False]
     """
-    if token.form.lower() != "si" or not token.index:
+    if word.form.lower() != "si" or not word.index:
         return False
-    previous = _first_of_token(token.tree.words[token.index - 1])
+    previous = _first_of_token(word.tree.words[word.index - 1])
     if previous.form == "¡":
         return True
     if previous.upos in ("VERB", "AUX"):
@@ -414,7 +414,7 @@ def is_connector_blocked(token: TreeWord) -> bool:
     else:
         return False
     lemmas &= CONNECTOR_QUESTION_VERBS
-    return bool(lemmas) and not _has_question_complement(previous, lemmas, token.index)
+    return bool(lemmas) and not _has_question_complement(previous, lemmas, word.index)
 
 
 def _first_of_token(word: TreeWord) -> TreeWord:
@@ -478,9 +478,9 @@ def _without_accent(word: str) -> str:
 
 
 @_takes_word
-def token_info(token: TreeWord) -> WordInfo:
+def token_info(word: TreeWord) -> WordInfo:
     """
-    Getting the features of a token by the annotation of Universal Dependencies
+    Getting the features of a word by the annotation of Universal Dependencies
 
     Description:
         A noun is NOUN or PROPN; a pronoun is PRON or a possessive,
@@ -490,33 +490,33 @@ def token_info(token: TreeWord) -> WordInfo:
         demonstrative
 
     Arguments:
-        token (TreeWord): Word of the tree
+        word (TreeWord): Word of the tree
 
     Returns:
         WordInfo: Features of the word
     """
-    feats = token.feats
+    feats = word.feats
     pron_type = feats.get("PronType", "").split(",")
     tense = feats.get("Tense")
     mood = feats.get("Mood")
     demonstrative = "Dem" in pron_type
     return WordInfo(
-        lemma=fold_form(token.lemma or ""),
-        noun=token.upos in ("NOUN", "PROPN"),
-        pronoun=token.upos == "PRON" or _is_pronominal_det(token, pron_type),
+        lemma=fold_form(word.lemma or ""),
+        noun=word.upos in ("NOUN", "PROPN"),
+        pronoun=word.upos == "PRON" or _is_pronominal_det(word, pron_type),
         demonstrative=demonstrative,
-        argument=token.upos in ("NOUN", "PROPN", "PRON"),
-        content=not demonstrative and token.upos in CONTENT_UD_POS,
+        argument=word.upos in ("NOUN", "PROPN", "PRON"),
+        content=not demonstrative and word.upos in CONTENT_UD_POS,
         tense=tense.split(",")[0] if tense else None,
         mood=mood.split(",")[0] if mood else None,
     )
 
 
-def _is_pronominal_det(token: TreeWord, pron_type: list[str]) -> bool:
+def _is_pronominal_det(word: TreeWord, pron_type: list[str]) -> bool:
     """Whether a determiner points at something: mi libro, su libro, este libro"""
-    if token.upos != "DET":
+    if word.upos != "DET":
         return False
-    if "Yes" in token.feats.get("Poss", "").split(","):
+    if "Yes" in word.feats.get("Poss", "").split(","):
         return True
     return bool({"Dem", "Prs"} & set(pron_type))
 

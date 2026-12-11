@@ -8,7 +8,7 @@ ReadabilityStats(source, *, sents_extractor=None, words_extractor=None, preset=N
 
 The metrics assess readability on the side of the language - the complexity of words and syntactic constructions, not the typographic design of the text. They presume that short sentences are easier to read than long ones and long words make reading harder.
 
-The class extends the `ReadabilityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/readability_stats/) core with the formulas and tables of Spanish, given in the cards of the metrics: the [basic statistics](basic_stats.md) of esTS, the coefficient [presets](#presets) of the Flesch reading ease, the formulas of Gutiérrez de Polini, Crawford and SOL, the consensus grade over Crawford, SOL and the reading ease, the school stages of Spain, the interpretation scales and the reading speeds of Spanish readers.
+The class extends the `ReadabilityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/readability_stats/) core with the formulas and tables of Spanish, given in the cards of the metrics: the [basic statistics](basic_stats.md) of esTS, the coefficient [presets](#presets) of the Flesch reading ease, the formulas of Gutiérrez de Polini, Crawford and SOL, the consensus grade over Crawford, SOL and the reading ease, the school stages of Spain, the interpretation scales and the reading speeds of Spanish readers. The `print_stats` table takes the descriptions of `READABILITY_STATS_DESC` of `ests.constants`.
 
 === "Code"
 
@@ -494,7 +494,7 @@ Sources: Brysbaert, M. How many words do we read per minute? A review and meta-a
 { .metric-meta }
 
 ``` {.python .signature}
-calc_smog_index(n_complex, n_sents, *, a=1.043, b=30, c=3.1291)
+calc_smog_index(n_complex, n_sents, *, a=1.043, b=30, c=3.1291, messages=None)
 ```
 
 --8<-- "stats/readability_stats.md:calc_smog_index"
@@ -508,6 +508,7 @@ The index is fitted on English and stays outside `get_stats`; for Spanish it is 
 | `a` | `float` | `1.043` | Coefficient a, at the square root |
 | `b` | `float` | `30` | Coefficient b, the number of sentences of the sample |
 | `c` | `float` | `3.1291` | Coefficient c, the constant |
+| `messages` | `dict[str, str]` | `None` | Messages of the errors by key, in place of those of the library |
 
 </div>
 

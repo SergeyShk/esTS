@@ -425,9 +425,9 @@ Excepciones:
 - `SourceTypeError` - unas palabras que no son una lista de cadenas;
 - `ParameterError` - una ventana que no es un entero de al menos 2.
 
-<!-- core: stats/phon_stats.md:calc_repetition_index 089a182 -->
+<!-- core: stats/phon_stats.md:calc_repetition_index 62ba941 -->
 ``` {.python .signature}
-calc_repetition_index(words, window_len, *, features=None)
+calc_repetition_index(words, window_len, *, features=None, messages=None)
 ```
 
 El índice de repetición: el número de ventanas de `window_len` palabras vecinas donde un rasgo (una letra o un sonido) aparece en dos palabras o más, sumado sobre los rasgos, dividido por el número esperado si las palabras estuvieran en orden aleatorio. Una ventana de palabras barajadas es una muestra sin reposición, así que, para un rasgo presente en \(K\) de las \(N\) palabras, una ventana de \(w\) palabras lo contiene en dos palabras o más con la probabilidad hipergeométrica
@@ -438,12 +438,13 @@ $$
 
 y el número esperado es la suma de estas probabilidades sobre los rasgos multiplicada por las \(N - w + 1\) ventanas. Como la esperanza sale del propio texto, el índice muestra si las repeticiones se agrupan en palabras vecinas, no cuán frecuente es un rasgo: vale 1 de media sobre los órdenes de las palabras y queda bastante por encima de 1 cuando las repeticiones se acercan más que al azar. Una palabra cuenta un rasgo una vez; el índice es `nan` para un texto más corto que la ventana o sin ningún rasgo que compartan dos palabras.
 
-<!-- core: stats/phon_stats.md:calc_repetition_index-parameters 9e9f02b -->
+<!-- core: stats/phon_stats.md:calc_repetition_index-parameters d91acb0 -->
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `words` | `list[str]` / `list[list[str]]` | - | Rasgos de cada palabra: una cadena de sus letras o una colección de sus sonidos |
 | `window_len` | `int` | - | Ventana en palabras, al menos 2 |
 | `features` | `Collection[str]` | `None` | Rasgos que se cuentan, todos por defecto |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Unas palabras que no son una lista de cadenas o de colecciones de cadenas y unos rasgos que no son una colección de cadenas lanzan `SourceTypeError`, y un `window_len` que no es un entero de al menos 2, `ParameterError`.
 

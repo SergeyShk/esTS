@@ -1,6 +1,6 @@
 [project]
 name = "pyests"
-version = "1.0.0.dev10"
+version = "1.0.0.dev11"
 description = "Spanish Texts Statistics"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -21,7 +21,7 @@ keywords = [
     "spanish",
 ]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -41,7 +41,7 @@ classifiers = [
 ]
 dependencies = [
     "anyseg>=0.6.0.dev7,<0.7",
-    "anyts>=1.0.0.dev15,<1.1",
+    "anyts>=1.0.0.dev18,<1.1",
     "esmorph>=0.8.0.dev6,<0.9",
     "essyntax>=0.3.0.dev4,<0.4",
     "numpy>=1.26",

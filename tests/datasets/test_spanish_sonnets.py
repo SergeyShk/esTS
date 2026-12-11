@@ -223,6 +223,8 @@ def test_authors(dataset, records):
         ({"author": "J. S. Chocano"}, 130),
         # "juan Martín del Barrio" of DISCO
         ({"author": "J. Barrio"}, 1),
+        # Not "Ángela de Mendoza": the first surname is not skipped
+        ({"author": "A. Hurtado de Mendoza"}, 13),
         ({"title": "AMOR"}, 85),
     ],
 )

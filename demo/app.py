@@ -69,6 +69,7 @@ VERSE_NOTE = (
     "a hyphen an unrhymed line. Paste a poem line by line: a single line or a short phrase has "
     "no meter."
 )
+NO_WORDS_NOTE = "*The text has no Spanish words.*"
 KEYWORDS_NOTE = (
     "Keywords are the words noticeably more frequent in the text than in the frequency "
     "dictionary of Google Books Ngram, as lemmas without the stopwords (G² - significance, "
@@ -284,7 +285,7 @@ def collocations_table(lemmas: tuple[str, ...]) -> pd.DataFrame:
 def verse_tables(doc: Document) -> tuple[pd.DataFrame, str]:
     vs = VerseStats(doc)
     if not vs.n_lines:
-        return stats_table(vs.get_stats(), VERSE_STATS_DESC), "*The text has no Spanish words.*"
+        return stats_table(vs.get_stats(), VERSE_STATS_DESC), NO_WORDS_NOTE
     accented = [line for stanza in vs.accentuate().split("\n\n") for line in stanza.split("\n")]
     letters = [letter for scheme in vs.rhyme_schemes for letter in scheme]
     rows = []
@@ -375,8 +376,10 @@ def compute(text: str, layers: list[str]) -> dict:
     return {
         "text": text,
         "highlight": highlight(doc, layers=layers).to_html(),
-        "summary": readability_summary(rs),
+        # Without syllables (another alphabet) the formulas give a grade of empty words
+        "summary": readability_summary(rs) if bs.n_syllables else NO_WORDS_NOTE,
         "readability": stats_table(rs.get_stats(), READABILITY_STATS_DESC, rs.describe),
+        "readable": bool(bs.n_syllables),
         "diversity": stats_table(ds.get_stats(), DiversityStats.stats_desc),
         "pos": pos_table,
         "morph": morph_table,
@@ -407,7 +410,8 @@ def analyze(text: str, *groups: list[str]):
         result["text"],
         result["highlight"],
         result["summary"],
-        result["readability"],
+        gr.Dataframe(value=result["readability"], visible=result["readable"]),
+        gr.Markdown(visible=not result["readable"]),
         result["diversity"],
         result["pos"],
         result["morph"],
@@ -465,6 +469,7 @@ with gr.Blocks(title="esTS") as demo:
         INITIAL["highlight"], label="Highlighting", container=True, padding=True, render=False
     )
     summary_output = gr.Markdown(INITIAL["summary"], render=False)
+    readability_note = gr.Markdown(NO_WORDS_NOTE, visible=not INITIAL["readable"], render=False)
     tables = {
         name: gr.Dataframe(INITIAL[name], interactive=False, elem_classes="stats", render=False)
         for name in (
@@ -520,6 +525,7 @@ with gr.Blocks(title="esTS") as demo:
         highlight_output,
         summary_output,
         tables["readability"],
+        readability_note,
         tables["diversity"],
         pos_output,
         tables["morph"],
@@ -581,6 +587,7 @@ with gr.Blocks(title="esTS") as demo:
             with gr.Tabs():
                 with gr.Tab("Readability"):
                     tables["readability"].render()
+                    readability_note.render()
                 with gr.Tab("Diversity"):
                     tables["diversity"].render()
                 with gr.Tab("Morphology"):

@@ -173,7 +173,7 @@ The syntactic features are among the default ones, with the prefix `syntax_`:
     syntax_complex_nominals_per_clause          0.835           0.503   0.250    0.373    1.226        0.721  0.861     0.0
     syntax_subtrees_per_sent                    6.763           4.552   1.555    2.887    0.930        0.652  0.826     0.0
     syntax_tree_depth                           3.967           3.000   0.761    1.154    1.021        0.650  0.825     0.0
-    syntax_mean_clause_len                      6.671           5.489   0.839    1.379    1.086        0.645  0.822     0.0
+    syntax_mean_clause_len                      6.671           5.460   0.839    1.369    1.086        0.645  0.822     0.0
     ```
 
 ## Comparison of feature tables { #compare_features }

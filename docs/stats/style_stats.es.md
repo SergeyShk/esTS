@@ -108,9 +108,9 @@ Las funciones de las tarjetas se importan de `ests.style_stats`. Las tarjetas da
 `classic_nausea` · [Advego](https://advego.com/text/seo/)
 { .metric-meta }
 
-<!-- core: stats/style_stats.md:calc_classic_nausea 3829e0a -->
+<!-- core: stats/style_stats.md:calc_classic_nausea 4963f86 -->
 ``` {.python .signature}
-calc_classic_nausea(text)
+calc_classic_nausea(text, *, messages=None)
 ```
 
 Cuánto se insiste en una palabra: la raíz cuadrada de las apariciones $f_1$ de la palabra más frecuente. El valor no se corrige por la longitud del texto, así que crece con el texto; sin palabras es 0.
@@ -122,6 +122,7 @@ $$
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
 | `text` | `list[str]` | - | Lista de palabras |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 La norma de Advego es como máximo 7, en la práctica 1-5.
 
@@ -231,9 +232,9 @@ Excepciones:
 `spam` · [Text.ru](https://text.ru/seo)
 { .metric-meta }
 
-<!-- core: stats/style_stats.md:calc_spam 66512af -->
+<!-- core: stats/style_stats.md:calc_spam cfc2bb5 -->
 ``` {.python .signature}
-calc_spam(text)
+calc_spam(text, *, messages=None)
 ```
 
 La proporción de las palabras repetidas en porcentaje: cada aparición de una palabra después de la primera.
@@ -245,6 +246,7 @@ $$
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
 | `text` | `list[str]` | - | Lista de palabras |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Las normas de Text.ru: hasta 30 % natural, 30-60 % optimizado para SEO, más de 60 % saturado.
 
@@ -507,9 +509,9 @@ Excepciones:
 `keyword_density(*keywords)` · [Text.ru](https://text.ru/seo)
 { .metric-meta }
 
-<!-- core: stats/style_stats.md:calc_keyword_density 1038c52 -->
+<!-- core: stats/style_stats.md:calc_keyword_density 4cbe2e1 -->
 ``` {.python .signature}
-calc_keyword_density(text, keywords, *, normalize=fold_form)
+calc_keyword_density(text, keywords, *, normalize=fold_form, messages=None)
 ```
 
 Las apariciones de cada palabra clave por cada 100 palabras. Una palabra clave de varias palabras separadas por espacios es una secuencia de palabras cuyas apariciones pueden solaparse. Las palabras y las palabras clave se comparan por sus formas normalizadas, y las palabras clave de un conjunto van en orden alfabético.
@@ -519,6 +521,7 @@ Las apariciones de cada palabra clave por cada 100 palabras. Una palabra clave d
 | `text` | `list[str]` | - | Lista de palabras |
 | `keywords` | `list[str]` | - | Palabras o frases clave |
 | `normalize` | `Callable[[str], str]` | `fold_form` | Forma normalizada de una palabra y de una palabra clave |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Para comparar por lemas, extraiga las palabras lematizadas y pase lemas.
 

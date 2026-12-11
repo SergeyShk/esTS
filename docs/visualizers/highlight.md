@@ -513,7 +513,7 @@ The layer `split_predicates`: the pairs of a light verb and a noun of [`find_spl
 ### Anaphoric el mismo { #anaphoric-mismo }
 
 ``` {.python .signature}
-is_anaphoric_mismo(token)
+is_anaphoric_mismo(word)
 ```
 
 Checks whether a word is an anaphoric `el mismo`: a form of `mismo` that heads a noun phrase of its own with its article (`el`, `la`, `los`, `las`, `del`, `al`) and no other dependent but a conjunct and a clause after a comma, as an argument of a verb or a noun (`se archivó el mismo`, `la duración del mismo y el precio`, `contra la misma, que pone fin a la vía administrativa, cabe recurso`). The [Diccionario panhispánico de dudas](https://www.rae.es/dpd/mismo) takes this use of the administrative and the journalistic style for unnecessary and suggests a demonstrative, a possessive or a personal pronoun instead (`su duración`, `dentro de ella`). The identity is no anaphora: `el mismo día`, `es el mismo`, `lo mismo`, `él mismo`, a form after `ser`, `estar`, `parecer`, `permanecer` or `resultar`, by its lemma or that of `ests.utils.lemmatize` (`no parecía la misma`, `siempre serás el mismo`), right before `que` (`el mismo que el año pasado`, while `del mismo, que...` is anaphoric) and before a conjunction and an adjective or a determiner other than an article or a possessive, which share its noun (`de la misma o superior categoría`, `a la misma u otra sede`). A word of a `Document` without a parse is none.
@@ -526,14 +526,14 @@ The layer `anaphoric_mismo`: every form of `is_anaphoric_mismo` with its article
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `token` | `TreeWord` | - | Word of the tree |
+| `word` | `TreeWord` | - | Word of the tree |
 | `doc` | `Document` | - | Document with a dependency parse, the parts of speech and the lemmas |
 
 === "Code"
 
     ``` python
-    from anyts.document import get_tree
     from ests import parse_document
+    from ests.utils import get_tree
     from ests.visualizers.highlight import find_anaphoric_mismo, is_anaphoric_mismo
 
     text = "Se recibió la solicitud el mismo día, y se procedió al estudio de la misma."

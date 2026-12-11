@@ -33,6 +33,34 @@ jobs:
         run: |
           uv tool run twine check --strict dist/*
           ls -l dist
+      - name: Check that the release depends on no dev versions
+        if: github.event_name == 'release'
+        run: |
+          if unzip -p dist/*.whl '*.dist-info/METADATA' | grep '^Requires-Dist: .*\.dev'; then
+            echo "The release depends on dev versions, which PyPI does not have"
+            exit 1
+          fi
+      # A dependency in a dev version is only on TestPyPI: only it is taken from there, without its dependencies
+      - name: Fetch the dev versions of the dependencies
+        run: |
+          mkdir deps
+          unzip -p dist/*.whl '*.dist-info/METADATA' |
+            sed -n 's/^Requires-Dist: \([^ ;]*\.dev[^ ;]*\).*/\1/p' |
+            while read -r spec; do
+              uv tool run pip download --quiet --no-deps --dest deps \
+                --index-url https://test.pypi.org/simple/ "$spec"
+            done
+          ls deps
+      - name: Check wheel install
+        run: >-
+          uv run --isolated --no-project --find-links deps --with dist/*.whl python -P -c
+          "import ests; from ests.lexical_stats import get_rank; get_rank('casa');
+          ests.CohesionStats('El gato duerme. El gato come.').get_stats(); ests.StyleStats('El gato duerme.').get_stats();
+          ests.SyntaxStats('El gato duerme.').get_stats()"
+      - name: Check the command of the wheel
+        run: >-
+          echo "El gato duerme. El perro ladra." |
+          uv run --isolated --no-project --find-links deps --with dist/*.whl ests stats -s basic,phon,syntax -f csv
       - name: Publish distribution (test)
         if: github.event_name == 'push'
         run: uv publish --index testpypi --trusted-publishing always
