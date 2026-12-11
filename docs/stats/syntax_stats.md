@@ -564,7 +564,7 @@ Checks whether a word heads a gerund clause: a predicate in the form of a gerund
 is_passive(word)
 ```
 
-Checks whether a word is a passive verb form: a verb (`VERB`) that is a participle with the auxiliary `ser` (`PASSIVE_AUX`) as `aux` or `cop` - `la casa fue construida`, also when a parser reads the auxiliary as a copula, `el proyecto es financiado` - or that carries the `se` of the passive (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`). A participle that modifies a noun (`la casa construida por los obreros`) is a participial clause instead.
+Checks whether a word is a passive verb form: a verb (`VERB`) that is a participle with the auxiliary `ser` (`PASSIVE_AUX`) as `aux` or `cop` - `la casa fue construida`, also when a parser reads the auxiliary as a copula, `el proyecto es financiado`, unless the participle has a degree adverb before it (`DEGREE_ADVERBS`: `era tan pronunciado`) or `haber` (`es haberme metido`) - or that carries the `se` of the passive (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`). A participle that modifies a noun (`la casa construida por los obreros`) is a participial clause instead.
 
 ``` {.python .signature}
 is_agentless(word)
@@ -658,7 +658,7 @@ is_light_verb(word)
 ```
 
 ``` {.python .signature}
-is_split_predicate_noun(word, verb)
+is_split_predicate_noun(word, *, verb=None)
 ```
 
 The split predicates, pairs of a verb and a noun in the order of the words, replace a verb with a light verb and a noun: `hacer una revisión` instead of `revisar`. A light verb (`is_light_verb`) is a `VERB` with a lemma of `LIGHT_VERBS` - `hacer`, `dar`, `tomar`, `tener`, `poner`, `llevar`, `prestar`, `efectuar`, `realizar`, `proceder`, `proporcionar`, `ejercer`. Its nominal part (`is_split_predicate_noun`) is a `NOUN` whose lemma is derived from a verb, by the rule of the [verbal nouns](style_stats.md#verbal_nouns) (`revisión`, `decisión`, `uso`), or one of the nouns of `SPLIT_PREDICATE_NOUNS` - `cabo`, `cargo`, `caso`, `comienzo`, `cuenta`, `efecto`, `fin`, `gala`, `hincapié`, `lugar`, `manifiesto`, `marcha`, `parte` - with a verb `verb` of its fixed expression (`llevar a cabo`, `tomar parte`, `poner de manifiesto`, `tener lugar`), so `poner en primer lugar la seguridad` is none. A verb takes one nominal part at most, preferred by relation in the order `compound`, `obj`, `nsubj` (only with the `se` of the passive: `se tomó la decisión`), `iobj`, `nmod`, `obl`. A complement with a preposition is the nominal part only in a fixed expression (`poner de manifiesto`) or with a verb of `PREPOSITIONAL_LIGHT_VERBS`, `proceder` (`se procedió a la votación`); the agent of a passive never is. The pairs found are in the attribute `split_predicates`.
@@ -667,7 +667,7 @@ The split predicates, pairs of a verb and a noun in the order of the words, repl
 | :-------- | :--- | :------ | :---------- |
 | `word` | `TreeWord` | - | Word of the tree |
 | `words` | `list[TreeWord]` | - | Words of the tree (`find_split_predicates`) |
-| `verb` | `TreeWord` | - | Verb the noun depends on (`is_split_predicate_noun`) |
+| `verb` | `TreeWord` | `None` | Light verb (`is_split_predicate_noun`); without it the fixed expression is not checked |
 
 === "Code"
 

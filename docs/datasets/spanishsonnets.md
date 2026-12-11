@@ -72,8 +72,8 @@ An archive that cannot be downloaded or fails the checksum twice raises `Downloa
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
 | `period` | `str` | `None` | Period: `15th-17th`, `18th`, `19th` or `20th` |
-| `author` | `str` | `None` | Author: a substring of the name or the name with initials, regardless of case and accents |
-| `title` | `str` | `None` | Title: a substring, regardless of case and accents |
+| `author` | `str` | `None` | Author: the words of the name or the name with initials, regardless of case and accents |
+| `title` | `str` | `None` | Title: a substring, regardless of case, accents and punctuation |
 | `country` | `str` | `None` | Country of birth: a substring of the name in Spanish, regardless of case and accents |
 | `gender` | `str` | `None` | Gender of the author: `F` or `M` |
 | `min_len` | `int` | `None` | Minimum text length (in characters) |

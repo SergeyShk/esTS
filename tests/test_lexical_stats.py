@@ -213,6 +213,15 @@ def test_bands(ls):
     assert unique[1000] == pytest.approx(6 / 9)
 
 
+def test_bands_without_abbreviations_and_letters():
+    """An abbreviation with a period and a single letter out of the list are in no band and not
+    in the whole, so Pedro is the only word of eight beyond the top"""
+    ls = LexicalStats("El Sr. D. Pedro vio los gatos de la casa x.")
+    assert ls.n_words == 11
+    assert ls.p_beyond_top10000 == pytest.approx(1 / 8)
+    assert ls.band_coverage(unique=True)[10000] == pytest.approx(5 / 6)
+
+
 @pytest.mark.parametrize(
     "bands", [(0,), (-5,), (10_001,), (1000, 20_000), 100, None, "100", (100.5,), (True,)]
 )

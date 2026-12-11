@@ -205,7 +205,11 @@ def test_wheel_contents(tmp_path):
     (wheel,) = tmp_path.glob("*.whl")
     with zipfile.ZipFile(wheel) as archive:
         names = set(archive.namelist())
+        metadata = archive.read(f"{wheel.name.split('-py3')[0]}.dist-info/METADATA").decode()
     assert "ests/py.typed" in names
+    # The list of the lemmas is under the licence of Google Books Ngram, named in its README
+    assert "License-Expression: MIT AND CC-BY-3.0" in metadata
+    assert "License-File: ests/resources/README.md" in metadata
     assert {f"ests/resources/{name}" for name in RESOURCES} <= names
     # The archives of the datasets are downloaded, not installed
     assert not any(name.startswith("ests/datasets/data/") for name in names)
@@ -222,6 +226,18 @@ def test_citation_version():
         assert not cited.is_prerelease and cited < version
     else:
         assert cited == version
+
+
+def test_release_requirements():
+    """A release depends on released versions only and takes nothing from TestPyPI"""
+    pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    project = pyproject["project"]
+    if Version(project["version"]).is_devrelease:
+        pytest.skip("a dev version may depend on dev versions")
+    extras = project["optional-dependencies"].values()
+    requirements = [*project["dependencies"], *(spec for extra in extras for spec in extra)]
+    assert [spec for spec in requirements if ".dev" in spec] == []
+    assert "sources" not in pyproject["tool"]["uv"]
 
 
 @pytest.mark.parametrize("page", ["installation.md", "installation.es.md"])

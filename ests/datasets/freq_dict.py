@@ -97,7 +97,7 @@ def lemma_key(word: str, *, proper: bool = False, pos: str = "") -> str:
         return form
     if pos in ("VERB", "AUX") and (verbs := _verb_lemmas(form)):
         return verbs[0].lower()
-    return lemmatize(form, pos).lower()
+    return lemmatize(form, pos=pos).lower()
 
 
 class FreqDict(Dataset):

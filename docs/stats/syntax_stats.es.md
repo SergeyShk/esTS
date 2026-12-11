@@ -627,7 +627,7 @@ Comprueba si una palabra encabeza una cláusula de gerundio: un predicado en for
 is_passive(word)
 ```
 
-Comprueba si una palabra es una forma verbal pasiva: un verbo (`VERB`) que es un participio con el auxiliar `ser` (`PASSIVE_AUX`) como `aux` o `cop` - `la casa fue construida`, también cuando un analizador lee el auxiliar como cópula, `el proyecto es financiado` - o que lleva el `se` de la pasiva (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`). Un participio que modifica a un sustantivo (`la casa construida por los obreros`) es en cambio una cláusula de participio.
+Comprueba si una palabra es una forma verbal pasiva: un verbo (`VERB`) que es un participio con el auxiliar `ser` (`PASSIVE_AUX`) como `aux` o `cop` - `la casa fue construida`, también cuando un analizador lee el auxiliar como cópula, `el proyecto es financiado`, salvo que el participio lleve delante un adverbio de grado (`DEGREE_ADVERBS`: `era tan pronunciado`) o `haber` (`es haberme metido`) - o que lleva el `se` de la pasiva (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`). Un participio que modifica a un sustantivo (`la casa construida por los obreros`) es en cambio una cláusula de participio.
 
 ``` {.python .signature}
 is_agentless(word)
@@ -722,7 +722,7 @@ is_light_verb(word)
 ```
 
 ``` {.python .signature}
-is_split_predicate_noun(word, verb)
+is_split_predicate_noun(word, *, verb=None)
 ```
 
 Los predicados escindidos, pares de un verbo y un sustantivo en el orden de las palabras, sustituyen un verbo por un verbo soporte y un sustantivo: `hacer una revisión` en lugar de `revisar`. Un verbo soporte (`is_light_verb`) es un `VERB` con un lema de `LIGHT_VERBS` - `hacer`, `dar`, `tomar`, `tener`, `poner`, `llevar`, `prestar`, `efectuar`, `realizar`, `proceder`, `proporcionar`, `ejercer`. Su parte nominal (`is_split_predicate_noun`) es un `NOUN` cuyo lema deriva de un verbo, según la regla de los [sustantivos deverbales](style_stats.md#verbal_nouns) (`revisión`, `decisión`, `uso`), o uno de los sustantivos de `SPLIT_PREDICATE_NOUNS` - `cabo`, `cargo`, `caso`, `comienzo`, `cuenta`, `efecto`, `fin`, `gala`, `hincapié`, `lugar`, `manifiesto`, `marcha`, `parte` - con un verbo `verb` de su expresión fija (`llevar a cabo`, `tomar parte`, `poner de manifiesto`, `tener lugar`), de modo que `poner en primer lugar la seguridad` no lo es. Un verbo toma como mucho una parte nominal, preferida por relación en el orden `compound`, `obj`, `nsubj` (solo con el `se` de la pasiva: `se tomó la decisión`), `iobj`, `nmod`, `obl`. Un complemento con preposición es la parte nominal solo en una expresión fija (`poner de manifiesto`) o con un verbo de `PREPOSITIONAL_LIGHT_VERBS`, `proceder` (`se procedió a la votación`); el agente de una pasiva nunca lo es. Los pares hallados están en el atributo `split_predicates`.
@@ -731,7 +731,7 @@ Los predicados escindidos, pares de un verbo y un sustantivo en el orden de las 
 | :-------- | :--- | :---------- | :---------- |
 | `word` | `TreeWord` | - | Palabra del árbol |
 | `words` | `list[TreeWord]` | - | Palabras del árbol (`find_split_predicates`) |
-| `verb` | `TreeWord` | - | Verbo del que depende el sustantivo (`is_split_predicate_noun`) |
+| `verb` | `TreeWord` | `None` | Verbo soporte (`is_split_predicate_noun`); sin él no se comprueba la expresión fija |
 
 === "Código"
 

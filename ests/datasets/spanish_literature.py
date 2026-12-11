@@ -1,4 +1,5 @@
 import csv
+import unicodedata
 from collections.abc import Iterator
 from itertools import islice
 from pathlib import Path
@@ -9,6 +10,7 @@ from anyts.datasets import (
     Filters,
     check_limit,
     fetch_archive,
+    fold_diacritics,
     length_filters,
     name_filter,
     substring_filter,
@@ -68,6 +70,17 @@ AUTHORS = {
 }
 METADATA = "metadata.tsv"
 DEFAULT_DATASET_DIR = DEFAULT_DATA_DIR.joinpath("texts")
+
+
+def _fold_title(title: str) -> str:
+    """A title without case, diacritics and punctuation, the spaces collapsed, for the filter by
+    title: De tal palo tal astilla finds De tal palo, tal astilla"""
+    return " ".join(
+        "".join(
+            " " if unicodedata.category(char).startswith("P") else char
+            for char in fold_diacritics(title)
+        ).split()
+    )
 
 
 class SpanishLiterature(Dataset):
@@ -220,9 +233,9 @@ class SpanishLiterature(Dataset):
 
         Arguments:
             genre (str): Genre from GENRES - prose, poems, drama or publicism
-            author (str): Author (a substring of the name or the name with initials,
+            author (str): Author (the words of the name or the name with initials,
                 regardless of case and accents)
-            title (str): Title (a substring, regardless of case and accents)
+            title (str): Title (a substring, regardless of case, accents and punctuation)
             country (str): Country (a substring of the name, regardless of case and accents)
             year_from (int): Earliest year of the first publication
             year_to (int): Latest year of the first publication
@@ -258,9 +271,9 @@ class SpanishLiterature(Dataset):
 
         Arguments:
             genre (str): Genre from GENRES - prose, poems, drama or publicism
-            author (str): Author (a substring of the name or the name with initials,
+            author (str): Author (the words of the name or the name with initials,
                 regardless of case and accents)
-            title (str): Title (a substring, regardless of case and accents)
+            title (str): Title (a substring, regardless of case, accents and punctuation)
             country (str): Country (a substring of the name, regardless of case and accents)
             year_from (int): Earliest year of the first publication
             year_to (int): Latest year of the first publication
@@ -349,9 +362,9 @@ class SpanishLiterature(Dataset):
 
         Arguments:
             genre (str): Genre from GENRES
-            author (str): Author (a substring of the name or the name with initials,
+            author (str): Author (the words of the name or the name with initials,
                 regardless of case and accents)
-            title (str): Title (a substring, regardless of case and accents)
+            title (str): Title (a substring, regardless of case, accents and punctuation)
             country (str): Country (a substring of the name, regardless of case and accents)
             year_from (int): Earliest year of the first publication
             year_to (int): Latest year of the first publication
@@ -381,7 +394,7 @@ class SpanishLiterature(Dataset):
             # A Spanish name is shortened by its last surname, so no middle word is skipped
             filters.append(name_filter("author", author, skip_middle=False))
         if title is not None:
-            filters.append(substring_filter("title", title))
+            filters.append(substring_filter("title", title, fold=_fold_title))
         if country is not None:
             filters.append(substring_filter("country", country))
         if year_from is not None and year_to is not None and year_from > year_to:

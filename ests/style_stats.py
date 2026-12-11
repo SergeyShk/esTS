@@ -28,8 +28,10 @@ from .constants import (
     CLICHE_INFINITIVE_WINDOW,
     CLICHES_BEFORE_INFINITIVE,
     COMPOUND_PREPOSITIONS,
+    CONTEXT_BREAKS,
     OFFICIALESE_CLICHES,
     PARENTHETICALS,
+    SET_OFF_PARENTHETICALS,
     STOPWORDS,
     STYLE_STATS_DESC,
 )
@@ -164,14 +166,25 @@ class StyleStats(anyts.style_stats.StyleStats):
         return get_document(source)
 
     def doc_words(self, document: Document) -> tuple[str, ...]:
-        """The words of the core; the numbers of their sentences serve the clichés in context"""
-        self._form_sentences = tuple(
-            token.sentence.index for token in document.tokens if has_words(token.text)
-        )
+        """The words of the core; the numbers of their sentences and the marks between them serve
+        the phrases in context"""
+        sentences, breaks = [], []
+        pending = False
+        for token in document.tokens:
+            if has_words(token.text):
+                sentences.append(token.sentence.index)
+                breaks.append(pending)
+                pending = False
+            else:
+                pending = pending or not CONTEXT_BREAKS.isdisjoint(token.text)
+        self._form_sentences, self._form_breaks = tuple(sentences), tuple(breaks)
         return super().doc_words(document)
 
     def is_phrase_match(self, text: Sequence[str], phrase: str, start: int, end: int) -> bool:
-        """Cliché in its context by the sentences of the words (is_cliche_in_context)"""
+        """An expression of SET_OFF_PARENTHETICALS set off (_is_set_off), a cliché in its context
+        (is_cliche_in_context) by the sentences of the words and the marks between them"""
+        if phrase in SET_OFF_PARENTHETICALS:
+            return _is_set_off(text, start, end, self._form_sentences, self._form_breaks)
         return is_cliche_in_context(text, phrase, start, end, sentences=self._form_sentences)
 
     @classmethod
@@ -187,8 +200,9 @@ class StyleStats(anyts.style_stats.StyleStats):
         return is_stopword(word)
 
     def is_parenthetical(self, word: str) -> bool:
-        """One-word expression of PARENTHETICALS (is_parenthetical)"""
-        return is_parenthetical(word)
+        """One-word expression of PARENTHETICALS (is_parenthetical) but those of
+        SET_OFF_PARENTHETICALS, which count only as phrases set off (is_phrase_match)"""
+        return is_parenthetical(word) and fold_form(word) not in SET_OFF_PARENTHETICALS
 
     def expand_phrases(self, text: Sequence[str], phrases: Collection[str]) -> dict[str, str]:
         """Phrases with their contractions and the forms of their verbs (expand_phrases)"""
@@ -260,6 +274,31 @@ def is_cliche_in_context(
         for index in range(end, min(end + CLICHE_INFINITIVE_WINDOW, len(text)))
         if sentences is None or sentences[index] == sentences[start]
     )
+
+
+def _is_set_off(
+    text: Sequence[str],
+    start: int,
+    end: int,
+    sentences: Sequence[int] | None,
+    breaks: Sequence[bool],
+) -> bool:
+    """Whether an occurrence is set off: the start of a sentence or a mark of CONTEXT_BREAKS
+    before or after it inside its sentence"""
+    return (
+        not _same_sentence(text, sentences, start - 1, start)
+        or breaks[start]
+        or (_same_sentence(text, sentences, end - 1, end) and breaks[end])
+    )
+
+
+def _same_sentence(
+    text: Sequence[str], sentences: Sequence[int] | None, first: int, second: int
+) -> bool:
+    """Whether both words exist and are in one sentence"""
+    if first < 0 or second >= len(text):
+        return False
+    return sentences is None or sentences[first] == sentences[second]
 
 
 def _is_infinitive(word: str) -> bool:

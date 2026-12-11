@@ -23,7 +23,7 @@ La función `highlight` devuelve un objeto `HighlightedText` de esTS con las cap
 | :---- | :--- | :-------- | :---------- |
 | Legibilidad | `long_sents` | Oraciones de `long_sent_word_factor` palabras o más | [BasicStats](../stats/basic_stats.md) |
 | | `complex_words` | Palabras de `complex_syl_factor` sílabas o más | [BasicStats](../stats/basic_stats.md) |
-| | `rare_words` | Palabras con un lema fuera del top 10000 incorporado; no se resaltan los números, las palabras con guion o con cifras ni las palabras vacías | [LexicalStats](../stats/lexical_stats.md) |
+| | `rare_words` | Palabras con un lema fuera del top 10000 incorporado, como las cuenta `p_beyond_top10000` | [LexicalStats](../stats/lexical_stats.md) |
 | Sintaxis | `passive` | Formas verbales pasivas con su auxiliar `ser` o su `se`; la nota distingue las dos y marca la pasiva con `ser` sin agente | [SyntaxStats](../stats/syntax_stats.md) |
 | | `participle_clauses` | Construcciones de participio | [SyntaxStats](../stats/syntax_stats.md) |
 | | `gerund_clauses` | Construcciones de gerundio | [SyntaxStats](../stats/syntax_stats.md) |
@@ -302,7 +302,7 @@ Excepciones:
 find_rare_words(words)
 ```
 
-La capa `rare_words`: las palabras cuya clave ([`lemma_key`](../datasets/freqdict.md#lemma_key)) queda fuera de los 10 000 lemas más frecuentes ([`get_rank`](../stats/lexical_stats.md#bands)), como las cuenta `p_beyond_top10000` de `LexicalStats`: por el lema con la categoría gramatical de la palabra, y una palabra etiquetada `PROPN` conserva su forma. Solo se miran las palabras de dos letras españolas o más que no son palabras vacías.
+La capa `rare_words`: las palabras cuya clave ([`lemma_key`](../datasets/freqdict.md#lemma_key)) queda fuera de los 10 000 lemas más frecuentes ([`get_rank`](../stats/lexical_stats.md#bands)), como las cuenta `p_beyond_top10000` de `LexicalStats`: por el lema con la categoría gramatical de la palabra, una palabra etiquetada `PROPN` conserva su forma, y sin los números, las abreviaturas con punto ni las letras sueltas.
 
 ``` {.python .signature}
 find_stopwords(words, *, stopwords=None)
@@ -367,10 +367,10 @@ find_cliches(words, *, cliches=None, sents=None)
 La capa `cliches`: las expresiones de `cliches`, de `OFFICIALESE_CLICHES` si no se da, en su contexto como en `StyleStats` ([`is_cliche_in_context`](../stats/style_stats.md#phrase_density)): `sírvase` solo ante un infinitivo de su oración.
 
 ``` {.python .signature}
-find_parentheticals(words)
+find_parentheticals(words, *, sents=None, text=None)
 ```
 
-La capa `parentheticals`: las expresiones de `PARENTHETICALS`.
+La capa `parentheticals`: las expresiones de `PARENTHETICALS`; con el texto, `francamente` y `naturalmente` solo aisladas, como en [`StyleStats`](../stats/style_stats.md#parentheticals).
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
@@ -381,6 +381,7 @@ La capa `parentheticals`: las expresiones de `PARENTHETICALS`.
 | `is_match` | `Callable` | `None` | Si una aparición cuenta en su contexto, dadas las palabras del texto, la expresión de la lista y los límites de la aparición; todas si no se da |
 | `cliches` | `list[str]` / `set[str]` | `None` | Lista o conjunto de clichés |
 | `sents` | `list[Sent]` | `None` | Oraciones con sus posiciones; sin ellas el texto es una sola oración |
+| `text` | `str` | `None` | Texto de las palabras, para los signos de puntuación entre ellas |
 
 Excepciones:
 
@@ -528,6 +529,11 @@ La capa `split_predicates`: los pares de un verbo de apoyo y un sustantivo de [`
 | :-------- | :--- | :------ | :---------- |
 | `doc` | `Document` | - | Documento con análisis de dependencias y lemas |
 
+Excepciones:
+
+- `SourceTypeError` - un `doc` que no es un `Document`;
+- `SourceError` - un `Document` sin análisis de dependencias.
+
 === "Código"
 
     ``` python
@@ -567,7 +573,7 @@ La capa `split_predicates`: los pares de un verbo de apoyo y un sustantivo de [`
 is_anaphoric_mismo(word)
 ```
 
-Comprueba si una palabra es un `el mismo` anafórico: una forma de `mismo` que encabeza un sintagma nominal propio con su artículo (`el`, `la`, `los`, `las`, `del`, `al`) y sin otro dependiente que un conjunto y una cláusula tras una coma, como argumento de un verbo o de un sustantivo (`se archivó el mismo`, `la duración del mismo y el precio`, `contra la misma, que pone fin a la vía administrativa, cabe recurso`). El [Diccionario panhispánico de dudas](https://www.rae.es/dpd/mismo) tiene por innecesario este uso del estilo administrativo y periodístico y propone en su lugar un demostrativo, un posesivo o un pronombre personal (`su duración`, `dentro de ella`). La identidad no es anáfora: `el mismo día`, `es el mismo`, `lo mismo`, `él mismo`, una forma tras `ser`, `estar`, `parecer`, `permanecer` o `resultar`, por su lema o el de `ests.utils.lemmatize` (`no parecía la misma`, `siempre serás el mismo`), justo ante `que` (`el mismo que el año pasado`, mientras que `del mismo, que...` es anafórico) y ante una conjunción y un adjetivo o un determinante que no es un artículo ni un posesivo, que comparten su sustantivo (`de la misma o superior categoría`, `a la misma u otra sede`). Una palabra de un `Document` sin análisis no lo es.
+Comprueba si una palabra es un `el mismo` anafórico: una forma de `mismo` que encabeza un sintagma nominal propio con su artículo (`el`, `la`, `los`, `las`, `del`, `al`) y sin otro dependiente que un conjunto y una cláusula tras una coma, como argumento de un verbo o de un sustantivo (`se archivó el mismo`, `la duración del mismo y el precio`, `contra la misma, que pone fin a la vía administrativa, cabe recurso`). El [Diccionario panhispánico de dudas](https://www.rae.es/dpd/mismo) tiene por innecesario este uso del estilo administrativo y periodístico y propone en su lugar un demostrativo, un posesivo o un pronombre personal (`su duración`, `dentro de ella`). La identidad no es anáfora: `el mismo día`, `es el mismo`, `lo mismo`, `él mismo`, una forma tras un verbo de `PREDICATIVE_VERBS`, por su lema o el de `ests.utils.lemmatize` (`no parecía la misma`), el complemento directo de un verbo de `PREDICATIVE_OBJECT_VERBS` con un pronombre clítico (`si te encuentro la misma`), `en las mismas` tras `estar`, `seguir` o `quedar`, justo ante `que` (`el mismo que el año pasado`, mientras que `del mismo, que...` es anafórico) y ante una conjunción y un adjetivo o un determinante que no es un artículo ni un posesivo, que comparten su sustantivo (`de la misma o superior categoría`, `a la misma u otra sede`). Una palabra de un `Document` sin análisis no lo es.
 
 ``` {.python .signature}
 find_anaphoric_mismo(doc)
@@ -579,6 +585,11 @@ La capa `anaphoric_mismo`: cada forma de `is_anaphoric_mismo` con su artículo (
 | :-------- | :--- | :---------- | :---------- |
 | `word` | `TreeWord` | - | Palabra del árbol |
 | `doc` | `Document` | - | Documento con análisis de dependencias, categorías gramaticales y lemas |
+
+Excepciones:
+
+- `SourceTypeError` - un `doc` que no es un `Document`;
+- `SourceError` - un `Document` sin análisis de dependencias.
 
 === "Código"
 

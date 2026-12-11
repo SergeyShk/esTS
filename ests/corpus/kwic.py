@@ -93,4 +93,4 @@ def _lemmas(word: str, words: Sequence[Word]) -> str | tuple[str, ...]:
     if not words:
         analyses = get_morph_analyzer().analyze(form)
         return tuple(dict.fromkeys(analysis.lemma for analysis in analyses)) or (form,)
-    return lemmatize(form, words[0].upos or "")
+    return lemmatize(form, pos=words[0].upos or "")

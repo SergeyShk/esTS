@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -10,7 +10,7 @@ import anyts.lexical_stats
 from anyts.constants import FREQUENCY_BANDS as FREQUENCY_BANDS, MESSAGES
 from anyts.document import get_tree
 from anyts.lexical_stats import LexicalWord
-from anyts.utils import check_word, fold_form, has_words, is_number, unchecked
+from anyts.utils import check_word, fold_form, has_words, is_number, safe_divide, unchecked
 
 from .cohesion_stats import _token_info
 from .constants import ABBREVIATION_ENDINGS, LEXICAL_STATS_DESC
@@ -32,6 +32,12 @@ def _without_period(word: str) -> str:
     an initial (D., J.) keeps it, since its letter is another word
     """
     return word[:-1] if len(word) > 2 and word.endswith(".") else word
+
+
+def _is_out_of_bands(word: str, rank: int | None) -> bool:
+    """Whether a word is in no frequency band: an abbreviation with a period (Sr., D.ª) or a
+    single letter out of the list (x, V)"""
+    return word.endswith(ABBREVIATION_ENDINGS) or (len(word) == 1 and rank is None)
 
 
 @_takes_word
@@ -96,8 +102,9 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         part of speech of every word and the content words, as in
         CohesionStats. The source needs the parts of speech: a string gets
         those of esMorph in the context of its sentences, a Document must carry them. Numbers
-        (2020, 5,5, 3.º) are no words. The statistics by the dictionary need a downloaded
-        FreqDict, the bands and the lexical density do not
+        (2020, 5,5, 3.º) are no words, and the frequency bands leave out the abbreviations
+        with a period and the single letters out of the list (D., Sr., x). The statistics by
+        the dictionary need a downloaded FreqDict, the bands and the lexical density do not
 
     References:
         https://doi.org/10.3758/s13428-017-0924-4 (Kyle, Crossley, Berger 2018, TAALES)
@@ -256,6 +263,26 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
     def rank(self, lemma: str) -> int | None:
         """Rank of a lemma by the embedded list of FreqDict (get_rank)"""
         return get_rank(lemma)
+
+    def band_coverage(
+        self, *, bands: Iterable[int] = FREQUENCY_BANDS, unique: bool = False
+    ) -> dict[int, float]:
+        """The shares of the core over the words of the bands, without the abbreviations with a
+        period and the single letters out of the list"""
+        shares = super().band_coverage(bands=bands, unique=unique)
+        kept = [
+            (lemma, rank)
+            for word, lemma, rank in zip(self.words, self.lemmas, self.ranks, strict=True)
+            if not _is_out_of_bands(word, rank)
+        ]
+        if unique:
+            ranks = [self.rank(lemma) for lemma in {lemma for lemma, _ in kept}]
+        else:
+            ranks = [rank for _, rank in kept]
+        return {
+            band: safe_divide(sum(1 for rank in ranks if rank and rank <= band), len(ranks))
+            for band in shares
+        }
 
     def top_size(self) -> int:
         """Size of the embedded list, 10000"""

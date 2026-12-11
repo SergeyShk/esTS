@@ -303,10 +303,41 @@ def test_de_chains_skip_punctuation():
         ("El proyecto es financiado por la Unión Europea", ["financiado"]),
         ("La casa está construida", []),
         ("Los niños juegan", []),
+        ("Su eslavismo era tan pronunciado que hasta profetizó la guerra", []),
+        ("No eran conocidos más que por sus versos", ["conocidos"]),
     ],
 )
 def test_passive(text, expected):
     assert [token.form for token in words(text) if is_passive(token)] == expected
+
+
+@pytest.mark.parametrize(
+    ("forms", "deps", "lemmas", "expected"),
+    [
+        (["es", "financiado"], ["cop", "ROOT"], ["ser", "financiar"], True),
+        (
+            ["era", "tan", "pronunciado"],
+            ["cop", "advmod", "ROOT"],
+            ["ser", "tanto", "pronunciar"],
+            False,
+        ),
+        (["es", "haber", "metido"], ["cop", "aux", "ROOT"], ["ser", "haber", "meter"], False),
+        (
+            ["fue", "muy", "criticada"],
+            ["aux:pass", "advmod", "ROOT"],
+            ["ser", "mucho", "criticar"],
+            True,
+        ),
+    ],
+)
+def test_passive_with_a_copula(forms, deps, lemmas, expected):
+    """A participle under a copula with a degree adverb or with haber is no passive"""
+    last = len(forms) - 1
+    pos = ["AUX" if dep in ("cop", "aux", "aux:pass") else "ADV" for dep in deps[:-1]] + ["VERB"]
+    document = parsed(
+        forms, [last] * len(forms), deps, pos, lemmas, [""] * last + ["VerbForm=Part"]
+    )
+    assert is_passive(tree(document)[last]) is expected
 
 
 @pytest.mark.parametrize(
@@ -776,7 +807,16 @@ def test_light_verb():
 
 def test_split_predicate_noun():
     verb, noun = words("Hizo una revisión")[0], words("Hizo una revisión")[2]
-    assert is_split_predicate_noun(noun, verb)
+    assert is_split_predicate_noun(noun, verb=verb)
+    assert is_split_predicate_noun(noun)
+
+
+def test_split_predicate_noun_without_a_verb():
+    """Without the verb a noun of a fixed expression is not checked against it"""
+    cabo = next(token for token in words("Se llevó a cabo el plan") if token.form == "cabo")
+    assert is_split_predicate_noun(cabo)
+    with pytest.raises(SourceTypeError):
+        is_split_predicate_noun(cabo, verb="llevar")
 
 
 @pytest.mark.parametrize(
@@ -795,7 +835,7 @@ def test_split_predicate_noun_of_a_fixed_expression(noun_text, verb_text, expect
     verb = next(
         token for token in words(f"El juez {verb_text} el plan") if token.form == verb_text
     )
-    assert is_split_predicate_noun(noun, verb) is expected
+    assert is_split_predicate_noun(noun, verb=verb) is expected
 
 
 def test_split_predicates_attribute():

@@ -8,7 +8,7 @@ from anyts.document import document_words
 from anyts.utils import has_words, is_punctuation
 
 import ests
-from ests import BasicStats, CohesionStats, parse_document
+from ests import BasicStats, CohesionStats, SyntaxStats, parse_document
 from ests.exceptions import SourceError, SourceTypeError
 from ests.lexical_stats import get_rank
 from ests.utils import (
@@ -30,7 +30,10 @@ def test_get_tree():
     tree = get_tree(parse_document("El gato duerme."))
     assert [word.deprel for word in tree.words] == ["det", "nsubj", "root", "punct"]
     assert get_tree(parse_document("")).words == ()
-    with pytest.raises(SourceTypeError, match=r"^A Document of anySeg is expected, not str$"):
+    with pytest.raises(
+        SourceTypeError,
+        match=r"^A Document of anySeg is expected, not str: make it with parse_document$",
+    ):
         get_tree("El gato duerme.")
     with pytest.raises(
         SourceError, match=r"^The data source has no dependency parse.*parse_document$"
@@ -392,7 +395,7 @@ def test_lemmatize(word, expected):
 )
 def test_lemmatize_pos(word, pos, expected):
     """The lemma of the first analysis with the part of speech, of the first one without it"""
-    assert lemmatize(word, pos) == expected
+    assert lemmatize(word, pos=pos) == expected
 
 
 @pytest.mark.parametrize(
@@ -413,6 +416,17 @@ def test_tokens_byte_order_mark(text, expected):
 
 def test_lemmatize_empty():
     assert lemmatize("") == ""
+
+
+def test_lemmatize_part_of_speech_by_name():
+    with pytest.raises(TypeError):
+        lemmatize("vino", "VERB")
+
+
+@pytest.mark.parametrize("word", [["vino"], 5, None])
+def test_lemmatize_not_a_word(word):
+    with pytest.raises(SourceTypeError, match=r"^The word must be a string, not "):
+        lemmatize(word)
 
 
 def test_lemmatize_cached():
@@ -449,6 +463,20 @@ def test_parse_document_of_a_document():
     assert [word.deprel for word in copy.words] == [word.deprel for word in parsed.words]
     with pytest.raises(SourceTypeError):
         parse_document(["El", "gato"])
+
+
+def test_parse_document_keeps_the_words_of_a_token():
+    """The copy of a Document keeps the words the segmenter splits a token into, so a class on the
+    Document counts as on the string"""
+    text = "Fue a buscarlas. Le dije: «Levántate y sácame de aquí»."
+    copy = parse_document(get_document(text))
+    assert [(word.form, word.upos) for word in copy.words[:4]] == [
+        ("Fue", "VERB"),
+        ("a", "ADP"),
+        ("buscar", "VERB"),
+        ("las", "PRON"),
+    ]
+    assert SyntaxStats(get_document(text)).get_stats() == SyntaxStats(text).get_stats()
 
 
 @pytest.mark.parametrize(

@@ -6,7 +6,7 @@ from anyseg import Document
 from anyts.document import get_tree
 from anyts.visualizers.highlight import Sent, Word
 
-from ests import CohesionStats, StyleStats
+from ests import CohesionStats, LexicalStats, StyleStats
 from ests.constants import (
     HIGHLIGHT_DEFAULT_LAYERS,
     HIGHLIGHT_LAYER_ANNOTATIONS,
@@ -17,6 +17,7 @@ from ests.exceptions import ParameterError, SourceError, SourceTypeError
 from ests.utils import get_document, get_morph_analyzer, iter_text_words, parse_document
 from ests.visualizers import Highlight, HighlightedText, highlight
 from ests.visualizers.highlight import (
+    SYNTAX_FINDERS,
     calc_alliteration_runs,
     find_alliteration,
     find_anaphoric_mismo,
@@ -25,6 +26,7 @@ from ests.visualizers.highlight import (
     find_connector_highlights,
     find_de_chains,
     find_long_sents,
+    find_parentheticals,
     find_phrase_highlights,
     find_stopwords,
     get_stem_sounds,
@@ -306,11 +308,13 @@ def test_text_in_nfd():
 
 
 def test_rare_words():
-    ht = highlight(
-        "El felinólogo examinaba al minino con parsimonia 2020 y x-23.", layers="rare_words"
-    )
-    assert spans(ht, "rare_words") == ["felinólogo", "minino", "parsimonia"]
+    # The words of p_beyond_top10000: no numbers, abbreviations with a period or single letters
+    sample = "El Sr. felinólogo examinaba al minino con parsimonia 2020, x-23 y la letra b. ¡Bah!"
+    ht = highlight(sample, layers="rare_words")
+    assert spans(ht, "rare_words") == ["felinólogo", "minino", "parsimonia", "x-23", "Bah"]
     assert ht.highlights[0].note == "rare word: beyond the top 10000"
+    ls = LexicalStats(sample)
+    assert len(ht.highlights) == round(ls.p_beyond_top10000 * (ls.n_words - 2))
 
 
 def test_rare_words_proper_nouns():
@@ -361,6 +365,18 @@ def test_cliches_of_a_set():
 
 def test_parentheticals(ht):
     assert spans(ht, "parentheticals") == ["Sin embargo"]
+
+
+def test_parentheticals_set_off():
+    """francamente and naturalmente count set off, as in StyleStats, every one without the text"""
+    sample = (
+        "Reía francamente con todos. Francamente, no lo sé. Tiene el pelo naturalmente rizado."
+    )
+    ht = highlight(sample, layers="parentheticals")
+    assert spans(ht, "parentheticals") == ["Francamente"]
+    assert len(ht.highlights) == len(StyleStats(sample).markers()["parentheticals"])
+    words = [Word(*word) for word in iter_text_words(sample)]
+    assert len(find_parentheticals(words)) == 3
 
 
 def test_connectors(ht):
@@ -521,7 +537,13 @@ def test_split_predicates(doc):
         ("Se dio traslado del mismo, que deberá ser contestado en diez días.", ["del mismo"]),
         ("La duración del mismo y el precio se publicaron.", ["del mismo"]),
         ("Se archivó el mismo y tres días después se notificó.", ["el mismo"]),
+        ("Los socios no tomaron parte en las mismas.", ["las mismas"]),
         ("El mantenimiento del mismo y su reparación corresponden al titular.", ["del mismo"]),
+        ("Se recibió el expediente y se encuentra el mismo en tramitación.", ["el mismo"]),
+        ("Revisado el vehículo, se encontró el mismo en perfecto estado.", ["el mismo"]),
+        ("Recibido el escrito, vuelve el mismo al servicio de origen.", ["el mismo"]),
+        ("Se remitió el informe al pleno, que vio el mismo en la sesión.", ["el mismo"]),
+        ("Se recibió el recurso y se vio el mismo en la sesión del lunes.", ["el mismo"]),
         # The identity, the emphasis and the adjective are no anaphora
         ("Llegaron el mismo día.", []),
         ("Este informe es el mismo que enviaste ayer.", []),
@@ -536,6 +558,10 @@ def test_split_predicates(doc):
         ("Tomó la misma opuesta dirección.", []),
         ("Los dos parecen el mismo.", []),
         ("La situación permanece la misma.", []),
+        ("No le creían el mismo.", []),
+        ("Si te encuentro la misma, me alegraré.", []),
+        ("Seguimos en las mismas, sin noticias del juez.", []),
+        ("Y se quedó en las mismas.", []),
         ("Se aplicará el mismo que en el ejercicio anterior.", []),
         # A modifier coordinated with mismo before their noun, not a new noun phrase
         ("Podrán participar los funcionarios de la misma o superior categoría.", []),
@@ -605,6 +631,17 @@ def test_anaphoric_mismo_without_a_parse():
     with pytest.raises(SourceError, match=r"parse_document$"):
         find_anaphoric_mismo(document)
     assert not any(is_anaphoric_mismo(word) for word in get_tree(document).words)
+
+
+@pytest.mark.parametrize("finder", SYNTAX_FINDERS.values(), ids=SYNTAX_FINDERS.keys())
+def test_syntax_finders_without_a_parse(finder):
+    """A syntactic finder asks for the parse of a Document of the segmenter alone, as its
+    docstring says"""
+    with pytest.raises(SourceError, match=r"parse_document$"):
+        finder(get_document("La casa fue construida."))
+    with pytest.raises(SourceTypeError, match=r"parse_document$"):
+        finder("La casa fue construida.")
+    assert "SourceError: If the document has no dependency parse" in finder.__doc__
 
 
 def test_anaphoric_mismo_at_the_end_of_its_sentence():

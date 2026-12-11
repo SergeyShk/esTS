@@ -20,7 +20,7 @@ from anyts.utils import (
     is_punctuation,
 )
 
-from .constants import VERBAL_NOUN_LEMMAS, VERBAL_NOUN_SUFFIXES
+from .constants import VERBAL_NOUN_EXCLUDED, VERBAL_NOUN_LEMMAS, VERBAL_NOUN_SUFFIXES
 from .exceptions import SourceError, SourceTypeError
 
 if TYPE_CHECKING:
@@ -58,6 +58,26 @@ def _takes_words(function: F) -> F:
 
     checked.__unchecked__ = function  # type: ignore[attr-defined]
     return cast(F, checked)
+
+
+def _word_cache(maxsize: int) -> Callable[[F], F]:
+    """A cache of a function of a word that checks the word before the cache: a word that is not
+    a string raises SourceTypeError, not the TypeError of hashing; cache_info and cache_clear are
+    those of the cache"""
+
+    def decorate(function: F) -> F:
+        cached = lru_cache(maxsize=maxsize)(function)
+
+        @functools.wraps(function)
+        def checked(word: object, *args: Any, **kwargs: Any) -> Any:
+            check_word(word)
+            return cached(word, *args, **kwargs)
+
+        checked.cache_info = cached.cache_info  # type: ignore[attr-defined]
+        checked.cache_clear = cached.cache_clear  # type: ignore[attr-defined]
+        return cast(F, checked)
+
+    return decorate
 
 
 def iter_tokens(text: str) -> Iterator[tuple[int, int, str]]:
@@ -258,8 +278,8 @@ def _parsed(document: Document) -> Document:
 
 
 def _copy_tokens(document: Document) -> Document:
-    """A document with the tokens and the sentences of document, without the columns of the
-    words"""
+    """A document with the tokens, the sentences and the words of the multiword tokens of
+    document (buscarlas - buscar, las), without the annotation of the words"""
     tokens = document.tokens
     starts: list[int] = []
     sentence = -1
@@ -272,7 +292,20 @@ def _copy_tokens(document: Document) -> Document:
         [token.start for token in tokens],
         [token.end for token in tokens],
         sentence_starts=starts,
+        words={
+            number: [word.form for word in token.words]
+            for number, token in enumerate(tokens)
+            if len(token.words) > 1
+        },
     )
+
+
+# The error of a source that is no Document names the function that parses one
+_TREE_MESSAGES = {
+    "tree_document_type": (
+        "A Document of anySeg is expected, not {type}: make it with parse_document"
+    )
+}
 
 
 def get_tree(document: Document) -> Tree:
@@ -298,7 +331,7 @@ def get_tree(document: Document) -> Tree:
         >>> [(word.form, word.deprel) for word in get_tree(parse_document("El gato duerme.")).words]
         [('El', 'det'), ('gato', 'nsubj'), ('duerme', 'root'), ('.', 'punct')]
     """
-    tree = anyts.document.get_tree(document)
+    tree = anyts.document.get_tree(document, messages=_TREE_MESSAGES)
     if tree.words and not any(document.column("deprel")):
         raise SourceError(f"{MESSAGES['no_parse']}, for example from parse_document")
     return tree
@@ -321,8 +354,8 @@ def get_morph_analyzer() -> esmorph.Analyzer:
     return esmorph.Analyzer()
 
 
-@lru_cache(maxsize=131072)
-def lemmatize(word: str, pos: str = "") -> str:
+@_word_cache(maxsize=131072)
+def lemmatize(word: str, *, pos: str = "") -> str:
     """
     Lemmatizing a word form with esMorph given its part of speech of Universal Dependencies
 
@@ -339,9 +372,12 @@ def lemmatize(word: str, pos: str = "") -> str:
     Returns:
         str: Lemma
 
+    Raises:
+        SourceTypeError: If the word is not a string
+
     Example:
         >>> from ests.utils import lemmatize
-        >>> lemmatize("vino"), lemmatize("vino", "VERB")
+        >>> lemmatize("vino"), lemmatize("vino", pos="VERB")
         ('vino', 'venir')
     """
     analyses = get_morph_analyzer().analyze(word)
@@ -363,9 +399,10 @@ def is_verbal_noun(lemma: str) -> bool:
     Checking whether a lemma is a noun derived from a verb, by its suffix
 
     Description:
-        A suffix of VERBAL_NOUN_SUFFIXES (-ción, -miento, -aje...) or a lemma
-        of VERBAL_NOUN_LEMMAS, the nouns derived without a suffix (uso, pago);
-        nouns of other origins with the same endings match too (ciencia)
+        A suffix of VERBAL_NOUN_SUFFIXES (-ción, -miento, -aje...) but for the
+        frequent nouns of other origins of VERBAL_NOUN_EXCLUDED (ciencia), or
+        a lemma of VERBAL_NOUN_LEMMAS, the nouns derived without a suffix (uso,
+        pago); the rarer nouns of other origins match too (vocación)
 
     Arguments:
         lemma (str): Lemma of a noun
@@ -378,9 +415,11 @@ def is_verbal_noun(lemma: str) -> bool:
 
     Example:
         >>> from ests.utils import is_verbal_noun
-        >>> is_verbal_noun("revisión"), is_verbal_noun("uso"), is_verbal_noun("casa")
+        >>> is_verbal_noun("revisión"), is_verbal_noun("uso"), is_verbal_noun("ciencia")
         (True, True, False)
     """
     check_word(lemma, "lemma")
     lemma = fold_form(lemma)
-    return lemma.endswith(VERBAL_NOUN_SUFFIXES) or lemma in VERBAL_NOUN_LEMMAS
+    return (
+        lemma.endswith(VERBAL_NOUN_SUFFIXES) and lemma not in VERBAL_NOUN_EXCLUDED
+    ) or lemma in VERBAL_NOUN_LEMMAS

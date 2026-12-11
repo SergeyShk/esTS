@@ -27,6 +27,7 @@ from .constants import (
     CONNECTOR_ONLY_AFTER,
     CONNECTOR_PARCELLATION,
     CONNECTOR_POS_EXTRA,
+    CONNECTOR_PREPOSITIONS,
     CONNECTOR_PRONOMINAL_VERBS,
     CONNECTOR_QUESTION_VERBS,
     CONNECTOR_SPLIT_BY_MARKS,
@@ -122,10 +123,9 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
         read as it is and must carry the parts of speech and the lemmas; the
         temporal cohesion is the repetition of the tense and of the mood, and the
         connectors (porque, sin embargo, es decir) are found in the dictionary of
-        load_connectors by SpanishConnectorMatcher; si is no conditional
-        connector after a verb of CONNECTOR_QUESTION_VERBS (no sé si viene) and
-        after an opening ¡ (¡Si ya te lo dije!), which a Document without a
-        dependency parse finds only for a clitic in the verb (dime si)
+        load_connectors by SpanishConnectorMatcher; a si of an indirect
+        question or of an exclamation is no conditional connector
+        (is_connector_blocked: no sé si viene, ¡Si ya te lo dije!)
 
     References:
         https://doi.org/10.1017/CBO9780511894664 (McNamara et al. 2014, Coh-Metrix)
@@ -380,13 +380,16 @@ def is_connector_blocked(word: TreeWord) -> bool:
         the verb has before it the complement the question would fill: an
         object clitic, a direct object other than a dative, the subject of a
         passive with se or of constar (indíquelo si es necesario, lo veré si
-        tengo tiempo, la solicitud se valorará si cumple); and after an opening
-        ¡ (¡Si ya te lo dije!); a si after como or vaya is dropped by the
-        matcher itself (CONNECTOR_BLOCKED_BEFORE). The verb is the first word
-        of the token before si, so that of a verb with clitics (Indíquenos -
-        Indique, nos): a VERB or AUX by its lemma, or a word the tagger reads as
-        a proper or a common noun by the lemma of lemmatize of its token
-        (Confírmenos)
+        tengo tiempo, la solicitud se valorará si cumple); after a preposition
+        other than those of CONNECTOR_PREPOSITIONS (sobre si iría, en si misma,
+        while hasta si es preciso is a condition); after an opening ¡, alone
+        or with pero (¡Si ya te lo dije!, ¡Pero si es un folletín!); and in a
+        clause coordinated with one whose si opens none (no sé si fue o si
+        vino); a si after como or vaya is dropped by the matcher itself
+        (CONNECTOR_BLOCKED_BEFORE). The verb is the first word of the token
+        before si, so that of a verb with clitics (Indíquenos - Indique, nos): a
+        VERB or AUX by its lemma, or a word the tagger reads as a proper or a
+        common noun by the lemma of lemmatize of its token (Confírmenos)
 
     Arguments:
         word (TreeWord): Word of the tree
@@ -404,9 +407,15 @@ def is_connector_blocked(word: TreeWord) -> bool:
     """
     if word.form.lower() != "si" or not word.index:
         return False
-    previous = _first_of_token(word.tree.words[word.index - 1])
-    if previous.form == "¡":
+    words = word.tree.words
+    previous = _first_of_token(words[word.index - 1])
+    opening = previous
+    if previous.form.lower() == "pero" and previous.index:
+        opening = _first_of_token(words[previous.index - 1])
+    if opening.form == "¡" or _is_coordinated_question(word):
         return True
+    if previous.upos == "ADP":
+        return previous.form.lower() not in CONNECTOR_PREPOSITIONS
     if previous.upos in ("VERB", "AUX"):
         lemmas = {(previous.lemma or "").lower()}
     elif previous.upos in ("PROPN", "NOUN"):
@@ -415,6 +424,18 @@ def is_connector_blocked(word: TreeWord) -> bool:
         return False
     lemmas &= CONNECTOR_QUESTION_VERBS
     return bool(lemmas) and not _has_question_complement(previous, lemmas, word.index)
+
+
+def _is_coordinated_question(word: TreeWord) -> bool:
+    """Whether the clause of a si is a conjunct of an earlier clause whose si opens no condition
+    (no sé si fue o si vino)"""
+    clause = word.head
+    if clause is None or clause.deprel != "conj" or clause.head is None:
+        return False
+    return any(
+        child.form.lower() == "si" and child.index < word.index and _is_connector_blocked(child)
+        for child in clause.head.children
+    )
 
 
 def _first_of_token(word: TreeWord) -> TreeWord:

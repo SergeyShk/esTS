@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import re
 from bisect import bisect_right
 from collections.abc import Callable, Collection, Iterable, Sequence
 from itertools import islice
@@ -15,7 +14,9 @@ from anyts.utils import (
     check_words,
     fold_form,
     has_feature,
+    has_words,
     in_order,
+    is_number,
     is_punctuation,
     unchecked,
 )
@@ -33,6 +34,8 @@ from ..constants import (
     COMPOUND_PREPOSITIONS,
     CONNECTOR_CLASSES,
     CONNECTOR_KINDS,
+    CONTEXT_BREAKS,
+    ENCLITICS,
     HIGHLIGHT_COMPLEX_SYL_FACTOR,
     HIGHLIGHT_DEFAULT_LAYERS,
     HIGHLIGHT_LAYER_ANNOTATIONS,
@@ -43,19 +46,23 @@ from ..constants import (
     MISMO_ARTICLES,
     MISMO_COMPARATIVE,
     MISMO_FORMS,
+    MISMO_IDIOM_VERBS,
     OFFICIALESE_CLICHES,
     PARENTHETICALS,
     PASSIVE_AUX,
+    PREDICATIVE_OBJECT_VERBS,
     PREDICATIVE_VERBS,
     SE_PASSIVE_DEP,
+    SET_OFF_PARENTHETICALS,
     SOUND_FREQUENCIES,
     SOUND_SPELLINGS,
     VOWEL_SOUNDS,
 )
 from ..datasets.freq_dict import lemma_key
-from ..lexical_stats import get_rank
+from ..extractors import NUMBER_PATTERN
+from ..lexical_stats import _is_out_of_bands, get_rank
 from ..phon_stats import CONSONANT_SOUNDS, transcribe
-from ..style_stats import expand_phrases, is_cliche_in_context, is_stopword
+from ..style_stats import _is_set_off, expand_phrases, is_cliche_in_context, is_stopword
 from ..syllables import count_syllables
 from ..syntax_stats import (
     find_split_predicates,
@@ -78,7 +85,6 @@ from ..utils import (
 if TYPE_CHECKING:
     from anyseg import Document
 
-SPANISH_WORD = re.compile(r"[a-záéíóúüñ]{2,}", re.IGNORECASE)
 # Frequencies of the consonant sounds for the alliteration
 ALLITERATION_FREQUENCIES = {sound: SOUND_FREQUENCIES[sound] for sound in CONSONANT_SOUNDS}
 # Relations of an anaphoric el mismo to its head, of the words of its noun phrase, and the parts of
@@ -268,7 +274,7 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
             "verbal_nouns": lambda: find_verbal_nouns(words),
             "compound_prepositions": lambda: find_compound_prepositions(words),
             "cliches": lambda: find_cliches(words, cliches=self._cliches, sents=sents),
-            "parentheticals": lambda: find_parentheticals(words),
+            "parentheticals": lambda: find_parentheticals(words, sents=sents, text=self.text),
             "connectors": lambda: find_connector_highlights(words, sents, text=self.text, doc=doc),
             "alliteration": lambda: find_alliteration(
                 words, threshold=self._alliteration_threshold, sents=sents
@@ -435,8 +441,8 @@ def find_rare_words(words: Iterable[Word]) -> list[Highlight]:
     Description:
         The words whose lemma_key with their part of speech is beyond the
         10,000 most frequent lemmas (get_rank), as p_beyond_top10000 of
-        LexicalStats counts them; a proper noun keeps its form. Only the words of two Spanish
-        letters or more that are not stopwords are looked at
+        LexicalStats counts them: no numbers, abbreviations with a period or
+        single letters; a proper noun keeps its form
 
     Arguments:
         words (list[Word]): Words with their positions
@@ -444,17 +450,14 @@ def find_rare_words(words: Iterable[Word]) -> list[Highlight]:
     Returns:
         list[Highlight]: Fragments of the layer rare_words
     """
-    return find_words(
-        words,
-        lambda word: (
-            SPANISH_WORD.fullmatch(fold_form(word.text)) is not None
-            and not is_stopword(word.text)
-            and get_rank(lemma_key(word.text, proper=word.pos == "PROPN", pos=word.pos or ""))
-            is None
-        ),
-        "rare_words",
-        note="rare word: beyond the top 10000",
-    )
+
+    def is_rare(word: Word) -> bool:
+        if not has_words(word.text) or is_number(word.text, pattern=NUMBER_PATTERN):
+            return False
+        rank = get_rank(lemma_key(word.text, proper=word.pos == "PROPN", pos=word.pos or ""))
+        return rank is None and not _is_out_of_bands(word.text, rank)
+
+    return find_words(words, is_rare, "rare_words", note="rare word: beyond the top 10000")
 
 
 def find_verbal_nouns(words: Iterable[Word]) -> list[Highlight]:
@@ -573,18 +576,44 @@ def find_cliches(
     )
 
 
-def find_parentheticals(words: Sequence[Word]) -> list[Highlight]:
+def find_parentheticals(
+    words: Sequence[Word],
+    *,
+    sents: Sequence[Sent] | None = None,
+    text: str | None = None,
+) -> list[Highlight]:
     """
     Finding the parenthetical expressions of PARENTHETICALS
 
+    Description:
+        With the text of the words an expression of SET_OFF_PARENTHETICALS
+        counts only set off, as in StyleStats
+
     Arguments:
         words (list[Word]): Words with their positions
+        sents (list[Sent]): Sentences with their positions; without them the text is one
+            sentence
+        text (str): Text of the words; without it every occurrence counts
 
     Returns:
         list[Highlight]: Fragments of the layer parentheticals
     """
+    is_match = None
+    if text is not None:
+        starts = [sent.start for sent in sents or ()]
+        sentences = [bisect_right(starts, word.start) for word in words] if sents else None
+        breaks = [
+            index > 0 and not CONTEXT_BREAKS.isdisjoint(text[words[index - 1].end : word.start])
+            for index, word in enumerate(words)
+        ]
+
+        def is_match(forms: Sequence[str], phrase: str, start: int, end: int) -> bool:
+            return phrase not in SET_OFF_PARENTHETICALS or _is_set_off(
+                forms, start, end, sentences, breaks
+            )
+
     return find_phrase_highlights(
-        words, PARENTHETICALS, "parentheticals", "parenthetical expression"
+        words, PARENTHETICALS, "parentheticals", "parenthetical expression", is_match=is_match
     )
 
 
@@ -770,6 +799,10 @@ def find_passive(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer passive
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
     """
     highlights = []
     for token in get_tree(doc).words:
@@ -799,6 +832,10 @@ def find_participle_clauses(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer participle_clauses
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
     """
     highlights = []
     for token in get_tree(doc).words:
@@ -819,6 +856,10 @@ def find_gerund_clauses(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer gerund_clauses
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
     """
     highlights = []
     for token in get_tree(doc).words:
@@ -844,6 +885,10 @@ def find_split_predicate_highlights(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer split_predicates
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
     """
     return anyts.visualizers.highlight.find_split_predicate_highlights(
         _find_split_predicates(get_tree(doc).words)
@@ -859,14 +904,17 @@ def is_anaphoric_mismo(word: TreeWord) -> bool:
         A form of MISMO_FORMS that heads a noun phrase of its own with an
         article of MISMO_ARTICLES and no other dependent but a conjunct and a
         clause after a comma, as an argument (se archivó el mismo, la duración
-        del mismo y el precio, contra la misma, que pone fin...), but not as the subject or the
-        object after a verb of PREDICATIVE_VERBS by its lemma or that of
-        lemmatize, where it means the same one (no parecía la misma,
-        serás el mismo), right before que (el mismo que el año pasado) or
-        before a conjunction and an adjective or a determiner that shares its
-        noun (de la misma o distinta categoría). A parser may attach some of
-        them to their article (en la misma hay oficinas): such a form counts
-        when no noun, adjective, numeral or pronoun follows it in its
+        del mismo y el precio, contra la misma, que pone fin...), but not as the
+        subject or the object after a verb of PREDICATIVE_VERBS by its lemma or
+        that of lemmatize, or as the object after a verb of
+        PREDICATIVE_OBJECT_VERBS with a clitic pronoun, where it means the same
+        one (no parecía la misma, serás el mismo, no le creían el mismo), right
+        before que (el mismo que el año pasado) or before a conjunction and an
+        adjective or a determiner that shares its noun (de la misma o distinta
+        categoría), nor in the idiom en las mismas with a verb of
+        MISMO_IDIOM_VERBS (seguimos en las mismas). A parser may attach
+        some of them to their article (en la misma hay oficinas): such a form
+        counts when no noun, adjective, numeral or pronoun follows it in its
         sentence, an adjective whose noun disagrees with the form being a verb
         (contra la misma cabe recurso). The identity of el mismo día, es el
         mismo, lo mismo and él mismo is no anaphora; a word without a parse is
@@ -901,10 +949,21 @@ def is_anaphoric_mismo(word: TreeWord) -> bool:
             return False
         # The head of a root is itself
         head = word.head or word
+        lemmas = {head.lemma or "", lemmatize(head.form.lower())}
+        if (
+            word.form.lower() == "mismas"
+            and any(child.form.lower() == "en" for child in children)
+            and MISMO_IDIOM_VERBS & lemmas
+        ):
+            return False
+        if head.index > word.index or _base_dep(word) not in ("nsubj", "obj"):
+            return True
+        if PREDICATIVE_VERBS & lemmas:
+            return False
         return not (
-            _base_dep(word) in ("nsubj", "obj")
-            and head.index < word.index
-            and PREDICATIVE_VERBS & {head.lemma or "", lemmatize(head.form.lower())}
+            _base_dep(word) == "obj"
+            and PREDICATIVE_OBJECT_VERBS & lemmas
+            and any(_is_object_clitic(child) for child in head.children)
         )
     head = word.head or word
     if children or head.index != word.index - 1 or head.form.lower() not in MISMO_ARTICLES:
@@ -914,6 +973,11 @@ def is_anaphoric_mismo(word: TreeWord) -> bool:
         None,
     )
     return following is None or not _is_nominal(following, word)
+
+
+def _is_object_clitic(word: TreeWord) -> bool:
+    """Whether a word is a clitic pronoun of a person, not the se of a pronominal or a passive verb"""
+    return word.upos == "PRON" and fold_form(word.form) in ENCLITICS and _base_dep(word) != "expl"
 
 
 def _is_nominal(word: TreeWord, form: TreeWord) -> bool:
@@ -959,6 +1023,10 @@ def find_anaphoric_mismo(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer anaphoric_mismo
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
     """
     highlights = []
     for token in get_tree(doc).words:
@@ -999,6 +1067,10 @@ def find_de_chains(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer de_chains
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
     """
     highlights = []
     for token in _get_words(get_tree(doc).words):
