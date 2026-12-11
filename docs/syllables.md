@@ -98,7 +98,7 @@ The index of the stressed syllable of a word, counted from zero as in [`syllabif
 | any other word is stressed on the last syllable | pa-**pel**, re-**loj**, ro-**bots**, U-ru-**guay** |
 | a monosyllable is stressed on its only syllable | rey, y |
 
-Forms with enclitic pronouns carry the accent by the same rules (`dí-ga-me-lo`). For an adverb in `-mente` and for a hyphenated compound the main stress is the last of [`word_stresses`](#word_stresses) (`fá-cil-men-te` - 2).
+Forms with enclitic pronouns carry the accent by the same rules (`dí-ga-me-lo`). For an adverb in `-mente` and for a hyphenated compound the main stress is the last of [`word_stresses`](#word_stresses) (`fá-cil-men-te` - 2). A word is taken out of context: a word unstressed in speech (`de`, `que`) gets a stress by the same rules, while the [verse statistics](stats/verse_stats.md#algorithm) leave such words unstressed.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
