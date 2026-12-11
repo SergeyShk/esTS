@@ -2995,15 +2995,15 @@ Mean length of a syllable (sounds)                    |   2.19
 <li><code>SourceTypeError</code> - unas palabras que no son una lista de cadenas;</li>
 <li><code>ParameterError</code> - una ventana que no es un entero de al menos 2.</li>
 </ul>
-<!-- core: stats/phon_stats.md:calc_repetition_index 089a182 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_repetition_index</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">window_len</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<!-- core: stats/phon_stats.md:calc_repetition_index 62ba941 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_repetition_index</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">window_len</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>El índice de repetición: el número de ventanas de <code>window_len</code> palabras vecinas donde un rasgo (una letra o un sonido) aparece en dos palabras o más, sumado sobre los rasgos, dividido por el número esperado si las palabras estuvieran en orden aleatorio. Una ventana de palabras barajadas es una muestra sin reposición, así que, para un rasgo presente en <span class="arithmatex">\(K\)</span> de las <span class="arithmatex">\(N\)</span> palabras, una ventana de <span class="arithmatex">\(w\)</span> palabras lo contiene en dos palabras o más con la probabilidad hipergeométrica</p>
 <div class="arithmatex">\[
 P = 1 - \frac{\binom{N-K}{w} + K \binom{N-K}{w-1}}{\binom{N}{w}}
 \]</div>
 <p>y el número esperado es la suma de estas probabilidades sobre los rasgos multiplicada por las <span class="arithmatex">\(N - w + 1\)</span> ventanas. Como la esperanza sale del propio texto, el índice muestra si las repeticiones se agrupan en palabras vecinas, no cuán frecuente es un rasgo: vale 1 de media sobre los órdenes de las palabras y queda bastante por encima de 1 cuando las repeticiones se acercan más que al azar. Una palabra cuenta un rasgo una vez; el índice es <code>nan</code> para un texto más corto que la ventana o sin ningún rasgo que compartan dos palabras.</p>
-<!-- core: stats/phon_stats.md:calc_repetition_index-parameters 9e9f02b -->
+<!-- core: stats/phon_stats.md:calc_repetition_index-parameters d91acb0 -->
 <table>
 <thead>
 <tr>
@@ -3031,6 +3031,12 @@ P = 1 - \frac{\binom{N-K}{w} + K \binom{N-K}{w-1}}{\binom{N}{w}}
 <td style="text-align: left;"><code>Collection[str]</code></td>
 <td style="text-align: left;"><code>None</code></td>
 <td style="text-align: left;">Rasgos que se cuentan, todos por defecto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
 </tr>
 </tbody>
 </table>

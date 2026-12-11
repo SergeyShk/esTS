@@ -2771,7 +2771,7 @@ Secondary connectors per 1000 words                                |  103.45
 <h3 id="forward_overlap">Overlap with the next sentences and paragraphs<a class="headerlink" href="#forward_overlap" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>noun_overlap_2_sent</code> · <code>argument_overlap_2_sent</code> · <code>content_overlap_2_sent</code> · <code>noun_overlap_para</code> · <code>argument_overlap_para</code> · <code>content_overlap_para</code> · <a href="https://doi.org/10.3758/s13428-015-0651-7">TAACO</a></p>
 <p>The adjacent overlap of TAACO, by the lemmas of the nouns, of the arguments and of the content words: the share of the distinct lemmas of a sentence repeated in one of the next two sentences (<code>adjacent_overlap_2_*_sent</code>), and of a paragraph repeated in the next paragraph (<code>adjacent_overlap_*_para</code>), over all the sentences or paragraphs that have them (<code>calc_forward_overlap</code>). Unlike the binary overlap, a pair of segments counts by the share of the lemmas they share. A paragraph is a line of the text, as in TAACO, or a part between blank lines with <code>blank_lines</code>, for a text whose lines are wrapped inside its paragraphs; a word that carries <code>paragraph_start</code> opens one, inside a sentence too, as when a parser joins a heading to the next sentence. A paragraph without content words, such as the number of a chapter, joins the next one, the last such the one before it.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_forward_overlap</span><span class="p">(</span><span class="n">sets</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">span</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_forward_overlap</span><span class="p">(</span><span class="n">sets</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">span</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The share of the elements of a segment repeated in the next ones: the distinct elements of every segment with <code>span</code> segments after it that one of these segments holds, over the distinct elements of those segments; <code>nan</code> for no more segments than <code>span</code> or for segments without elements.</p>
 <div class="arithmatex">\[
@@ -2798,6 +2798,12 @@ Secondary connectors per 1000 words                                |  103.45
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;"><code>1</code></td>
 <td style="text-align: left;">Number <span class="arithmatex">\(k\)</span> of the next segments a segment is compared with</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
 </tr>
 </tbody>
 </table>
@@ -3110,7 +3116,7 @@ False
 </div>
 </div>
 <h2 id="token_info">Word features<a class="headerlink" href="#token_info" title="Permanent link">&para;</a></h2>
-<div class="signature highlight"><pre><span></span><code><span class="n">token_info</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">token_info</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>The features of a word of the tree (<code>TreeWord</code> of the <a href="https://sergeyshk.github.io/anyTS/document/">anyTS</a> core) for the cohesion statistics by its Universal Dependencies annotation, after the table of the classes of words: a <code>WordInfo</code> named tuple with <code>lemma</code> (the lemma of the word in lower case), <code>noun</code>, <code>pronoun</code>, <code>demonstrative</code>, <code>argument</code>, <code>content</code>, <code>tense</code> and <code>mood</code> (the first value of <code>Tense</code> and of <code>Mood</code>, <code>None</code> without it). <a href="../lexical_stats/"><code>LexicalStats</code></a> takes its content words from it.</p>
 <table>
@@ -3124,7 +3130,7 @@ False
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Word of the tree</td>
@@ -3134,9 +3140,9 @@ False
 <div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Code</label><label for="__tabbed_9_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyts.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.cohesion_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">token_info</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ests.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
 
 <span class="n">words</span> <span class="o">=</span> <span class="n">get_tree</span><span class="p">(</span><span class="n">parse_document</span><span class="p">(</span><span class="s2">"Mi hermano miraba este libro."</span><span class="p">))</span><span class="o">.</span><span class="n">words</span>
 <span class="n">token_info</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
@@ -3151,7 +3157,7 @@ WordInfo(lemma='este', noun=False, pronoun=True, demonstrative=True, argument=Fa
 </div>
 </div>
 <h2 id="is_connector_blocked">Blocked connectors<a class="headerlink" href="#is_connector_blocked" title="Permanent link">&para;</a></h2>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_connector_blocked</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_connector_blocked</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Checks whether no connector starts at a word of the tree by the words before it: a <code>si</code> that opens no condition. It is so after a verb of <code>CONNECTOR_QUESTION_VERBS</code> - <code>saber</code>, <code>ver</code>, <code>mirar</code>, <code>preguntar</code>, <code>dudar</code>, <code>ignorar</code>, <code>pensar</code>, <code>averiguar</code>, <code>probar</code>, <code>comprobar</code>, <code>observar</code>, <code>examinar</code>, <code>determinar</code>, <code>decidir</code>, <code>considerar</code>, <code>consultar</code>, <code>investigar</code>, <code>adivinar</code>, and those of the administrative style <code>indicar</code>, <code>señalar</code>, <code>especificar</code>, <code>precisar</code>, <code>verificar</code>, <code>confirmar</code>, <code>aclarar</code>, <code>valorar</code>, <code>evaluar</code>, <code>analizar</code>, <code>establecer</code>, <code>desconocer</code>, <code>manifestar</code>, <code>constar</code> - tagged <code>VERB</code> or <code>AUX</code>, by its lemma (<code>no sé si vendrá</code>, <code>a ver si llega</code>, <code>preguntó si tenía hambre</code>, <code>preguntándose si</code>, <code>la comisión valorará si</code>), or a word that the tagger reads as a proper or a common noun, by the lemma of <code>ests.utils.lemmatize</code> of its token (<code>Confírmenos si desea...</code>); the verb is the first word of the token before <code>si</code>, so that of a verb with clitics, which esMorph splits into words (<code>Indíquenos</code> - <code>Indique</code>, <code>nos</code>), unless the verb has before <code>si</code> the complement the question would fill, so that <code>si</code> is a condition: an object clitic at its end (<code>indíquelo si es necesario</code>), a direct object other than the datives <code>le</code> and <code>les</code> the parser tags as one (<code>lo veré si tengo tiempo</code>, while <code>le preguntaré si puede venir</code> is a question), or the subject of a passive with <code>se</code> or of <code>constar</code> (<code>la solicitud se valorará si cumple los requisitos</code>), the pronominal <code>se</code> of <code>preguntar</code> being none (<code>el juez se preguntaba si...</code>); and after an opening <code>¡</code> (<code>¡Si ya te lo dije!</code>). <code>CohesionStats</code> sets <code>connector_blocked</code> of the words of the core by it, and the <a href="../../visualizers/highlight/"><code>connectors</code></a> layer of the highlighting drops the same <code>si</code>; in a <code>Document</code> without a parse a clitic on the verb is the only complement it sees (<code>indíquelo si es necesario</code>), and without the parts of speech only the <code>si</code> after <code>¡</code> is known.</p>
 <table>
@@ -3165,7 +3171,7 @@ WordInfo(lemma='este', noun=False, pronoun=True, demonstrative=True, argument=Fa
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Word of the tree</td>
@@ -3175,9 +3181,9 @@ WordInfo(lemma='este', noun=False, pronoun=True, demonstrative=True, argument=Fa
 <div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Code</label><label for="__tabbed_10_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyts.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.cohesion_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_connector_blocked</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ests.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
 
 <span class="n">text</span> <span class="o">=</span> <span class="s2">"No sé si vendrá. Si llueve, me quedo. ¡Si ya te lo dije!"</span>
 <span class="n">words</span> <span class="o">=</span> <span class="n">get_tree</span><span class="p">(</span><span class="n">parse_document</span><span class="p">(</span><span class="n">text</span><span class="p">))</span><span class="o">.</span><span class="n">words</span>

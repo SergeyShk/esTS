@@ -2773,8 +2773,8 @@ Secondary connectors per 1000 words                                |  103.45
 <p class="metric-meta"><code>noun_overlap_2_sent</code> · <code>argument_overlap_2_sent</code> · <code>content_overlap_2_sent</code> · <code>noun_overlap_para</code> · <code>argument_overlap_para</code> · <code>content_overlap_para</code> · <a href="https://doi.org/10.3758/s13428-015-0651-7">TAACO</a></p>
 <!-- core: stats/cohesion_stats.md:CohesionStats-forward_overlap 7779dcb -->
 <p>La repetición contigua de TAACO, por los lemas de los sustantivos, de los argumentos y de las palabras con contenido: la proporción de los lemas distintos de una oración repetidos en una de las dos oraciones siguientes (<code>adjacent_overlap_2_*_sent</code>), y de un párrafo repetidos en el párrafo siguiente (<code>adjacent_overlap_*_para</code>), sobre todas las oraciones o párrafos que los tienen (<code>calc_forward_overlap</code>). A diferencia de la repetición binaria, un par de segmentos cuenta por la proporción de los lemas que comparten. Un párrafo es una línea del texto, como en TAACO, o una parte entre líneas en blanco con <code>blank_lines</code>, para un texto con líneas cortadas dentro de sus párrafos; una palabra que lleva <code>paragraph_start</code> abre uno, también dentro de una oración, como cuando un parser une un título a la oración siguiente. Un párrafo sin palabras con contenido, como el número de un capítulo, se une al siguiente, o al anterior si es el último.</p>
-<!-- core: stats/cohesion_stats.md:calc_forward_overlap 51a7fa7 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_forward_overlap</span><span class="p">(</span><span class="n">sets</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">span</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<!-- core: stats/cohesion_stats.md:calc_forward_overlap d49ede9 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_forward_overlap</span><span class="p">(</span><span class="n">sets</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">span</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La proporción de los elementos de un segmento repetidos en los siguientes: los elementos distintos de cada segmento seguido de <code>span</code> segmentos que están en alguno de ellos, entre los elementos distintos de esos segmentos; <code>nan</code> con no más segmentos que <code>span</code> o con segmentos sin elementos.</p>
 <div class="arithmatex">\[
@@ -2801,6 +2801,12 @@ Secondary connectors per 1000 words                                |  103.45
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;"><code>1</code></td>
 <td style="text-align: left;">Número <span class="arithmatex">\(k\)</span> de los segmentos siguientes con los que se compara un segmento</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
 </tr>
 </tbody>
 </table>
@@ -3118,7 +3124,7 @@ False
 </div>
 </div>
 <h2 id="token_info">Rasgos de las palabras<a class="headerlink" href="#token_info" title="Permanent link">&para;</a></h2>
-<div class="signature highlight"><pre><span></span><code><span class="n">token_info</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">token_info</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Los rasgos de una palabra del árbol (<code>TreeWord</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/document/">anyTS</a>) para las estadísticas de cohesión según su anotación de Universal Dependencies, por la tabla de las clases de palabras: una tupla con nombre <code>WordInfo</code> con <code>lemma</code> (el lema de la palabra en minúscula), <code>noun</code>, <code>pronoun</code>, <code>demonstrative</code>, <code>argument</code>, <code>content</code>, <code>tense</code> y <code>mood</code> (el primer valor de <code>Tense</code> y de <code>Mood</code>, <code>None</code> sin él). <a href="../lexical_stats/"><code>LexicalStats</code></a> toma de ella sus palabras con contenido.</p>
 <table>
@@ -3132,7 +3138,7 @@ False
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
@@ -3142,9 +3148,9 @@ False
 <div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Código</label><label for="__tabbed_9_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyts.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.cohesion_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">token_info</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ests.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
 
 <span class="n">words</span> <span class="o">=</span> <span class="n">get_tree</span><span class="p">(</span><span class="n">parse_document</span><span class="p">(</span><span class="s2">"Mi hermano miraba este libro."</span><span class="p">))</span><span class="o">.</span><span class="n">words</span>
 <span class="n">token_info</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
@@ -3159,7 +3165,7 @@ WordInfo(lemma='este', noun=False, pronoun=True, demonstrative=True, argument=Fa
 </div>
 </div>
 <h2 id="is_connector_blocked">Conectores bloqueados<a class="headerlink" href="#is_connector_blocked" title="Permanent link">&para;</a></h2>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_connector_blocked</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_connector_blocked</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si ningún conector empieza en una palabra del árbol por las palabras que la preceden: un <code>si</code> que no abre ninguna condición. Es así tras un verbo de <code>CONNECTOR_QUESTION_VERBS</code> - <code>saber</code>, <code>ver</code>, <code>mirar</code>, <code>preguntar</code>, <code>dudar</code>, <code>ignorar</code>, <code>pensar</code>, <code>averiguar</code>, <code>probar</code>, <code>comprobar</code>, <code>observar</code>, <code>examinar</code>, <code>determinar</code>, <code>decidir</code>, <code>considerar</code>, <code>consultar</code>, <code>investigar</code>, <code>adivinar</code>, y los del estilo administrativo <code>indicar</code>, <code>señalar</code>, <code>especificar</code>, <code>precisar</code>, <code>verificar</code>, <code>confirmar</code>, <code>aclarar</code>, <code>valorar</code>, <code>evaluar</code>, <code>analizar</code>, <code>establecer</code>, <code>desconocer</code>, <code>manifestar</code>, <code>constar</code> - etiquetado <code>VERB</code> o <code>AUX</code>, por su lema (<code>no sé si vendrá</code>, <code>a ver si llega</code>, <code>preguntó si tenía hambre</code>, <code>preguntándose si</code>, <code>la comisión valorará si</code>), o una palabra que el etiquetador lee como un nombre propio o común, por el lema de <code>ests.utils.lemmatize</code> de su token (<code>Confírmenos si desea...</code>); el verbo es la primera palabra del token ante <code>si</code>, así que la de un verbo con clíticos, que esMorph divide en palabras (<code>Indíquenos</code> - <code>Indique</code>, <code>nos</code>), salvo que el verbo tenga antes de <code>si</code> el complemento que llenaría la interrogativa, de modo que <code>si</code> es una condición: un clítico de objeto al final (<code>indíquelo si es necesario</code>), un complemento directo que no sea uno de los dativos <code>le</code> y <code>les</code> que el analizador etiqueta así (<code>lo veré si tengo tiempo</code>, mientras que <code>le preguntaré si puede venir</code> es una interrogativa), o el sujeto de una pasiva con <code>se</code> o de <code>constar</code> (<code>la solicitud se valorará si cumple los requisitos</code>), sin contar el <code>se</code> pronominal de <code>preguntar</code> (<code>el juez se preguntaba si...</code>); y tras un <code>¡</code> de apertura (<code>¡Si ya te lo dije!</code>). <code>CohesionStats</code> fija con ella el <code>connector_blocked</code> de las palabras del núcleo, y la capa <a href="../../visualizers/highlight/"><code>connectors</code></a> del resaltado descarta los mismos <code>si</code>; en un <code>Document</code> sin análisis sintáctico el único complemento que ve es un clítico del verbo (<code>indíquelo si es necesario</code>), y sin las categorías gramaticales solo se conoce el <code>si</code> tras <code>¡</code>.</p>
 <table>
@@ -3173,7 +3179,7 @@ WordInfo(lemma='este', noun=False, pronoun=True, demonstrative=True, argument=Fa
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
@@ -3183,9 +3189,9 @@ WordInfo(lemma='este', noun=False, pronoun=True, demonstrative=True, argument=Fa
 <div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Código</label><label for="__tabbed_10_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyts.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.cohesion_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_connector_blocked</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ests.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
 
 <span class="n">text</span> <span class="o">=</span> <span class="s2">"No sé si vendrá. Si llueve, me quedo. ¡Si ya te lo dije!"</span>
 <span class="n">words</span> <span class="o">=</span> <span class="n">get_tree</span><span class="p">(</span><span class="n">parse_document</span><span class="p">(</span><span class="n">text</span><span class="p">))</span><span class="o">.</span><span class="n">words</span>

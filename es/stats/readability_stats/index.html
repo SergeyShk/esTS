@@ -2438,7 +2438,7 @@
 <li><code>ParameterError</code> - un preajuste desconocido o que no es una cadena.</li>
 </ul>
 <p>Las métricas evalúan la legibilidad desde el lado de la lengua - la complejidad de las palabras y de las construcciones sintácticas, no el diseño tipográfico del texto. Suponen que las oraciones cortas se leen con más facilidad que las largas y que las palabras largas dificultan la lectura.</p>
-<p>La clase extiende el <code>ReadabilityStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/readability_stats/">anyTS</a> con las fórmulas y las tablas del español, descritas en las tarjetas de las métricas: las <a href="../basic_stats/">estadísticas básicas</a> de esTS, los <a href="#presets">preajustes</a> de coeficientes de la facilidad de lectura de Flesch, las fórmulas de Gutiérrez de Polini, Crawford y SOL, el grado de consenso entre Crawford, SOL y la facilidad de lectura, las etapas escolares de España, las escalas de interpretación y las velocidades de lectura de los lectores en español.</p>
+<p>La clase extiende el <code>ReadabilityStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/readability_stats/">anyTS</a> con las fórmulas y las tablas del español, descritas en las tarjetas de las métricas: las <a href="../basic_stats/">estadísticas básicas</a> de esTS, los <a href="#presets">preajustes</a> de coeficientes de la facilidad de lectura de Flesch, las fórmulas de Gutiérrez de Polini, Crawford y SOL, el grado de consenso entre Crawford, SOL y la facilidad de lectura, las etapas escolares de España, las escalas de interpretación y las velocidades de lectura de los lectores en español. La tabla de <code>print_stats</code> toma las descripciones de <code>READABILITY_STATS_DESC</code> de <code>ests.constants</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Código</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2882,8 +2882,8 @@ c - a \cdot \frac{\textrm{Número de palabras}}{\textrm{Número de oraciones}} -
 <div class="metric-card">
 <h3 id="mu_index">Legibilidad µ<a class="headerlink" href="#mu_index" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>mu_index</code> · Muñoz Baquedano y Muñoz Urra, 2006</p>
-<!-- core: stats/readability_stats.md:calc_mu_index 8da809c -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_mu_index</span><span class="p">(</span><span class="n">c_letters</span><span class="p">)</span>
+<!-- core: stats/readability_stats.md:calc_mu_index a2820ac -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_mu_index</span><span class="p">(</span><span class="n">c_letters</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La media del número de letras por palabra dividida por su varianza muestral, por 100; no hay coeficientes que ajustar. Las palabras sin letras (los números) quedan fuera; con menos de dos palabras o sin variabilidad el índice no está definido (<code>nan</code>).</p>
 <div class="arithmatex">\[
@@ -2905,6 +2905,12 @@ c - a \cdot \frac{\textrm{Número de palabras}}{\textrm{Número de oraciones}} -
 <td style="text-align: left;"><code>dict[int, int]</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Distribución de las palabras por número de letras</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
 </tr>
 </tbody>
 </table>
@@ -3474,7 +3480,7 @@ b + a \cdot S
 <div class="metric-card">
 <h3 id="smog_index">Índice SMOG<a class="headerlink" href="#smog_index" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>smog_index</code> · McLaughlin, 1969</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_smog_index</span><span class="p">(</span><span class="n">n_complex</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">1.043</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">3.1291</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_smog_index</span><span class="p">(</span><span class="n">n_complex</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">1.043</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">3.1291</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <!-- core: stats/readability_stats.md:calc_smog_index 8eac9a0 -->
 <p>Los años de escolaridad necesarios para leer el texto, según las palabras polisílabas por oración. En la fórmula original las palabras polisílabas tienen tres o más sílabas y <code>b</code> lleva su número a una muestra de 30 oraciones.</p>
@@ -3522,6 +3528,12 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Número de palabras polisílabas}}{\textrm{N
 <td style="text-align: left;"><code>float</code></td>
 <td style="text-align: left;"><code>3.1291</code></td>
 <td style="text-align: left;">Coeficiente c, la constante</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
 </tr>
 </tbody>
 </table>
@@ -3682,8 +3694,8 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Número de palabras polisílabas}}{\textrm{N
 </div>
 </div>
 <h3 id="scale_level">Nivel de una escala<a class="headerlink" href="#scale_level" title="Permanent link">&para;</a></h3>
-<!-- core: stats/readability_stats.md:scale_level ad443b9 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">scale_level</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
+<!-- core: stats/readability_stats.md:scale_level 17d8100 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">scale_level</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>El nivel de una escala para un valor: la escala se da como los límites inferiores de sus niveles en orden descendente, el valor cae en el primer nivel cuyo límite alcanza, y el nivel más bajo queda abierto por debajo.</p>
 <table>
@@ -3707,6 +3719,12 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Número de palabras polisílabas}}{\textrm{N
 <td style="text-align: left;"><code>list[tuple[float, Any]]</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Límites inferiores y sus niveles en orden descendente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
 </tr>
 </tbody>
 </table>

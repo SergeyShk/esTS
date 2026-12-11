@@ -3334,8 +3334,8 @@ Burstiness of the frequent lexemes                                     |   nan
 <div class="metric-card">
 <h3 id="ttr">Type-Token Ratio (TTR)<a class="headerlink" href="#ttr" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>ttr</code></p>
-<!-- core: stats/diversity_stats.md:calc_ttr 4982ca2 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_ttr</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_ttr 3941b9b -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_ttr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La medida más simple de la diversidad léxica; no está corregida por la longitud del texto.</p>
 <div class="arithmatex">\[
@@ -3357,14 +3357,20 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="rttr">Root Type-Token Ratio (RTTR)<a class="headerlink" href="#rttr" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>rttr</code></p>
-<!-- core: stats/diversity_stats.md:calc_rttr 565f2bc -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_rttr</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_rttr 1cbcf24 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_rttr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una modificación del TTR (Guiraud, 1960).</p>
 <div class="arithmatex">\[
@@ -3386,14 +3392,20 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="cttr">Corrected Type-Token Ratio (CTTR)<a class="headerlink" href="#cttr" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>cttr</code></p>
-<!-- core: stats/diversity_stats.md:calc_cttr 06c97ca -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_cttr</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_cttr 7eba155 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_cttr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una modificación del TTR (Carroll, 1964).</p>
 <div class="arithmatex">\[
@@ -3415,14 +3427,20 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="httr">Herdan Type-Token Ratio (HTTR)<a class="headerlink" href="#httr" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>httr</code></p>
-<!-- core: stats/diversity_stats.md:calc_httr 42487d4 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_httr</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_httr 87860f6 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_httr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una modificación logarítmica del TTR (Herdan, 1960).</p>
 <div class="arithmatex">\[
@@ -3444,14 +3462,20 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="sttr">Summer Type-Token Ratio (STTR)<a class="headerlink" href="#sttr" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>sttr</code></p>
-<!-- core: stats/diversity_stats.md:calc_sttr 912ea4a -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_sttr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_sttr ee79e45 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_sttr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una modificación logarítmica del TTR (Summer, 1966). El valor depende de la base del logaritmo (véanse las <a href="#conventions">convenciones</a>). Es <code>nan</code> en un texto de un solo lexema, donde el numerador no está definido, y en un texto no más largo que la base (<span class="arithmatex">\(\log \log N \le 0\)</span>), incluidas las ventanas así de cortas de <code>calc_windowed</code>.</p>
 <div class="arithmatex">\[
@@ -3479,6 +3503,12 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;"><code>10</code></td>
 <td style="text-align: left;">Base del logaritmo (<code>DIVERSITY_LOG_BASE</code>)</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Una <code>base</code> que no es un número finito mayor que 1 lanza <code>ParameterError</code>.</p>
@@ -3486,8 +3516,8 @@ Burstiness of the frequent lexemes                                     |   nan
 <div class="metric-card">
 <h3 id="mttr">Maas Type-Token Ratio (MTTR)<a class="headerlink" href="#mttr" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>mttr</code></p>
-<!-- core: stats/diversity_stats.md:calc_mttr 4dcd477 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_mttr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_mttr 9d24b28 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_mttr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una modificación logarítmica del TTR (Maas, 1972). El valor depende de la base del logaritmo (véanse las <a href="#conventions">convenciones</a>).</p>
 <div class="arithmatex">\[
@@ -3515,6 +3545,12 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;"><code>10</code></td>
 <td style="text-align: left;">Base del logaritmo (<code>DIVERSITY_LOG_BASE</code>)</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Una <code>base</code> que no es un número finito mayor que 1 lanza <code>ParameterError</code>.</p>
@@ -3522,8 +3558,8 @@ Burstiness of the frequent lexemes                                     |   nan
 <div class="metric-card">
 <h3 id="dttr">Dugast Type-Token Ratio (DTTR)<a class="headerlink" href="#dttr" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>dttr</code></p>
-<!-- core: stats/diversity_stats.md:calc_dttr d9acff9 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_dttr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_dttr 9b57cc8 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_dttr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una modificación logarítmica del TTR (Dugast, 1978), el recíproco de la métrica de Maas. El valor depende de la base del logaritmo (véanse las <a href="#conventions">convenciones</a>). Un texto sin palabras repetidas tiene un valor infinito.</p>
 <div class="arithmatex">\[
@@ -3551,6 +3587,12 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;"><code>10</code></td>
 <td style="text-align: left;">Base del logaritmo (<code>DIVERSITY_LOG_BASE</code>)</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Una <code>base</code> que no es un número finito mayor que 1 lanza <code>ParameterError</code>.</p>
@@ -3558,8 +3600,8 @@ Burstiness of the frequent lexemes                                     |   nan
 <div class="metric-card">
 <h3 id="mattr">Moving Average Type-Token Ratio (MATTR)<a class="headerlink" href="#mattr" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>mattr</code></p>
-<!-- core: stats/diversity_stats.md:calc_mattr 553f89e -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_mattr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">window_len</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_mattr 57c1200 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_mattr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">window_len</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una modificación del TTR con media móvil (Covington &amp; McFall, 2010), independiente de la longitud del texto: una ventana de tamaño fijo se desliza por el texto y se promedia el TTR de cada ventana. En los textos más cortos que la ventana se devuelve el TTR de todo el texto.</p>
 <table>
@@ -3584,6 +3626,12 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;"><code>50</code></td>
 <td style="text-align: left;">Tamaño de la ventana (<code>MATTR_WINDOW_LEN</code>)</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Un <code>window_len</code> que no es un entero de al menos uno lanza <code>ParameterError</code>.</p>
@@ -3591,8 +3639,8 @@ Burstiness of the frequent lexemes                                     |   nan
 <div class="metric-card">
 <h3 id="msttr">Mean Segmental Type-Token Ratio (MSTTR)<a class="headerlink" href="#msttr" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>msttr</code></p>
-<!-- core: stats/diversity_stats.md:calc_msttr 2493e73 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_msttr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">segment_len</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_msttr a4d3d7c -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_msttr</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">segment_len</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una modificación del TTR por segmentación (Johnson, 1944), independiente de la longitud del texto: el texto se divide en segmentos de tamaño fijo y se promedia el TTR de cada segmento; un último segmento incompleto se descarta. En los textos más cortos que el segmento se devuelve el TTR de todo el texto.</p>
 <table>
@@ -3617,6 +3665,12 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;"><code>50</code></td>
 <td style="text-align: left;">Tamaño del segmento (<code>MATTR_WINDOW_LEN</code>)</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Un <code>segment_len</code> que no es un entero de al menos uno lanza <code>ParameterError</code>.</p>
@@ -3624,8 +3678,8 @@ Burstiness of the frequent lexemes                                     |   nan
 <div class="metric-card">
 <h3 id="mtld">Measure of Textual Lexical Diversity (MTLD)<a class="headerlink" href="#mtld" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>mtld</code></p>
-<!-- core: stats/diversity_stats.md:calc_mtld 7ba611d -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_mtld</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">min_len</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.72</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_mtld ac83be4 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_mtld</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">min_len</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.72</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una modificación del MSTTR (McCarthy, 2005), independiente de la longitud del texto: el número de palabras dividido por el número de factores, los tramos en los que el TTR baja hasta el umbral (<code>TTR &lt;= threshold</code>, véanse las <a href="#conventions">convenciones</a>). Un último factor incompleto cuenta en proporción a lo que su TTR se acercó al umbral. El valor es la media de una pasada hacia delante y otra hacia atrás (McCarthy &amp; Jarvis, 2010). La longitud mínima del factor no es estándar (lexical-diversity de Kyle), y un <code>min_len</code> de 0 la desactiva. Si ningún factor se completa y el TTR nunca baja de 1, el valor es infinito.</p>
 <table>
@@ -3656,6 +3710,12 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;"><code>0.72</code></td>
 <td style="text-align: left;">Umbral de TTR para completar un factor (<code>MTLD_TTR_THRESHOLD</code>)</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Un <code>min_len</code> que no es un entero no negativo y un <code>threshold</code> que no es un número en (0, 1) lanzan <code>ParameterError</code>.</p>
@@ -3663,8 +3723,8 @@ Burstiness of the frequent lexemes                                     |   nan
 <div class="metric-card">
 <h3 id="mamtld">Moving Average Measure of Textual Lexical Diversity (MA-MTLD)<a class="headerlink" href="#mamtld" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>mamtld</code></p>
-<!-- core: stats/diversity_stats.md:calc_mamtld 22fa442 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_mamtld</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">min_len</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.72</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_mamtld 488feb2 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_mamtld</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">min_len</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.72</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una modificación de MTLD con ventana móvil según el MTLD-MA de koRpus: un factor empieza en cada posición del texto, y el valor es la longitud media de los factores completados en una pasada hacia delante y otra hacia atrás. koRpus hace solo la pasada hacia delante, cierra un factor con un TTR estrictamente menor que el umbral y descarta los factores más cortos que la longitud mínima en lugar de extenderlos. Con un <code>step</code> de k un factor empieza en cada k-ésima posición desde cualquiera de los dos extremos, como <code>MTLDMA.steps</code> de koRpus, y solo se calculan esos factores: un paso de 10 es varias veces más rápido. Si ningún factor se completa, el valor es <code>nan</code>. La métrica es inestable en textos cortos.</p>
 <table>
@@ -3701,6 +3761,12 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;"><code>1</code></td>
 <td style="text-align: left;">Distancia entre los inicios de los factores</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Un <code>min_len</code> que no es un entero no negativo, un <code>threshold</code> que no es un número en (0, 1) y un <code>step</code> que no es un entero mayor que 0 lanzan <code>ParameterError</code>.</p>
@@ -3708,8 +3774,8 @@ Burstiness of the frequent lexemes                                     |   nan
 <div class="metric-card">
 <h3 id="mtldw">MTLD con ventana móvil y vuelta al inicio del texto (MTLD-W)<a class="headerlink" href="#mtldw" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>mtldw</code></p>
-<!-- core: stats/diversity_stats.md:calc_mtldw 6f4cb82 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_mtldw</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">min_len</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.72</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_mtldw 00eaf28 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_mtldw</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">min_len</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.72</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una modificación de MA-MTLD según <code>mtld_ma_wrap</code> de lexical-diversity y TAALED: los factores no completados al final del texto continúan desde su principio, así que todas las posiciones tienen el mismo peso. Un factor no puede ser más largo que el texto. Si ningún factor se completa, porque el texto es más corto que <code>min_len</code> o porque el TTR no baja hasta el umbral desde ningún inicio, el valor es <code>nan</code>. La métrica es inestable en textos de menos de 100 palabras.</p>
 <table>
@@ -3740,6 +3806,12 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;"><code>0.72</code></td>
 <td style="text-align: left;">Umbral de TTR para completar un factor (<code>MTLD_TTR_THRESHOLD</code>)</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Un <code>min_len</code> que no es un entero no negativo y un <code>threshold</code> que no es un número en (0, 1) lanzan <code>ParameterError</code>.</p>
@@ -3747,8 +3819,8 @@ Burstiness of the frequent lexemes                                     |   nan
 <div class="metric-card">
 <h3 id="hdd">Hypergeometric Distribution D (HD-D)<a class="headerlink" href="#hdd" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>hdd</code></p>
-<!-- core: stats/diversity_stats.md:calc_hdd 4d94a6b -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_hdd</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">sample_size</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_hdd 59ebbfe -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_hdd</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">sample_size</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una alternativa a vocd-D (McCarthy &amp; Jarvis, 2010): el TTR esperado exacto de una muestra aleatoria de <code>sample_size</code> palabras, sin extraer muestras. La distribución hipergeométrica da la probabilidad de que la muestra contenga cada lexema al menos una vez; HD-D es la suma de estas probabilidades dividida por el tamaño de la muestra. En los textos de menos de 50 palabras o más cortos que el tamaño de la muestra la métrica no está definida, y el valor es <code>nan</code>.</p>
 <table>
@@ -3773,6 +3845,12 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;"><code>42</code></td>
 <td style="text-align: left;">Tamaño de la muestra en palabras (<code>HDD_SAMPLE_SIZE</code>)</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Un <code>sample_size</code> que no es un entero de al menos uno lanza <code>ParameterError</code>.</p>
@@ -3780,8 +3858,8 @@ Burstiness of the frequent lexemes                                     |   nan
 <div class="metric-card">
 <h3 id="simpson_index">Índice de Simpson (D)<a class="headerlink" href="#simpson_index" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>simpson_index</code> · <a href="https://es.wikipedia.org/wiki/Índice_de_diversidad#Índice_de_Simpson">Wikipedia</a></p>
-<!-- core: stats/diversity_stats.md:calc_simpson_index 5c0c871 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_simpson_index</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_simpson_index 49c868c -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_simpson_index</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La probabilidad de que dos palabras extraídas del texto al azar sin reemplazo sean el mismo lexema; <span class="arithmatex">\(n\)</span> es el número de apariciones de un lexema en el texto. En los textos de menos de dos palabras el índice no está definido, y el valor es <code>nan</code>; lo mismo vale para el índice de Simpson inverso y el índice de Gini-Simpson.</p>
 <div class="arithmatex">\[
@@ -3803,14 +3881,20 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="inverse_simpson_index">Índice de Simpson inverso (1/D)<a class="headerlink" href="#inverse_simpson_index" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>inverse_simpson_index</code> · <a href="https://es.wikipedia.org/wiki/Índice_de_diversidad#Índice_de_Simpson_inverso">Wikipedia</a></p>
-<!-- core: stats/diversity_stats.md:calc_inverse_simpson_index 370880d -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_inverse_simpson_index</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_inverse_simpson_index 5526e53 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_inverse_simpson_index</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una estimación del número de Hill de orden dos (<span class="arithmatex">\(1/\sum_k p_k^2\)</span>) a partir de pares extraídos sin reposición. Si todas las palabras del texto son únicas, el índice de Simpson es 0 y el índice inverso es infinito.</p>
 <div class="arithmatex">\[
@@ -3832,14 +3916,20 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="gini_simpson_index">Índice de Gini-Simpson (1-D)<a class="headerlink" href="#gini_simpson_index" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>gini_simpson_index</code> · <a href="https://es.wikipedia.org/wiki/Índice_de_diversidad#Índice_de_Gini-Simpson">Wikipedia</a></p>
-<!-- core: stats/diversity_stats.md:calc_gini_simpson_index 00e1184 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_gini_simpson_index</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_gini_simpson_index 865dbaf -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_gini_simpson_index</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La probabilidad de que dos palabras del texto elegidas al azar sean distintas.</p>
 <div class="arithmatex">\[
@@ -3861,14 +3951,20 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="hapax_index">Índice de hápax (R de Honoré)<a class="headerlink" href="#hapax_index" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>hapax_index</code> · <a href="https://es.wikipedia.org/wiki/Hápax">Wikipedia</a></p>
-<!-- core: stats/diversity_stats.md:calc_hapax_index f101a8d -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_hapax_index</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_hapax_index 7a3a5aa -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_hapax_index</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Un hápax (del griego ἅπαξ λεγόμενον, «dicho una sola vez») es una palabra que aparece una sola vez en un corpus: <em>baciyelmo</em>, la palabra con que Sancho Panza llama a la bacía que don Quijote toma por yelmo, es un hápax de Cervantes (capítulo 44 de la primera parte del <em>Quijote</em>). El índice coincide con la medida de Honoré (1979), con el logaritmo natural. Si todas las palabras del texto son hápax, el índice es infinito; en los textos de menos de dos palabras no está definido, y el valor es <code>nan</code>.</p>
 <div class="arithmatex">\[
@@ -3890,14 +3986,20 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="frequency_spectrum">Espectro de frecuencias<a class="headerlink" href="#frequency_spectrum" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>frequency_spectrum</code></p>
-<!-- core: stats/diversity_stats.md:calc_frequency_spectrum 5ca9622 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_frequency_spectrum</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_frequency_spectrum 05e4965 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_frequency_spectrum</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>El número de lexemas <span class="arithmatex">\(V_i\)</span> que aparecen exactamente <span class="arithmatex">\(i\)</span> veces en el texto, como un diccionario por la frecuencia <span class="arithmatex">\(i\)</span> en orden ascendente. A partir de él se calculan el índice de hápax, la K y la I de Yule, la Vm de Herdan, la S de Sichel, la M de Michéa, la P de Baayen, la proporción de hápax y el exponente α₂, con las fórmulas de Tweedie y Baayen (1998).</p>
 <p>Notación: <span class="arithmatex">\(N\)</span> es el número de palabras, <span class="arithmatex">\(V\)</span> el número de lexemas, <span class="arithmatex">\(V_i\)</span> el número de lexemas con frecuencia <span class="arithmatex">\(i\)</span>, <span class="arithmatex">\(V_1\)</span> los hápax, <span class="arithmatex">\(V_2\)</span> los dis legomena, <span class="arithmatex">\(p_k\)</span> la frecuencia relativa de un lexema.</p>
@@ -3917,14 +4019,20 @@ Burstiness of the frequent lexemes                                     |   nan
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="yule_k">Característica de Yule (K de Yule)<a class="headerlink" href="#yule_k" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>yule_k</code></p>
-<!-- core: stats/diversity_stats.md:calc_yule_k baaaa5a -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_yule_k</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_yule_k e8b29f9 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_yule_k</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La característica de Yule (Yule, 1944), una de las pocas medidas teóricamente independientes de la longitud del texto (Tweedie &amp; Baayen, 1998); en la práctica converge a medida que el texto crece. Es proporcional al índice de Simpson: <span class="arithmatex">\(K \approx 10^4 \cdot D\)</span>. En los textos de menos de dos palabras el valor es <code>nan</code>.</p>
 <div class="arithmatex">\[
@@ -3946,14 +4054,20 @@ K = 10^4\times\frac{\sum_i i^2 V_i - N}{N^2}
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="yule_i">Característica inversa de Yule (I de Yule)<a class="headerlink" href="#yule_i" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>yule_i</code></p>
-<!-- core: stats/diversity_stats.md:calc_yule_i e6ed7d8 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_yule_i</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_yule_i eb9e7e3 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_yule_i</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La característica inversa de Yule. Si todas las palabras del texto son únicas, el valor es infinito; en los textos de menos de dos palabras es <code>nan</code>.</p>
 <div class="arithmatex">\[
@@ -3975,14 +4089,20 @@ I = \frac{V^2}{\sum_i i^2 V_i - V}
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="herdan_vm">Vm de Herdan<a class="headerlink" href="#herdan_vm" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>herdan_vm</code></p>
-<!-- core: stats/diversity_stats.md:calc_herdan_vm a9088dd -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_herdan_vm</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_herdan_vm 9e64318 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_herdan_vm</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La medida de Herdan (Herdan, 1955), teóricamente independiente de la longitud del texto. En los textos de menos de dos palabras el valor es <code>nan</code>.</p>
 <div class="arithmatex">\[
@@ -4004,14 +4124,20 @@ V_m = \sqrt{\sum_i V_i \left(\frac{i}{N}\right)^2 - \frac{1}{V}}
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="sichel_s">S de Sichel<a class="headerlink" href="#sichel_s" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>sichel_s</code></p>
-<!-- core: stats/diversity_stats.md:calc_sichel_s 5485001 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_sichel_s</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_sichel_s ee4c66e -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_sichel_s</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La medida de Sichel (Sichel, 1975): la proporción de dis legomena, lexemas con frecuencia 2, entre todos los lexemas. Estable en textos de distinta longitud.</p>
 <div class="arithmatex">\[
@@ -4033,14 +4159,20 @@ S = \frac{V_2}{V}
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="michea_m">M de Michéa<a class="headerlink" href="#michea_m" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>michea_m</code></p>
-<!-- core: stats/diversity_stats.md:calc_michea_m 8e3f6f5 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_michea_m</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_michea_m 74bcdbd -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_michea_m</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La medida de Michéa (Michéa, 1969): el recíproco de la medida de Sichel. Si el texto no tiene dis legomena, el valor es infinito.</p>
 <div class="arithmatex">\[
@@ -4062,14 +4194,20 @@ M = \frac{V}{V_2}
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="brunet_w">W de Brunet<a class="headerlink" href="#brunet_w" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>brunet_w</code></p>
-<!-- core: stats/diversity_stats.md:calc_brunet_w 0cdb4fb -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_brunet_w</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">0.172</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_brunet_w cafdc68 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_brunet_w</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">0.172</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La medida de Brunet (Brunet, 1978). Los valores de los textos suelen estar entre 10 y 20.</p>
 <div class="arithmatex">\[
@@ -4097,6 +4235,12 @@ W = N^{V^{-a}}, \quad a = 0.172
 <td style="text-align: left;"><code>0.172</code></td>
 <td style="text-align: left;">Exponente (<code>BRUNET_W_EXPONENT</code>)</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Un <code>a</code> que no es un número finito lanza <code>ParameterError</code>.</p>
@@ -4104,8 +4248,8 @@ W = N^{V^{-a}}, \quad a = 0.172
 <div class="metric-card">
 <h3 id="dugast_k">k de Dugast<a class="headerlink" href="#dugast_k" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>dugast_k</code></p>
-<!-- core: stats/diversity_stats.md:calc_dugast_k b6abd42 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_dugast_k</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_dugast_k 731fdbe -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_dugast_k</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La medida de Dugast (Dugast, 1979), que no debe confundirse con la U de Dugast, la métrica <a href="#dttr">DTTR</a>. El valor depende de la base del logaritmo. En los textos no más largos que la base (<span class="arithmatex">\(\log N \le 1\)</span>) la medida no está definida, y el valor es <code>nan</code>.</p>
 <div class="arithmatex">\[
@@ -4133,6 +4277,12 @@ k = \frac{\log V}{\log \log N}
 <td style="text-align: left;"><code>10</code></td>
 <td style="text-align: left;">Base del logaritmo (<code>DIVERSITY_LOG_BASE</code>)</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Una <code>base</code> que no es un número finito mayor que 1 lanza <code>ParameterError</code>.</p>
@@ -4140,8 +4290,8 @@ k = \frac{\log V}{\log \log N}
 <div class="metric-card">
 <h3 id="baayen_p">P de Baayen<a class="headerlink" href="#baayen_p" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>baayen_p</code></p>
-<!-- core: stats/diversity_stats.md:calc_baayen_p 3754bfb -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_baayen_p</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_baayen_p 199e17c -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_baayen_p</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La medida de Baayen (Baayen, 1991): la proporción de hápax entre todas las palabras del texto. Es la pendiente de la curva de crecimiento del vocabulario al final del texto: la probabilidad de que la siguiente palabra sea nueva (Evert, 2004).</p>
 <div class="arithmatex">\[
@@ -4163,14 +4313,20 @@ P = \frac{V_1}{N}
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="orlov_z">Z de Orlov<a class="headerlink" href="#orlov_z" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>orlov_z</code> · <a href="https://doi.org/10.1023/A:1001749303137">Tweedie y Baayen 1998</a></p>
-<!-- core: stats/diversity_stats.md:calc_orlov_z b613f6c -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_orlov_z</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_orlov_z 94db3f6 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_orlov_z</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La longitud del texto con la que la ley de Zipf mejor se ajusta al vocabulario (Orlov 1983): la solución <span class="arithmatex">\(Z\)</span> para <span class="arithmatex">\(N\)</span> palabras, <span class="arithmatex">\(V\)</span> lexemas y la proporción <span class="arithmatex">\(p\)</span> del lexema más frecuente. El lado derecho, como función de <span class="arithmatex">\(Z\)</span>, tiene un mínimo, y <span class="arithmatex">\(Z\)</span> es la solución por encima de él; es <code>nan</code> cuando <span class="arithmatex">\(V\)</span> queda en ese mínimo o por debajo, cuando cada palabra es un lexema propio o cuando una <span class="arithmatex">\(Z\)</span> diez veces mayor añadiría menos de un lexema: el vocabulario no determina <span class="arithmatex">\(Z\)</span>, como en un texto corto de palabras casi todas nuevas. Junto con la K de Yule, Z fue la que mejor separó a los autores entre las medidas que compararon Tweedie y Baayen. En un texto de menos de unas diez mil palabras Z es inestable y crece con la longitud, y sus valores abarcan órdenes de magnitud: se comparan textos de igual longitud, o por el logaritmo de Z.</p>
 <div class="arithmatex">\[
@@ -4191,6 +4347,12 @@ V = \frac{Z}{\ln(pZ)} \cdot \frac{N}{N - Z} \cdot \ln \frac{N}{Z}
 <td style="text-align: left;"><code>list[str]</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
 </tr>
 </tbody>
 </table>
@@ -4216,8 +4378,8 @@ V = \frac{Z}{\ln(pZ)} \cdot \frac{N}{N - Z} \cdot \ln \frac{N}{Z}
 <div class="metric-card">
 <h3 id="hapax_ratio">Proporción de hápax<a class="headerlink" href="#hapax_ratio" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>hapax_ratio</code></p>
-<!-- core: stats/diversity_stats.md:calc_hapax_ratio d3c3e24 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_hapax_ratio</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_hapax_ratio 4988a8e -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_hapax_ratio</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La proporción de hápax entre todos los lexemas del texto.</p>
 <div class="arithmatex">\[
@@ -4239,14 +4401,20 @@ V = \frac{Z}{\ln(pZ)} \cdot \frac{N}{N - Z} \cdot \ln \frac{N}{Z}
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="alpha2">El exponente α₂<a class="headerlink" href="#alpha2" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>alpha2</code></p>
-<!-- core: stats/diversity_stats.md:calc_alpha2 69486ad -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_alpha2</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_alpha2 c4ed2fd -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_alpha2</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Una estimación del parámetro de Zipf-Mandelbrot a partir de la parte baja del espectro de frecuencias (Evert, 2004). Si el texto no tiene hápax, el valor es <code>nan</code>.</p>
 <div class="arithmatex">\[
@@ -4268,14 +4436,20 @@ V = \frac{Z}{\ln(pZ)} \cdot \frac{N}{N - Z} \cdot \ln \frac{N}{Z}
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="entropy">Entropía de Shannon<a class="headerlink" href="#entropy" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>entropy</code> · <a href="https://es.wikipedia.org/wiki/Índice_de_diversidad#Índice_de_Shannon">Wikipedia</a></p>
-<!-- core: stats/diversity_stats.md:calc_entropy 507c0b8 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_entropy</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_entropy 178c45d -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_entropy</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La entropía de la distribución de lexemas en bits. El número de Hill de orden uno es <span class="arithmatex">\(2^H\)</span> (<a href="#perplexity">perplejidad</a>), y el de orden cero, <span class="arithmatex">\(V\)</span>; el <a href="#inverse_simpson_index">índice de Simpson inverso</a> estima el de orden dos.</p>
 <div class="arithmatex">\[
@@ -4297,14 +4471,20 @@ H = -\sum_k p_k \log_2 p_k
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="evenness">Equitatividad<a class="headerlink" href="#evenness" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>evenness</code></p>
-<!-- core: stats/diversity_stats.md:calc_evenness d6817c3 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_evenness</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_evenness f08745d -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_evenness</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La equitatividad de Pielou: el cociente entre la entropía de Shannon y su máximo para el número de lexemas dado. En los textos de un solo lexema no está definida, y el valor es <code>nan</code>.</p>
 <div class="arithmatex">\[
@@ -4326,14 +4506,20 @@ H = -\sum_k p_k \log_2 p_k
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="perplexity">Perplejidad<a class="headerlink" href="#perplexity" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>perplexity</code></p>
-<!-- core: stats/diversity_stats.md:calc_perplexity b5c954f -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_perplexity</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_perplexity 214a0b0 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_perplexity</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>El número de Hill de orden uno, el número efectivo de lexemas del texto.</p>
 <div class="arithmatex">\[
@@ -4355,14 +4541,20 @@ H = -\sum_k p_k \log_2 p_k
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="zipf_alpha">Pendiente de la ley de Zipf<a class="headerlink" href="#zipf_alpha" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>zipf_alpha</code> · <a href="https://es.wikipedia.org/wiki/Ley_de_Zipf">Wikipedia</a></p>
-<!-- core: stats/diversity_stats.md:calc_zipf_alpha a63837a -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_zipf_alpha</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_zipf_alpha 373174b -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_zipf_alpha</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>El exponente <span class="arithmatex">\(\alpha\)</span> de la ley de Zipf <span class="arithmatex">\(f(r) \propto r^{-\alpha}\)</span>, donde <span class="arithmatex">\(r\)</span> es el rango de frecuencia de un lexema, estimado por regresión lineal del logaritmo de la frecuencia sobre el logaritmo del rango. En los textos naturales <span class="arithmatex">\(\alpha\)</span> está cerca de 1. La estimación por mínimos cuadrados sobre los rangos está sesgada; la máxima verosimilitud es más precisa. En los textos de un solo lexema el valor es <code>nan</code>.</p>
 <table>
@@ -4381,14 +4573,20 @@ H = -\sum_k p_k \log_2 p_k
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="metric-card">
 <h3 id="fit_zipf_mandelbrot">Ajuste de Zipf-Mandelbrot<a class="headerlink" href="#fit_zipf_mandelbrot" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><a href="https://en.wikipedia.org/wiki/Zipf–Mandelbrot_law">Wikipedia</a></p>
-<!-- core: stats/diversity_stats.md:fit_zipf_mandelbrot 41b2359 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">fit_zipf_mandelbrot</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:fit_zipf_mandelbrot 91e8853 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">fit_zipf_mandelbrot</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Ajusta la ley de Zipf-Mandelbrot <span class="arithmatex">\(f(r) = C / (r + q)^s\)</span> a la distribución rango-frecuencia. Con <span class="arithmatex">\(q = 0\)</span> es la ley de Zipf con exponente <span class="arithmatex">\(s\)</span>; el desplazamiento <span class="arithmatex">\(q\)</span> recoge el aplanamiento de la curva en las palabras más frecuentes. El ajuste se hace por mínimos cuadrados en coordenadas logarítmicas con <span class="arithmatex">\(q \ge 0\)</span>, <span class="arithmatex">\(s \ge 0\)</span>; los lexemas de frecuencia cero de un contador se dejan fuera. El resultado es una tupla con nombre <code>ZipfMandelbrot</code> con los campos <code>c</code>, <code>q</code>, <code>s</code> y <code>r2</code>, el coeficiente de determinación del ajuste en coordenadas logarítmicas. Todos los campos son <code>nan</code> en los textos de menos de tres lexemas, con frecuencias idénticas de todos los lexemas o cuando el ajuste diverge. En textos cortos los parámetros son inestables: la ley describe corpus grandes.</p>
 <table>
@@ -4406,6 +4604,12 @@ H = -\sum_k p_k \log_2 p_k
 <td style="text-align: left;"><code>list[str]</code> / <code>Counter</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras o un contador de sus frecuencias</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
 </tr>
 </tbody>
 </table>
@@ -4432,8 +4636,8 @@ H = -\sum_k p_k \log_2 p_k
 <div class="metric-card">
 <h3 id="heaps_beta">Exponente de la ley de Heaps<a class="headerlink" href="#heaps_beta" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>heaps_beta</code> · <a href="https://es.wikipedia.org/wiki/Ley_de_Heaps">Wikipedia</a></p>
-<!-- core: stats/diversity_stats.md:calc_heaps_beta 6aaa64a -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_heaps_beta</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_heaps_beta 10c21df -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_heaps_beta</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>El exponente <span class="arithmatex">\(\beta\)</span> de la ley de Heaps <span class="arithmatex">\(V(N) = K \cdot N^{\beta}\)</span> del crecimiento del vocabulario con la longitud del texto, estimado por regresión lineal del logaritmo del tamaño del vocabulario sobre el logaritmo de la longitud del texto a lo largo de la curva de crecimiento. En corpus de millones de palabras <span class="arithmatex">\(\beta\)</span> está entre 0,4 y 0,6, en un solo texto entre 0,6 y 0,9, así que los valores solo son comparables entre textos de longitud parecida. El valor depende del orden de las palabras y necesita varios cientos de palabras o más. En los textos de menos de dos palabras el valor es <code>nan</code>.</p>
 <table>
@@ -4452,14 +4656,20 @@ H = -\sum_k p_k \log_2 p_k
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Lista de palabras</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
-<!-- core: stats/diversity_stats.md:vocabulary_growth d1f1d6d -->
-<div class="signature highlight"><pre><span></span><code><span class="n">vocabulary_growth</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:vocabulary_growth 14a2991 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">vocabulary_growth</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La curva de crecimiento del vocabulario de una lista de palabras: el tamaño del vocabulario tras cada palabra del texto.</p>
-<!-- core: stats/diversity_stats.md:fit_heaps eefb450 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">fit_heaps</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:fit_heaps c3160ea -->
+<div class="signature highlight"><pre><span></span><code><span class="n">fit_heaps</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Ajusta la ley de Heaps sobre la curva de crecimiento del vocabulario de una lista de palabras, como hace <code>calc_heaps_beta</code>, y devuelve una tupla con nombre <code>HeapsFit</code> con los parámetros <code>k</code>, <code>beta</code> y el coeficiente de determinación <code>r2</code>, todos <code>nan</code> en los textos de menos de dos palabras; <code>r2</code> es <code>nan</code> también en un texto de un solo lexema.</p>
 <p>El gráfico de la <a href="../../visualizers/vocabulary/">ley de Heaps</a> se construye a partir de <code>fit_heaps</code>.</p>
@@ -4467,8 +4677,8 @@ H = -\sum_k p_k \log_2 p_k
 <div class="metric-card">
 <h3 id="burstiness">Ráfagas (burstiness)<a class="headerlink" href="#burstiness" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>burstiness</code> · <a href="https://doi.org/10.1103/PhysRevE.94.032311">Kim y Jo 2016</a></p>
-<!-- core: stats/diversity_stats.md:calc_burstiness 248cd92 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_burstiness</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">min_freq</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<!-- core: stats/diversity_stats.md:calc_burstiness f7f8753 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_burstiness</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">min_freq</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>En qué medida un lexema aparece en ráfagas en lugar de repartido por el texto, según el índice de ráfagas (burstiness) de Kim y Jo, que corrige el de Goh y Barabási para un número finito <span class="arithmatex">\(n\)</span> de eventos, promediado sobre los lexemas de <code>min_freq</code> apariciones o más (<code>BURSTINESS_MIN_FREQ</code>). Para las <span class="arithmatex">\(n\)</span> apariciones de un lexema, <span class="arithmatex">\(r\)</span> es el coeficiente de variación de sus <span class="arithmatex">\(n\)</span> intervalos, incluido el que va de la última a la primera dando la vuelta al final del texto. El valor es −1 para apariciones a intervalos iguales, incluido el que da la vuelta al final (<em>a x a x a x a x a x</em> da −1, <em>a x a x a x a x a</em> alrededor de −0,69), cerca de 0 para un lexema raro en lugares aleatorios y hasta 1 para apariciones en ráfagas; <code>nan</code> sin tales lexemas. En un texto corto o en una ventana los lexemas de <code>min_freq</code> apariciones son sobre todo palabras funcionales, y el valor crece con la longitud del texto.</p>
 <div class="arithmatex">\[
@@ -4495,6 +4705,12 @@ A_n = \frac{\sqrt{n + 1} \cdot r - \sqrt{n - 1}}{(\sqrt{n + 1} - 2) \cdot r + \s
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;"><code>5</code></td>
 <td style="text-align: left;">Menor número de apariciones de un lexema medido</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
 </tr>
 </tbody>
 </table>

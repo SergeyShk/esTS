@@ -3144,7 +3144,7 @@
 </div>
 </div>
 <h3 id="anaphoric-mismo">Anaphoric el mismo<a class="headerlink" href="#anaphoric-mismo" title="Permanent link">&para;</a></h3>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_anaphoric_mismo</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_anaphoric_mismo</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Checks whether a word is an anaphoric <code>el mismo</code>: a form of <code>mismo</code> that heads a noun phrase of its own with its article (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>, <code>del</code>, <code>al</code>) and no other dependent but a conjunct and a clause after a comma, as an argument of a verb or a noun (<code>se archivó el mismo</code>, <code>la duración del mismo y el precio</code>, <code>contra la misma, que pone fin a la vía administrativa, cabe recurso</code>). The <a href="https://www.rae.es/dpd/mismo">Diccionario panhispánico de dudas</a> takes this use of the administrative and the journalistic style for unnecessary and suggests a demonstrative, a possessive or a personal pronoun instead (<code>su duración</code>, <code>dentro de ella</code>). The identity is no anaphora: <code>el mismo día</code>, <code>es el mismo</code>, <code>lo mismo</code>, <code>él mismo</code>, a form after <code>ser</code>, <code>estar</code>, <code>parecer</code>, <code>permanecer</code> or <code>resultar</code>, by its lemma or that of <code>ests.utils.lemmatize</code> (<code>no parecía la misma</code>, <code>siempre serás el mismo</code>), right before <code>que</code> (<code>el mismo que el año pasado</code>, while <code>del mismo, que...</code> is anaphoric) and before a conjunction and an adjective or a determiner other than an article or a possessive, which share its noun (<code>de la misma o superior categoría</code>, <code>a la misma u otra sede</code>). A word of a <code>Document</code> without a parse is none.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_anaphoric_mismo</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
@@ -3161,7 +3161,7 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Word of the tree</td>
@@ -3177,8 +3177,8 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Code</label><label for="__tabbed_10_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyts.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ests.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.visualizers.highlight</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_anaphoric_mismo</span><span class="p">,</span> <span class="n">is_anaphoric_mismo</span>
 
 <span class="n">text</span> <span class="o">=</span> <span class="s2">"Se recibió la solicitud el mismo día, y se procedió al estudio de la misma."</span>

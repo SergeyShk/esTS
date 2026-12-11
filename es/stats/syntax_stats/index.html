@@ -3373,8 +3373,8 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="metric-card">
 <h3 id="valency">Valencia de los verbos en forma personal<a class="headerlink" href="#valency" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>verb_valency</code></p>
-<!-- core: stats/syntax_stats.md:calc_valency ad471db -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_valency</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<!-- core: stats/syntax_stats.md:calc_valency 662b8a4 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_valency</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La valencia de una palabra: el número de sus palabras dependientes (<code>get_children</code>), sin las relaciones <code>cc</code>, <code>conj</code>, <code>parataxis</code> y <code>punct</code> ni sus subtipos (<code>parataxis:discourse</code>) (<code>anyts.constants.VALENCY_IGNORED_DEPS</code>).</p>
 <table>
@@ -3393,6 +3393,12 @@ Ratio of nouns to verbs                                    |   2.67
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Un verbo en forma personal es una palabra etiquetada <code>VERB</code> con <code>VerbForm=Fin</code> (<code>is_finite_verb</code> de <code>anyts.utils</code>). esMorph etiqueta el participio de un tiempo compuesto o de la pasiva con <code>ser</code> (<code>ha llegado</code>, <code>fue construida</code>) como el verbo y su auxiliar como <code>AUX</code>, así que esos predicados quedan fuera.</p>
@@ -3405,13 +3411,13 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="metric-card">
 <h3 id="clauses">Cláusulas<a class="headerlink" href="#clauses" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>clauses_per_sent</code> · <code>mean_clause_len</code></p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_clause_head</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_clause_head</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p>Comprueba si una palabra encabeza una cláusula: el núcleo de la oración o, según la forma de su predicado (<a href="#verb-forms"><code>predicate_form</code></a>), una palabra con <code>ccomp</code>, <code>advcl</code>, <code>acl</code> (incluida una oración de relativo), <code>csubj</code> o <code>parataxis</code> (<code>anyts.constants.CLAUSE_DEPS</code>). Un predicado en forma personal encabeza su cláusula (<code>dijo que había llegado</code>, <code>estaba cantando</code>, <code>los regalos que te van a dar</code>, <code>sé que os habéis posado</code>), también bajo <code>xcomp</code>, que un analizador puede dar a algunos complementos en forma personal; un predicado en forma de participio o de gerundio no encabeza una cláusula de esa clase - esos predicados se cuentan aparte (<code>llegando tarde</code>, <code>habiendo llegado tarde</code>) -, ni tampoco uno en forma de infinitivo bajo <code>acl</code> (<code>el deseo de irse</code>, <code>el miedo de ser robado</code>). Bajo <code>xcomp</code> un infinitivo encabeza una cláusula según <code>is_infinitive_clause</code>, y un adjetivo predicativo (<code>parece cansado</code>) no encabeza ninguna. Un inciso (<code>parataxis</code>) y un predicado coordinado (<code>conj</code> del núcleo de una cláusula) cuentan solo cuando pueden ser un predicado (<a href="#is_predicate"><code>is_predicate</code></a>), de modo que incisos como <code>por ejemplo</code> no son cláusulas; un infinitivo que un analizador cuelga como <code>conj</code> o <code>csubj</code> del verbo de su perífrasis (<code>hay que salir</code>, <code>llega a convertirse</code>) forma un solo predicado con él (<code>is_infinitive_periphrasis</code>). Es el <a href="https://sergeyshk.github.io/anyTS/stats/syntax_stats/#clauses"><code>is_clause_head</code></a> del núcleo anyTS con las reglas españolas de <code>is_infinitive_periphrasis</code> y <code>predicate_form</code>.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_infinitive_clause</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<p>Comprueba si una palabra encabeza una cláusula: el núcleo de la oración o, según la forma de su predicado (<a href="#verb-forms"><code>predicate_form</code></a>), una palabra con <code>ccomp</code>, <code>advcl</code>, <code>acl</code> (incluida una oración de relativo), <code>csubj</code> o <code>parataxis</code> (<code>anyts.constants.CLAUSE_DEPS</code>). Un predicado en forma personal encabeza su cláusula (<code>dijo que había llegado</code>, <code>estaba cantando</code>, <code>los regalos que te van a dar</code>, <code>sé que os habéis posado</code>), también bajo <code>xcomp</code>, que un analizador puede dar a algunos complementos en forma personal; un predicado en forma de participio o de gerundio no encabeza una cláusula de esa clase - esos predicados se cuentan aparte (<code>llegando tarde</code>, <code>habiendo llegado tarde</code>) -, ni tampoco uno en forma de infinitivo bajo <code>acl</code>, no <code>acl:relcl</code> (<code>el deseo de irse</code>, <code>el miedo de ser robado</code>). Bajo <code>xcomp</code> un infinitivo encabeza una cláusula según <code>is_infinitive_clause</code>, y un adjetivo predicativo (<code>parece cansado</code>) no encabeza ninguna. Un inciso (<code>parataxis</code>) y un predicado coordinado (<code>conj</code> del núcleo de una cláusula) cuentan solo cuando pueden ser un predicado (<a href="#is_predicate"><code>is_predicate</code></a>), de modo que incisos como <code>por ejemplo</code> no son cláusulas; un infinitivo que un analizador cuelga como <code>conj</code> o <code>csubj</code> del verbo de su perífrasis (<code>hay que salir</code>, <code>llega a convertirse</code>) forma un solo predicado con él (<code>is_infinitive_periphrasis</code>). Es el <a href="https://sergeyshk.github.io/anyTS/stats/syntax_stats/#clauses"><code>is_clause_head</code></a> del núcleo anyTS con las reglas españolas de <code>is_infinitive_periphrasis</code> y <code>predicate_form</code>.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_infinitive_clause</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si un infinitivo bajo <code>xcomp</code> encabeza una cláusula propia: un predicado en forma de infinitivo que completa a su núcleo (<code>quiere salir</code>, <code>le hizo reír</code>, <code>quiere ser médico</code>, <code>quiere ser elegido</code>, <code>cree haber ganado</code>), salvo que los dos formen un solo predicado (<code>is_infinitive_periphrasis</code>: <code>puede salir</code>, <code>parece dormir</code>) o que la palabra que completa no encabece ninguna cláusula (<code>is_clause_head</code>): un infinitivo en una construcción de gerundio o de participio pertenece a ella (<code>intentando salir</code>, <code>destinada a disculpar</code>).</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_infinitive_periphrasis</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_infinitive_periphrasis</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si un infinitivo forma un solo predicado con su núcleo: un infinitivo bajo <code>xcomp</code> de un verbo de <code>RAISING_VERBS</code>, <code>parecer</code> (<code>parece dormir</code>), o bajo <code>csubj</code> tras él cuando el verbo no tiene un <code>xcomp</code> propio (<code>parece dormir</code> leído como sujeto, mientras que <code>desnudar parecía tolerable</code> y <code>parecía fácil fabricar bombas</code> tienen su predicado), o una perífrasis. En una perífrasis el núcleo es un verbo de <code>INFINITIVE_PERIPHRASES</code> (NGLE, cap. 28) y el infinitivo se une a él por uno de los nexos de ese verbo - un <code>mark</code>, <code>case</code> o <code>cc</code> antes del infinitivo, o la palabra justo anterior. Los verbos son <code>poder</code>, <code>soler</code> y <code>deber</code> sin nexo (<code>puede salir</code>, <code>suele salir</code>), <code>deber de</code>, <code>tener que</code>, <code>haber que</code>, <code>haber de</code>, <code>ir a</code>, <code>venir a</code>, <code>pasar a</code>, <code>volver a</code>, <code>tornar a</code>, <code>empezar a</code> y <code>por</code>, <code>comenzar a</code> y <code>por</code>, <code>principiar a</code>, <code>poner a</code>, <code>echar a</code>, <code>romper a</code>, <code>llegar a</code>, <code>alcanzar a</code>, <code>acabar de</code> y <code>por</code>, <code>terminar de</code> y <code>por</code>, <code>dejar de</code>, <code>cesar de</code>, <code>parar de</code>, <code>estar para</code> y <code>por</code>.</p>
 <table>
@@ -3425,7 +3431,7 @@ Ratio of nouns to verbs                                    |   2.67
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
@@ -3437,7 +3443,7 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="metric-card">
 <h3 id="subordinate_clauses">Cláusulas subordinadas<a class="headerlink" href="#subordinate_clauses" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>subordinate_clauses_per_sent</code> · <code>p_complex_sents</code></p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_subordinate_clause_head</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_subordinate_clause_head</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si una palabra encabeza una cláusula subordinada: un núcleo de cláusula (<code>is_clause_head</code>) cuyo predicado no es un infinitivo, con <code>ccomp</code>, <code>advcl</code>, <code>acl</code> o <code>csubj</code> (<code>anyts.constants.SUBORDINATE_CLAUSE_DEPS</code>) o bajo <code>xcomp</code>, o un predicado coordinado de una cláusula subordinada, por la relación de la primera palabra de su cadena de conjuntos hacia arriba. También es subordinada una cláusula bajo <code>conj</code> o <code>parataxis</code> con una conjunción subordinante (<code>is_subordinating_mark</code>), con sus conjuntos que tienen sujeto propio: un analizador puede unir una cláusula tras <code>y</code>, <code>pero</code> o <code>sino</code> como conjunto de la cláusula anterior (<code>sino porque le había cobrado afición</code>, <code>quiero salir y que vengas</code>). Una cláusula de infinitivo (<code>quiere salir</code>, <code>salió para ayudar</code>) se cuenta aparte, entre las <a href="#infinitive_clauses">cláusulas de infinitivo</a>.</p>
 <table>
@@ -3451,7 +3457,7 @@ Ratio of nouns to verbs                                    |   2.67
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
@@ -3459,7 +3465,7 @@ Ratio of nouns to verbs                                    |   2.67
 </tbody>
 </table>
 <p><code>p_complex_sents</code> es la proporción de las oraciones con al menos una cláusula subordinada.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_subordinating_mark</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_subordinating_mark</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si una palabra con la relación <code>mark</code> es una conjunción subordinante: una de <code>SUBORDINATING_MARKS</code> con las palabras de su expresión fija (<code>que</code>, <code>si</code>, <code>como</code>, <code>cuando</code>, <code>porque</code>, <code>aunque</code>, <code>ya que</code>, <code>puesto que</code>), pero no <code>que</code> tras <code>sino</code>, que coordina (<code>no lo dijo, sino que lo calló</code>). esSyntax analiza <code>para que</code>, <code>sin que</code> y <code>hasta que</code> con una marca <code>que</code> propia. Las preposiciones quedan fuera: <code>a</code> y <code>de</code> ante un infinitivo forman sobre todo una perífrasis (<code>iba a preparar</code>, <code>ha de vivir</code>). Es el gancho <code>is_subordinating_mark</code> del <code>SyntaxStats</code> del núcleo anyTS.</p>
 <table>
@@ -3473,7 +3479,7 @@ Ratio of nouns to verbs                                    |   2.67
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
@@ -3483,9 +3489,9 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Código</label><label for="__tabbed_3_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyts.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_clause_head</span><span class="p">,</span> <span class="n">is_subordinate_clause_head</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ests.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">parse_document</span><span class="p">(</span><span class="s2">"Él quiere salir, pero tiene que quedarse porque parece cansado."</span><span class="p">)</span>
 <span class="n">words</span> <span class="o">=</span> <span class="n">get_tree</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span><span class="o">.</span><span class="n">words</span>
@@ -3510,7 +3516,7 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="metric-card">
 <h3 id="infinitive_clauses">Cláusulas de infinitivo<a class="headerlink" href="#infinitive_clauses" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>infinitive_clauses_per_sent</code></p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_infinitive_clause_head</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_infinitive_clause_head</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si una palabra encabeza una cláusula de infinitivo: un núcleo de cláusula (<code>is_clause_head</code>) cuyo propio predicado es un infinitivo bajo <code>xcomp</code>, <code>ccomp</code>, <code>advcl</code> o <code>csubj</code> (<code>quiere salir</code>, <code>le pidió salir</code>, <code>salió para ayudar</code>, <code>es difícil decirlo</code>), un infinitivo bajo <code>conj</code> o <code>parataxis</code> con una conjunción subordinante, o un conjunto en infinitivo de uno; un conjunto en forma personal de un infinitivo (<code>quiero salir y que vengas</code>) no lo es. Estas cláusulas se cuentan entre las cláusulas, pero no entre las subordinadas: las gramáticas toman un complemento de infinitivo por parte de una oración simple, y las correlaciones publicadas de la subordinación se obtuvieron para las subordinadas en forma personal. Es el <a href="https://sergeyshk.github.io/anyTS/stats/syntax_stats/#infinitive_clauses"><code>is_infinitive_clause_head</code></a> del núcleo anyTS sobre <code>is_clause_head</code>.</p>
 <table>
@@ -3524,7 +3530,7 @@ Ratio of nouns to verbs                                    |   2.67
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
@@ -3534,9 +3540,9 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Código</label><label for="__tabbed_4_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyts.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_clause_head</span><span class="p">,</span> <span class="n">is_infinitive_clause_head</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ests.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">parse_document</span><span class="p">(</span><span class="s2">"Quiere salir y volver, pero intentando salir se cayó."</span><span class="p">)</span>
 <span class="n">words</span> <span class="o">=</span> <span class="n">get_tree</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span><span class="o">.</span><span class="n">words</span>
@@ -3575,8 +3581,8 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="metric-card">
 <h3 id="noun_modifiers">Modificadores de un sustantivo<a class="headerlink" href="#noun_modifiers" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>modifiers_per_noun</code></p>
-<!-- core: stats/syntax_stats.md:count_noun_modifiers cf97360 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">count_noun_modifiers</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<!-- core: stats/syntax_stats.md:count_noun_modifiers 37090e1 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">count_noun_modifiers</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Cuenta los modificadores de un sintagma nominal: las palabras dependientes (<code>get_children</code>) con las relaciones <code>amod</code>, <code>det</code>, <code>nmod</code>, <code>nummod</code>, <code>acl</code> y sus subtipos (<code>anyts.constants.NOUN_MODIFIER_DEPS</code>); <code>conj</code> y <code>appos</code> no son modificadores.</p>
 <table>
@@ -3595,6 +3601,12 @@ Ratio of nouns to verbs                                    |   2.67
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Los sustantivos son las palabras etiquetadas <code>NOUN</code> o <code>PROPN</code>: <code>la nueva casa de mi padre</code> da a <code>casa</code> tres modificadores, <code>la</code>, <code>nueva</code> y <code>padre</code>.</p>
@@ -3609,10 +3621,10 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="metric-card">
 <h3 id="de_chains">Cadenas de de<a class="headerlink" href="#de_chains" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>de_chains_per_sent</code> · <code>max_de_chain_len</code></p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_de_chains</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_de_chains</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 </code></pre></div>
 <p>Las longitudes de las cadenas de <code>de</code> en el orden de las palabras: las cadenas de <a href="#calc_modifier_chains"><code>calc_modifier_chains</code></a> cuyos modificadores son complementos con <code>de</code>; <code>el aumento de la eficiencia del uso de los recursos</code> es una cadena de longitud 3, y un complemento suelto (<code>el uso del agua</code>) no es una cadena.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_de_modifier</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_de_modifier</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si una palabra es un complemento introducido por <code>de</code>: una palabra con la relación <code>nmod</code> cuya preposición (<code>case</code>) es <code>de</code> o su contracción <code>del</code> (<code>DE_PREPOSITIONS</code>): <code>el uso del agua</code>, pero no <code>la vuelta al campo</code>.</p>
 <table>
@@ -3626,13 +3638,13 @@ Ratio of nouns to verbs                                    |   2.67
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>tokens</code></td>
+<td style="text-align: left;"><code>words</code></td>
 <td style="text-align: left;"><code>list[TreeWord]</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabras del árbol (<code>calc_de_chains</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol (<code>is_de_modifier</code>)</td>
@@ -3643,9 +3655,9 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Código</label><label for="__tabbed_5_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyts.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">calc_de_chains</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ests.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
 
 <span class="n">calc_de_chains</span><span class="p">(</span>
     <span class="n">get_tree</span><span class="p">(</span>
@@ -3666,7 +3678,7 @@ Ratio of nouns to verbs                                    |   2.67
 <p class="metric-meta"><code>participle_clauses_per_sent</code> · <code>mean_participle_clause_len</code></p>
 <!-- core: stats/syntax_stats.md:SyntaxStats-participle_clauses 7e84531 -->
 <p>Las cláusulas que encabezan las palabras del gancho <code>is_participle_clause</code>; la longitud de una cláusula es el número de las palabras del sintagma de su núcleo (<code>phrase_len</code>), así que cada una de las cláusulas coordinadas cuenta por separado.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_participle_clause</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_participle_clause</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si una palabra encabeza una cláusula de participio: un participio (<a href="#verb-forms"><code>is_participle</code></a>) que no es el núcleo de la oración, no lleva auxiliar ni cópula (<a href="#verb-forms"><code>has_auxiliary</code></a>) y tiene alguna dependiente con una relación distinta de <code>cc</code>, <code>conj</code>, <code>parataxis</code> y <code>punct</code> (<a href="#valency"><code>calc_valency</code></a>) que no sea la preposición ni el determinante de un participio usado como sustantivo (<code>al herido</code>). <code>la casa, construida por los obreros, se vendió</code> tiene una, mientras que <code>ha pintado</code> y <code>fue construida</code> son predicados.</p>
 <table>
@@ -3680,7 +3692,7 @@ Ratio of nouns to verbs                                    |   2.67
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
@@ -3690,9 +3702,9 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Código</label><label for="__tabbed_6_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyts.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_participle_clause</span><span class="p">,</span> <span class="n">phrase_len</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ests.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">parse_document</span><span class="p">(</span><span class="s2">"La casa, construida por los obreros en 1900, fue vendida."</span><span class="p">)</span>
 <span class="n">words</span> <span class="o">=</span> <span class="n">get_tree</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span><span class="o">.</span><span class="n">words</span>
@@ -3709,7 +3721,7 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="metric-card">
 <h3 id="gerund_clauses">Cláusulas de gerundio<a class="headerlink" href="#gerund_clauses" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>gerund_clauses_per_sent</code> · <code>mean_gerund_clause_len</code></p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_gerund_clause</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_gerund_clause</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si una palabra encabeza una cláusula de gerundio: un predicado en forma de gerundio (<a href="#verb-forms"><code>predicate_form</code></a>), simple o compuesta (<code>llegando tarde</code>, <code>habiendo llegado tarde</code>, <code>siendo elegido presidente</code>), que no es el núcleo de la oración y tiene al menos una dependiente además de sus auxiliares y cópulas (<a href="#valency"><code>calc_valency</code></a>). Las perífrasis quedan fuera: una con un auxiliar en forma personal (<code>está cantando</code>) es un predicado en forma personal, y un gerundio colgado como <code>xcomp</code> o <code>advcl</code> de un verbo de <code>GERUND_PERIPHRASIS_VERBS</code> - <code>quedar</code>, <code>llevar</code>, <code>seguir</code>, <code>venir</code>, <code>ir</code>, <code>andar</code>, <code>continuar</code>, <code>acabar</code> - tras él, sin puntuación entre ambos, no encabeza ninguna cláusula (<code>sigue trabajando</code>, <code>acabó reconociendo</code>), mientras que uno delante de él o tras una coma sí (<code>Llegando tarde, se fue</code>, <code>Se fue, dejando la puerta abierta</code>). La longitud de una cláusula es el número de las palabras del sintagma del gerundio (<a href="#get_children"><code>phrase_len</code></a>), así que cada una de las cláusulas coordinadas cuenta por separado.</p>
 <table>
@@ -3723,7 +3735,7 @@ Ratio of nouns to verbs                                    |   2.67
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
@@ -3733,9 +3745,9 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Código</label><label for="__tabbed_7_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyts.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_gerund_clause</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ests.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">parse_document</span><span class="p">(</span><span class="s2">"Llegando tarde, encontró la puerta cerrada y siguió trabajando."</span><span class="p">)</span>
 <span class="n">words</span> <span class="o">=</span> <span class="n">get_tree</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span><span class="o">.</span><span class="n">words</span>
@@ -3752,13 +3764,13 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="metric-card">
 <h3 id="passive">Pasiva<a class="headerlink" href="#passive" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>p_passive</code> · <code>p_agentless_passive</code></p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_passive</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_passive</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si una palabra es una forma verbal pasiva: un verbo (<code>VERB</code>) que es un participio con el auxiliar <code>ser</code> (<code>PASSIVE_AUX</code>) como <code>aux</code> o <code>cop</code> - <code>la casa fue construida</code>, también cuando un analizador lee el auxiliar como cópula, <code>el proyecto es financiado</code> - o que lleva el <code>se</code> de la pasiva (<code>expl:pass</code>, <code>SE_PASSIVE_DEP</code>: <code>se construyó la casa</code>). Un participio que modifica a un sustantivo (<code>la casa construida por los obreros</code>) es en cambio una cláusula de participio.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_agentless</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_agentless</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si una forma pasiva no tiene agente: ninguna de sus dependientes es de <code>is_agent</code> - <code>la casa fue construida</code>, pero no <code>la casa fue construida por los obreros</code>. Una palabra que no es una forma pasiva (<code>is_passive</code>) da <code>False</code>.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_agent</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_agent</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si una palabra es el agente de una pasiva: un complemento cuya preposición (<code>case</code>) es <code>por</code> (<code>AGENT_PREPOSITION</code>), sea cual sea su relación, <code>obl:agent</code> u <code>obl</code>.</p>
 <table>
@@ -3772,7 +3784,7 @@ Ratio of nouns to verbs                                    |   2.67
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
@@ -3783,9 +3795,9 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Código</label><label for="__tabbed_8_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyts.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_agentless</span><span class="p">,</span> <span class="n">is_passive</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ests.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">parse_document</span><span class="p">(</span>
     <span class="s2">"La casa fue construida por los obreros y el proyecto es financiado por el Estado. "</span>
@@ -3829,14 +3841,14 @@ Ratio of nouns to verbs                                    |   2.67
 <p class="metric-meta"><code>infinitives_per_sent</code> · <code>negations_per_sent</code> · <code>split_predicates_per_sent</code></p>
 <!-- core: stats/syntax_stats.md:SyntaxStats-constructions 4d8a10f -->
 <p>Los infinitivos (<code>is_infinitive</code> de <code>anyts.utils</code>), las palabras de negación del gancho <code>is_negation</code> y los predicados escindidos del gancho <code>find_split_predicates</code>, por oración.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_negation</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_negation</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si una palabra es una palabra de negación: una palabra con <code>Polarity=Neg</code>, que esMorph da solo a <code>no</code>, o una de <code>NEGATION_WORDS</code> en mayúsculas o minúsculas - <code>no</code>, <code>nunca</code>, <code>jamás</code>, <code>nada</code>, <code>nadie</code>, <code>ninguno</code> con sus formas, <code>tampoco</code>; una conjunción (<code>ni</code> de <code>ni... ni</code>) no lo es. Cuenta cada una de esas palabras, así que la concordancia negativa del español, donde una negación se escribe dos veces (<code>no vino nadie</code>), da dos.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">find_split_predicates</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">find_split_predicates</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 </code></pre></div>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_light_verb</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_light_verb</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_split_predicate_noun</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">verb</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_split_predicate_noun</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="n">verb</span><span class="p">)</span>
 </code></pre></div>
 <p>Los predicados escindidos, pares de un verbo y un sustantivo en el orden de las palabras, sustituyen un verbo por un verbo soporte y un sustantivo: <code>hacer una revisión</code> en lugar de <code>revisar</code>. Un verbo soporte (<code>is_light_verb</code>) es un <code>VERB</code> con un lema de <code>LIGHT_VERBS</code> - <code>hacer</code>, <code>dar</code>, <code>tomar</code>, <code>tener</code>, <code>poner</code>, <code>llevar</code>, <code>prestar</code>, <code>efectuar</code>, <code>realizar</code>, <code>proceder</code>, <code>proporcionar</code>, <code>ejercer</code>. Su parte nominal (<code>is_split_predicate_noun</code>) es un <code>NOUN</code> cuyo lema deriva de un verbo, según la regla de los <a href="../style_stats/#verbal_nouns">sustantivos deverbales</a> (<code>revisión</code>, <code>decisión</code>, <code>uso</code>), o uno de los sustantivos de <code>SPLIT_PREDICATE_NOUNS</code> - <code>cabo</code>, <code>cargo</code>, <code>caso</code>, <code>comienzo</code>, <code>cuenta</code>, <code>efecto</code>, <code>fin</code>, <code>gala</code>, <code>hincapié</code>, <code>lugar</code>, <code>manifiesto</code>, <code>marcha</code>, <code>parte</code> - con un verbo <code>verb</code> de su expresión fija (<code>llevar a cabo</code>, <code>tomar parte</code>, <code>poner de manifiesto</code>, <code>tener lugar</code>), de modo que <code>poner en primer lugar la seguridad</code> no lo es. Un verbo toma como mucho una parte nominal, preferida por relación en el orden <code>compound</code>, <code>obj</code>, <code>nsubj</code> (solo con el <code>se</code> de la pasiva: <code>se tomó la decisión</code>), <code>iobj</code>, <code>nmod</code>, <code>obl</code>. Un complemento con preposición es la parte nominal solo en una expresión fija (<code>poner de manifiesto</code>) o con un verbo de <code>PREPOSITIONAL_LIGHT_VERBS</code>, <code>proceder</code> (<code>se procedió a la votación</code>); el agente de una pasiva nunca lo es. Los pares hallados están en el atributo <code>split_predicates</code>.</p>
 <table>
@@ -3850,13 +3862,13 @@ Ratio of nouns to verbs                                    |   2.67
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>tokens</code></td>
+<td style="text-align: left;"><code>words</code></td>
 <td style="text-align: left;"><code>list[TreeWord]</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabras del árbol (<code>find_split_predicates</code>)</td>
@@ -3872,9 +3884,9 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Código</label><label for="__tabbed_10_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyts.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_split_predicates</span><span class="p">,</span> <span class="n">is_negation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ests.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">parse_document</span><span class="p">(</span>
     <span class="s2">"Se procedió a la votación y el comité tomó parte en la revisión. "</span>
@@ -3984,7 +3996,7 @@ Ratio of nouns to verbs                                    |   2.67
 </div>
 </div>
 </div>
-<p>Las funciones trabajan con las palabras del árbol de un documento (<code>TreeWord</code>, <code>get_tree</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/document/">anyTS</a>): las funciones <code>calc_*</code> y <code>find_*</code> y <code>dependency_triples</code> reciben una lista de ellas, las funciones <code>is_*</code>, <code>has_*</code> y <code>count_*</code> una sola palabra, y <code>calc_edit_distance</code> y <code>calc_multiset_similarity</code> listas de los elementos de las oraciones; las palabras de una lista son las que tienen una letra o una cifra (<code>get_words</code>). Las funciones del árbol de dependencias vienen del núcleo, las de las construcciones del español son propias de esTS. Un valor que no es un <code>TreeWord</code>, como una palabra de un <code>Document</code>, o una secuencia con uno lanza <code>SourceTypeError</code> en todas ellas salvo <code>calc_edit_distance</code> y <code>calc_multiset_similarity</code>, que reciben elementos cualesquiera, y también en las funciones de una palabra de la morfología (<code>is_auxiliary</code>, <code>has_enclitics</code>, <code>has_proclitics</code>, <code>is_diminutive</code>), de la complejidad léxica (<code>is_abbreviation</code>), de la cohesión (<code>is_connector_blocked</code>, <code>token_info</code>) y del resaltado (<code>is_anaphoric_mismo</code>). Las palabras del árbol de un texto son <code>get_tree(parse_document(text)).words</code>, con <code>get_tree</code> de <code>anyts.document</code> y <a href="#parse_document"><code>parse_document</code></a> de <code>ests</code>.</p>
+<p>Las funciones trabajan con las palabras del árbol de un documento (<code>TreeWord</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/document/">anyTS</a>): las funciones <code>calc_*</code> y <code>find_*</code> y <code>dependency_triples</code> reciben una lista de ellas, las funciones <code>is_*</code>, <code>has_*</code> y <code>count_*</code> una sola palabra, y <code>calc_edit_distance</code> y <code>calc_multiset_similarity</code> listas de los elementos de las oraciones; las palabras de una lista son las que tienen una letra o una cifra (<code>get_words</code>). Las funciones del árbol de dependencias vienen del núcleo, las de las construcciones del español son propias de esTS. Un valor que no es un <code>TreeWord</code>, como una palabra de un <code>Document</code>, o una secuencia con uno lanza <code>SourceTypeError</code> en todas ellas salvo <code>calc_edit_distance</code> y <code>calc_multiset_similarity</code>, que reciben elementos cualesquiera, y también en las funciones de una palabra de la morfología (<code>is_auxiliary</code>, <code>has_enclitics</code>, <code>has_proclitics</code>, <code>is_diminutive</code>), de la complejidad léxica (<code>is_abbreviation</code>), de la cohesión (<code>is_connector_blocked</code>, <code>token_info</code>) y del resaltado (<code>is_anaphoric_mismo</code>). Las palabras del árbol de un texto son <code>get_tree(parse_document(text)).words</code>, con <code>get_tree</code> de <code>ests.utils</code> y <a href="#parse_document"><code>parse_document</code></a> de <code>ests</code>.</p>
 <h2 id="parse_document">Análisis del documento<a class="headerlink" href="#parse_document" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">parse_document</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
 </code></pre></div>
@@ -4027,8 +4039,8 @@ Ratio of nouns to verbs                                    |   2.67
 </div>
 </div>
 <h2 id="get_words">Palabras de una secuencia<a class="headerlink" href="#get_words" title="Permanent link">&para;</a></h2>
-<!-- core: stats/syntax_stats.md:get_words bf0ccab -->
-<div class="signature highlight"><pre><span></span><code><span class="n">get_words</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+<!-- core: stats/syntax_stats.md:get_words 1b25a49 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">get_words</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Las palabras de una secuencia de palabras del árbol en su orden: las que tienen una letra o una cifra, así que los signos de puntuación y los símbolos se descartan.</p>
 <table>
@@ -4047,11 +4059,17 @@ Ratio of nouns to verbs                                    |   2.67
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabras del árbol, como las de una oración</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <h2 id="base_dep">Relación base<a class="headerlink" href="#base_dep" title="Permanent link">&para;</a></h2>
-<!-- core: stats/syntax_stats.md:base_dep bce7c64 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">base_dep</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<!-- core: stats/syntax_stats.md:base_dep 9a89a2d -->
+<div class="signature highlight"><pre><span></span><code><span class="n">base_dep</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La relación de una palabra sin su subtipo, que Universal Dependencies separa con dos puntos: <code>nsubj:pass</code> da <code>nsubj</code>, <code>expl:pass</code> da <code>expl</code>; una palabra sin relación da una cadena vacía.</p>
 <table>
@@ -4070,11 +4088,17 @@ Ratio of nouns to verbs                                    |   2.67
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <h2 id="get_children">Palabras dependientes<a class="headerlink" href="#get_children" title="Permanent link">&para;</a></h2>
-<!-- core: stats/syntax_stats.md:get_children fb62782 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">get_children</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<!-- core: stats/syntax_stats.md:get_children 33644c9 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">get_children</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Las palabras dependientes de una palabra, sin los signos de puntuación ni los símbolos.</p>
 <table>
@@ -4093,34 +4117,40 @@ Ratio of nouns to verbs                                    |   2.67
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
-<!-- core: stats/syntax_stats.md:subtree_len b6a3e96 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">subtree_len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<!-- core: stats/syntax_stats.md:subtree_len 0c1731c -->
+<div class="signature highlight"><pre><span></span><code><span class="n">subtree_len</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>El número de palabras del subárbol de una palabra: la propia palabra y todas sus dependientes directas e indirectas, sin la puntuación; el argumento es el de <code>get_children</code>.</p>
-<!-- core: stats/syntax_stats.md:phrase_len 1eb9059 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">phrase_len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<p>El número de palabras del subárbol de una palabra: la propia palabra y todas sus dependientes directas e indirectas, sin la puntuación; los argumentos son los de <code>get_children</code>.</p>
+<!-- core: stats/syntax_stats.md:phrase_len 724384f -->
+<div class="signature highlight"><pre><span></span><code><span class="n">phrase_len</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>El número de palabras del sintagma de una palabra (<code>get_phrase</code>), sin la puntuación; el argumento es el de <code>get_children</code>.</p>
-<!-- core: stats/syntax_stats.md:get_phrase c7b1434 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">get_phrase</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<p>El número de palabras del sintagma de una palabra (<code>get_phrase</code>), sin la puntuación; los argumentos son los de <code>get_children</code>.</p>
+<!-- core: stats/syntax_stats.md:get_phrase 88cd1f5 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">get_phrase</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>Las palabras del sintagma de una palabra en el orden del texto: su subárbol (<code>get_subtree</code>) sin sus elementos coordinados ni sus conjunciones coordinantes (<code>conj</code>, <code>cc</code>, <code>anyts.constants.PHRASE_SKIPPED_DEPS</code>) con sus subárboles, así que cada uno de los sintagmas coordinados (<em>alzando la espada y empezando a blandirla</em>) queda aparte; el argumento es el de <code>get_children</code>.</p>
+<p>Las palabras del sintagma de una palabra en el orden del texto: su subárbol (<code>get_subtree</code>) sin sus elementos coordinados ni sus conjunciones coordinantes (<code>conj</code>, <code>cc</code>, <code>anyts.constants.PHRASE_SKIPPED_DEPS</code>) con sus subárboles, así que cada uno de los sintagmas coordinados (<em>alzando la espada y empezando a blandirla</em>) queda aparte; los argumentos son los de <code>get_children</code>.</p>
 <h2 id="verb-forms">Formas verbales<a class="headerlink" href="#verb-forms" title="Permanent link">&para;</a></h2>
-<div class="signature highlight"><pre><span></span><code><span class="n">predicate_form</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">predicate_form</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>La forma verbal de un predicado por las formas (<code>VerbForm</code>) de sus auxiliares y cópulas (<code>aux</code>, <code>cop</code>): un auxiliar en forma personal hace el predicado personal (<code>había llegado</code>, <code>estaba cantando</code>); si no, decide el primer auxiliar (<code>de haber matado</code> es un infinitivo, <code>siendo elegido</code> un gerundio), y sin auxiliares la propia palabra. Un auxiliar en participio cuenta como forma personal: <code>sido</code> y <code>estado</code> siguen a una forma de <code>haber</code>, que un analizador puede colgar de otra palabra (<code>hubieras sido albañil</code>); un auxiliar sin forma según <code>verb_form</code> se omite. Es el <code>predicate_form</code> del núcleo anyTS con el gancho <code>verb_form</code>. La forma es <code>'Fin'</code>, <code>'Inf'</code>, <code>'Ger'</code> o <code>'Part'</code>, una cadena vacía para una palabra sin forma verbal.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">verb_form</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">verb_form</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>La forma verbal de una palabra por la que el núcleo anyTS lee predicados, cláusulas y cláusulas de participio: el rasgo <code>VerbForm</code>. Un auxiliar o una cópula que el etiquetador deja sin él, como un infinitivo leído como sustantivo (<code>el ser saludado</code>), se lee por su terminación cuando es un verbo de <code>AUXILIARY_VERBS</code> - un infinitivo en <code>-r</code> y un gerundio en <code>-ndo</code>, con enclíticos detrás (<code>ENCLITICS</code>), una forma personal en otro caso - y queda sin forma cuando no lo es (la grafía antigua <code>á</code>). Es el gancho <code>verb_form</code> de <code>SyntaxStats</code>.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_participle</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_participle</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_gerund</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_gerund</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<div class="signature highlight"><pre><span></span><code><span class="n">has_auxiliary</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">has_auxiliary</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p><code>is_participle</code> comprueba si un token es un participio (<code>VerbForm=Part</code>) sea cual sea su categoría, porque esMorph etiqueta como adjetivo un participio que modifica a un sustantivo (<code>la casa pintada</code>); <code>is_gerund</code>, si es un gerundio (<code>VerbForm=Ger</code>); <code>has_auxiliary</code>, si lleva un auxiliar o una cópula (<code>aux</code>, <code>cop</code>).</p>
+<p><code>is_participle</code> comprueba si una palabra es un participio (<code>VerbForm=Part</code>) sea cual sea su categoría, porque esMorph etiqueta como adjetivo un participio que modifica a un sustantivo (<code>la casa pintada</code>); <code>is_gerund</code>, si es un gerundio (<code>VerbForm=Ger</code>); <code>has_auxiliary</code>, si lleva un auxiliar o una cópula (<code>aux</code>, <code>cop</code>).</p>
 <table>
 <thead>
 <tr>
@@ -4132,7 +4162,7 @@ Ratio of nouns to verbs                                    |   2.67
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
@@ -4142,9 +4172,9 @@ Ratio of nouns to verbs                                    |   2.67
 <div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">Código</label><label for="__tabbed_13_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyts.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_participle</span><span class="p">,</span> <span class="n">predicate_form</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ests.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">parse_document</span><span class="p">(</span>
     <span class="s2">"Dijo que había llegado tarde. Lo acusan de haber matado al rey siendo elegido presidente."</span>
@@ -4160,7 +4190,7 @@ Ratio of nouns to verbs                                    |   2.67
 </div>
 </div>
 <h2 id="is_predicate">Predicado de una cláusula<a class="headerlink" href="#is_predicate" title="Permanent link">&para;</a></h2>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_predicate</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_predicate</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si una palabra puede ser el predicado de su cláusula: un verbo (<code>VERB</code>, un <code>AUX</code> con forma verbal según <code>verb_form</code>), una palabra con sujeto propio (<code>nsubj</code>, <code>csubj</code> y sus subtipos) o con cópula (<code>cop</code>), de modo que el predicado nominal de una cláusula sin sujeto (<code>es alto</code>) pasa y un adverbio parentético (<code>por ejemplo</code>) no. Es el <a href="https://sergeyshk.github.io/anyTS/stats/syntax_stats/#is_predicate"><code>is_predicate</code></a> del núcleo anyTS con el gancho <code>verb_form</code>.</p>
 <table>
@@ -4174,7 +4204,7 @@ Ratio of nouns to verbs                                    |   2.67
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>word</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
@@ -4182,8 +4212,8 @@ Ratio of nouns to verbs                                    |   2.67
 </tbody>
 </table>
 <h2 id="calc_modifier_chains">Cadenas de modificadores<a class="headerlink" href="#calc_modifier_chains" title="Permanent link">&para;</a></h2>
-<!-- core: stats/syntax_stats.md:calc_modifier_chains a9096ac -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_modifier_chains</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">is_modifier</span><span class="p">)</span>
+<!-- core: stats/syntax_stats.md:calc_modifier_chains ed88753 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_modifier_chains</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">is_modifier</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Las longitudes de las cadenas de modificadores encajados, en el orden de las palabras. Una cadena son dos o más modificadores, cada uno colgado del anterior, como los complementos de <code>the increase of the efficiency of the use of resources</code> (longitud 3); la comprobación <code>is_modifier</code> de una lengua dice qué es un modificador (un complemento con preposición, un sustantivo en genitivo). Una cadena empieza en un modificador cuyo núcleo no lo es, y su longitud es el número de modificadores de su rama más larga. Los enlaces son los de <code>get_children</code>: la puntuación no es un enlace.</p>
 <table>
@@ -4208,12 +4238,18 @@ Ratio of nouns to verbs                                    |   2.67
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Si una palabra es un modificador de la cadena</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Una comprobación que no es invocable lanza <code>SourceTypeError</code>.</p>
 <h2 id="is_prep_complement">Complementos con preposición<a class="headerlink" href="#is_prep_complement" title="Permanent link">&para;</a></h2>
-<!-- core: stats/syntax_stats.md:is_prep_complement dbd41f7 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">is_prep_complement</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<!-- core: stats/syntax_stats.md:is_prep_complement fd8405c -->
+<div class="signature highlight"><pre><span></span><code><span class="n">is_prep_complement</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Comprueba si una palabra es un complemento con preposición: una palabra con la relación <code>nmod</code> u <code>obl</code> o un subtipo de ellas (<code>anyts.constants.PREP_COMPLEMENT_DEPS</code>), o un predicado con cópula o con sujeto propio fuera de una oración de relativo (<code>acl</code>), como un predicado nominal de una lengua que omite la cópula en presente, que tiene una dependiente de la relación <code>case</code> que es una adposición (<code>ADP</code>) o empieza una de varias palabras (<code>fixed</code>: <em>in front of</em>). Un sustantivo en un caso sin preposición y un marcador posesivo no lo son.</p>
 <table>
@@ -4232,11 +4268,17 @@ Ratio of nouns to verbs                                    |   2.67
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabra del árbol</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <h2 id="dependency_triples">Ternas de dependencias<a class="headerlink" href="#dependency_triples" title="Permanent link">&para;</a></h2>
-<!-- core: stats/syntax_stats.md:dependency_triples 2cc48fb -->
-<div class="signature highlight"><pre><span></span><code><span class="n">dependency_triples</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+<!-- core: stats/syntax_stats.md:dependency_triples 2ba493a -->
+<div class="signature highlight"><pre><span></span><code><span class="n">dependency_triples</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Las ternas de dependencias de las palabras de una oración (<code>get_words</code>), en su orden: la categoría gramatical del núcleo de una palabra - la palabra más cercana por encima de ella a través de la puntuación -, su relación sin subtipo (<code>base_dep</code>) y su propia categoría gramatical, como <code>("NOUN", "amod", "ADJ")</code> para <em>a red house</em>. El núcleo de la oración, y una palabra sin ninguna palabra por encima, dan un núcleo vacío y la relación <code>root</code>, sea cual sea su etiqueta.</p>
 <table>
@@ -4255,12 +4297,18 @@ Ratio of nouns to verbs                                    |   2.67
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Palabras del árbol de una oración</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Unas palabras que no son una lista de objetos <code>TreeWord</code> lanzan <code>SourceTypeError</code>.</p>
 <h2 id="calc_edit_distance">Distancia de edición y semejanza de multiconjuntos<a class="headerlink" href="#calc_edit_distance" title="Permanent link">&para;</a></h2>
-<!-- core: stats/syntax_stats.md:calc_edit_distance c75df9c -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_edit_distance</span><span class="p">(</span><span class="n">sents</span><span class="p">)</span>
+<!-- core: stats/syntax_stats.md:calc_edit_distance f739872 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_edit_distance</span><span class="p">(</span><span class="n">sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La distancia de edición media de los elementos de oraciones contiguas: la distancia de Levenshtein de cada dos - el menor número de inserciones, supresiones y sustituciones que convierten una en la otra - entre el número de los elementos de la más larga, 0 para secuencias iguales y 1 para las que no tienen ningún elemento en común; <code>nan</code> con menos de dos oraciones.</p>
 <table>
@@ -4279,11 +4327,17 @@ Ratio of nouns to verbs                                    |   2.67
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Elementos de cada oración, como sus categorías gramaticales</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Unas oraciones que no son una lista de listas, o unos elementos que no se pueden hashear, lanzan <code>SourceTypeError</code>.</p>
-<!-- core: stats/syntax_stats.md:calc_multiset_similarity 3c6c790 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_multiset_similarity</span><span class="p">(</span><span class="n">sents</span><span class="p">)</span>
+<!-- core: stats/syntax_stats.md:calc_multiset_similarity c9fe64e -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_multiset_similarity</span><span class="p">(</span><span class="n">sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La semejanza media de los multiconjuntos de los elementos de oraciones contiguas: la semejanza de Jaccard ponderada de cada dos - los elementos que comparten, cada uno tantas veces como lo tiene la oración que menos lo tiene, entre los elementos de ambas, cada uno tantas veces como lo tiene la oración que más lo tiene -, 1 para multiconjuntos iguales y para dos vacíos, 0 para disjuntos; <code>nan</code> con menos de dos oraciones. Un mapeo se lee por sus claves, como un conjunto.</p>
 <table>
@@ -4301,6 +4355,12 @@ Ratio of nouns to verbs                                    |   2.67
 <td style="text-align: left;"><code>list[list]</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Elementos de cada oración, como sus ternas de dependencias</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
 </tr>
 </tbody>
 </table>
