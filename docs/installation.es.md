@@ -3,7 +3,7 @@
 ## Requisitos
 
 *   `python` 3.11 o superior
-*   [`anyts`](https://sergeyshk.github.io/anyTS/) 1.0.0.dev18 o superior dentro de 1.0, el núcleo independiente del idioma: los extractores, las estadísticas básicas y las fórmulas comunes de legibilidad, las métricas de diversidad léxica, las medidas de corpus, los gráficos y el mecanismo del resaltado vienen de él con los ganchos del español: los tokens y las oraciones de anySeg, los lemas de esMorph, las sílabas de esTS
+*   [`anyts`](https://sergeyshk.github.io/anyTS/) 1.0.0.dev19 o superior dentro de 1.0, el núcleo independiente del idioma: los extractores, las estadísticas básicas y las fórmulas comunes de legibilidad, las métricas de diversidad léxica, las medidas de corpus, los gráficos y el mecanismo del resaltado vienen de él con los ganchos del español: los tokens y las oraciones de anySeg, los lemas de esMorph, las sílabas de esTS
 *   [`anyseg`](https://github.com/SergeyShk/anySeg) 0.6.0.dev7 o superior dentro de 0.6, el segmentador en tokens y oraciones
 *   [`esmorph`](https://github.com/SergeyShk/esMorph) 0.8.0.dev6 o superior dentro de 0.8, el analizador morfológico: los lemas, las categorías gramaticales y los rasgos de un texto; su diccionario, construido a partir del Wiktionary inglés y del Wikcionario español con el modelo de contexto de los treebanks de UD AnCora y GSD, se distribuye con la licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 *   [`essyntax`](https://github.com/SergeyShk/esSyntax) 0.3.0.dev4 o superior dentro de 0.3, el analizador de dependencias de las estadísticas sintácticas y de cohesión; su modelo, entrenado con los treebanks de UD AnCora y GSD, se distribuye con la licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

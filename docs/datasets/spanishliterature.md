@@ -235,7 +235,7 @@ An archive that cannot be downloaded or fails the checksum twice raises `Downloa
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
 | `genre` | `str` | `None` | Genre: `prose`, `poems`, `drama` or `publicism` |
-| `author` | `str` | `None` | Author: a substring of the name or the name with initials, regardless of case and accents |
+| `author` | `str` | `None` | Author: the words of the name or the name with initials, regardless of case and accents |
 | `title` | `str` | `None` | Title: a substring, regardless of case and accents |
 | `country` | `str` | `None` | Country: a substring of the name in Spanish, regardless of case and accents |
 | `year_from` | `int` | `None` | Earliest year of the first publication |

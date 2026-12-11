@@ -220,7 +220,7 @@ class SpanishLiterature(Dataset):
 
         Arguments:
             genre (str): Genre from GENRES - prose, poems, drama or publicism
-            author (str): Author (a substring of the name or the name with initials,
+            author (str): Author (the words of the name or the name with initials,
                 regardless of case and accents)
             title (str): Title (a substring, regardless of case and accents)
             country (str): Country (a substring of the name, regardless of case and accents)
@@ -258,7 +258,7 @@ class SpanishLiterature(Dataset):
 
         Arguments:
             genre (str): Genre from GENRES - prose, poems, drama or publicism
-            author (str): Author (a substring of the name or the name with initials,
+            author (str): Author (the words of the name or the name with initials,
                 regardless of case and accents)
             title (str): Title (a substring, regardless of case and accents)
             country (str): Country (a substring of the name, regardless of case and accents)
@@ -349,7 +349,7 @@ class SpanishLiterature(Dataset):
 
         Arguments:
             genre (str): Genre from GENRES
-            author (str): Author (a substring of the name or the name with initials,
+            author (str): Author (the words of the name or the name with initials,
                 regardless of case and accents)
             title (str): Title (a substring, regardless of case and accents)
             country (str): Country (a substring of the name, regardless of case and accents)

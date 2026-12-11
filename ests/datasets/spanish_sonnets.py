@@ -196,7 +196,7 @@ class SpanishSonnets(Dataset):
 
         Arguments:
             period (str): Period from PERIODS
-            author (str): Author (a substring of the name or the name with initials,
+            author (str): Author (the words of the name or the name with initials,
                 regardless of case and accents)
             title (str): Title (a substring, regardless of case and accents)
             country (str): Country of birth (a substring of the name in Spanish,
@@ -246,7 +246,7 @@ class SpanishSonnets(Dataset):
 
         Arguments:
             period (str): Period from PERIODS
-            author (str): Author (a substring of the name or the name with initials,
+            author (str): Author (the words of the name or the name with initials,
                 regardless of case and accents)
             title (str): Title (a substring, regardless of case and accents)
             country (str): Country of birth (a substring of the name in Spanish,
@@ -313,7 +313,7 @@ class SpanishSonnets(Dataset):
 
         Arguments:
             period (str): Period from PERIODS
-            author (str): Author (a substring of the name or the name with initials)
+            author (str): Author (the words of the name or the name with initials)
             title (str): Title (a substring)
             country (str): Country of birth (a substring of the name)
             gender (str): Gender of the author, F or M

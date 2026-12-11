@@ -72,7 +72,7 @@ Un archivo que no se puede descargar o que no pasa la suma de comprobación dos 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `period` | `str` | `None` | Periodo: `15th-17th`, `18th`, `19th` o `20th` |
-| `author` | `str` | `None` | Autor: una subcadena del nombre o el nombre con iniciales, sin distinguir mayúsculas ni tildes |
+| `author` | `str` | `None` | Autor: las palabras del nombre o el nombre con iniciales, sin distinguir mayúsculas ni tildes |
 | `title` | `str` | `None` | Título: una subcadena, sin distinguir mayúsculas ni tildes |
 | `country` | `str` | `None` | País de nacimiento: una subcadena del nombre en español, sin distinguir mayúsculas ni tildes |
 | `gender` | `str` | `None` | Género del autor: `F` o `M` |
