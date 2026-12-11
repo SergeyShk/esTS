@@ -770,6 +770,10 @@ def find_passive(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer passive
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
     """
     highlights = []
     for token in get_tree(doc).words:
@@ -799,6 +803,10 @@ def find_participle_clauses(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer participle_clauses
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
     """
     highlights = []
     for token in get_tree(doc).words:
@@ -819,6 +827,10 @@ def find_gerund_clauses(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer gerund_clauses
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
     """
     highlights = []
     for token in get_tree(doc).words:
@@ -844,6 +856,10 @@ def find_split_predicate_highlights(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer split_predicates
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
     """
     return anyts.visualizers.highlight.find_split_predicate_highlights(
         _find_split_predicates(get_tree(doc).words)
@@ -959,6 +975,10 @@ def find_anaphoric_mismo(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer anaphoric_mismo
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
     """
     highlights = []
     for token in get_tree(doc).words:
@@ -999,6 +1019,10 @@ def find_de_chains(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer de_chains
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
     """
     highlights = []
     for token in _get_words(get_tree(doc).words):

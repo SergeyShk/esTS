@@ -776,7 +776,16 @@ def test_light_verb():
 
 def test_split_predicate_noun():
     verb, noun = words("Hizo una revisión")[0], words("Hizo una revisión")[2]
-    assert is_split_predicate_noun(noun, verb)
+    assert is_split_predicate_noun(noun, verb=verb)
+    assert is_split_predicate_noun(noun)
+
+
+def test_split_predicate_noun_without_a_verb():
+    """Without the verb a noun of a fixed expression is not checked against it"""
+    cabo = next(token for token in words("Se llevó a cabo el plan") if token.form == "cabo")
+    assert is_split_predicate_noun(cabo)
+    with pytest.raises(SourceTypeError):
+        is_split_predicate_noun(cabo, verb="llevar")
 
 
 @pytest.mark.parametrize(
@@ -795,7 +804,7 @@ def test_split_predicate_noun_of_a_fixed_expression(noun_text, verb_text, expect
     verb = next(
         token for token in words(f"El juez {verb_text} el plan") if token.form == verb_text
     )
-    assert is_split_predicate_noun(noun, verb) is expected
+    assert is_split_predicate_noun(noun, verb=verb) is expected
 
 
 def test_split_predicates_attribute():

@@ -528,6 +528,11 @@ La capa `split_predicates`: los pares de un verbo de apoyo y un sustantivo de [`
 | :-------- | :--- | :------ | :---------- |
 | `doc` | `Document` | - | Documento con análisis de dependencias y lemas |
 
+Excepciones:
+
+- `SourceTypeError` - un `doc` que no es un `Document`;
+- `SourceError` - un `Document` sin análisis de dependencias.
+
 === "Código"
 
     ``` python
@@ -579,6 +584,11 @@ La capa `anaphoric_mismo`: cada forma de `is_anaphoric_mismo` con su artículo (
 | :-------- | :--- | :---------- | :---------- |
 | `word` | `TreeWord` | - | Palabra del árbol |
 | `doc` | `Document` | - | Documento con análisis de dependencias, categorías gramaticales y lemas |
+
+Excepciones:
+
+- `SourceTypeError` - un `doc` que no es un `Document`;
+- `SourceError` - un `Document` sin análisis de dependencias.
 
 === "Código"
 

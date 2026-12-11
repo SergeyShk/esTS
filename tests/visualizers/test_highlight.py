@@ -17,6 +17,7 @@ from ests.exceptions import ParameterError, SourceError, SourceTypeError
 from ests.utils import get_document, get_morph_analyzer, iter_text_words, parse_document
 from ests.visualizers import Highlight, HighlightedText, highlight
 from ests.visualizers.highlight import (
+    SYNTAX_FINDERS,
     calc_alliteration_runs,
     find_alliteration,
     find_anaphoric_mismo,
@@ -605,6 +606,17 @@ def test_anaphoric_mismo_without_a_parse():
     with pytest.raises(SourceError, match=r"parse_document$"):
         find_anaphoric_mismo(document)
     assert not any(is_anaphoric_mismo(word) for word in get_tree(document).words)
+
+
+@pytest.mark.parametrize("finder", SYNTAX_FINDERS.values(), ids=SYNTAX_FINDERS.keys())
+def test_syntax_finders_without_a_parse(finder):
+    """A syntactic finder asks for the parse of a Document of the segmenter alone, as its
+    docstring says"""
+    with pytest.raises(SourceError, match=r"parse_document$"):
+        finder(get_document("La casa fue construida."))
+    with pytest.raises(SourceTypeError, match=r"parse_document$"):
+        finder("La casa fue construida.")
+    assert "SourceError: If the document has no dependency parse" in finder.__doc__
 
 
 def test_anaphoric_mismo_at_the_end_of_its_sentence():

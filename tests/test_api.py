@@ -19,7 +19,7 @@ def _public_callables():
         for name, value in vars(module).items():
             if name.startswith("_") or getattr(value, "__module__", None) != module.__name__:
                 continue
-            if inspect.isfunction(value):
+            if inspect.isfunction(inspect.unwrap(value)):
                 yield f"{module.__name__}.{name}", value
             elif inspect.isclass(value) and not (
                 issubclass(value, (tuple, BaseException)) or dataclasses.is_dataclass(value)

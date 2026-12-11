@@ -25,7 +25,7 @@ from anyts.syntax_stats import (
     phrase_len as phrase_len,
     subtree_len as subtree_len,
 )
-from anyts.utils import fold_form, has_feature, is_punctuation, unchecked
+from anyts.utils import check_tree_word, fold_form, has_feature, is_punctuation, unchecked
 
 from .constants import (
     AGENT_PREPOSITION,
@@ -836,28 +836,32 @@ def is_light_verb(word: TreeWord) -> bool:
 
 
 @_takes_word
-def is_split_predicate_noun(word: TreeWord, verb: TreeWord) -> bool:
+def is_split_predicate_noun(word: TreeWord, *, verb: TreeWord | None = None) -> bool:
     """
     Checking whether a word can be the nominal part of a split predicate
 
     Description:
-        A noun with a lemma derived from a verb (is_verbal_noun: revisión, uso),
-        or a noun of SPLIT_PREDICATE_NOUNS with the verb of its fixed expression
-        (cabo with llevar, parte with tomar)
+        A noun with a lemma derived from a verb (is_verbal_noun: revisión, uso)
+        with any light verb, or a noun of SPLIT_PREDICATE_NOUNS only with the
+        verb of its fixed expression (cabo with llevar, parte with tomar)
 
     Arguments:
         word (TreeWord): Word of the tree
-        verb (TreeWord): Verb the word depends on
+        verb (TreeWord): Light verb; without it the expression is not checked
 
     Returns:
         bool: Result of the check
     """
+    if verb is not None:
+        check_tree_word(verb)
     if word.upos != "NOUN":
         return False
     lemma = (word.lemma or "").lower()
     if is_verbal_noun(lemma):
         return True
-    return (verb.lemma or "").lower() in SPLIT_PREDICATE_NOUNS.get(lemma, ())
+    if lemma not in SPLIT_PREDICATE_NOUNS:
+        return False
+    return verb is None or (verb.lemma or "").lower() in SPLIT_PREDICATE_NOUNS[lemma]
 
 
 @_takes_words
@@ -888,7 +892,7 @@ def find_split_predicates(words: Iterable[TreeWord]) -> list[tuple[TreeWord, Tre
         candidates = [
             child
             for child in _get_children(word)
-            if _is_split_predicate_noun(child, word) and _is_nominal_part(child, word)
+            if _is_split_predicate_noun(child, verb=word) and _is_nominal_part(child, word)
         ]
         if candidates:
             pairs.append((word, min(candidates, key=_nominal_part_rank)))

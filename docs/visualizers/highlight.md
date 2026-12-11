@@ -477,6 +477,11 @@ The layer `split_predicates`: the pairs of a light verb and a noun of [`find_spl
 | :-------- | :--- | :------ | :---------- |
 | `doc` | `Document` | - | Document with a dependency parse and the lemmas |
 
+Raises:
+
+- `SourceTypeError` - a `doc` that is not a `Document`;
+- `SourceError` - a `Document` without a dependency parse.
+
 === "Code"
 
     ``` python
@@ -528,6 +533,11 @@ The layer `anaphoric_mismo`: every form of `is_anaphoric_mismo` with its article
 | :-------- | :--- | :------ | :---------- |
 | `word` | `TreeWord` | - | Word of the tree |
 | `doc` | `Document` | - | Document with a dependency parse, the parts of speech and the lemmas |
+
+Raises:
+
+- `SourceTypeError` - a `doc` that is not a `Document`;
+- `SourceError` - a `Document` without a dependency parse.
 
 === "Code"
 
