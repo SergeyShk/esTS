@@ -6,7 +6,7 @@ from anyseg import Document
 from anyts.document import get_tree
 from anyts.visualizers.highlight import Sent, Word
 
-from ests import CohesionStats, StyleStats
+from ests import CohesionStats, LexicalStats, StyleStats
 from ests.constants import (
     HIGHLIGHT_DEFAULT_LAYERS,
     HIGHLIGHT_LAYER_ANNOTATIONS,
@@ -26,6 +26,7 @@ from ests.visualizers.highlight import (
     find_connector_highlights,
     find_de_chains,
     find_long_sents,
+    find_parentheticals,
     find_phrase_highlights,
     find_stopwords,
     get_stem_sounds,
@@ -307,11 +308,13 @@ def test_text_in_nfd():
 
 
 def test_rare_words():
-    ht = highlight(
-        "El felinólogo examinaba al minino con parsimonia 2020 y x-23.", layers="rare_words"
-    )
-    assert spans(ht, "rare_words") == ["felinólogo", "minino", "parsimonia"]
+    # The words of p_beyond_top10000: no numbers, abbreviations with a period or single letters
+    sample = "El Sr. felinólogo examinaba al minino con parsimonia 2020, x-23 y la letra b. ¡Bah!"
+    ht = highlight(sample, layers="rare_words")
+    assert spans(ht, "rare_words") == ["felinólogo", "minino", "parsimonia", "x-23", "Bah"]
     assert ht.highlights[0].note == "rare word: beyond the top 10000"
+    ls = LexicalStats(sample)
+    assert len(ht.highlights) == round(ls.p_beyond_top10000 * (ls.n_words - 2))
 
 
 def test_rare_words_proper_nouns():
@@ -362,6 +365,18 @@ def test_cliches_of_a_set():
 
 def test_parentheticals(ht):
     assert spans(ht, "parentheticals") == ["Sin embargo"]
+
+
+def test_parentheticals_set_off():
+    """francamente and naturalmente count set off, as in StyleStats, every one without the text"""
+    sample = (
+        "Reía francamente con todos. Francamente, no lo sé. Tiene el pelo naturalmente rizado."
+    )
+    ht = highlight(sample, layers="parentheticals")
+    assert spans(ht, "parentheticals") == ["Francamente"]
+    assert len(ht.highlights) == len(StyleStats(sample).markers()["parentheticals"])
+    words = [Word(*word) for word in iter_text_words(sample)]
+    assert len(find_parentheticals(words)) == 3
 
 
 def test_connectors(ht):
@@ -522,6 +537,7 @@ def test_split_predicates(doc):
         ("Se dio traslado del mismo, que deberá ser contestado en diez días.", ["del mismo"]),
         ("La duración del mismo y el precio se publicaron.", ["del mismo"]),
         ("Se archivó el mismo y tres días después se notificó.", ["el mismo"]),
+        ("Los socios no tomaron parte en las mismas.", ["las mismas"]),
         ("El mantenimiento del mismo y su reparación corresponden al titular.", ["del mismo"]),
         # The identity, the emphasis and the adjective are no anaphora
         ("Llegaron el mismo día.", []),
@@ -537,6 +553,10 @@ def test_split_predicates(doc):
         ("Tomó la misma opuesta dirección.", []),
         ("Los dos parecen el mismo.", []),
         ("La situación permanece la misma.", []),
+        ("No le creían el mismo.", []),
+        ("Si te encuentro la misma, me alegraré.", []),
+        ("Seguimos en las mismas, sin noticias del juez.", []),
+        ("Y se quedó en las mismas.", []),
         ("Se aplicará el mismo que en el ejercicio anterior.", []),
         # A modifier coordinated with mismo before their noun, not a new noun phrase
         ("Podrán participar los funcionarios de la misma o superior categoría.", []),

@@ -151,7 +151,7 @@ In esTS the dictionary is a `FreqDict` with the lowest frequency of 0.1 ipm: a d
 
 --8<-- "stats/lexical_stats.md:LexicalStats-bands"
 
-This builds a frequency band profile in the manner of the Lexical Frequency Profile. The bands take the lower-case form of a proper noun: a proper noun whose form is a common lemma gets its rank (`Gobierno` 106), while the names and their inflected parts (`Madrid`, `Estados`) fall beyond the top 10000, so a text full of names has a greater share there.
+This builds a frequency band profile in the manner of the Lexical Frequency Profile. The bands take the lower-case form of a proper noun: a proper noun whose form is a common lemma gets its rank (`Gobierno` 106), while the names and their inflected parts (`Madrid`, `Estados`) fall beyond the top 10000, so a text full of names has a greater share there. The abbreviations with a period and the single letters outside the list (`D.`, `Sr.`, `x`) are in no band and out of the whole.
 
 ``` {.python .signature}
 get_rank(lemma)

@@ -20,7 +20,7 @@ from anyts.utils import (
     is_punctuation,
 )
 
-from .constants import VERBAL_NOUN_LEMMAS, VERBAL_NOUN_SUFFIXES
+from .constants import VERBAL_NOUN_EXCLUDED, VERBAL_NOUN_LEMMAS, VERBAL_NOUN_SUFFIXES
 from .exceptions import SourceError, SourceTypeError
 
 if TYPE_CHECKING:
@@ -399,9 +399,10 @@ def is_verbal_noun(lemma: str) -> bool:
     Checking whether a lemma is a noun derived from a verb, by its suffix
 
     Description:
-        A suffix of VERBAL_NOUN_SUFFIXES (-ción, -miento, -aje...) or a lemma
-        of VERBAL_NOUN_LEMMAS, the nouns derived without a suffix (uso, pago);
-        nouns of other origins with the same endings match too (ciencia)
+        A suffix of VERBAL_NOUN_SUFFIXES (-ción, -miento, -aje...) but for the
+        frequent nouns of other origins of VERBAL_NOUN_EXCLUDED (ciencia), or
+        a lemma of VERBAL_NOUN_LEMMAS, the nouns derived without a suffix (uso,
+        pago); the rarer nouns of other origins match too (vocación)
 
     Arguments:
         lemma (str): Lemma of a noun
@@ -414,9 +415,11 @@ def is_verbal_noun(lemma: str) -> bool:
 
     Example:
         >>> from ests.utils import is_verbal_noun
-        >>> is_verbal_noun("revisión"), is_verbal_noun("uso"), is_verbal_noun("casa")
+        >>> is_verbal_noun("revisión"), is_verbal_noun("uso"), is_verbal_noun("ciencia")
         (True, True, False)
     """
     check_word(lemma, "lemma")
     lemma = fold_form(lemma)
-    return lemma.endswith(VERBAL_NOUN_SUFFIXES) or lemma in VERBAL_NOUN_LEMMAS
+    return (
+        lemma.endswith(VERBAL_NOUN_SUFFIXES) and lemma not in VERBAL_NOUN_EXCLUDED
+    ) or lemma in VERBAL_NOUN_LEMMAS

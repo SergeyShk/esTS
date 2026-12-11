@@ -215,7 +215,7 @@ The ideal distribution is that of [Zipf's law](https://en.wikipedia.org/wiki/Zip
 calc_verbal_nouns(nouns)
 ```
 
-The share of the nouns derived from a verb among the lemmas of the nouns, in percent; `nan` without nouns. A noun is derived from a verb by its suffix - `-ción`, `-sión`, `-miento`, `-anza`, `-encia`, `-ancia`, `-aje`, `-dura`, `-azgo` (`revisión`, `nombramiento`, `aprendizaje`) - or is one of the nouns whose derivation leaves no suffix behind (`uso`, `pago`, `envío`), as in the split predicates of [`SyntaxStats`](syntax_stats.md#constructions). The rule also catches the nouns of other origins with the same endings (`ciencia`, `distancia`). The function takes the lemmas of the tokens tagged `NOUN`, not the words: a noun and a verb form may be spelt alike (`uso`, `viaje`).
+The share of the nouns derived from a verb among the lemmas of the nouns, in percent; `nan` without nouns. A noun is derived from a verb by its suffix - `-ción`, `-sión`, `-miento`, `-anza`, `-encia`, `-ancia`, `-aje`, `-dura`, `-azgo` (`revisión`, `nombramiento`, `aprendizaje`) - or is one of the nouns whose derivation leaves no suffix behind (`uso`, `pago`, `envío`), as in the split predicates of [`SyntaxStats`](syntax_stats.md#constructions). The frequent nouns of other origins with these endings are excluded (`ciencia`, `distancia`; `VERBAL_NOUN_EXCLUDED`), the rarer ones are not (`vocación`). The function takes the lemmas of the tokens tagged `NOUN`, not the words: a noun and a verb form may be spelt alike (`uso`, `viaje`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -371,7 +371,7 @@ Left out are the forms the guides recommend (`sobre la base de`) or accept (`de 
 calc_parentheticals(text)
 ```
 
-The parenthetical expressions of `PARENTHETICALS` (`sin embargo`, `es decir`, `por ejemplo`, `finalmente`) per 100 words: the phrases of the list with their contractions (`expand_phrases`) and, outside them, the one-word expressions of the list. The punctuation is not looked at, so the list holds the expressions set off by commas or standing at the edge of a sentence in most of their occurrences in the [corpus of literature](../datasets/spanishliterature.md), with the series of order (`en primer lugar`, `en segundo lugar`). The adverbs of doubt (`tal vez`, `quizá`), `sobre todo`, `sin duda` and `además` are not in the list.
+The parenthetical expressions of `PARENTHETICALS` (`sin embargo`, `es decir`, `por ejemplo`, `finalmente`) per 100 words: the phrases of the list with their contractions (`expand_phrases`) and, outside them, the one-word expressions of the list. The punctuation is not looked at but for `francamente` and `naturalmente` (`SET_OFF_PARENTHETICALS`), which `StyleStats` and the highlighting count only at the start of a sentence or next to a punctuation mark (`francamente, no lo sé`, not `reía francamente`), so the list holds the expressions set off by commas or standing at the edge of a sentence in most of their occurrences in the [corpus of literature](../datasets/spanishliterature.md), with the series of order (`en primer lugar`, `en segundo lugar`). The adverbs of doubt (`tal vez`, `quizá`), `sobre todo`, `sin duda` and `además` are not in the list.
 
 $$
 100 \cdot \frac{\textrm{Number of parenthetical expressions}}{\textrm{Number of words}}

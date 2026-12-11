@@ -291,6 +291,8 @@ AGENT_PREPOSITION = "por"
 # Auxiliary of the periphrastic passive (fue construida), the se of the passive
 # (se construyó la casa) and the se of an impersonal sentence (se vive bien)
 PASSIVE_AUX = "ser"
+# A participle under a copula with these adverbs is an adjective (soy tan aficionado)
+DEGREE_ADVERBS = frozenset({"muy", "más", "tan", "menos", "bastante"})
 SE_PASSIVE_DEP = "expl:pass"
 SE_IMPERSONAL_DEP = "expl:impers"
 # Words of negation, recognized by their form
@@ -364,6 +366,66 @@ VERBAL_NOUN_LEMMAS = frozenset(
         "respuesta",
         "traslado",
         "uso",
+    }
+)
+# Nouns with these suffixes that are not derived from a verb, the frequent ones of the literature
+VERBAL_NOUN_EXCLUDED = frozenset(
+    {
+        "afición",
+        "ambición",
+        "ausencia",
+        "canción",
+        "carruaje",
+        "ciencia",
+        "circunstancia",
+        "compasión",
+        "conciencia",
+        "condición",
+        "consecuencia",
+        "devoción",
+        "diferencia",
+        "diligencia",
+        "discreción",
+        "distancia",
+        "elegancia",
+        "emoción",
+        "esencia",
+        "estación",
+        "estancia",
+        "excursión",
+        "experiencia",
+        "facción",
+        "frecuencia",
+        "función",
+        "habitación",
+        "ilusión",
+        "impaciencia",
+        "importancia",
+        "indiferencia",
+        "infancia",
+        "inocencia",
+        "inteligencia",
+        "intención",
+        "lanza",
+        "lección",
+        "lenguaje",
+        "licencia",
+        "nación",
+        "ocasión",
+        "paciencia",
+        "paisaje",
+        "pasión",
+        "perfección",
+        "personaje",
+        "precaución",
+        "presencia",
+        "procesión",
+        "profesión",
+        "prudencia",
+        "sensación",
+        "tradición",
+        "traje",
+        "violencia",
     }
 )
 # Verbs that carry only the grammar of a split predicate, the meaning being in the noun
@@ -587,6 +649,7 @@ CONNECTOR_QUESTION_VERBS = frozenset(
         "consultar",
         "investigar",
         "adivinar",
+        "decir",
         "indicar",
         "señalar",
         "especificar",
@@ -1069,6 +1132,10 @@ PARENTHETICALS = (
     "sin embargo",
     "verbigracia",
 )
+# Expressions of PARENTHETICALS that are as often adverbs of manner inside a clause (reía
+# francamente): they count set off by the start of a sentence or by a mark of CONTEXT_BREAKS
+SET_OFF_PARENTHETICALS = frozenset({"francamente", "naturalmente"})
+CONTEXT_BREAKS = frozenset(",;:()—–-.!?…")
 
 
 # Sounds of the transcription by class, in the standard of Spain: yeísmo (ʝ) and distinción (θ)
@@ -1240,7 +1307,23 @@ MISMO_AGREEMENT = {
 }
 MISMO_ARTICLES = frozenset({"el", "la", "los", "las", "del", "al"})
 MISMO_COMPARATIVE = "que"
-PREDICATIVE_VERBS = frozenset({"ser", "estar", "parecer", "semejar", "permanecer", "resultar"})
+PREDICATIVE_VERBS = frozenset(
+    {
+        "ser",
+        "estar",
+        "parecer",
+        "semejar",
+        "permanecer",
+        "resultar",
+        "creer",
+        "encontrar",
+        "hallar",
+        "ver",
+        "volver",
+    }
+)
+# The idiom estar en las mismas, no headway, refers to nothing
+MISMO_IDIOM_VERBS = frozenset({"estar", "seguir", "quedar"})
 # Number of words from which a sentence is long, by the Spanish-language guides to plain language
 # (Comunidad de Madrid 2021, Gobierno and Legislatura de la Ciudad de Buenos Aires 2024)
 LONG_SENT_WORD_FACTOR = 30

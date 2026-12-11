@@ -16,7 +16,7 @@ The function `highlight` returns a `HighlightedText` object of esTS with the lay
 | :---- | :---- | :------------ | :-------- |
 | Readability | `long_sents` | Sentences of `long_sent_word_factor` words or more | [BasicStats](../stats/basic_stats.md) |
 | | `complex_words` | Words of `complex_syl_factor` syllables or more | [BasicStats](../stats/basic_stats.md) |
-| | `rare_words` | Words with a lemma beyond the embedded top 10000; numbers, words with a hyphen or a digit and stopwords are not highlighted | [LexicalStats](../stats/lexical_stats.md) |
+| | `rare_words` | Words with a lemma beyond the embedded top 10000, as `p_beyond_top10000` counts them | [LexicalStats](../stats/lexical_stats.md) |
 | Syntax | `passive` | Passive verb forms with their auxiliary `ser` or their `se`; the note tells the two apart and marks the passive with `ser` without an agent | [SyntaxStats](../stats/syntax_stats.md) |
 | | `participle_clauses` | Participial clauses | [SyntaxStats](../stats/syntax_stats.md) |
 | | `gerund_clauses` | Gerund clauses | [SyntaxStats](../stats/syntax_stats.md) |
@@ -251,7 +251,7 @@ Raises:
 find_rare_words(words)
 ```
 
-The layer `rare_words`: the words whose key ([`lemma_key`](../datasets/freqdict.md#lemma_key)) is beyond the 10,000 most frequent lemmas ([`get_rank`](../stats/lexical_stats.md#bands)), as `p_beyond_top10000` of `LexicalStats` counts them: by the lemma with the part of speech of the word, and a word tagged `PROPN` keeps its form. Only the words of two Spanish letters or more that are not stopwords are looked at.
+The layer `rare_words`: the words whose key ([`lemma_key`](../datasets/freqdict.md#lemma_key)) is beyond the 10,000 most frequent lemmas ([`get_rank`](../stats/lexical_stats.md#bands)), as `p_beyond_top10000` of `LexicalStats` counts them: by the lemma with the part of speech of the word, a word tagged `PROPN` keeping its form, without the numbers, the abbreviations with a period and the single letters.
 
 ``` {.python .signature}
 find_stopwords(words, *, stopwords=None)
@@ -316,10 +316,10 @@ find_cliches(words, *, cliches=None, sents=None)
 The layer `cliches`: the phrases of `cliches`, of `OFFICIALESE_CLICHES` if not given, in their context as in `StyleStats` ([`is_cliche_in_context`](../stats/style_stats.md#phrase_density)): `sírvase` only before an infinitive of its sentence.
 
 ``` {.python .signature}
-find_parentheticals(words)
+find_parentheticals(words, *, sents=None, text=None)
 ```
 
-The layer `parentheticals`: the phrases of `PARENTHETICALS`.
+The layer `parentheticals`: the phrases of `PARENTHETICALS`; with the text, `francamente` and `naturalmente` only set off, as in [`StyleStats`](../stats/style_stats.md#parentheticals).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -330,6 +330,7 @@ The layer `parentheticals`: the phrases of `PARENTHETICALS`.
 | `is_match` | `Callable` | `None` | Whether an occurrence counts in its context, given the words of the text, the phrase of the list and the bounds of the occurrence; every one if not given |
 | `cliches` | `list[str]` / `set[str]` | `None` | List or set of clichés |
 | `sents` | `list[Sent]` | `None` | Sentences with their positions; without them the text is one sentence |
+| `text` | `str` | `None` | Text of the words, for the punctuation marks between them |
 
 Raises:
 
@@ -521,7 +522,7 @@ Raises:
 is_anaphoric_mismo(word)
 ```
 
-Checks whether a word is an anaphoric `el mismo`: a form of `mismo` that heads a noun phrase of its own with its article (`el`, `la`, `los`, `las`, `del`, `al`) and no other dependent but a conjunct and a clause after a comma, as an argument of a verb or a noun (`se archivó el mismo`, `la duración del mismo y el precio`, `contra la misma, que pone fin a la vía administrativa, cabe recurso`). The [Diccionario panhispánico de dudas](https://www.rae.es/dpd/mismo) takes this use of the administrative and the journalistic style for unnecessary and suggests a demonstrative, a possessive or a personal pronoun instead (`su duración`, `dentro de ella`). The identity is no anaphora: `el mismo día`, `es el mismo`, `lo mismo`, `él mismo`, a form after `ser`, `estar`, `parecer`, `permanecer` or `resultar`, by its lemma or that of `ests.utils.lemmatize` (`no parecía la misma`, `siempre serás el mismo`), right before `que` (`el mismo que el año pasado`, while `del mismo, que...` is anaphoric) and before a conjunction and an adjective or a determiner other than an article or a possessive, which share its noun (`de la misma o superior categoría`, `a la misma u otra sede`). A word of a `Document` without a parse is none.
+Checks whether a word is an anaphoric `el mismo`: a form of `mismo` that heads a noun phrase of its own with its article (`el`, `la`, `los`, `las`, `del`, `al`) and no other dependent but a conjunct and a clause after a comma, as an argument of a verb or a noun (`se archivó el mismo`, `la duración del mismo y el precio`, `contra la misma, que pone fin a la vía administrativa, cabe recurso`). The [Diccionario panhispánico de dudas](https://www.rae.es/dpd/mismo) takes this use of the administrative and the journalistic style for unnecessary and suggests a demonstrative, a possessive or a personal pronoun instead (`su duración`, `dentro de ella`). The identity is no anaphora: `el mismo día`, `es el mismo`, `lo mismo`, `él mismo`, a form after a verb of `PREDICATIVE_VERBS`, by its lemma or that of `ests.utils.lemmatize` (`no parecía la misma`, `si te encuentro la misma`), `en las mismas` after `estar`, `seguir` or `quedar`, right before `que` (`el mismo que el año pasado`, while `del mismo, que...` is anaphoric) and before a conjunction and an adjective or a determiner other than an article or a possessive, which share its noun (`de la misma o superior categoría`, `a la misma u otra sede`). A word of a `Document` without a parse is none.
 
 ``` {.python .signature}
 find_anaphoric_mismo(doc)

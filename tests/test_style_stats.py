@@ -241,6 +241,8 @@ def test_verbal_nouns(ss):
     with pytest.raises(SourceTypeError):
         noun_lemmas(text)
     assert calc_verbal_nouns(["uso", "viaje", "Aprendizaje"]) == 100.0
+    # The frequent nouns of other origins are excluded, the rarer ones are not
+    assert calc_verbal_nouns(["ciencia", "Ocasión", "vocación"]) == pytest.approx(100 / 3)
     # A lemma in NFD matches the suffixes and the lemmas in NFC (fold_form)
     nfd = [unicodedata.normalize("NFD", lemma) for lemma in ("revisión", "envío")]
     assert calc_verbal_nouns(nfd) == 100.0
@@ -308,6 +310,10 @@ def test_parentheticals(ss):
         is_parenthetical(5)
     assert find_parentheticals(words) == [(0, 2), (2, 3), (5, 7)]
     assert find_parentheticals([]) == []
+    # The class counts francamente set off only; the list of words has no punctuation
+    sample = "Francamente, no lo sé. Reía francamente con todos. Pero, francamente, lo sé."
+    assert StyleStats(sample).markers()["parentheticals"] == ("francamente", "francamente")
+    assert len(find_parentheticals(StyleStats(sample).forms)) == 3
 
 
 def test_officialese():

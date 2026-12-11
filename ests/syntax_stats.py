@@ -31,6 +31,7 @@ from .constants import (
     AGENT_PREPOSITION,
     AUXILIARY_VERBS,
     DE_PREPOSITIONS,
+    DEGREE_ADVERBS,
     ENCLITICS,
     GERUND_PERIPHRASIS_VERBS,
     INFINITIVE_PERIPHRASES,
@@ -757,7 +758,9 @@ def is_passive(word: TreeWord) -> bool:
         A verb that is a participle with the auxiliary ser, as aux or cop (la
         casa fue construida, el proyecto es financiado), or carries the se of
         the passive (se construyó la casa). A participle that modifies a noun
-        (la casa construida por los obreros) is a participial clause instead
+        (la casa construida por los obreros) is a participial clause instead,
+        and one with a copula and an adverb of DEGREE_ADVERBS before it or the
+        auxiliary haber is none (soy tan aficionado, es haberme metido)
 
     Arguments:
         word (TreeWord): Word of the tree
@@ -771,8 +774,16 @@ def is_passive(word: TreeWord) -> bool:
         return True
     if not _is_participle(word):
         return False
-    return any(
-        _base_dep(child) in AUXILIARY_DEPS and child.lemma == PASSIVE_AUX
+    deps = {_base_dep(child) for child in word.children if child.lemma == PASSIVE_AUX}
+    if "aux" in deps:
+        return True
+    return "cop" in deps and not any(
+        (_base_dep(child) == "aux" and child.lemma == "haber")
+        or (
+            _base_dep(child) == "advmod"
+            and child.index < word.index
+            and (child.lemma or "").lower() in DEGREE_ADVERBS
+        )
         for child in word.children
     )
 

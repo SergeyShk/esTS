@@ -204,7 +204,7 @@ $$
 \frac{\textrm{Número de palabras con una posición hasta } N}{\textrm{Número de palabras}}
 $$
 
-Así se construye un perfil de bandas de frecuencia a la manera del Lexical Frequency Profile. Las bandas toman la forma en minúsculas de un nombre propio: un nombre propio cuya forma es un lema común recibe su posición (`Gobierno` 106), mientras que los nombres y sus partes flexionadas (`Madrid`, `Estados`) quedan fuera del top 10000, así que un texto lleno de nombres tiene una proporción mayor ahí.
+Así se construye un perfil de bandas de frecuencia a la manera del Lexical Frequency Profile. Las bandas toman la forma en minúsculas de un nombre propio: un nombre propio cuya forma es un lema común recibe su posición (`Gobierno` 106), mientras que los nombres y sus partes flexionadas (`Madrid`, `Estados`) quedan fuera del top 10000, así que un texto lleno de nombres tiene una proporción mayor ahí. Las abreviaturas con punto y las letras sueltas fuera de la lista (`D.`, `Sr.`, `x`) no están en ninguna banda ni en el total.
 
 ``` {.python .signature}
 get_rank(lemma)

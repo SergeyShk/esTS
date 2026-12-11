@@ -564,7 +564,7 @@ Checks whether a word heads a gerund clause: a predicate in the form of a gerund
 is_passive(word)
 ```
 
-Checks whether a word is a passive verb form: a verb (`VERB`) that is a participle with the auxiliary `ser` (`PASSIVE_AUX`) as `aux` or `cop` - `la casa fue construida`, also when a parser reads the auxiliary as a copula, `el proyecto es financiado` - or that carries the `se` of the passive (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`). A participle that modifies a noun (`la casa construida por los obreros`) is a participial clause instead.
+Checks whether a word is a passive verb form: a verb (`VERB`) that is a participle with the auxiliary `ser` (`PASSIVE_AUX`) as `aux` or `cop` - `la casa fue construida`, also when a parser reads the auxiliary as a copula, `el proyecto es financiado`, unless the participle has a degree adverb before it (`DEGREE_ADVERBS`: `soy tan aficionado`) or `haber` (`es haberme metido`) - or that carries the `se` of the passive (`expl:pass`, `SE_PASSIVE_DEP`: `se construyó la casa`). A participle that modifies a noun (`la casa construida por los obreros`) is a participial clause instead.
 
 ``` {.python .signature}
 is_agentless(word)

@@ -293,7 +293,7 @@ La distribución ideal es la de la [ley de Zipf](https://es.wikipedia.org/wiki/L
 calc_verbal_nouns(nouns)
 ```
 
-La proporción de los sustantivos derivados de un verbo entre los lemas de los sustantivos, en porcentaje; `nan` sin sustantivos. Un sustantivo es deverbal por su sufijo - `-ción`, `-sión`, `-miento`, `-anza`, `-encia`, `-ancia`, `-aje`, `-dura`, `-azgo` (`revisión`, `nombramiento`, `aprendizaje`) - o es uno de los sustantivos cuya derivación no deja sufijo (`uso`, `pago`, `envío`), como en los predicados escindidos de [`SyntaxStats`](syntax_stats.md#constructions). La regla atrapa también sustantivos de otro origen con las mismas terminaciones (`ciencia`, `distancia`). La función recibe los lemas de los tokens etiquetados `NOUN`, no las palabras: un sustantivo y una forma verbal pueden escribirse igual (`uso`, `viaje`).
+La proporción de los sustantivos derivados de un verbo entre los lemas de los sustantivos, en porcentaje; `nan` sin sustantivos. Un sustantivo es deverbal por su sufijo - `-ción`, `-sión`, `-miento`, `-anza`, `-encia`, `-ancia`, `-aje`, `-dura`, `-azgo` (`revisión`, `nombramiento`, `aprendizaje`) - o es uno de los sustantivos cuya derivación no deja sufijo (`uso`, `pago`, `envío`), como en los predicados escindidos de [`SyntaxStats`](syntax_stats.md#constructions). Los sustantivos frecuentes de otro origen con estas terminaciones se excluyen (`ciencia`, `distancia`; `VERBAL_NOUN_EXCLUDED`), los menos frecuentes no (`vocación`). La función recibe los lemas de los tokens etiquetados `NOUN`, no las palabras: un sustantivo y una forma verbal pueden escribirse igual (`uso`, `viaje`).
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -449,7 +449,7 @@ Quedan fuera las formas que las guías recomiendan (`sobre la base de`) o acepta
 calc_parentheticals(text)
 ```
 
-Las expresiones parentéticas de `PARENTHETICALS` (`sin embargo`, `es decir`, `por ejemplo`, `finalmente`) por cada 100 palabras: las expresiones de la lista con sus contracciones (`expand_phrases`) y, fuera de ellas, las expresiones de una palabra de la lista. La puntuación no se mira, así que la lista contiene las expresiones que van entre comas o en el borde de una oración en la mayoría de sus apariciones en el [corpus de literatura](../datasets/spanishliterature.md), con las series de orden (`en primer lugar`, `en segundo lugar`). Los adverbios de duda (`tal vez`, `quizá`), `sobre todo`, `sin duda` y `además` no están en la lista.
+Las expresiones parentéticas de `PARENTHETICALS` (`sin embargo`, `es decir`, `por ejemplo`, `finalmente`) por cada 100 palabras: las expresiones de la lista con sus contracciones (`expand_phrases`) y, fuera de ellas, las expresiones de una palabra de la lista. La puntuación no se mira salvo para `francamente` y `naturalmente` (`SET_OFF_PARENTHETICALS`), que `StyleStats` y el resaltado cuentan solo al comienzo de una oración o junto a un signo de puntuación (`francamente, no lo sé`, no `reía francamente`), así que la lista contiene las expresiones que van entre comas o en el borde de una oración en la mayoría de sus apariciones en el [corpus de literatura](../datasets/spanishliterature.md), con las series de orden (`en primer lugar`, `en segundo lugar`). Los adverbios de duda (`tal vez`, `quizá`), `sobre todo`, `sin duda` y `además` no están en la lista.
 
 $$
 100 \cdot \frac{\textrm{Número de expresiones parentéticas}}{\textrm{Número de palabras}}
