@@ -109,7 +109,7 @@ Un rasgo con varios valores conserva la forma de CoNLL-U: `usted` tiene `case` i
 `get_markers()` · `print_markers()`
 { .metric-meta }
 
-Las proporciones de las formas que marcan el registro de un texto español, cada una sobre su propia base (`MORPHOLOGY_MARKERS_DESC`), de modo que los marcadores de textos de distinta longitud pueden compararse directamente; un marcador cuya base está vacía - un texto sin verbos, sin cópula, sin adverbios - es `nan`. El subjuntivo marca la hipótesis y la subordinación, `estar` un estado frente a la propiedad de `ser`, los adverbios en `-mente` un registro formal y escrito, y los diminutivos el registro hablado y afectivo.
+Las proporciones de las formas que marcan el registro de un texto español, cada una sobre su propia base, de modo que los marcadores de textos de distinta longitud pueden compararse directamente; un marcador cuya base está vacía - un texto sin verbos, sin cópula, sin adverbios - es `nan`. El subjuntivo marca la hipótesis y la subordinación, `estar` un estado frente a la propiedad de `ser`, los adverbios en `-mente` un registro formal y escrito, y los diminutivos el registro hablado y afectivo.
 
 | Marcador | Proporción | Base |
 | :------- | :--------- | :--- |

@@ -97,7 +97,7 @@ A feature with several values keeps the form of CoNLL-U: `usted` has `case` equa
 `get_markers()` · `print_markers()`
 { .metric-meta }
 
-The shares of the forms that mark the register of a Spanish text, each of its own base (`MORPHOLOGY_MARKERS_DESC`), so the markers of texts of different lengths can be compared directly; a marker whose base is empty - a text without verbs, without a copula, without adverbs - is `nan`. The subjunctive marks hypothesis and subordination, `estar` a state against the property of `ser`, the adverbs in `-mente` a formal, written register, and the diminutives the spoken and affective one.
+The shares of the forms that mark the register of a Spanish text, each of its own base, so the markers of texts of different lengths can be compared directly; a marker whose base is empty - a text without verbs, without a copula, without adverbs - is `nan`. The subjunctive marks hypothesis and subordination, `estar` a state against the property of `ser`, the adverbs in `-mente` a formal, written register, and the diminutives the spoken and affective one.
 
 | Marker | Share | Base |
 | :----- | :---- | :--- |

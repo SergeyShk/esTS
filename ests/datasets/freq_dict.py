@@ -149,9 +149,9 @@ class FreqDict(Dataset):
         data_dir (str|Path): Directory of the dictionary
 
     Attributes:
-        entries (dict[str, Entry]): Entries by lemma, the parts of speech merged
+        entries (Mapping[str, Entry]): Entries by lemma, the parts of speech merged
         min_ipm (float): Minimum frequency in the dictionary
-        word_ipm (dict[str, float]): Frequencies by the key a word form reaches
+        word_ipm (Mapping[str, float]): Frequencies by the key a word form reaches
             without a part of speech - the reference of keyness
 
     Methods:
