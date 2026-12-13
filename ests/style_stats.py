@@ -38,9 +38,9 @@ from .constants import (
 from .exceptions import SourceError, SourceTypeError
 from .utils import (
     _annotate_text,
+    _get_morph_analyzer,
     _verb_lemmas,
     get_document,
-    get_morph_analyzer,
     is_verbal_noun,
     lemmatize,
 )
@@ -304,7 +304,7 @@ def _same_sentence(
 def _is_infinitive(word: str) -> bool:
     """Whether a word form has an analysis of esMorph as an infinitive"""
     return any(
-        analysis.feats.get("VerbForm") == "Inf" for analysis in get_morph_analyzer().analyze(word)
+        analysis.feats.get("VerbForm") == "Inf" for analysis in _get_morph_analyzer().analyze(word)
     )
 
 

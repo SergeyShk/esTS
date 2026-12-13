@@ -20,7 +20,7 @@ from .constants import (
     MORPHOLOGY_STATS_DESC,
 )
 from .exceptions import SourceError
-from .utils import SEGMENTER, _annotate_text, _takes_word, get_document, get_morph_analyzer
+from .utils import _SEGMENTER, _annotate_text, _get_morph_analyzer, _takes_word, get_document
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -66,8 +66,8 @@ def is_auxiliary(word: TreeWord) -> bool:
     Example:
         >>> from anyts.document import get_tree
         >>> from ests.morph_stats import is_auxiliary
-        >>> from ests.utils import get_document, get_morph_analyzer
-        >>> document = get_morph_analyzer().annotate(get_document("La casa fue construida. Está cansada."))
+        >>> from ests.utils import parse_document
+        >>> document = parse_document("La casa fue construida. Está cansada.")
         >>> tree = get_tree(document)
         >>> [word.form for word in tree.words if is_auxiliary(word)]
         ['fue']
@@ -108,8 +108,8 @@ def has_enclitics(word: TreeWord) -> bool:
     Example:
         >>> from anyts.document import get_tree
         >>> from ests.morph_stats import has_enclitics
-        >>> from ests.utils import get_document, get_morph_analyzer
-        >>> document = get_morph_analyzer().annotate(get_document("Dámelo, que quiero leerlo si hablase de ti."))
+        >>> from ests.utils import parse_document
+        >>> document = parse_document("Dámelo, que quiero leerlo si hablase de ti.")
         >>> [word.form for word in get_tree(document).words if has_enclitics(word)]
         ['Da', 'leer']
     """
@@ -122,9 +122,9 @@ def has_enclitics(word: TreeWord) -> bool:
 def _verb_with_pronouns(text: str) -> bool:
     """Whether anySeg splits a token into words or its first analysis as a verb in esMorph has
     more than one word"""
-    if len(SEGMENTER.segment(text).tokens[0].words) > 1:
+    if len(_SEGMENTER.segment(text).tokens[0].words) > 1:
         return True
-    analyses = get_morph_analyzer().analyze(text)
+    analyses = _get_morph_analyzer().analyze(text)
     return next((len(a.words) > 1 for a in analyses if a.pos in VERBAL_POS), False)
 
 
@@ -148,8 +148,8 @@ def is_diminutive(word: TreeWord) -> bool:
     Example:
         >>> from anyts.document import get_tree
         >>> from ests.morph_stats import is_diminutive
-        >>> from ests.utils import get_document, get_morph_analyzer
-        >>> document = get_morph_analyzer().annotate(get_document("El gatito durmió un poquito en el bolsillo."))
+        >>> from ests.utils import parse_document
+        >>> document = parse_document("El gatito durmió un poquito en el bolsillo.")
         >>> [word.form for word in get_tree(document).words if is_diminutive(word)]
         ['gatito', 'poquito']
     """
@@ -162,7 +162,7 @@ def is_diminutive(word: TreeWord) -> bool:
 def _diminutive_of(form: str, pos: str, lemma: str) -> str | None:
     """The word a form is the diminutive of by its analysis of esMorph with the part of speech,
     that with the lemma first"""
-    analyses = [a for a in get_morph_analyzer().analyze(form) if a.pos == pos]
+    analyses = [a for a in _get_morph_analyzer().analyze(form) if a.pos == pos]
     chosen = next(
         (a for a in analyses if a.lemma.lower() == lemma), analyses[0] if analyses else None
     )
@@ -190,8 +190,8 @@ def has_proclitics(word: TreeWord) -> bool:
     Example:
         >>> from anyts.document import get_tree
         >>> from ests.morph_stats import has_proclitics
-        >>> from ests.utils import get_document, get_morph_analyzer
-        >>> document = get_morph_analyzer().annotate(get_document("No se lo dijo, pero lo sabía y se ha ido."))
+        >>> from ests.utils import parse_document
+        >>> document = parse_document("No se lo dijo, pero lo sabía y se ha ido.")
         >>> [word.form for word in get_tree(document).words if has_proclitics(word)]
         ['dijo', 'sabía', 'ha']
     """

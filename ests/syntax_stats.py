@@ -10,16 +10,16 @@ import anyts.syntax_stats
 from anyts.constants import AUXILIARY_DEPS
 from anyts.document import TreeWord
 from anyts.syntax_stats import (
-    base_dep,
+    base_dep as base_dep,
     calc_edit_distance as calc_edit_distance,
-    calc_modifier_chains,
+    calc_modifier_chains as calc_modifier_chains,
     calc_multiset_similarity as calc_multiset_similarity,
-    calc_valency,
+    calc_valency as calc_valency,
     count_noun_modifiers as count_noun_modifiers,
     dependency_triples as dependency_triples,
-    get_children,
+    get_children as get_children,
     get_phrase as get_phrase,
-    get_words,
+    get_words as get_words,
     is_prep_complement as is_prep_complement,
     is_root,
     phrase_len as phrase_len,

@@ -205,14 +205,15 @@ def test_lemma_key_pos(dictionary):
 
 def test_lemma_key_proper(dictionary):
     assert lemma_key("Tomás") == "tomar"
-    assert lemma_key("Tomás", proper=True) == "tomás"
-    assert dictionary.lookup(lemma_key("Tomás", proper=True)).pos == ("PROPN",)
+    assert lemma_key("Tomás", pos="PROPN") == "tomás"
+    assert lemma_key("Batiste", pos="PROPN") == "batiste"
+    assert dictionary.lookup(lemma_key("Tomás", pos="PROPN")).pos == ("PROPN",)
 
 
 def test_word_in_nfd(dictionary):
     # A word in NFD reaches the keys of the dictionary in NFC (fold_form)
     tomas = unicodedata.normalize("NFD", "Tomás")
-    assert lemma_key(tomas, proper=True) == lemma_key("Tomás", proper=True)
+    assert lemma_key(tomas, pos="PROPN") == lemma_key("Tomás", pos="PROPN")
     assert dictionary.lookup(unicodedata.normalize("NFD", "año")) == dictionary.lookup("año")
     assert unicodedata.normalize("NFD", "año") in dictionary
 

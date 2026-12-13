@@ -13,8 +13,8 @@ from ests.exceptions import SourceError, SourceTypeError
 from ests.lexical_stats import get_rank
 from ests.utils import (
     _annotate_text,
+    _get_syntax_parser,
     get_document,
-    get_syntax_parser,
     get_tree,
     is_verbal_noun,
     iter_text_sents,
@@ -509,7 +509,7 @@ def test_parse_document_of_a_decomposed_text():
 
 
 def test_get_syntax_parser_cached():
-    assert get_syntax_parser() is get_syntax_parser()
+    assert _get_syntax_parser() is _get_syntax_parser()
 
 
 def test_document_without_a_parse():

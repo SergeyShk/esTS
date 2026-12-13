@@ -5,7 +5,12 @@ import pytest
 from anyts.document import get_tree
 
 from ests import MorphStats
-from ests.constants import MORPHOLOGY_FEATURES, MORPHOLOGY_MARKERS_DESC, MORPHOLOGY_STATS_DESC
+from ests.constants import (
+    MORPHOLOGY_FEATURES,
+    MORPHOLOGY_MARKERS_BASE,
+    MORPHOLOGY_MARKERS_DESC,
+    MORPHOLOGY_STATS_DESC,
+)
 from ests.exceptions import SourceError, SourceTypeError, UnknownStatError
 from ests.morph_stats import is_auxiliary, is_diminutive
 from ests.utils import _annotate_text, get_document, parse_document
@@ -196,6 +201,17 @@ def test_markers(ms):
     assert markers["p_conditional"] == pytest.approx(1 / 9)
     assert markers["p_ser"] == pytest.approx(0.5)
     assert markers["p_mente_adverbs"] == pytest.approx(1 / 3)
+
+
+def test_markers_base():
+    assert MORPHOLOGY_MARKERS_BASE.keys() == MORPHOLOGY_MARKERS_DESC.keys()
+    assert set(MORPHOLOGY_MARKERS_BASE.values()) == {
+        "finite_forms",
+        "verb_forms",
+        "copulas",
+        "adverbs",
+        "nouns_adjectives_adverbs",
+    }
 
 
 def test_markers_moods_sum_to_one(ms):

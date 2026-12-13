@@ -59,7 +59,7 @@ La biblioteca no imprime nada por su cuenta: el núcleo anyTS envía los mensaje
 === "Resultado"
 
     ```
-    anyts.datasets: Downloading the file https://github.com/SergeyShk/esTS/raw/master/ests/datasets/data/spanish_sonnets_v1.tar.xz
+    anyts.datasets: Downloading the file https://github.com/SergeyShk/esTS/raw/641a12fe7fe3d518252edfa3b28c24b350f8755d/ests/datasets/data/spanish_sonnets_v1.tar.xz
     anyts.datasets: The file is downloaded: /tmp/ests_data/spanish_sonnets_v1.tar.xz
     anyts.datasets: Extracting the archive /tmp/ests_data/spanish_sonnets_v1.tar.xz
     ```

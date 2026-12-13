@@ -283,7 +283,7 @@ donde $x_i$ es el número de letras de una palabra y $n$ el número de palabras.
 
 Un `c_letters` que no es un mapeo lanza `SourceTypeError`.
 
-La varianza dividida por `n − 1` es la *cuasivarianza* de los autores; `ReadabilityStats` pasa `BasicStats.c_letters`. Los niveles de los autores, `ests.constants.MU_SCALE`, son la escala de `describe_level` y `describe`:
+La varianza dividida por `n − 1` es la *cuasivarianza* de los autores; `ReadabilityStats` pasa `BasicStats.c_letters`. Los niveles de los autores, `ests.constants.MU_LEVELS`, son la escala de `describe_level` y `describe`:
 
 | Valor | Nivel |
 | :---- | :---- |
@@ -299,7 +299,7 @@ La varianza dividida por `n − 1` es la *cuasivarianza* de los autores; `Readab
 mu_to_level(mu_index)
 ```
 
-El nivel de la escala `MU_SCALE` para un valor de la Legibilidad µ.
+El nivel de la escala `MU_LEVELS` para un valor de la Legibilidad µ.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
@@ -745,15 +745,15 @@ El nivel de una escala para un valor: la escala se da como los límites inferior
 
 Un valor que no es un número finito y una escala vacía, que no es una lista de pares de un límite inferior finito y un nivel o con límites que no descienden lanzan `ParameterError`.
 
-Las escalas de esTS son `READING_EASE_SCALES` y `MU_SCALE` de `ests.constants`; LIX se lee con los `LIX_LEVELS` del núcleo.
+Las escalas de esTS son `READING_EASE_SCALES` y `MU_LEVELS` de `ests.constants`; LIX se lee con los `LIX_LEVELS` del núcleo.
 
 === "Código"
 
     ``` python
-    from ests.constants import MU_SCALE, READING_EASE_SCALES
+    from ests.constants import MU_LEVELS, READING_EASE_SCALES
     from ests.readability_stats import scale_level
 
-    scale_level(50.9, MU_SCALE), scale_level(50.9, READING_EASE_SCALES["fernandez_huerta"])
+    scale_level(50.9, MU_LEVELS), scale_level(50.9, READING_EASE_SCALES["fernandez_huerta"])
     ```
 
 === "Resultado"

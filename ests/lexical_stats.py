@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping, Sequence
 from functools import cache
 from pathlib import Path
+from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 import anyts
@@ -233,9 +234,7 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         return [
             LexicalWord(
                 word.form,
-                lemma_key(
-                    _without_period(word.form), proper=word.upos == "PROPN", pos=word.upos or ""
-                ),
+                lemma_key(_without_period(word.form), pos=word.upos or ""),
                 _token_info(word).content,
                 word.upos == "PROPN",
                 _is_abbreviation(word),
@@ -290,7 +289,7 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
 
 
 @cache
-def load_top_lemmas() -> dict[str, int]:
+def load_top_lemmas() -> Mapping[str, int]:
     """
     Loading the embedded list of the most frequent lemmas
 
@@ -303,11 +302,11 @@ def load_top_lemmas() -> dict[str, int]:
         is derived from Google Books Ngram under CC BY 3.0
 
     Returns:
-        dict[str, int]: Rank of every lemma, from 1
+        Mapping[str, int]: Rank of every lemma, from 1, read-only
     """
     with TOP_LEMMAS_FILE.open(encoding="utf-8") as file:
         lemmas = [line.strip() for line in file if line.strip()]
-    return {lemma: rank for rank, lemma in enumerate(lemmas, 1)}
+    return MappingProxyType({lemma: rank for rank, lemma in enumerate(lemmas, 1)})
 
 
 def get_rank(lemma: str) -> int | None:

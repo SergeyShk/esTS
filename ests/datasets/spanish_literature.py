@@ -30,7 +30,9 @@ META = {
     "license": "Public domain",
 }
 ARCHIVE = f"{NAME}_v{VERSION}.tar.xz"
-DOWNLOAD_URL = f"https://github.com/SergeyShk/esTS/raw/master/ests/datasets/data/{ARCHIVE}"
+# Archive commit: a new archive in master does not break released versions
+COMMIT = "0aa4b629d5f5f0f561576c9147e6b6f13ba5a501"
+DOWNLOAD_URL = f"https://github.com/SergeyShk/esTS/raw/{COMMIT}/ests/datasets/data/{ARCHIVE}"
 ARCHIVE_SHA256 = "a11d5e3f54f6b9808e13f5312253f6d2315810f3f710d8231d46083fb96f0e9c"
 GENRES = ("prose", "poems", "drama", "publicism")
 AUTHORS = {
@@ -117,7 +119,7 @@ class SpanishLiterature(Dataset):
     Iterating over the dataset:
         >>> record = next(sl.get_records(genre="drama", author="lope"))
         >>> sorted(record)
-        ['author', 'country', 'file', 'genre', 'text', 'title', 'year_from', 'year_to']
+        ['author', 'country', 'file', 'genre', 'id', 'text', 'title', 'year_from', 'year_to']
         >>> record["title"], record["year_from"], record["country"], record["file"].name
         ('Fuenteovejuna', 1619, 'España', '60198.txt')
         >>> for record in sl.get_records(author="galdos", year_from=1880, year_to=1884):
@@ -331,6 +333,7 @@ class SpanishLiterature(Dataset):
         for row in self._rows():
             filepath = self._dirpath.joinpath(row["file"])
             record = {
+                "id": row["file"],
                 "genre": row["genre"],
                 "author": row["author"],
                 "title": row["title"],

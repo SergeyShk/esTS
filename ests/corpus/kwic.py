@@ -10,7 +10,13 @@ from anyts.corpus.kwic import (
     print_kwic as print_kwic,
 )
 
-from ..utils import _annotate_text, get_morph_analyzer, iter_text_sents, iter_text_words, lemmatize
+from ..utils import (
+    _annotate_text,
+    _get_morph_analyzer,
+    iter_text_sents,
+    iter_text_words,
+    lemmatize,
+)
 
 if TYPE_CHECKING:
     from anyseg import Document, Word
@@ -91,6 +97,6 @@ def _lemmas(word: str, words: Sequence[Word]) -> str | tuple[str, ...]:
     """
     form = word.removesuffix(".")
     if not words:
-        analyses = get_morph_analyzer().analyze(form)
+        analyses = _get_morph_analyzer().analyze(form)
         return tuple(dict.fromkeys(analysis.lemma for analysis in analyses)) or (form,)
     return lemmatize(form, pos=words[0].upos or "")

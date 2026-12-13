@@ -48,7 +48,7 @@ from pathlib import Path
 import numpy as np
 
 from ests.datasets.freq_dict import FILENAME, NAME, VERSION, WORD_PATTERN, lemma_key
-from ests.utils import get_morph_analyzer
+from ests.utils import _get_morph_analyzer
 
 FIRST_YEAR, LAST_YEAR = 1980, 2019
 N_YEARS = LAST_YEAR - FIRST_YEAR + 1
@@ -192,7 +192,10 @@ def aggregate(cache: Path) -> tuple[np.ndarray, dict[tuple[str, str], list]]:
             form, tag, count, books, capitals, *years = line.rstrip("\n").split("\t")
             # A proper noun keeps its form: a lemma would read Morales as moral
             proper = tag == "NOUN" and int(capitals) >= PROPER_SHARE * int(count)
-            key = (lemma_key(form, proper=proper, pos=UD_TAGS[tag]), "PROPN" if proper else tag)
+            key = (
+                lemma_key(form, pos="PROPN" if proper else UD_TAGS[tag]),
+                "PROPN" if proper else tag,
+            )
             counts = np.array(years, dtype=np.int64)
             stored = lemmas.get(key)
             if stored is None:
@@ -240,7 +243,7 @@ def is_vocabulary(lemma: str) -> bool:
     if len(lemma) == 1:
         return lemma in SPANISH_LETTERS
     if len(lemma) == 2 or ROMAN.fullmatch(lemma):
-        return get_morph_analyzer().is_known(lemma) and not VOWELS.isdisjoint(lemma)
+        return _get_morph_analyzer().is_known(lemma) and not VOWELS.isdisjoint(lemma)
     return True
 
 

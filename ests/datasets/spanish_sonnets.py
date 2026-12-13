@@ -34,7 +34,9 @@ META = {
     ),
 }
 ARCHIVE = f"{NAME}_v{VERSION}.tar.xz"
-DOWNLOAD_URL = f"https://github.com/SergeyShk/esTS/raw/master/ests/datasets/data/{ARCHIVE}"
+# Archive commit: a new archive in master does not break released versions
+COMMIT = "641a12fe7fe3d518252edfa3b28c24b350f8755d"
+DOWNLOAD_URL = f"https://github.com/SergeyShk/esTS/raw/{COMMIT}/ests/datasets/data/{ARCHIVE}"
 ARCHIVE_SHA256 = "5d45887d2c4aa8b8565410cbc22a652d1fa2cc8809143d80a58be63b0abd5ee9"
 FILENAME = "sonnets.jsonl"
 # Periods of the subcorpora of DISCO, in the order of the records
