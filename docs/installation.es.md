@@ -39,3 +39,7 @@ El [corpus de literatura](datasets/spanishliterature.md), los [sonetos](datasets
 ``` bash
 export ESTS_DATA_DIR=~/ests_data
 ```
+
+## Compatibilidad { #compatibility }
+
+Las versiones de esTS siguen el [versionado semántico](https://semver.org/lang/es/) con las reglas del núcleo anyTS ([Versions and compatibility](https://sergeyshk.github.io/anyTS/versions/)). Una versión menor no rompe lo que describen las páginas de esta documentación: los nombres, los parámetros y los valores de las opciones, las claves de las estadísticas, las excepciones y la salida del comando `ests`. Los números de una estadística pueden moverse con una regla corregida o una nueva versión de esMorph, esSyntax o anySeg; las notas de la versión nombran esos cambios. Los nombres que no están en las páginas y los textos de las descripciones no son API. El orden y el número de los registros de un conjunto de datos pueden cambiar, un registro del corpus y de los sonetos se identifica por su campo `id`; el directorio de datos por defecto no cambia.
