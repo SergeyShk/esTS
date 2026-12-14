@@ -594,3 +594,12 @@ def test_formulas_without_words_or_sentences(value):
 
 def test_crawford_grade_without_sentences():
     assert calc_crawford_grade(10, 5, 0) == pytest.approx(0.049 * 100 * 10 / 5 - 3.407)
+
+
+@pytest.mark.parametrize("formula", [calc_crawford_grade, calc_gutierrez_polini_index])
+def test_formula_counts(formula):
+    """A count is a non-negative integer, as in the formulas of the core"""
+    with pytest.raises(ParameterError, match=r"^The n_words cannot be negative$"):
+        formula(10, -1, 2)
+    with pytest.raises(ParameterError, match=r"^The n_words must be an integer"):
+        formula(10, 5.5, 2)

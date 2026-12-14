@@ -15,7 +15,7 @@ ests report texto.txt -t "Mi texto" -o informe.html
 
 ## Comando { #Command }
 
-<!-- core: cli.md:Command 13fc77a -->
+<!-- core: cli.md:Command 421f308 -->
 ``` {.python .signature}
 Command()
 ```
@@ -25,9 +25,9 @@ La línea de comandos de las estadísticas de una biblioteca de un idioma. Su co
 | Opción | Por defecto | Descripción |
 | :----- | :---------- | :---------- |
 | `files` | la entrada estándar | Ficheros de texto |
-| `-s`, `--stats` | las clases de `default_stats` | Clases de estadísticas, por nombre y separadas por comas; con `-p`, por defecto las de `default_stats` que cuentan esas partes |
+| `-s`, `--stats` | las clases de `default_stats` | Clases de estadísticas, por nombre y separadas por comas, y la opción repetida añade otras; con `-p`, por defecto las de `default_stats` que cuentan esas partes |
 | `-p`, `--parts` | - | `sentences`, `lines` o `paragraphs`: una fila por parte ([`by_parts`](https://sergeyshk.github.io/anyTS/stats/stats/#by_parts)); una clase de `-s` que no cuenta esas partes es un error |
-| `-f`, `--format` | `table` | `table` - la tabla de `print_stats` de cada clase, o de las partes; `json` - las estadísticas planas de cada clase por texto, `get_stats(flat=True)`, o los registros de las partes, con `nan` y los infinitos como `null`; `csv` - una fila por texto, o por parte de un texto, con una columna `<clase>.<estadística>` para cada estadística y 0 para un recuento de una distribución que falta en un texto ([`stats_dataframe`](https://sergeyshk.github.io/anyTS/stats/stats/#stats_dataframe)) |
+| `-f`, `--format` | `table` | `table` - la tabla de `print_stats` de cada clase, o de las partes; `json` - una lista con un registro por texto, en el orden dado: `source`, el fichero o `-`, y `stats`, las estadísticas planas de cada clase por nombre, `get_stats(flat=True)`, o los registros de las partes, con `nan` y los infinitos como `null`; `csv` - una fila por texto, o por parte de un texto, con una columna `<clase>.<estadística>` para cada estadística y 0 para un recuento de una distribución que falta en un texto ([`stats_dataframe`](https://sergeyshk.github.io/anyTS/stats/stats/#stats_dataframe)) |
 | `-o`, `--output` | la salida estándar | Fichero de la salida, que solo un resultado escribe: sin resultado un fichero existente conserva su texto y uno nuevo no queda; la salida estándar para `-`. Una tabla, que se escribe a medida que se cuenta cada texto, rechaza uno de sus textos a partir del segundo |
 | `-e`, `--encoding` | `utf-8-sig` | Codificación de los ficheros: por defecto UTF-8, sin la marca de orden de bytes; la salida va en UTF-8 |
 

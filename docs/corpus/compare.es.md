@@ -80,7 +80,7 @@ Galdós frente a Unamuno, tres novelas de cada uno del [corpus de literatura](..
 
 Galdós tiene el vocabulario más rico: las medidas basadas en el número de palabras distintas - el TTR y sus transformaciones, MATTR, MTLD, los hápax - distinguen a los autores con una delta cercana a 0,9 o mayor, mientras que la K de Yule, que pondera las palabras frecuentes, da un efecto mediano (0,35), así que la diferencia está sobre todo en el vocabulario raro. Sus palabras y oraciones son más largas, con casi el doble de gerundios entre las formas verbales. Unamuno escribe en diálogo: dos veces y media más rayas y signos de exclamación por cada 1000 palabras, y más negaciones. La cohesión también los distingue (`result.filter(like="cohesion_", axis=0)`): por cada 1000 palabras Unamuno abre con un conector más del triple de oraciones (`cohesion_connectors_inter`, 19 frente a 6) - unas 2,3 veces más por oración, ya que sus oraciones son más cortas - y repite más palabras con contenido de una oración en las dos siguientes (0,128 frente a 0,074). Parte de la cohesión sigue la longitud de las oraciones: la ρ de Spearman con `sents_mean` por ventanas es de 0,75 en Galdós y 0,71 en Unamuno para `cohesion_content_overlap_all`, la repetición binaria en todos los pares de oraciones, y de -0,49 y -0,59 para los conectores que abren una oración, mientras que la proporción de palabras con contenido repetidas en las dos oraciones siguientes apenas depende de ella (-0,08 y -0,16).
 
-Los valores p toman las 272 ventanas de seis novelas por independientes (véase el [aviso](#statistics) de abajo), y según la misma prueba dos novelas de Galdós, *Marianela* y *Misericordia*, difieren en 68 de los 210 rasgos. El intervalo de la diferencia de las medianas remuestrea novelas enteras y es la guía más segura: para la longitud de una oración va de 3,3 a 6,7 palabras, donde las ventanas solas darían de 4,1 a 6,2.
+Los valores p toman las 272 ventanas de seis novelas por independientes (véase el [aviso](#statistics) de abajo), y según la misma prueba dos novelas de Galdós, *Marianela* y *Misericordia*, difieren en 65 de los 199 rasgos. El intervalo de la diferencia de las medianas remuestrea novelas enteras y es la guía más segura: para la longitud de una oración va de 3,3 a 6,7 palabras, donde las ventanas solas darían de 4,1 a 6,2.
 
 ## Parámetros
 
@@ -106,7 +106,7 @@ Excepciones:
 text_features(text, *, syntax=True)
 ```
 
-Devuelve 210 rasgos de un texto con un prefijo según su fuente, 165 con `syntax=False`; un rasgo indefinido es `nan`.
+Devuelve 199 rasgos de un texto con un prefijo según su fuente, 154 con `syntax=False`; un rasgo indefinido es `nan`.
 
 | Prefijo | Rasgos | Fuente |
 | :------ | :----- | :----- |
@@ -119,7 +119,7 @@ Devuelve 210 rasgos de un texto con un prefijo según su fuente, 165 con `syntax
 | `cohesion_` | repetición de sustantivos, argumentos y palabras con contenido entre oraciones, información dada, cohesión temporal y densidades de los conectores por clase, tipo y lugar, salvo la repetición entre párrafos, que las ventanas cortan | [`CohesionStats`](../stats/cohesion_stats.md) |
 | `syntax_` | todas las estadísticas sintácticas, salvo con `syntax=False` | [`SyntaxStats`](../stats/syntax_stats.md) |
 
-Se dejan fuera el tiempo de lectura, que solo sigue el número de palabras de una ventana, y los rasgos que repiten otros: la proporción de palabras únicas de `BasicStats`, que repite `diversity_ttr`, sus palabras por oración, que repiten `sents_mean`, y los marcadores de los modos de `get_markers`, que repiten `morph_mood_*`.
+Se dejan fuera los rasgos de `REDUNDANT_FEATURES` de `ests.corpus.compare`: el tiempo de lectura, que solo sigue el número de palabras de una ventana, las medidas de diversidad que ordenan las ventanas como otra, la proporción de los símbolos, constante en una ventana, y el valor no marcado de un rasgo de dos valores, complemento del marcado, como `morph_number_Sing`. Tampoco entran en las ventanas la proporción de palabras únicas de `BasicStats`, que repite `diversity_ttr`, sus palabras por oración, que repiten `sents_mean`, ni los marcadores de los modos de `get_markers`, que repiten `morph_mood_*`.
 
 Las categorías gramaticales y los rasgos de un solo valor - polaridad, cortesía, posesivo, reflexivo - son proporciones de todas las palabras (`morph_polarity_Neg` es la proporción de las negaciones), los demás rasgos, proporciones de las palabras que los llevan (`morph_mood_Sub` es el subjuntivo entre los modos). Un valor que no aparece en una ventana da 0; un rasgo ausente de la ventana por completo (sin verbos no hay tiempo) da `nan`. Un valor de varios valores (`Case=Acc,Nom` de *usted*) se reparte a partes iguales entre sus partes, así que las proporciones de un rasgo siguen sumando uno.
 

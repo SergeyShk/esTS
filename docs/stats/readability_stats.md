@@ -76,7 +76,7 @@ The table of all coefficients is `ests.constants.READABILITY_PRESETS`, and the s
 
 ## Metrics
 
-A formula is computed by the function of its card on the counts of `bs`. The reading ease takes its coefficients from `coefficients`, set by the preset; the formulas of Gutiérrez de Polini, Crawford and SOL are computed with the coefficients of their functions, and `coefficients` does not affect them. A formula of counts gives `nan` when the number of words or of sentences it divides by is zero. The formulas of other languages, with their own coefficients and no calibration for Spanish, are computed by the [`UnadaptedReadabilityStats`](unadapted_readability_stats.md) class.
+A formula is computed by the function of its card on the counts of `bs`. The reading ease takes its coefficients from `coefficients`, set by the preset; the formulas of Gutiérrez de Polini, Crawford and SOL are computed with the coefficients of their functions, and `coefficients` does not affect them. A formula of counts gives `nan` when the number of words or of sentences it divides by is zero, and a count that is not an integer or is negative raises `ParameterError`. The formulas of other languages, with their own coefficients and no calibration for Spanish, are computed by the [`UnadaptedReadabilityStats`](unadapted_readability_stats.md) class.
 
 | Metric | Measures | Range | Higher means |
 | :----- | :------- | :---- | :----------- |
@@ -320,10 +320,6 @@ $$
 | `n_sents` | `int` | - | Number of sentences |
 | `a` | `float` | `0.74` | Coefficient a, at the SMOG index |
 | `b` | `float` | `-2.51` | Coefficient b, the constant |
-
-Raises:
-
-- `ParameterError` - a number of words or sentences that is not a non-negative integer.
 
 === "Code"
 

@@ -9,7 +9,7 @@ All library exceptions inherit the base class `EstsError` and a built-in Python 
 | `EstsError` | `Exception` | Base class, never raised itself |
 | `SourceTypeError` | `TypeError` | Data or a hook of a wrong type: the source is neither a string nor a `Document`, a string is passed where a list of words is expected (`stopwords="de"`), the frequencies of `zipf` are not a `Counter`, the tokenizer is not callable and the like |
 | `SourceError` | `ValueError` | The source has no words, sentences, texts or collocations, lacks the annotation a statistic needs (parts of speech, lemmas, dependency parse), has fewer texts than the measure needs, or nothing is left after culling |
-| `ParameterError` | `ValueError` | An option is of a wrong type or out of range (`top_n="5"`, `mattr_window_len=2.5`); an unknown preset, scale, metric, measure, variant, layer of the highlighting and the like |
+| `ParameterError` | `ValueError` | An option or a number given to a function (a count of a formula, for one) is of a wrong type or out of range (`top_n="5"`, `mattr_window_len=2.5`); an unknown preset, scale, metric, measure, variant, layer of the highlighting and the like |
 | `UnknownStatError` | `ParameterError`, `KeyError` | An unknown statistic is requested by name, as in `DiversityStats.windowed` |
 | `DatasetNotFoundError` | `OSError` | A dataset is not downloaded; the message gives the command that fixes it |
 | `DataFileError` | `ValueError` | The archive of a dataset cannot be extracted or is unsafe, or a line of a dataset file cannot be read |

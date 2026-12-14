@@ -85,7 +85,7 @@ La tabla de todos los coeficientes es `ests.constants.READABILITY_PRESETS`, y la
 
 ## Métricas
 
-Una fórmula se calcula con la función de su tarjeta sobre los recuentos de `bs`. La facilidad de lectura toma sus coeficientes de `coefficients`, que fija el preajuste; las fórmulas de Gutiérrez de Polini, Crawford y SOL se calculan con los coeficientes de sus funciones, y `coefficients` no las afecta. Una fórmula de recuentos da `nan` cuando el número de palabras o de oraciones por el que divide es cero. Las fórmulas de otros idiomas, con sus propios coeficientes y sin calibración para el español, las calcula la clase [`UnadaptedReadabilityStats`](unadapted_readability_stats.md).
+Una fórmula se calcula con la función de su tarjeta sobre los recuentos de `bs`. La facilidad de lectura toma sus coeficientes de `coefficients`, que fija el preajuste; las fórmulas de Gutiérrez de Polini, Crawford y SOL se calculan con los coeficientes de sus funciones, y `coefficients` no las afecta. Una fórmula de recuentos da `nan` cuando el número de palabras o de oraciones por el que divide es cero, y un recuento que no es un entero o es negativo lanza `ParameterError`. Las fórmulas de otros idiomas, con sus propios coeficientes y sin calibración para el español, las calcula la clase [`UnadaptedReadabilityStats`](unadapted_readability_stats.md).
 
 | Métrica | Qué mide | Rango | Un valor mayor indica |
 | :------ | :------- | :---- | :-------------------- |
@@ -353,10 +353,6 @@ $$
 | `a` | `float` | `0.74` | Coeficiente a, del índice SMOG |
 | `b` | `float` | `-2.51` | Coeficiente b, la constante |
 
-Excepciones:
-
-- `ParameterError` - un número de palabras o de oraciones que no es un entero no negativo.
-
 === "Código"
 
     ``` python
@@ -382,9 +378,9 @@ Fuente: Contreras, A., García-Alonso, R., Echenique, M., Daye-Contreras, F. The
 `lix` · Björnsson, 1968
 { .metric-meta }
 
-<!-- core: stats/readability_stats.md:calc_lix 4fc8ad4 -->
+<!-- core: stats/readability_stats.md:calc_lix e0f164c -->
 ``` {.python .signature}
-calc_lix(n_long_words, n_words, n_sents)
+calc_lix(n_long_words, n_words, n_sents, *, messages=None)
 ```
 
 La longitud media de la oración más el porcentaje de palabras largas, las de más de seis letras; no hay coeficientes que ajustar. Los valores se leen como tipos de texto:
@@ -406,6 +402,7 @@ $$
 | `n_long_words` | `int` | - | Número de palabras largas |
 | `n_words` | `int` | - | Número de palabras |
 | `n_sents` | `int` | - | Número de oraciones |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 Estos niveles, `anyts.constants.LIX_LEVELS` con etiquetas en inglés, son la escala de `describe_level` y `describe`; su último nivel queda abierto por arriba.
 
@@ -418,9 +415,9 @@ Estos niveles, `anyts.constants.LIX_LEVELS` con etiquetas en inglés, son la esc
 `rix` · Anderson, 1983
 { .metric-meta }
 
-<!-- core: stats/readability_stats.md:calc_rix 139557a -->
+<!-- core: stats/readability_stats.md:calc_rix b720c06 -->
 ``` {.python .signature}
-calc_rix(n_long_words, n_sents)
+calc_rix(n_long_words, n_sents, *, messages=None)
 ```
 
 Las palabras largas, de más de seis letras, por oración; no hay coeficientes que ajustar. Los valores se leen como cursos:
@@ -449,6 +446,7 @@ $$
 | :-------- | :--- | :------ | :---------- |
 | `n_long_words` | `int` | - | Número de palabras largas |
 | `n_sents` | `int` | - | Número de oraciones |
+| `messages` | `dict[str, str]` | `None` | Mensajes de los errores por clave, en lugar de los de la biblioteca |
 
 En esTS RIX no tiene escala de niveles, así que `describe_level("rix")` lanza `ParameterError`; `describe` toma los grados de Anderson como años de escolaridad (`anyts.constants.RIX_GRADES`, la universidad como 13) y da la etapa del sistema educativo español y la edad del lector con [`grade_to_age`](#grade_to_age).
 
@@ -590,14 +588,12 @@ Fuentes: Brysbaert, M. How many words do we read per minute? A review and meta-a
 calc_smog_index(n_complex, n_sents, *, a=1.043, b=30, c=3.1291, messages=None)
 ```
 
-<!-- core: stats/readability_stats.md:calc_smog_index 8eac9a0 -->
+<!-- core: stats/readability_stats.md:calc_smog_index 7f5c58f -->
 Los años de escolaridad necesarios para leer el texto, según las palabras polisílabas por oración. En la fórmula original las palabras polisílabas tienen tres o más sílabas y `b` lleva su número a una muestra de 30 oraciones.
 
 $$
 a \cdot \sqrt{b \cdot \frac{\textrm{Número de palabras polisílabas}}{\textrm{Número de oraciones}}} + c
 $$
-
-Un número de palabras o de oraciones que no es un entero no negativo lanza `ParameterError`.
 
 El índice está ajustado para el inglés y queda fuera de `get_stats`; para el español es la entrada del [grado SOL](#sol_grade). `ReadabilityStats` pasa el número de palabras de tres o más sílabas.
 

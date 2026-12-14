@@ -114,7 +114,12 @@ SPANISH = {
     },
     "ests.corpus": {"keyness", "kwic", "split_windows"},
     "ests.corpus.keyness": {"keyness"},
-    "ests.corpus.compare": {"OPENING_MARKS", "SYMMETRIC_MARKS", "split_windows"},
+    "ests.corpus.compare": {
+        "OPENING_MARKS",
+        "REDUNDANT_FEATURES",
+        "SYMMETRIC_MARKS",
+        "split_windows",
+    },
     "ests.corpus.kwic": {"kwic"},
     "ests.basic_stats": {*EXTRACTORS, "BasicStats", "NUMBER_PATTERN"},
     "ests.readability_stats": {*EXTRACTORS, *READABILITY, "BasicStats"},
