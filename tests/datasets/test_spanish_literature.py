@@ -226,11 +226,13 @@ def test_records(records):
         "country",
         "file",
         "genre",
+        "id",
         "text",
         "title",
         "year_from",
         "year_to",
     ]
+    assert len({record["id"] for record in records}) == len(records)
     for record in records:
         assert record["file"].is_file()
         assert record["file"].parent.name in module.AUTHORS

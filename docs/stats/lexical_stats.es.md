@@ -220,7 +220,7 @@ La posición de un lema según la lista integrada, `None` para un lema fuera de 
 load_top_lemmas()
 ```
 
-La lista entera del fichero `ests/resources/google_books_top10000.txt`, derivado de Google Books Ngram con licencia CC BY 3.0: la posición de cada lema, empezando por 1. La lista recoge los 10 000 lemas más frecuentes del [diccionario de frecuencias](../datasets/freqdict.md) por frecuencia decreciente, con las categorías gramaticales de un lema sumadas; deja fuera los nombres propios y los lemas cuyas filas de nombres propios pesan más que las demás (`garcía`), las letras sueltas salvo las palabras del español `a`, `e`, `o`, `u`, `y`, `á`, `é`, `ó`, y los lemas de dos letras y los números romanos que esMorph no conoce o que no tienen vocal (`pp`, `km`, `xix`), mientras que las abreviaturas de las referencias (`cit`) y las palabras inglesas de las bibliografías (`the`) se quedan.
+La lista entera del fichero `ests/resources/google_books_top10000.txt`, derivado de Google Books Ngram con licencia CC BY 3.0: la posición de cada lema, empezando por 1. La lista recoge los 10 000 lemas más frecuentes del [diccionario de frecuencias](../datasets/freqdict.md) por frecuencia decreciente, con las categorías gramaticales de un lema sumadas; deja fuera los nombres propios y los lemas cuyas filas de nombres propios pesan más que las demás (`garcía`), las letras sueltas salvo las palabras del español `a`, `e`, `o`, `u`, `y`, `á`, `é`, `ó`, y los lemas de dos letras y los números romanos que esMorph no conoce o que no tienen vocal (`pp`, `km`, `xix`), mientras que las abreviaturas de las referencias (`cit`) y las palabras inglesas de las bibliografías (`the`) se quedan. El diccionario es de solo lectura.
 
 === "Código"
 

@@ -22,7 +22,7 @@ from anyts.utils import check_words, has_words, is_document, is_punctuation
 
 from ..constants import FUNCTION_UD_POS
 from ..exceptions import SourceError
-from ..utils import get_document, get_morph_analyzer
+from ..utils import _get_morph_analyzer, get_document
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -76,7 +76,7 @@ def function_words_profile(source: Sequence[str] | Document) -> dict[str, float]
 def _tag_words(words: Sequence[str]) -> list[str]:
     """Parts of speech of the words that are not punctuation, by esMorph in context; X for a
     word without analyses"""
-    analyses = get_morph_analyzer().analyze_sentence(words)
+    analyses = _get_morph_analyzer().analyze_sentence(words)
     return [
         found[0].pos if found else "X"
         for word, found in zip(words, analyses, strict=True)

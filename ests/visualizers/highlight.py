@@ -275,7 +275,9 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
             "compound_prepositions": lambda: find_compound_prepositions(words),
             "cliches": lambda: find_cliches(words, cliches=self._cliches, sents=sents),
             "parentheticals": lambda: find_parentheticals(words, sents=sents, text=self.text),
-            "connectors": lambda: find_connector_highlights(words, sents, text=self.text, doc=doc),
+            "connectors": lambda: find_connector_highlights(
+                words, sents, text=self.text, document=doc
+            ),
             "alliteration": lambda: find_alliteration(
                 words, threshold=self._alliteration_threshold, sents=sents
             ),
@@ -454,7 +456,7 @@ def find_rare_words(words: Iterable[Word]) -> list[Highlight]:
     def is_rare(word: Word) -> bool:
         if not has_words(word.text) or is_number(word.text, pattern=NUMBER_PATTERN):
             return False
-        rank = get_rank(lemma_key(word.text, proper=word.pos == "PROPN", pos=word.pos or ""))
+        rank = get_rank(lemma_key(word.text, pos=word.pos or ""))
         return rank is None and not _is_out_of_bands(word.text, rank)
 
     return find_words(words, is_rare, "rare_words", note="rare word: beyond the top 10000")
@@ -622,7 +624,7 @@ def find_connector_highlights(
     sents: Sequence[Sent],
     *,
     text: str | None = None,
-    doc: Document | None = None,
+    document: Document | None = None,
 ) -> list[Highlight]:
     """
     Finding the connectors
@@ -640,7 +642,7 @@ def find_connector_highlights(
         words (list[Word]): Words with their positions
         sents (list[Sent]): Sentences with their positions
         text (str): Text of the words, for the punctuation marks between them
-        doc (Document): Document of the words, for the rules by its tree
+        document (Document): Document of the words, for the rules by its tree
 
     Returns:
         list[Highlight]: Fragments of the layer connectors
@@ -657,7 +659,7 @@ def find_connector_highlights(
             f"{CONNECTOR_KINDS[connector.kind]}"
         ),
         text=text,
-        blocked=None if doc is None else _blocked_words(doc),
+        blocked=None if document is None else _blocked_words(document),
     )
 
 

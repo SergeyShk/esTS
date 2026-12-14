@@ -251,7 +251,7 @@ Source: Crawford, A. N. Fórmula y gráfico para determinar la comprensibilidad 
 
 --8<-- "stats/readability_stats.md:calc_mu_index"
 
-The variance divided by `n − 1` is the *cuasivarianza* of the authors; `ReadabilityStats` passes `BasicStats.c_letters`. The bands of the authors, `ests.constants.MU_SCALE`, are the scale of `describe_level` and `describe`:
+The variance divided by `n − 1` is the *cuasivarianza* of the authors; `ReadabilityStats` passes `BasicStats.c_letters`. The bands of the authors, `ests.constants.MU_LEVELS`, are the scale of `describe_level` and `describe`:
 
 | Value | Level |
 | :---- | :---- |
@@ -267,7 +267,7 @@ The variance divided by `n − 1` is the *cuasivarianza* of the authors; `Readab
 mu_to_level(mu_index)
 ```
 
-The band of the scale `MU_SCALE` for a value of Legibilidad µ.
+The band of the scale `MU_LEVELS` for a value of Legibilidad µ.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -625,15 +625,15 @@ Raises:
 
 --8<-- "stats/readability_stats.md:scale_level"
 
-The scales of esTS are `READING_EASE_SCALES` and `MU_SCALE` of `ests.constants`; LIX is read by the `LIX_LEVELS` of the core.
+The scales of esTS are `READING_EASE_SCALES` and `MU_LEVELS` of `ests.constants`; LIX is read by the `LIX_LEVELS` of the core.
 
 === "Code"
 
     ``` python
-    from ests.constants import MU_SCALE, READING_EASE_SCALES
+    from ests.constants import MU_LEVELS, READING_EASE_SCALES
     from ests.readability_stats import scale_level
 
-    scale_level(50.9, MU_SCALE), scale_level(50.9, READING_EASE_SCALES["fernandez_huerta"])
+    scale_level(50.9, MU_LEVELS), scale_level(50.9, READING_EASE_SCALES["fernandez_huerta"])
     ```
 
 === "Result"

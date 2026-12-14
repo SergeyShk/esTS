@@ -50,9 +50,9 @@ Excepciones:
 | `info` | `dict[str, str]` | El nombre y la información de referencia en un diccionario |
 | `data_dir` | `Path` | Ruta absoluta al directorio del diccionario |
 | `filepath` | `str` | Ruta al fichero del diccionario, `None` antes de la descarga |
-| `entries` | `dict[str, Entry]` | Entradas por lema, con las categorías gramaticales unidas |
+| `entries` | `Mapping[str, Entry]` | Entradas por lema, con las categorías gramaticales unidas, de solo lectura |
 | `min_ipm` | `float` | Frecuencia mínima del diccionario (0,1) |
-| `word_ipm` | `dict[str, float]` | Frecuencias por la clave a la que llega una forma sin categoría gramatical: las filas de los nombres propios van a `lemma_key` de sus formas (`tomás` a `tomar`); la referencia de [`keyness`](../corpus/keyness.md) |
+| `word_ipm` | `Mapping[str, float]` | Frecuencias por la clave a la que llega una forma sin categoría gramatical, de solo lectura: las filas de los nombres propios van a `lemma_key` de sus formas (`tomás` a `tomar`); la referencia de [`keyness`](../corpus/keyness.md) |
 
 ``` {.python .signature}
 Entry(lemma, pos, ipm, range, dispersion, docs)
@@ -146,16 +146,15 @@ Una categoría desconocida, una frecuencia mínima que no es un número y un `li
 ## Clave de una palabra { #lemma_key }
 
 ``` {.python .signature}
-lemma_key(word, *, proper=False, pos='')
+lemma_key(word, *, pos='')
 ```
 
-La clave por la que se busca una palabra en el diccionario y con la que se construye el diccionario (`ests.datasets.freq_dict.lemma_key`): la palabra pasa a minúsculas, para que una palabra al principio de una oración encuentre su lema (`Miró` - `mirar`), y luego a su lema por `ests.utils.lemmatize` - el de esMorph, con la categoría gramatical de Universal Dependencies cuando se da (`vino` - `vino`, como verbo `venir`). Un verbo y un auxiliar toman el primer análisis de cualquiera de los dos (`fue` - `ser`), porque Google etiqueta ambos como verbos. Un nombre propio conserva su forma en minúsculas (`proper=True`): `Tomás` es `tomás`, no el verbo `tomar`. El diccionario se construye con los lemas de esMorph 0.4 y las categorías gramaticales de Google. Una palabra que no es una cadena lanza `SourceTypeError`.
+La clave por la que se busca una palabra en el diccionario y con la que se construye el diccionario (`ests.datasets.freq_dict.lemma_key`): la palabra pasa a minúsculas, para que una palabra al principio de una oración encuentre su lema (`Miró` - `mirar`), y luego a su lema por `ests.utils.lemmatize` - el de esMorph, con la categoría gramatical de Universal Dependencies cuando se da (`vino` - `vino`, como verbo `venir`). Un verbo y un auxiliar toman el primer análisis de cualquiera de los dos (`fue` - `ser`), porque Google etiqueta ambos como verbos. Un nombre propio conserva su forma en minúsculas (`pos="PROPN"`): `Tomás` es `tomás`, no el verbo `tomar`. El diccionario se construye con los lemas de esMorph 0.4 y las categorías gramaticales de Google. Una palabra que no es una cadena lanza `SourceTypeError`.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
 | `word` | `str` | - | Forma de la palabra en cualquier combinación de mayúsculas y minúsculas |
-| `proper` | `bool` | `False` | La palabra es un nombre propio |
-| `pos` | `str` | `''` | Categoría gramatical de UD; sin ella, el primer análisis de esMorph |
+| `pos` | `str` | `''` | Categoría gramatical de UD, `PROPN` para un nombre propio; sin ella, el primer análisis de esMorph |
 
 === "Código"
 
@@ -164,7 +163,7 @@ La clave por la que se busca una palabra en el diccionario y con la que se const
 
     lemma_key("Miró"), lemma_key("computadoras"), lemma_key("fue")
     lemma_key("vino"), lemma_key("vino", pos="VERB")
-    lemma_key("Tomás"), lemma_key("Tomás", proper=True)
+    lemma_key("Tomás"), lemma_key("Tomás", pos="PROPN")
     ```
 
 === "Resultado"

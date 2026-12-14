@@ -1,10 +1,11 @@
 import csv
 import re
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from functools import cache
 from itertools import islice
 from numbers import Real
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any, NamedTuple
 
 from anyts.datasets import Dataset, check_limit, fetch_archive, other_versions, to_path
@@ -28,7 +29,9 @@ META = {
     ),
 }
 ARCHIVE = f"{NAME}_v{VERSION}.tar.xz"
-DOWNLOAD_URL = f"https://github.com/SergeyShk/esTS/raw/master/ests/datasets/data/{ARCHIVE}"
+# Archive commit: a new archive in master does not break released versions
+COMMIT = "753bfd78197d7dbcc825c7cfd7d30db30bf05669"
+DOWNLOAD_URL = f"https://github.com/SergeyShk/esTS/raw/{COMMIT}/ests/datasets/data/{ARCHIVE}"
 ARCHIVE_SHA256 = "0756e3b8fdcb6726abf0378ddbaec05b8f22a2688ac30a96c29cc41b188851cb"
 FILENAME = "freq_dict.tsv"
 CORPUS_SIZE = 63_090_618_290
@@ -59,7 +62,7 @@ class Entry(NamedTuple):
     docs: int
 
 
-def lemma_key(word: str, *, proper: bool = False, pos: str = "") -> str:
+def lemma_key(word: str, *, pos: str = "") -> str:
     """
     Key of a word in the frequency dictionary
 
@@ -73,8 +76,7 @@ def lemma_key(word: str, *, proper: bool = False, pos: str = "") -> str:
 
     Arguments:
         word (str): Word form in any case
-        proper (bool): The word is a proper noun
-        pos (str): Part of speech of UD; without it the first analysis of esMorph
+        pos (str): Part of speech of UD, PROPN for a proper noun; without it the first analysis of esMorph
 
     Returns:
         str: Key of the dictionary
@@ -88,12 +90,12 @@ def lemma_key(word: str, *, proper: bool = False, pos: str = "") -> str:
         ('mirar', 'computadora', 'ser')
         >>> lemma_key("vino"), lemma_key("vino", pos="VERB")
         ('vino', 'venir')
-        >>> lemma_key("Tomás"), lemma_key("Tomás", proper=True)
+        >>> lemma_key("Tomás"), lemma_key("Tomás", pos="PROPN")
         ('tomar', 'tomás')
     """
     check_word(word)
     form = fold_form(word)
-    if proper:
+    if pos == "PROPN":
         return form
     if pos in ("VERB", "AUX") and (verbs := _verb_lemmas(form)):
         return verbs[0].lower()
@@ -147,9 +149,9 @@ class FreqDict(Dataset):
         data_dir (str|Path): Directory of the dictionary
 
     Attributes:
-        entries (dict[str, Entry]): Entries by lemma, the parts of speech merged
+        entries (Mapping[str, Entry]): Entries by lemma, the parts of speech merged
         min_ipm (float): Minimum frequency in the dictionary
-        word_ipm (dict[str, float]): Frequencies by the key a word form reaches
+        word_ipm (Mapping[str, float]): Frequencies by the key a word form reaches
             without a part of speech - the reference of keyness
 
     Methods:
@@ -329,7 +331,7 @@ class FreqDict(Dataset):
             yield record["lemma"]
 
     @property
-    def entries(self) -> dict[str, Entry]:
+    def entries(self) -> Mapping[str, Entry]:
         """
         Entries of the dictionary by lemma, the parts of speech of a lemma merged
         """
@@ -337,7 +339,7 @@ class FreqDict(Dataset):
         return load_entries(self._filepath)
 
     @property
-    def word_ipm(self) -> dict[str, float]:
+    def word_ipm(self) -> Mapping[str, float]:
         """
         Frequencies of the dictionary by the key a word form reaches without a part of speech
         """
@@ -420,7 +422,7 @@ class FreqDict(Dataset):
 
 
 @cache
-def load_entries(filepath: Path) -> dict[str, Entry]:
+def load_entries(filepath: Path) -> Mapping[str, Entry]:
     """
     Parsing the file of the dictionary into entries by lemma
 
@@ -433,7 +435,7 @@ def load_entries(filepath: Path) -> dict[str, Entry]:
         filepath (Path): Path to the file of the dictionary
 
     Returns:
-        dict[str, Entry]: Entries by lemma
+        Mapping[str, Entry]: Entries by lemma, read-only
     """
     entries: dict[str, Entry] = {}
     with filepath.open(encoding="utf-8", newline="") as file:
@@ -454,7 +456,7 @@ def load_entries(filepath: Path) -> dict[str, Entry]:
                     max(entry.dispersion, int(dispersion)),
                     max(entry.docs, int(docs)),
                 )
-    return entries
+    return MappingProxyType(entries)
 
 
 @cache
@@ -476,7 +478,7 @@ def load_min_ipm(filepath: Path) -> float:
 
 
 @cache
-def load_word_ipm(filepath: Path) -> dict[str, float]:
+def load_word_ipm(filepath: Path) -> Mapping[str, float]:
     """
     Frequencies of the dictionary by the key that a word form reaches without a part of speech
 
@@ -489,7 +491,7 @@ def load_word_ipm(filepath: Path) -> dict[str, float]:
         filepath (Path): Path to the file of the dictionary
 
     Returns:
-        dict[str, float]: Occurrences per million words by key
+        Mapping[str, float]: Occurrences per million words by key, read-only
     """
     ipm: dict[str, float] = {}
     with filepath.open(encoding="utf-8", newline="") as file:
@@ -498,4 +500,4 @@ def load_word_ipm(filepath: Path) -> dict[str, float]:
         for lemma, pos, value, *_ in reader:
             key = lemma_key(lemma) if pos == "PROPN" else lemma
             ipm[key] = ipm.get(key, 0.0) + float(value)
-    return ipm
+    return MappingProxyType(ipm)

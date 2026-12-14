@@ -19,7 +19,7 @@ from anyts.utils import safe_divide
 from .basic_stats import BasicStats
 from .constants import (
     GRADE_AGE_LEVELS,
-    MU_SCALE,
+    MU_LEVELS,
     POSTGRADUATE_LEVEL,
     PRESET_SCALES,
     PRESET_STATS_DESC,
@@ -146,7 +146,7 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
     # years of schooling (grade_scales)
     level_scales: ClassVar[Mapping[str, tuple[tuple[float, str], ...]]] = {
         "flesch_reading_ease": READING_EASE_SCALES[PRESET_SCALES["general"]],
-        "mu_index": MU_SCALE,
+        "mu_index": MU_LEVELS,
         "lix": LIX_LEVELS,
     }
     preset_level_scales: ClassVar[Mapping[str, Mapping[str, tuple[tuple[float, str], ...]]]] = {
@@ -376,7 +376,7 @@ def mu_to_level(mu_index: float) -> str:
     Getting the band of the µ scale for Legibilidad µ
 
     Description:
-        The seven bands of Muñoz Baquedano and Muñoz Urra (2006) from MU_SCALE
+        The seven bands of Muñoz Baquedano and Muñoz Urra (2006) from MU_LEVELS
 
     Arguments:
         mu_index (float): Value of Legibilidad µ
@@ -387,7 +387,7 @@ def mu_to_level(mu_index: float) -> str:
     Raises:
         ParameterError: If the value is not a finite number
     """
-    return scale_level(mu_index, MU_SCALE)
+    return scale_level(mu_index, MU_LEVELS)
 
 
 def flesch_reading_ease_to_grade(flesch_reading_ease: float, *, preset: str = "general") -> float:

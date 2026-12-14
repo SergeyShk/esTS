@@ -27,7 +27,7 @@ if TYPE_CHECKING:
     from anyts.document import Tree
 
 # The segmenter of Spanish into tokens and sentences
-SEGMENTER = Segmenter("es")
+_SEGMENTER = Segmenter("es")
 
 F = TypeVar("F", bound=Callable[..., Any])
 
@@ -110,7 +110,7 @@ def iter_tokens(text: str) -> Iterator[tuple[int, int, str]]:
         ['--', 'Dámelo', '--', 'dijo', 'el', 'Sr.', 'García', '.']
     """
     _check_text(text)
-    return ((span.start, span.end, span.text) for span in SEGMENTER.tokenize(text))
+    return ((span.start, span.end, span.text) for span in _SEGMENTER.tokenize(text))
 
 
 def iter_text_words(text: str) -> Iterator[tuple[int, int, str]]:
@@ -173,7 +173,7 @@ def iter_text_sents(text: str) -> Iterator[tuple[int, int, str]]:
         ['--Sí --dijo él--.', 'Vámonos.']
     """
     _check_text(text)
-    return ((span.start, span.end, span.text) for span in SEGMENTER.sentenize(text))
+    return ((span.start, span.end, span.text) for span in _SEGMENTER.sentenize(text))
 
 
 def get_document(source: str | Document) -> Document:
@@ -202,7 +202,7 @@ def get_document(source: str | Document) -> Document:
         ['de', 'el']
     """
     if isinstance(source, str):
-        return SEGMENTER.segment(source)
+        return _SEGMENTER.segment(source)
     return to_document(source)
 
 
@@ -210,11 +210,11 @@ def _annotate_text(text: str) -> Document:
     """The document of a string (get_document) with the lemmas, the parts of speech and the
     features of esMorph in the context of its sentences; a token esMorph reads as several
     words (dámelo) gets them"""
-    return get_morph_analyzer().annotate(SEGMENTER.segment(text))
+    return _get_morph_analyzer().annotate(_SEGMENTER.segment(text))
 
 
 @lru_cache(maxsize=1)
-def get_syntax_parser() -> essyntax.Parser:
+def _get_syntax_parser() -> essyntax.Parser:
     """
     Getting the dependency parser esSyntax
 
@@ -272,8 +272,8 @@ _last_parse: tuple[Document, Document] | None = None
 
 def _parsed(document: Document) -> Document:
     """The document with the analyses of esMorph and the tree of esSyntax"""
-    document = get_morph_analyzer().annotate(document)
-    get_syntax_parser().annotate(document)
+    document = _get_morph_analyzer().annotate(document)
+    _get_syntax_parser().annotate(document)
     return document
 
 
@@ -344,7 +344,7 @@ def _check_text(text: object) -> None:
 
 
 @lru_cache(maxsize=1)
-def get_morph_analyzer() -> esmorph.Analyzer:
+def _get_morph_analyzer() -> esmorph.Analyzer:
     """
     Getting the morphological analyzer esMorph
 
@@ -380,7 +380,7 @@ def lemmatize(word: str, *, pos: str = "") -> str:
         >>> lemmatize("vino"), lemmatize("vino", pos="VERB")
         ('vino', 'venir')
     """
-    analyses = get_morph_analyzer().analyze(word)
+    analyses = _get_morph_analyzer().analyze(word)
     if not analyses:
         return word
     return next((analysis for analysis in analyses if analysis.pos == pos), analyses[0]).lemma
@@ -390,7 +390,7 @@ def lemmatize(word: str, *, pos: str = "") -> str:
 def _verb_lemmas(word: str) -> tuple[str, ...]:
     """Lemmas of the analyses of a word form as a verb or an auxiliary (VERB, AUX) of esMorph,
     in their order: fue - ser, ir"""
-    analyses = get_morph_analyzer().analyze(word)
+    analyses = _get_morph_analyzer().analyze(word)
     return tuple(dict.fromkeys(a.lemma for a in analyses if a.pos in ("VERB", "AUX")))
 
 

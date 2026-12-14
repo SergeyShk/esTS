@@ -111,7 +111,7 @@ READING_EASE_SCALES: dict[str, tuple[tuple[float, str], ...]] = {
     ),
 }
 # Muñoz Baquedano and Muñoz Urra (2006): lower bound of each band of Legibilidad µ
-MU_SCALE: tuple[tuple[float, str], ...] = (
+MU_LEVELS: tuple[tuple[float, str], ...] = (
     (91, "muy fácil"),
     (81, "fácil"),
     (71, "un poco fácil"),
@@ -268,6 +268,21 @@ MORPHOLOGY_MARKERS_DESC = {
     "p_ser": "ser among the copulas ser and estar",
     "p_mente_adverbs": "Adverbs in -mente among the adverbs",
     "p_diminutives": "Diminutives among the nouns, adjectives and adverbs",
+}
+# Base of the share of every marker, the key of the words it is counted among
+MORPHOLOGY_MARKERS_BASE = {
+    "p_indicative": "finite_forms",
+    "p_subjunctive": "finite_forms",
+    "p_conditional": "finite_forms",
+    "p_imperative": "finite_forms",
+    "p_infinitive": "verb_forms",
+    "p_gerund": "verb_forms",
+    "p_participle": "verb_forms",
+    "p_enclitics": "verb_forms",
+    "p_proclitics": "verb_forms",
+    "p_ser": "copulas",
+    "p_mente_adverbs": "adverbs",
+    "p_diminutives": "nouns_adjectives_adverbs",
 }
 
 # The two copulas of Spanish, by lemma

@@ -261,7 +261,7 @@ Los filtros se combinan; `author="galdos"` y `author="B. Pérez Galdós"` encuen
         Son fáciles y breves mis canciones,
     ```
 
-`get_records` con los mismos parámetros extrae los registros (con encabezados) del conjunto de datos. Campos del registro: `genre` - género, `author` - autor, `title` - título, `year_from` y `year_to` - los años de la primera publicación, `country` - el país del autor en español, `text` - texto, `file` - ruta al fichero. Los registros van por género en el orden de `genres`, dentro de un género por la carpeta del autor y por año.
+`get_records` con los mismos parámetros extrae los registros (con encabezados) del conjunto de datos. Campos del registro: `id` - clave del registro, la ruta del texto en el conjunto (`drama/lope/60198.txt`), `genre` - género, `author` - autor, `title` - título, `year_from` y `year_to` - los años de la primera publicación, `country` - el país del autor en español, `text` - texto, `file` - ruta al fichero. Los registros van por género en el orden de `genres`, dentro de un género por la carpeta del autor y por año.
 
 === "Código"
 

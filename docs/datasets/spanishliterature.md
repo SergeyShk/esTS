@@ -261,7 +261,7 @@ The filters are combined; `author="galdos"` and `author="B. Pérez Galdós"` fin
         Son fáciles y breves mis canciones,
     ```
 
-`get_records` with the same parameters extracts the records (with headers) from the dataset. Record fields: `genre` - genre, `author` - author, `title` - title, `year_from` and `year_to` - the years of the first publication, `country` - the country of the author in Spanish, `text` - text, `file` - path to the file. The records go by genre in the order of `genres`, within a genre by the folder of the author and by year.
+`get_records` with the same parameters extracts the records (with headers) from the dataset. Record fields: `id` - record key, the path of the text in the dataset (`drama/lope/60198.txt`), `genre` - genre, `author` - author, `title` - title, `year_from` and `year_to` - the years of the first publication, `country` - the country of the author in Spanish, `text` - text, `file` - path to the file. The records go by genre in the order of `genres`, within a genre by the folder of the author and by year.
 
 === "Code"
 

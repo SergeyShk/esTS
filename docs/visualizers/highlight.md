@@ -358,7 +358,7 @@ Raises:
 ### Connectors { #connectors }
 
 ``` {.python .signature}
-find_connector_highlights(words, sents, *, text=None, doc=None)
+find_connector_highlights(words, sents, *, text=None, document=None)
 ```
 
 The layer `connectors`: the connectors of [`CohesionStats`](../stats/cohesion_stats.md#connectors) inside every sentence, found by its matcher [`SpanishConnectorMatcher`](../stats/cohesion_stats.md#ConnectorMatcher), a one-word connector checked by its part of speech when the words have it; the note gives the connector, its class and its kind. With the text, the rules of the matcher read no word across a punctuation mark between two words, so `así, que` is no connector; with the document, no connector starts at a `si` that opens no condition, as in `CohesionStats` ([`is_connector_blocked`](../stats/cohesion_stats.md#is_connector_blocked): `no sé si vendrá`). `HighlightedText` passes the text of its source and its document, parsed for this layer.
@@ -368,7 +368,7 @@ The layer `connectors`: the connectors of [`CohesionStats`](../stats/cohesion_st
 | `words` | `list[Word]` | - | Words with their positions and parts of speech |
 | `sents` | `list[Sent]` | - | Sentences with their positions |
 | `text` | `str` | `None` | Text of the words, for the punctuation marks between them |
-| `doc` | `Document` | `None` | Document of the words, for the rules by its tree |
+| `document` | `Document` | `None` | Document of the words, for the rules by its tree |
 
 Raises:
 

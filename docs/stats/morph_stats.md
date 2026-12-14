@@ -97,16 +97,18 @@ A feature with several values keeps the form of CoNLL-U: `usted` has `case` equa
 `get_markers()` · `print_markers()`
 { .metric-meta }
 
-The shares of the forms that mark the register of a Spanish text, each of its own base (`MORPHOLOGY_MARKERS_DESC`), so the markers of texts of different lengths can be compared directly; a marker whose base is empty - a text without verbs, without a copula, without adverbs - is `nan`. The subjunctive marks hypothesis and subordination, `estar` a state against the property of `ser`, the adverbs in `-mente` a formal, written register, and the diminutives the spoken and affective one.
+The shares of the forms that mark the register of a Spanish text, each of its own base, so the markers of texts of different lengths can be compared directly; a marker whose base is empty - a text without verbs, without a copula, without adverbs - is `nan`. The subjunctive marks hypothesis and subordination, `estar` a state against the property of `ser`, the adverbs in `-mente` a formal, written register, and the diminutives the spoken and affective one.
 
 | Marker | Share | Base |
 | :----- | :---- | :--- |
-| `p_indicative`, `p_subjunctive`, `p_conditional`, `p_imperative` | of the indicative, subjunctive, conditional and imperative mood | finite forms |
-| `p_infinitive`, `p_gerund`, `p_participle` | of infinitives, gerunds and participles | verb forms |
-| `p_enclitics`, `p_proclitics` | of the forms with enclitic pronouns and of those after proclitic ones | verb forms |
-| `p_ser` | of `ser` | copulas `ser` and `estar` |
-| `p_mente_adverbs` | of the adverbs in `-mente` | adverbs |
-| `p_diminutives` | of the diminutives | nouns, adjectives and adverbs |
+| `p_indicative`, `p_subjunctive`, `p_conditional`, `p_imperative` | of the indicative, subjunctive, conditional and imperative mood | finite forms (`finite_forms`) |
+| `p_infinitive`, `p_gerund`, `p_participle` | of infinitives, gerunds and participles | verb forms (`verb_forms`) |
+| `p_enclitics`, `p_proclitics` | of the forms with enclitic pronouns and of those after proclitic ones | verb forms (`verb_forms`) |
+| `p_ser` | of `ser` | copulas `ser` and `estar` (`copulas`) |
+| `p_mente_adverbs` | of the adverbs in `-mente` | adverbs (`adverbs`) |
+| `p_diminutives` | of the diminutives | nouns, adjectives and adverbs (`nouns_adjectives_adverbs`) |
+
+The key of the base of every marker is in `MORPHOLOGY_MARKERS_BASE` of `ests.constants`.
 
 The first four markers share the base of the finite forms and sum to one unless the annotation leaves a finite form without a mood or gives it several. The next three share the base of all the verb forms of verbs and auxiliaries: a participle that the annotation tags as an adjective (`la casa pintada`) is out of the base, the ones of the compound tenses and the passive (`he leído`, `fue escrito`) are in.
 

@@ -50,9 +50,9 @@ Raises:
 | `info` | `dict[str, str]` | The name and the reference information in one dictionary |
 | `data_dir` | `Path` | Absolute path to the dictionary directory |
 | `filepath` | `str` | Path to the file of the dictionary, `None` before the download |
-| `entries` | `dict[str, Entry]` | Entries by lemma, the parts of speech merged |
+| `entries` | `Mapping[str, Entry]` | Entries by lemma, the parts of speech merged, read-only |
 | `min_ipm` | `float` | Minimum frequency in the dictionary (0.1) |
-| `word_ipm` | `dict[str, float]` | Frequencies by the key a word form reaches without a part of speech: the rows of the proper nouns go to `lemma_key` of their forms (`tomás` to `tomar`); the reference of [`keyness`](../corpus/keyness.md) |
+| `word_ipm` | `Mapping[str, float]` | Frequencies by the key a word form reaches without a part of speech, read-only: the rows of the proper nouns go to `lemma_key` of their forms (`tomás` to `tomar`); the reference of [`keyness`](../corpus/keyness.md) |
 
 ``` {.python .signature}
 Entry(lemma, pos, ipm, range, dispersion, docs)
@@ -146,16 +146,15 @@ An unknown part of speech, a minimum frequency that is not a number and a `limit
 ## Key of a word { #lemma_key }
 
 ``` {.python .signature}
-lemma_key(word, *, proper=False, pos='')
+lemma_key(word, *, pos='')
 ```
 
-The key by which a word is looked up in the dictionary, and by which the dictionary is built (`ests.datasets.freq_dict.lemma_key`): the word goes to lower case, so that a word at the start of a sentence finds its lemma (`Miró` - `mirar`), and then to its lemma by `ests.utils.lemmatize` - of esMorph, with the part of speech of Universal Dependencies when it is given (`vino` - `vino`, as a verb `venir`). A verb and an auxiliary take the first analysis of either (`fue` - `ser`), as Google tags both as verbs. A proper noun keeps its form in lower case (`proper=True`): `Tomás` is `tomás`, not the verb `tomar`. The dictionary is built with the lemmas of esMorph 0.4 and the parts of speech of Google. A word that is not a string raises `SourceTypeError`.
+The key by which a word is looked up in the dictionary, and by which the dictionary is built (`ests.datasets.freq_dict.lemma_key`): the word goes to lower case, so that a word at the start of a sentence finds its lemma (`Miró` - `mirar`), and then to its lemma by `ests.utils.lemmatize` - of esMorph, with the part of speech of Universal Dependencies when it is given (`vino` - `vino`, as a verb `venir`). A verb and an auxiliary take the first analysis of either (`fue` - `ser`), as Google tags both as verbs. A proper noun keeps its form in lower case (`pos="PROPN"`): `Tomás` is `tomás`, not the verb `tomar`. The dictionary is built with the lemmas of esMorph 0.4 and the parts of speech of Google. A word that is not a string raises `SourceTypeError`.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
 | `word` | `str` | - | Word form in any case |
-| `proper` | `bool` | `False` | The word is a proper noun |
-| `pos` | `str` | `''` | Part of speech of UD; without it the first analysis of esMorph |
+| `pos` | `str` | `''` | Part of speech of UD, `PROPN` for a proper noun; without it the first analysis of esMorph |
 
 === "Code"
 
@@ -164,7 +163,7 @@ The key by which a word is looked up in the dictionary, and by which the diction
 
     lemma_key("Miró"), lemma_key("computadoras"), lemma_key("fue")
     lemma_key("vino"), lemma_key("vino", pos="VERB")
-    lemma_key("Tomás"), lemma_key("Tomás", proper=True)
+    lemma_key("Tomás"), lemma_key("Tomás", pos="PROPN")
     ```
 
 === "Result"

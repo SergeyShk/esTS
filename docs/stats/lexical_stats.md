@@ -167,7 +167,7 @@ The rank of a lemma by the embedded list, `None` for a lemma outside the list; t
 load_top_lemmas()
 ```
 
-The whole list from the file `ests/resources/google_books_top10000.txt`, derived from Google Books Ngram under CC BY 3.0: the rank of every lemma, starting from 1. The list holds the 10,000 most frequent lemmas of the [frequency dictionary](../datasets/freqdict.md) by decreasing frequency, the parts of speech of a lemma summed; it leaves out the proper nouns and the lemmas whose rows of proper nouns outweigh the others (`garcía`), the single letters other than the Spanish words `a`, `e`, `o`, `u`, `y`, `á`, `é`, `ó`, and the two-letter lemmas and Roman numerals that esMorph does not know or that have no vowel (`pp`, `km`, `xix`), while the abbreviations of the references (`cit`) and the English words of the bibliographies (`the`) stay.
+The whole list from the file `ests/resources/google_books_top10000.txt`, derived from Google Books Ngram under CC BY 3.0: the rank of every lemma, starting from 1. The list holds the 10,000 most frequent lemmas of the [frequency dictionary](../datasets/freqdict.md) by decreasing frequency, the parts of speech of a lemma summed; it leaves out the proper nouns and the lemmas whose rows of proper nouns outweigh the others (`garcía`), the single letters other than the Spanish words `a`, `e`, `o`, `u`, `y`, `á`, `é`, `ó`, and the two-letter lemmas and Roman numerals that esMorph does not know or that have no vowel (`pp`, `km`, `xix`), while the abbreviations of the references (`cit`) and the English words of the bibliographies (`the`) stay. The dictionary is read-only.
 
 === "Code"
 

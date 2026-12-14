@@ -109,16 +109,18 @@ Un rasgo con varios valores conserva la forma de CoNLL-U: `usted` tiene `case` i
 `get_markers()` · `print_markers()`
 { .metric-meta }
 
-Las proporciones de las formas que marcan el registro de un texto español, cada una sobre su propia base (`MORPHOLOGY_MARKERS_DESC`), de modo que los marcadores de textos de distinta longitud pueden compararse directamente; un marcador cuya base está vacía - un texto sin verbos, sin cópula, sin adverbios - es `nan`. El subjuntivo marca la hipótesis y la subordinación, `estar` un estado frente a la propiedad de `ser`, los adverbios en `-mente` un registro formal y escrito, y los diminutivos el registro hablado y afectivo.
+Las proporciones de las formas que marcan el registro de un texto español, cada una sobre su propia base, de modo que los marcadores de textos de distinta longitud pueden compararse directamente; un marcador cuya base está vacía - un texto sin verbos, sin cópula, sin adverbios - es `nan`. El subjuntivo marca la hipótesis y la subordinación, `estar` un estado frente a la propiedad de `ser`, los adverbios en `-mente` un registro formal y escrito, y los diminutivos el registro hablado y afectivo.
 
 | Marcador | Proporción | Base |
 | :------- | :--------- | :--- |
-| `p_indicative`, `p_subjunctive`, `p_conditional`, `p_imperative` | del modo indicativo, subjuntivo, condicional e imperativo | formas personales |
-| `p_infinitive`, `p_gerund`, `p_participle` | de los infinitivos, gerundios y participios | formas verbales |
-| `p_enclitics`, `p_proclitics` | de las formas con pronombres enclíticos y de las que siguen a proclíticos | formas verbales |
-| `p_ser` | de `ser` | cópulas `ser` y `estar` |
-| `p_mente_adverbs` | de los adverbios en `-mente` | adverbios |
-| `p_diminutives` | de los diminutivos | sustantivos, adjetivos y adverbios |
+| `p_indicative`, `p_subjunctive`, `p_conditional`, `p_imperative` | del modo indicativo, subjuntivo, condicional e imperativo | formas personales (`finite_forms`) |
+| `p_infinitive`, `p_gerund`, `p_participle` | de los infinitivos, gerundios y participios | formas verbales (`verb_forms`) |
+| `p_enclitics`, `p_proclitics` | de las formas con pronombres enclíticos y de las que siguen a proclíticos | formas verbales (`verb_forms`) |
+| `p_ser` | de `ser` | cópulas `ser` y `estar` (`copulas`) |
+| `p_mente_adverbs` | de los adverbios en `-mente` | adverbios (`adverbs`) |
+| `p_diminutives` | de los diminutivos | sustantivos, adjetivos y adverbios (`nouns_adjectives_adverbs`) |
+
+La clave de la base de cada marcador está en `MORPHOLOGY_MARKERS_BASE` de `ests.constants`.
 
 Los cuatro primeros marcadores comparten la base de las formas personales y suman uno salvo que la anotación deje alguna forma personal sin modo o le dé varios. Los tres siguientes comparten la base de todas las formas verbales de verbos y auxiliares: un participio que la anotación etiqueta como adjetivo (`la casa pintada`) queda fuera de la base, los de los tiempos compuestos y la pasiva (`he leído`, `fue escrito`) quedan dentro.
 

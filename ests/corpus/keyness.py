@@ -20,7 +20,7 @@ from anyts.utils import fold_form, has_words
 
 from ..datasets.freq_dict import CORPUS_SIZE, WORD_PATTERN, FreqDict, lemma_key
 from ..exceptions import ParameterError
-from ..utils import _annotate_text, get_morph_analyzer
+from ..utils import _annotate_text, _get_morph_analyzer
 
 
 def keyness(
@@ -173,7 +173,7 @@ def _target_tags(texts: tuple[tuple[str, ...], ...]) -> dict[tuple[str, ...], tu
     """Parts of speech of the words of every text of a target by esMorph in the context of the
     text; the last target is kept, so the positive and the negative keywords of one target
     analyze it once"""
-    analyzer = get_morph_analyzer()
+    analyzer = _get_morph_analyzer()
     return {
         text: tuple(found[0].pos if found else "" for found in analyzer.analyze_sentence(text))
         for text in texts
