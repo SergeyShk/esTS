@@ -2202,8 +2202,8 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>entries</code></td>
-<td style="text-align: left;"><code>dict[str, Entry]</code></td>
-<td style="text-align: left;">Entradas por lema, con las categorías gramaticales unidas</td>
+<td style="text-align: left;"><code>Mapping[str, Entry]</code></td>
+<td style="text-align: left;">Entradas por lema, con las categorías gramaticales unidas, de solo lectura</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>min_ipm</code></td>
@@ -2212,8 +2212,8 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>word_ipm</code></td>
-<td style="text-align: left;"><code>dict[str, float]</code></td>
-<td style="text-align: left;">Frecuencias por la clave a la que llega una forma sin categoría gramatical: las filas de los nombres propios van a <code>lemma_key</code> de sus formas (<code>tomás</code> a <code>tomar</code>); la referencia de <a href="../../corpus/keyness/"><code>keyness</code></a></td>
+<td style="text-align: left;"><code>Mapping[str, float]</code></td>
+<td style="text-align: left;">Frecuencias por la clave a la que llega una forma sin categoría gramatical, de solo lectura: las filas de los nombres propios van a <code>lemma_key</code> de sus formas (<code>tomás</code> a <code>tomar</code>); la referencia de <a href="../../corpus/keyness/"><code>keyness</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -2380,9 +2380,9 @@ Entry(lemma='dios', pos=('PROPN', 'NOUN', 'ADJ'), ipm=444.46, range=40, dispersi
 <p>El diccionario describe la lengua escrita de los libros, buena parte de ellos académicos, y conserva lo que tienen los libros: las abreviaturas de las referencias son palabras frecuentes (<code>pp</code>, <code>cit</code>, <code>vol</code>), igual que las palabras inglesas de las bibliografías (<code>the</code>, <code>of</code>). Los textos se reconocen a partir de escaneos y se etiquetan automáticamente, así que quedan malas lecturas y errores de etiquetado, sobre todo entre los lemas raros. Una forma recibe el lema de esMorph para la categoría gramatical que le da Google, sin el contexto de su oración: <code>como</code> etiquetado como verbo es <code>comer</code>, si no, <code>como</code>, y una forma verbal de dos verbos va al primero de ellos (<code>fue</code> es <code>ser</code>, nunca <code>ir</code>).</p>
 </div>
 <h2 id="lemma_key">Clave de una palabra<a class="headerlink" href="#lemma_key" title="Permanent link">&para;</a></h2>
-<div class="signature highlight"><pre><span></span><code><span class="n">lemma_key</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">proper</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">lemma_key</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
 </code></pre></div>
-<p>La clave por la que se busca una palabra en el diccionario y con la que se construye el diccionario (<code>ests.datasets.freq_dict.lemma_key</code>): la palabra pasa a minúsculas, para que una palabra al principio de una oración encuentre su lema (<code>Miró</code> - <code>mirar</code>), y luego a su lema por <code>ests.utils.lemmatize</code> - el de esMorph, con la categoría gramatical de Universal Dependencies cuando se da (<code>vino</code> - <code>vino</code>, como verbo <code>venir</code>). Un verbo y un auxiliar toman el primer análisis de cualquiera de los dos (<code>fue</code> - <code>ser</code>), porque Google etiqueta ambos como verbos. Un nombre propio conserva su forma en minúsculas (<code>proper=True</code>): <code>Tomás</code> es <code>tomás</code>, no el verbo <code>tomar</code>. El diccionario se construye con los lemas de esMorph 0.4 y las categorías gramaticales de Google. Una palabra que no es una cadena lanza <code>SourceTypeError</code>.</p>
+<p>La clave por la que se busca una palabra en el diccionario y con la que se construye el diccionario (<code>ests.datasets.freq_dict.lemma_key</code>): la palabra pasa a minúsculas, para que una palabra al principio de una oración encuentre su lema (<code>Miró</code> - <code>mirar</code>), y luego a su lema por <code>ests.utils.lemmatize</code> - el de esMorph, con la categoría gramatical de Universal Dependencies cuando se da (<code>vino</code> - <code>vino</code>, como verbo <code>venir</code>). Un verbo y un auxiliar toman el primer análisis de cualquiera de los dos (<code>fue</code> - <code>ser</code>), porque Google etiqueta ambos como verbos. Un nombre propio conserva su forma en minúsculas (<code>pos="PROPN"</code>): <code>Tomás</code> es <code>tomás</code>, no el verbo <code>tomar</code>. El diccionario se construye con los lemas de esMorph 0.4 y las categorías gramaticales de Google. Una palabra que no es una cadena lanza <code>SourceTypeError</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2400,16 +2400,10 @@ Entry(lemma='dios', pos=('PROPN', 'NOUN', 'ADJ'), ipm=444.46, range=40, dispersi
 <td style="text-align: left;">Forma de la palabra en cualquier combinación de mayúsculas y minúsculas</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>proper</code></td>
-<td style="text-align: left;"><code>bool</code></td>
-<td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">La palabra es un nombre propio</td>
-</tr>
-<tr>
 <td style="text-align: left;"><code>pos</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;"><code>''</code></td>
-<td style="text-align: left;">Categoría gramatical de UD; sin ella, el primer análisis de esMorph</td>
+<td style="text-align: left;">Categoría gramatical de UD, <code>PROPN</code> para un nombre propio; sin ella, el primer análisis de esMorph</td>
 </tr>
 </tbody>
 </table>
@@ -2420,7 +2414,7 @@ Entry(lemma='dios', pos=('PROPN', 'NOUN', 'ADJ'), ipm=444.46, range=40, dispersi
 
 <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"Miró"</span><span class="p">),</span> <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"computadoras"</span><span class="p">),</span> <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"fue"</span><span class="p">)</span>
 <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"vino"</span><span class="p">),</span> <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"vino"</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s2">"VERB"</span><span class="p">)</span>
-<span class="n">lemma_key</span><span class="p">(</span><span class="s2">"Tomás"</span><span class="p">),</span> <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"Tomás"</span><span class="p">,</span> <span class="n">proper</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">lemma_key</span><span class="p">(</span><span class="s2">"Tomás"</span><span class="p">),</span> <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"Tomás"</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s2">"PROPN"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">

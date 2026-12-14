@@ -2356,7 +2356,7 @@ Indicative                    |    1
 <div class="metric-card">
 <h3 id="markers">Marcadores del español<a class="headerlink" href="#markers" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>get_markers()</code> · <code>print_markers()</code></p>
-<p>Las proporciones de las formas que marcan el registro de un texto español, cada una sobre su propia base (<code>MORPHOLOGY_MARKERS_DESC</code>), de modo que los marcadores de textos de distinta longitud pueden compararse directamente; un marcador cuya base está vacía - un texto sin verbos, sin cópula, sin adverbios - es <code>nan</code>. El subjuntivo marca la hipótesis y la subordinación, <code>estar</code> un estado frente a la propiedad de <code>ser</code>, los adverbios en <code>-mente</code> un registro formal y escrito, y los diminutivos el registro hablado y afectivo.</p>
+<p>Las proporciones de las formas que marcan el registro de un texto español, cada una sobre su propia base, de modo que los marcadores de textos de distinta longitud pueden compararse directamente; un marcador cuya base está vacía - un texto sin verbos, sin cópula, sin adverbios - es <code>nan</code>. El subjuntivo marca la hipótesis y la subordinación, <code>estar</code> un estado frente a la propiedad de <code>ser</code>, los adverbios en <code>-mente</code> un registro formal y escrito, y los diminutivos el registro hablado y afectivo.</p>
 <table>
 <thead>
 <tr>
@@ -2369,35 +2369,36 @@ Indicative                    |    1
 <tr>
 <td style="text-align: left;"><code>p_indicative</code>, <code>p_subjunctive</code>, <code>p_conditional</code>, <code>p_imperative</code></td>
 <td style="text-align: left;">del modo indicativo, subjuntivo, condicional e imperativo</td>
-<td style="text-align: left;">formas personales</td>
+<td style="text-align: left;">formas personales (<code>finite_forms</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>p_infinitive</code>, <code>p_gerund</code>, <code>p_participle</code></td>
 <td style="text-align: left;">de los infinitivos, gerundios y participios</td>
-<td style="text-align: left;">formas verbales</td>
+<td style="text-align: left;">formas verbales (<code>verb_forms</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>p_enclitics</code>, <code>p_proclitics</code></td>
 <td style="text-align: left;">de las formas con pronombres enclíticos y de las que siguen a proclíticos</td>
-<td style="text-align: left;">formas verbales</td>
+<td style="text-align: left;">formas verbales (<code>verb_forms</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>p_ser</code></td>
 <td style="text-align: left;">de <code>ser</code></td>
-<td style="text-align: left;">cópulas <code>ser</code> y <code>estar</code></td>
+<td style="text-align: left;">cópulas <code>ser</code> y <code>estar</code> (<code>copulas</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>p_mente_adverbs</code></td>
 <td style="text-align: left;">de los adverbios en <code>-mente</code></td>
-<td style="text-align: left;">adverbios</td>
+<td style="text-align: left;">adverbios (<code>adverbs</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>p_diminutives</code></td>
 <td style="text-align: left;">de los diminutivos</td>
-<td style="text-align: left;">sustantivos, adjetivos y adverbios</td>
+<td style="text-align: left;">sustantivos, adjetivos y adverbios (<code>nouns_adjectives_adverbs</code>)</td>
 </tr>
 </tbody>
 </table>
+<p>La clave de la base de cada marcador está en <code>MORPHOLOGY_MARKERS_BASE</code> de <code>ests.constants</code>.</p>
 <p>Los cuatro primeros marcadores comparten la base de las formas personales y suman uno salvo que la anotación deje alguna forma personal sin modo o le dé varios. Los tres siguientes comparten la base de todas las formas verbales de verbos y auxiliares: un participio que la anotación etiqueta como adjetivo (<code>la casa pintada</code>) queda fuera de la base, los de los tiempos compuestos y la pasiva (<code>he leído</code>, <code>fue escrito</code>) quedan dentro.</p>
 <p>Los pronombres clíticos (<code>ENCLITICS</code>) van tras el infinitivo, el gerundio y el imperativo (<code>dámelo</code>, <code>escribirle</code>, <code>diciéndole</code>) y ante las otras formas (<code>se lo dijo</code>, <code>me ha visto</code>), y la lengua literaria antigua los pone también tras una forma personal (<code>pasábanse</code>, <code>díjole</code>), así que <code>p_enclitics</code> mide ese registro y las órdenes de un diálogo. Una forma tiene enclíticos cuando su token reúne el verbo y sus pronombres (<code>dale</code>, <code>pasábanse</code>; <code>ests.morph_stats.has_enclitics</code>), y sigue a proclíticos cuando la palabra anterior es un pronombre clítico que es un token propio (<code>ests.morph_stats.has_proclitics</code>), así que en un tiempo compuesto los pronombres cuentan para el auxiliar (<code>se ha ido</code>). En el corpus de literatura las medianas de <code>p_enclitics</code> son el 8,9 % de las formas verbales en prosa, el 9,2 % en teatro, el 7,8 % en periodismo y el 4,3 % en verso, las de <code>p_proclitics</code> el 18,7 %, 20,5 %, 13,6 % y 13,1 %.</p>
 <p>La base de <code>p_ser</code> son solo los usos copulativos: <code>ser</code> ante un participio y <code>estar</code> ante un gerundio son los auxiliares de la pasiva y de la perífrasis progresiva (<code>fue escrito</code>, <code>es financiado</code>, <code>está cantando</code>) y quedan fuera, mientras que <code>es alta</code>, <code>está cansada</code> y <code>lo importante es que vengas</code> cuentan.</p>

@@ -2912,7 +2912,7 @@ c - a \cdot \frac{\textrm{Number of words}}{\textrm{Number of sentences}} - b \c
 </tbody>
 </table>
 <p>A <code>c_letters</code> that is not a mapping raises <code>SourceTypeError</code>.</p>
-<p>The variance divided by <code>n − 1</code> is the <em>cuasivarianza</em> of the authors; <code>ReadabilityStats</code> passes <code>BasicStats.c_letters</code>. The bands of the authors, <code>ests.constants.MU_SCALE</code>, are the scale of <code>describe_level</code> and <code>describe</code>:</p>
+<p>The variance divided by <code>n − 1</code> is the <em>cuasivarianza</em> of the authors; <code>ReadabilityStats</code> passes <code>BasicStats.c_letters</code>. The bands of the authors, <code>ests.constants.MU_LEVELS</code>, are the scale of <code>describe_level</code> and <code>describe</code>:</p>
 <table>
 <thead>
 <tr>
@@ -2953,7 +2953,7 @@ c - a \cdot \frac{\textrm{Number of words}}{\textrm{Number of sentences}} - b \c
 </table>
 <div class="signature highlight"><pre><span></span><code><span class="n">mu_to_level</span><span class="p">(</span><span class="n">mu_index</span><span class="p">)</span>
 </code></pre></div>
-<p>The band of the scale <code>MU_SCALE</code> for a value of Legibilidad µ.</p>
+<p>The band of the scale <code>MU_LEVELS</code> for a value of Legibilidad µ.</p>
 <table>
 <thead>
 <tr>
@@ -3713,14 +3713,14 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Number of polysyllabic words}}{\textrm{Numbe
 </tbody>
 </table>
 <p>A value that is not a finite number and a scale that is empty, not a list of pairs of a finite lower bound and a band or with bounds that do not descend raise <code>ParameterError</code>.</p>
-<p>The scales of esTS are <code>READING_EASE_SCALES</code> and <code>MU_SCALE</code> of <code>ests.constants</code>; LIX is read by the <code>LIX_LEVELS</code> of the core.</p>
+<p>The scales of esTS are <code>READING_EASE_SCALES</code> and <code>MU_LEVELS</code> of <code>ests.constants</code>; LIX is read by the <code>LIX_LEVELS</code> of the core.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">Code</label><label for="__tabbed_11_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MU_SCALE</span><span class="p">,</span> <span class="n">READING_EASE_SCALES</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MU_LEVELS</span><span class="p">,</span> <span class="n">READING_EASE_SCALES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.readability_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">scale_level</span>
 
-<span class="n">scale_level</span><span class="p">(</span><span class="mf">50.9</span><span class="p">,</span> <span class="n">MU_SCALE</span><span class="p">),</span> <span class="n">scale_level</span><span class="p">(</span><span class="mf">50.9</span><span class="p">,</span> <span class="n">READING_EASE_SCALES</span><span class="p">[</span><span class="s2">"fernandez_huerta"</span><span class="p">])</span>
+<span class="n">scale_level</span><span class="p">(</span><span class="mf">50.9</span><span class="p">,</span> <span class="n">MU_LEVELS</span><span class="p">),</span> <span class="n">scale_level</span><span class="p">(</span><span class="mf">50.9</span><span class="p">,</span> <span class="n">READING_EASE_SCALES</span><span class="p">[</span><span class="s2">"fernandez_huerta"</span><span class="p">])</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">

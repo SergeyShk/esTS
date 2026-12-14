@@ -2202,8 +2202,8 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>entries</code></td>
-<td style="text-align: left;"><code>dict[str, Entry]</code></td>
-<td style="text-align: left;">Entries by lemma, the parts of speech merged</td>
+<td style="text-align: left;"><code>Mapping[str, Entry]</code></td>
+<td style="text-align: left;">Entries by lemma, the parts of speech merged, read-only</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>min_ipm</code></td>
@@ -2212,8 +2212,8 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>word_ipm</code></td>
-<td style="text-align: left;"><code>dict[str, float]</code></td>
-<td style="text-align: left;">Frequencies by the key a word form reaches without a part of speech: the rows of the proper nouns go to <code>lemma_key</code> of their forms (<code>tomás</code> to <code>tomar</code>); the reference of <a href="../../corpus/keyness/"><code>keyness</code></a></td>
+<td style="text-align: left;"><code>Mapping[str, float]</code></td>
+<td style="text-align: left;">Frequencies by the key a word form reaches without a part of speech, read-only: the rows of the proper nouns go to <code>lemma_key</code> of their forms (<code>tomás</code> to <code>tomar</code>); the reference of <a href="../../corpus/keyness/"><code>keyness</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -2380,9 +2380,9 @@ Entry(lemma='dios', pos=('PROPN', 'NOUN', 'ADJ'), ipm=444.46, range=40, dispersi
 <p>The dictionary describes the written language of books, a good part of them scholarly, and keeps what the books have: the abbreviations of the references are frequent words (<code>pp</code>, <code>cit</code>, <code>vol</code>), and so are the English words of the bibliographies (<code>the</code>, <code>of</code>). The texts are recognized from scans and tagged automatically, so misreadings and tagging errors remain, mostly among the rare lemmas. A form gets the lemma of esMorph for the part of speech Google gives it, without the context of its sentence: <code>como</code> tagged as a verb is <code>comer</code>, otherwise <code>como</code>, and a verb form of two verbs goes to the first of them (<code>fue</code> is <code>ser</code>, never <code>ir</code>).</p>
 </div>
 <h2 id="lemma_key">Key of a word<a class="headerlink" href="#lemma_key" title="Permanent link">&para;</a></h2>
-<div class="signature highlight"><pre><span></span><code><span class="n">lemma_key</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">proper</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">lemma_key</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
 </code></pre></div>
-<p>The key by which a word is looked up in the dictionary, and by which the dictionary is built (<code>ests.datasets.freq_dict.lemma_key</code>): the word goes to lower case, so that a word at the start of a sentence finds its lemma (<code>Miró</code> - <code>mirar</code>), and then to its lemma by <code>ests.utils.lemmatize</code> - of esMorph, with the part of speech of Universal Dependencies when it is given (<code>vino</code> - <code>vino</code>, as a verb <code>venir</code>). A verb and an auxiliary take the first analysis of either (<code>fue</code> - <code>ser</code>), as Google tags both as verbs. A proper noun keeps its form in lower case (<code>proper=True</code>): <code>Tomás</code> is <code>tomás</code>, not the verb <code>tomar</code>. The dictionary is built with the lemmas of esMorph 0.4 and the parts of speech of Google. A word that is not a string raises <code>SourceTypeError</code>.</p>
+<p>The key by which a word is looked up in the dictionary, and by which the dictionary is built (<code>ests.datasets.freq_dict.lemma_key</code>): the word goes to lower case, so that a word at the start of a sentence finds its lemma (<code>Miró</code> - <code>mirar</code>), and then to its lemma by <code>ests.utils.lemmatize</code> - of esMorph, with the part of speech of Universal Dependencies when it is given (<code>vino</code> - <code>vino</code>, as a verb <code>venir</code>). A verb and an auxiliary take the first analysis of either (<code>fue</code> - <code>ser</code>), as Google tags both as verbs. A proper noun keeps its form in lower case (<code>pos="PROPN"</code>): <code>Tomás</code> is <code>tomás</code>, not the verb <code>tomar</code>. The dictionary is built with the lemmas of esMorph 0.4 and the parts of speech of Google. A word that is not a string raises <code>SourceTypeError</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2400,16 +2400,10 @@ Entry(lemma='dios', pos=('PROPN', 'NOUN', 'ADJ'), ipm=444.46, range=40, dispersi
 <td style="text-align: left;">Word form in any case</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>proper</code></td>
-<td style="text-align: left;"><code>bool</code></td>
-<td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">The word is a proper noun</td>
-</tr>
-<tr>
 <td style="text-align: left;"><code>pos</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;"><code>''</code></td>
-<td style="text-align: left;">Part of speech of UD; without it the first analysis of esMorph</td>
+<td style="text-align: left;">Part of speech of UD, <code>PROPN</code> for a proper noun; without it the first analysis of esMorph</td>
 </tr>
 </tbody>
 </table>
@@ -2420,7 +2414,7 @@ Entry(lemma='dios', pos=('PROPN', 'NOUN', 'ADJ'), ipm=444.46, range=40, dispersi
 
 <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"Miró"</span><span class="p">),</span> <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"computadoras"</span><span class="p">),</span> <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"fue"</span><span class="p">)</span>
 <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"vino"</span><span class="p">),</span> <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"vino"</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s2">"VERB"</span><span class="p">)</span>
-<span class="n">lemma_key</span><span class="p">(</span><span class="s2">"Tomás"</span><span class="p">),</span> <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"Tomás"</span><span class="p">,</span> <span class="n">proper</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">lemma_key</span><span class="p">(</span><span class="s2">"Tomás"</span><span class="p">),</span> <span class="n">lemma_key</span><span class="p">(</span><span class="s2">"Tomás"</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s2">"PROPN"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">

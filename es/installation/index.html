@@ -662,6 +662,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibilidad
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2095,6 +2106,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibilidad
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2145,6 +2167,8 @@ uv<span class="w"> </span>sync<span class="w"> </span>--all-groups
 <p>El <a href="../datasets/spanishliterature/">corpus de literatura</a>, los <a href="../datasets/spanishsonnets/">sonetos</a> y el <a href="../datasets/freqdict/">diccionario de frecuencias</a> se descargan una vez con su método <code>download()</code>; las estadísticas de <a href="../stats/lexical_stats/"><code>LexicalStats</code></a> según el diccionario y <a href="../corpus/keyness/"><code>keyness</code></a> frente a él necesitan <code>FreqDict().download()</code> o el comando <a href="../cli/"><code>ests download</code></a>. Los archivos van al directorio <code>ests_data</code> junto al paquete instalado (<code>ests.constants.DEFAULT_DATA_DIR</code>), <code>dicts</code> para el diccionario y <code>texts</code> para el corpus y los sonetos. Donde ese directorio no se puede escribir, pase otro en <code>data_dir</code> (<code>FreqDict(data_dir="...")</code>) o defina la variable de entorno <code>ESTS_DATA_DIR</code> antes de importar el paquete:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ESTS_DATA_DIR</span><span class="o">=</span>~/ests_data
 </code></pre></div>
+<h2 id="compatibility">Compatibilidad<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h2>
+<p>Las versiones de esTS siguen el <a href="https://semver.org/lang/es/">versionado semántico</a> con las reglas del núcleo anyTS (<a href="https://sergeyshk.github.io/anyTS/versions/">Versions and compatibility</a>). Una versión menor no rompe lo que describen las páginas de esta documentación: los nombres, los parámetros y los valores de las opciones, las claves de las estadísticas, las clases de las excepciones, los registros del comando <code>ests</code> en JSON y sus columnas en CSV. Los números de una estadística pueden moverse con una regla corregida o una nueva versión de anyTS, esMorph, esSyntax o anySeg; las notas de la versión nombran esos cambios. Los nombres que no están en las páginas y los textos de las descripciones no son API. El orden y el número de los registros de un conjunto de datos pueden cambiar, un registro del corpus y de los sonetos se identifica por su campo <code>id</code>; el directorio de datos por defecto no cambia.</p>
 
 
 

@@ -2915,7 +2915,7 @@ c - a \cdot \frac{\textrm{Número de palabras}}{\textrm{Número de oraciones}} -
 </tbody>
 </table>
 <p>Un <code>c_letters</code> que no es un mapeo lanza <code>SourceTypeError</code>.</p>
-<p>La varianza dividida por <code>n − 1</code> es la <em>cuasivarianza</em> de los autores; <code>ReadabilityStats</code> pasa <code>BasicStats.c_letters</code>. Los niveles de los autores, <code>ests.constants.MU_SCALE</code>, son la escala de <code>describe_level</code> y <code>describe</code>:</p>
+<p>La varianza dividida por <code>n − 1</code> es la <em>cuasivarianza</em> de los autores; <code>ReadabilityStats</code> pasa <code>BasicStats.c_letters</code>. Los niveles de los autores, <code>ests.constants.MU_LEVELS</code>, son la escala de <code>describe_level</code> y <code>describe</code>:</p>
 <table>
 <thead>
 <tr>
@@ -2956,7 +2956,7 @@ c - a \cdot \frac{\textrm{Número de palabras}}{\textrm{Número de oraciones}} -
 </table>
 <div class="signature highlight"><pre><span></span><code><span class="n">mu_to_level</span><span class="p">(</span><span class="n">mu_index</span><span class="p">)</span>
 </code></pre></div>
-<p>El nivel de la escala <code>MU_SCALE</code> para un valor de la Legibilidad µ.</p>
+<p>El nivel de la escala <code>MU_LEVELS</code> para un valor de la Legibilidad µ.</p>
 <table>
 <thead>
 <tr>
@@ -3729,14 +3729,14 @@ a \cdot \sqrt{b \cdot \frac{\textrm{Número de palabras polisílabas}}{\textrm{N
 </tbody>
 </table>
 <p>Un valor que no es un número finito y una escala vacía, que no es una lista de pares de un límite inferior finito y un nivel o con límites que no descienden lanzan <code>ParameterError</code>.</p>
-<p>Las escalas de esTS son <code>READING_EASE_SCALES</code> y <code>MU_SCALE</code> de <code>ests.constants</code>; LIX se lee con los <code>LIX_LEVELS</code> del núcleo.</p>
+<p>Las escalas de esTS son <code>READING_EASE_SCALES</code> y <code>MU_LEVELS</code> de <code>ests.constants</code>; LIX se lee con los <code>LIX_LEVELS</code> del núcleo.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">Código</label><label for="__tabbed_11_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MU_SCALE</span><span class="p">,</span> <span class="n">READING_EASE_SCALES</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ests.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MU_LEVELS</span><span class="p">,</span> <span class="n">READING_EASE_SCALES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ests.readability_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">scale_level</span>
 
-<span class="n">scale_level</span><span class="p">(</span><span class="mf">50.9</span><span class="p">,</span> <span class="n">MU_SCALE</span><span class="p">),</span> <span class="n">scale_level</span><span class="p">(</span><span class="mf">50.9</span><span class="p">,</span> <span class="n">READING_EASE_SCALES</span><span class="p">[</span><span class="s2">"fernandez_huerta"</span><span class="p">])</span>
+<span class="n">scale_level</span><span class="p">(</span><span class="mf">50.9</span><span class="p">,</span> <span class="n">MU_LEVELS</span><span class="p">),</span> <span class="n">scale_level</span><span class="p">(</span><span class="mf">50.9</span><span class="p">,</span> <span class="n">READING_EASE_SCALES</span><span class="p">[</span><span class="s2">"fernandez_huerta"</span><span class="p">])</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">

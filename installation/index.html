@@ -662,6 +662,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2095,6 +2106,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2145,6 +2167,8 @@ uv<span class="w"> </span>sync<span class="w"> </span>--all-groups
 <p>The <a href="../datasets/spanishliterature/">corpus of literature</a>, the <a href="../datasets/spanishsonnets/">sonnets</a> and the <a href="../datasets/freqdict/">frequency dictionary</a> are downloaded once by their <code>download()</code> method; the statistics of <a href="../stats/lexical_stats/"><code>LexicalStats</code></a> by the dictionary and <a href="../corpus/keyness/"><code>keyness</code></a> against it need <code>FreqDict().download()</code> or the command <a href="../cli/"><code>ests download</code></a>. The archives go to the directory <code>ests_data</code> next to the installed package (<code>ests.constants.DEFAULT_DATA_DIR</code>), <code>dicts</code> for the dictionary and <code>texts</code> for the corpus and the sonnets. Where that directory cannot be written, pass another one in <code>data_dir</code> (<code>FreqDict(data_dir="...")</code>) or set the environment variable <code>ESTS_DATA_DIR</code> before the package is imported:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ESTS_DATA_DIR</span><span class="o">=</span>~/ests_data
 </code></pre></div>
+<h2 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h2>
+<p>esTS versions follow <a href="https://semver.org/">semantic versioning</a> by the rules of the anyTS core (<a href="https://sergeyshk.github.io/anyTS/versions/">Versions and compatibility</a>). A minor version does not break what the pages of this documentation describe: the names, the parameters and the values of the options, the keys of the statistics, the classes of the exceptions, the records of the <code>ests</code> command in JSON and its columns in CSV. The numbers of a statistic may shift with a corrected rule or a new version of anyTS, esMorph, esSyntax or anySeg - the release notes name such shifts. Names that are not on the pages and the texts of the descriptions are not API. The order and the number of the records of a dataset may change, a record of the corpus and of the sonnets is identified by its <code>id</code> field; the default data directory does not change.</p>
 
 
 
