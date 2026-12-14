@@ -24,13 +24,13 @@ esTS and pyphen divide 12% of the 427 thousand words of the windows differently 
 
 ## Speed
 
-One pass over the 856 windows (2.5 million characters) on an Apple M3 Pro with Python 3.11; for textacy it includes the spaCy parse, without which its formulas are not computed. The table gives the median of three runs, which differ by up to 25%.
+One pass over the 856 windows (2.5 million characters) on an Apple M3 Pro with Python 3.11; for textacy it includes the spaCy parse, without which its formulas are not computed. The table gives the median of three runs, which differ by up to 10%.
 
 | Library | Time, s | Thousand characters per second |
 | :------ | :------ | :----------------------------- |
-| esTS | 1.1 | 2229 |
-| textstat | 1.1 | 2318 |
-| textacy | 35.6 | 70 |
+| esTS | 1.1 | 2254 |
+| textstat | 1.1 | 2280 |
+| textacy | 34.7 | 72 |
 
 ## Reproduction
 

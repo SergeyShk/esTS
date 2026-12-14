@@ -24,13 +24,13 @@ esTS y pyphen dividen de otro modo el 12 % de las 427 mil palabras de las ventan
 
 ## Velocidad
 
-Una pasada por las 856 ventanas (2,5 millones de caracteres) en un Apple M3 Pro con Python 3.11; para textacy incluye el análisis de spaCy, sin el cual sus fórmulas no se calculan. La tabla da la mediana de tres ejecuciones, que difieren hasta en un 25 %.
+Una pasada por las 856 ventanas (2,5 millones de caracteres) en un Apple M3 Pro con Python 3.11; para textacy incluye el análisis de spaCy, sin el cual sus fórmulas no se calculan. La tabla da la mediana de tres ejecuciones, que difieren hasta en un 10 %.
 
 | Biblioteca | Tiempo, s | Miles de caracteres por segundo |
 | :--------- | :-------- | :------------------------------ |
-| esTS | 1,1 | 2229 |
-| textstat | 1,1 | 2318 |
-| textacy | 35,6 | 70 |
+| esTS | 1,1 | 2254 |
+| textstat | 1,1 | 2280 |
+| textacy | 34,7 | 72 |
 
 ## Reproducción
 
