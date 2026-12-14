@@ -116,9 +116,9 @@ On 856 windows of the prose of [`SpanishLiterature`](https://sergeyshk.github.io
 
 | Library | Szigriszt-Pazos: Spearman's ρ with esTS | Median difference from esTS | Thousand characters per second |
 | :------ | :-------------------------------------- | :-------------------------- | :----------------------------- |
-| esTS | - | - | 2229 |
-| textstat | 0.96 | +6.9 | 2318 |
-| textacy | 0.92 | +4.6 | 70 |
+| esTS | - | - | 2254 |
+| textstat | 0.96 | +6.9 | 2280 |
+| textacy | 0.92 | +4.6 | 72 |
 
 The other formulas, the method and the run are on the [comparison](https://sergeyshk.github.io/esTS/benchmark/) page.
 
