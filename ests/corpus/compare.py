@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 from anyts.corpus.compare import (
     COMPARISON_COLUMNS as COMPARISON_COLUMNS,
+    WINDOW_UNSTABLE_DIVERSITY as WINDOW_UNSTABLE_DIVERSITY,
     bootstrap_median_diff as bootstrap_median_diff,
     calc_cliff_delta as calc_cliff_delta,
     calc_cohen_d as calc_cohen_d,
@@ -38,9 +39,10 @@ from ..utils import (
 )
 
 Features = Callable[[str], Mapping[str, float]]
-# Measures of lexical diversity unstable on a window of a thousand words: Orlov's Z, and
-# MA-MTLD and MTLD-W average a few completed factors
-WINDOW_UNSTABLE_DIVERSITY = frozenset({"orlov_z", "mamtld", "mtldw"})
+# Core features and the unmarked value of a two-valued feature, the complement of the other
+REDUNDANT_FEATURES = anyts.corpus.compare.REDUNDANT_FEATURES | frozenset(
+    {"morph_definite_Def", "morph_gender_Masc", "morph_number_Sing"}
+)
 
 
 def split_windows(
@@ -126,8 +128,8 @@ def text_features(text: str, *, syntax: bool = True) -> dict[str, float]:
         features of a single value (polarity, polite, poss, reflex) are shares
         of all the words, the other features shares of the words that carry
         them; a value of several values (Case=Acc,Nom of usted) is shared equally
-        among its parts.
-        The shares of spaces, letters and marks count the characters as they
+        among its parts. The features that repeat others are left out
+        (REDUNDANT_FEATURES). The shares of spaces, letters and marks count the characters as they
         are: in a corpus from different editions collapse the whitespace beforehand
 
     Arguments:
@@ -176,10 +178,9 @@ def text_features(text: str, *, syntax: bool = True) -> dict[str, float]:
         text, sents_extractor=sents, words_extractor=words, normalize=True, filter_nums=True
     )
     for key, score in ReadabilityStats(unnumbered).get_stats().items():
-        if key != "reading_time":
-            features[f"readability_{key}"] = float(score)
+        features[f"readability_{key}"] = float(score)
     for key, score in DiversityStats(text, words_extractor=words).get_stats().items():
-        if key not in WINDOW_UNSTABLE_DIVERSITY:
+        if f"diversity_{key}" not in WINDOW_UNSTABLE_DIVERSITY:
             features[f"diversity_{key}"] = float(score)
     document = parse_document(text) if syntax else _annotate_text(text)
     features.update(_morph_features(MorphStats(document)))
@@ -200,7 +201,7 @@ def text_features(text: str, *, syntax: bool = True) -> dict[str, float]:
             (f"syntax_{key}", float(value))
             for key, value in SyntaxStats(document).get_stats().items()
         )
-    return features
+    return {key: value for key, value in features.items() if key not in REDUNDANT_FEATURES}
 
 
 def _morph_features(morph: MorphStats) -> dict[str, float]:

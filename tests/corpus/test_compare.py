@@ -12,7 +12,7 @@ from ests.corpus import (
     split_windows,
     text_features,
 )
-from ests.corpus.compare import COMPARISON_COLUMNS
+from ests.corpus.compare import COMPARISON_COLUMNS, REDUNDANT_FEATURES
 from ests.exceptions import ParameterError, SourceError, SourceTypeError
 from ests.morph_stats import FINITE_MOODS
 from ests.utils import iter_text_sents, parse_document
@@ -131,7 +131,7 @@ def test_text_features():
     features = text_features(text, syntax=False)
     prefixes = {key.split("_", 1)[0] for key in features}
     assert prefixes == {"basic", "readability", "diversity", "morph", "sents", "punct", "cohesion"}
-    assert len(features) == 165
+    assert len(features) == 154
     # The cohesion but the overlaps between paragraphs, which the windows cut
     assert sum(1 for key in features if key.startswith("cohesion_")) == 30
     assert not any(key.endswith("_para") for key in features)
@@ -141,16 +141,23 @@ def test_text_features():
     assert features["morph_pos_INTJ"] == 0.0
     assert features["morph_mood_Sub"] == 0.0
     assert isnan(text_features("El gato, el perro, la casa.")["morph_tense_Past"])
-    n_values = sum(len(desc["values"]) for desc in MORPHOLOGY_STATS_DESC.values())
-    # The markers of the moods repeat the shares of mood
-    markers = set(MORPHOLOGY_MARKERS_DESC) - set(FINITE_MOODS)
-    assert {key for key in features if key.startswith("morph_p_")} == {
-        f"morph_{marker}" for marker in markers
+    values = {
+        f"morph_{name}_{value}"
+        for name, desc in MORPHOLOGY_STATS_DESC.items()
+        for value in desc["values"]
     }
-    assert sum(1 for key in features if key.startswith("morph_")) == n_values + len(markers)
-    assert features["morph_number_Sing"] + features["morph_number_Plur"] == pytest.approx(1.0)
+    # The markers of the moods repeat the shares of mood
+    markers = {f"morph_{marker}" for marker in set(MORPHOLOGY_MARKERS_DESC) - set(FINITE_MOODS)}
+    assert {key for key in features if key.startswith("morph_")} == (
+        values | markers
+    ) - REDUNDANT_FEATURES
     # Features that only follow the size of the window or repeat another one are left out
-    for repeated in ("readability_reading_time", "basic_p_unique_words", "basic_words_per_sent"):
+    for repeated in (
+        "readability_reading_time",
+        "basic_p_unique_words",
+        "basic_words_per_sent",
+        "morph_number_Sing",
+    ):
         assert repeated not in features
     assert features["punct_period"] == pytest.approx(4 / 28 * 1000)
     assert isnan(features["punct_inverted_share"])
@@ -176,7 +183,7 @@ def test_text_features_syntax():
     syntax = {key for key in features if key.startswith("syntax_")}
     assert syntax == {f"syntax_{key}" for key in SYNTAX_STATS_DESC}
     assert set(features) - set(plain) == syntax
-    assert len(features) == 210
+    assert len(features) == 199
     assert {key: features[key] for key in plain} == pytest.approx(plain, nan_ok=True)
     assert text_features("El gato es negro y está en casa.")["morph_p_ser"] == 0.5
 

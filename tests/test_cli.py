@@ -34,6 +34,11 @@ def text_file(tmp_path):
     return str(path)
 
 
+def by_source(out: str) -> dict:
+    """Statistics of the JSON records of the command by source"""
+    return {record["source"]: record["stats"] for record in json.loads(out)}
+
+
 def finite(stats):
     return {
         key: None if isinstance(value, float) and value != value else value
@@ -44,7 +49,7 @@ def finite(stats):
 def test_json_is_the_flat_statistics(capsys, text_file, dictionary):
     """JSON is get_stats(flat=True) of every default class on the document of the text, nan null"""
     assert Command().run(["stats", "-f", "json", text_file]) == 0
-    found = json.loads(capsys.readouterr().out)[text_file]
+    found = by_source(capsys.readouterr().out)[text_file]
     assert list(found) == list(STATS_CLASSES)
     for name, cls in STATS_CLASSES.items():
         assert found[name] == finite(cls(_annotate_text(TEXT)).get_stats(flat=True)), name
@@ -64,12 +69,12 @@ def test_default_classes(capsys):
 def test_parts(capsys, text_file, dictionary):
     """Parts without --stats: the default classes that count them; verse by name"""
     assert Command().run(["stats", "-p", "sentences", "-f", "json", text_file]) == 0
-    found = json.loads(capsys.readouterr().out)[text_file]
+    found = by_source(capsys.readouterr().out)[text_file]
     assert list(found) == [name for name in STATS_CLASSES if name not in {"diversity", "cohesion"}]
     assert [record["n_words"] for record in found["basic"]] == [6, 6, 6, 3]
     argv = ["stats", "-p", "paragraphs", "-f", "json", "-s", "verse", text_file]
     assert Command().run(argv) == 0
-    stanzas = json.loads(capsys.readouterr().out)[text_file]["verse"]
+    stanzas = by_source(capsys.readouterr().out)[text_file]["verse"]
     assert [record["n_lines"] for record in stanzas] == [1, 1]
 
 
@@ -98,7 +103,7 @@ def test_missing_dictionary(capsys, text_file, tmp_path, monkeypatch):
     monkeypatch.setattr(FreqDict.__init__, "__kwdefaults__", {"data_dir": tmp_path})
     assert Command().run(["stats", "-s", "basic,lexical", "-f", "json", text_file]) == 1
     out, err = capsys.readouterr()
-    assert list(json.loads(out)[text_file]) == ["basic"]
+    assert list(by_source(out)[text_file]) == ["basic"]
     assert "lexical: The dataset freq_dict is not found" in err
     assert "ests download freq_dict" in err
 

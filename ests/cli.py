@@ -41,7 +41,7 @@ class Command(anyts.cli.Command):
         >>> path = pathlib.Path(tempfile.mkdtemp()) / "gato.txt"
         >>> _ = path.write_text("El gato duerme en la ventana.", encoding="utf-8")
         >>> Command().run(["stats", "-s", "basic", "-f", "json", str(path)])  # doctest: +ELLIPSIS
-        {"...gato.txt": {"basic": {"c_letters_2": 3, ..., "n_words": 6, ...}}}
+        [{"source": "...gato.txt", "stats": {"basic": {"c_letters_2": 3, ..., "n_words": 6, ...}}}]
         0
     """
 

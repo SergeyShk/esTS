@@ -80,7 +80,7 @@ Galdós against Unamuno, three novels each from the [corpus of literature](../da
 
 Galdós has the richer vocabulary: the measures built on the number of distinct words - TTR and its transformations, MATTR, MTLD, the hapaxes - tell the authors apart with a delta near or above 0.9, while Yule's K, which weighs the frequent words, gives a medium effect (0.35), so the difference lies mostly in the rare vocabulary. His words and sentences are longer, with nearly twice as many gerunds among the verb forms. Unamuno writes in dialogue: two and a half times as many dashes and exclamation marks per 1000 words, and more negations. The cohesion tells them apart as well (`result.filter(like="cohesion_", axis=0)`): per 1000 words Unamuno opens more than three times as many sentences with a connector (`cohesion_connectors_inter`, 19 against 6) - about 2.3 times as many per sentence, his sentences being shorter - and he repeats more of the content words of a sentence in the next two (0.128 against 0.074). Part of the cohesion follows the length of the sentences: Spearman's ρ with `sents_mean` over the windows is 0.75 for Galdós and 0.71 for Unamuno for `cohesion_content_overlap_all`, the binary overlap of all the pairs of sentences, and -0.49 and -0.59 for the connectors opening a sentence, while the share of the content words repeated in the next two sentences is hardly tied to it (-0.08 and -0.16).
 
-The p-values take the 272 windows of six novels for independent (see the [warning](#statistics) below), and by the same test two novels of Galdós, *Marianela* and *Misericordia*, differ in 68 of the 210 features. The interval of the difference of the medians resamples whole novels and is the safer guide: for the length of a sentence it spans 3.3 to 6.7 words, where the windows alone would give 4.1 to 6.2.
+The p-values take the 272 windows of six novels for independent (see the [warning](#statistics) below), and by the same test two novels of Galdós, *Marianela* and *Misericordia*, differ in 65 of the 199 features. The interval of the difference of the medians resamples whole novels and is the safer guide: for the length of a sentence it spans 3.3 to 6.7 words, where the windows alone would give 4.1 to 6.2.
 
 ## Parameters
 
@@ -106,20 +106,20 @@ Raises:
 text_features(text, *, syntax=True)
 ```
 
-Returns 210 features of a text prefixed by their source, 165 with `syntax=False`; an undefined feature is `nan`.
+Returns 199 features of a text prefixed by their source, 154 with `syntax=False`; an undefined feature is `nan`.
 
 | Prefix | Features | Source |
 | :----- | :------- | :----- |
 | `basic_` | shares of long, complex, simple, mono- and polysyllabic words, of letters, spaces and punctuation marks; letters and syllables per word | [`BasicStats`](../stats/basic_stats.md) |
 | `readability_` | every readability formula and the consensus grade, without the numbers among the words (`filter_nums`) | [`ReadabilityStats`](../stats/readability_stats.md) |
 | `diversity_` | every measure of lexical diversity but those unstable on a window of a thousand words, `WINDOW_UNSTABLE_DIVERSITY` of `ests.corpus.compare`: Orlov's Z, and MA-MTLD and MTLD-W, which average a few completed factors | [`DiversityStats`](../stats/diversity_stats.md) |
-| `morph_` | shares of the values of every morphological feature (`morph_pos_NOUN`, `morph_mood_Sub`, `morph_polarity_Neg`) and the markers of Spanish (`morph_p_gerund`, `morph_p_mente_adverbs`) | [`MorphStats`](../stats/morph_stats.md) |
+| `morph_` | shares of the values of every morphological feature (`morph_pos_NOUN`, `morph_mood_Sub`, `morph_polarity_Neg`; of a feature of two values only the marked one, `morph_number_Plur`) and the markers of Spanish (`morph_p_gerund`, `morph_p_mente_adverbs`) | [`MorphStats`](../stats/morph_stats.md) |
 | `sents_` | mean length of a sentence in words, standard deviation, coefficient of variation, autocorrelation of neighbouring lengths ([`sentence_rhythm`](#sentence_rhythm)) - the rhythm of the text | [`SentsExtractor`](../extractors/sentences.md) |
 | `punct_` | frequencies of the punctuation marks by type per 1000 words and the share of the inverted marks | [`punctuation_profile`](../stats/basic_stats.md#punctuation) |
 | `cohesion_` | overlaps of the nouns, arguments and content words of the sentences, givenness, temporal cohesion and the densities of the connectors by class, kind and place, but the overlaps between paragraphs, which the windows cut | [`CohesionStats`](../stats/cohesion_stats.md) |
 | `syntax_` | every syntactic statistic, unless `syntax=False` | [`SyntaxStats`](../stats/syntax_stats.md) |
 
-Left out are the reading time, which only follows the number of words in a window, and the features that repeat others: the share of unique words of `BasicStats`, which repeats `diversity_ttr`, its words per sentence, which repeat `sents_mean`, and the markers of the moods of `get_markers`, which repeat `morph_mood_*`.
+Left out are the reading time, which only follows the number of words in a window, and the features that repeat others (`REDUNDANT_FEATURES` of `ests.corpus.compare`): the measures of diversity that order the windows as another one does, the share of the symbols, the unmarked value of a feature of two values, the share of unique words of `BasicStats`, which repeats `diversity_ttr`, its words per sentence, which repeat `sents_mean`, and the markers of the moods of `get_markers`, which repeat `morph_mood_*`.
 
 The parts of speech and the features of a single value - polarity, polite, poss, reflex - are shares of all the words (`morph_polarity_Neg` is the share of the negations), the other features shares of the words that carry them (`morph_mood_Sub` is the subjunctive among the moods). A value that does not occur in a window gives 0, a feature absent from the window altogether (no verbs - no tense) gives `nan`. A value of several values (`Case=Acc,Nom` of *usted*) is shared equally among its parts, so the shares of a feature still sum to one.
 
