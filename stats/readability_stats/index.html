@@ -2551,7 +2551,7 @@ Reading time (min)                    |   0.04
 </div>
 </div>
 <h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
-<p>A formula is computed by the function of its card on the counts of <code>bs</code>. The reading ease takes its coefficients from <code>coefficients</code>, set by the preset; the formulas of Gutiérrez de Polini, Crawford and SOL are computed with the coefficients of their functions, and <code>coefficients</code> does not affect them. A formula of counts gives <code>nan</code> when the number of words or of sentences it divides by is zero. The formulas of other languages, with their own coefficients and no calibration for Spanish, are computed by the <a href="../unadapted_readability_stats/"><code>UnadaptedReadabilityStats</code></a> class.</p>
+<p>A formula is computed by the function of its card on the counts of <code>bs</code>. The reading ease takes its coefficients from <code>coefficients</code>, set by the preset; the formulas of Gutiérrez de Polini, Crawford and SOL are computed with the coefficients of their functions, and <code>coefficients</code> does not affect them. A formula of counts gives <code>nan</code> when the number of words or of sentences it divides by is zero, and a count that is not an integer or is negative raises <code>ParameterError</code>. The formulas of other languages, with their own coefficients and no calibration for Spanish, are computed by the <a href="../unadapted_readability_stats/"><code>UnadaptedReadabilityStats</code></a> class.</p>
 <table>
 <thead>
 <tr>
@@ -3039,10 +3039,6 @@ b + a \cdot S
 </tr>
 </tbody>
 </table>
-<p>Raises:</p>
-<ul>
-<li><code>ParameterError</code> - a number of words or sentences that is not a non-negative integer.</li>
-</ul>
 <div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Code</label><label for="__tabbed_7_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3062,7 +3058,7 @@ b + a \cdot S
 <div class="metric-card">
 <h3 id="lix">LIX readability index<a class="headerlink" href="#lix" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>lix</code> · Björnsson, 1968</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_lix</span><span class="p">(</span><span class="n">n_long_words</span><span class="p">,</span> <span class="n">n_words</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_lix</span><span class="p">(</span><span class="n">n_long_words</span><span class="p">,</span> <span class="n">n_words</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The mean sentence length plus the percentage of long words, the words of more than six letters; there are no coefficients to fit. The values read as text types:</p>
 <table>
@@ -3126,6 +3122,12 @@ b + a \cdot S
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Number of sentences</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
+</tr>
 </tbody>
 </table>
 <p>These bands, <code>anyts.constants.LIX_LEVELS</code> with English labels, are the scale of <code>describe_level</code> and <code>describe</code>; its last band is open above.</p>
@@ -3133,7 +3135,7 @@ b + a \cdot S
 <div class="metric-card">
 <h3 id="rix">RIX readability index<a class="headerlink" href="#rix" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>rix</code> · Anderson, 1983</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_rix</span><span class="p">(</span><span class="n">n_long_words</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_rix</span><span class="p">(</span><span class="n">n_long_words</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The long words, of more than six letters, per sentence; there are no coefficients to fit. The values read as grades:</p>
 <table>
@@ -3222,6 +3224,12 @@ b + a \cdot S
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Number of sentences</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
 </tr>
 </tbody>
 </table>
@@ -3479,7 +3487,6 @@ b + a \cdot S
 <div class="arithmatex">\[
 a \cdot \sqrt{b \cdot \frac{\textrm{Number of polysyllabic words}}{\textrm{Number of sentences}}} + c
 \]</div>
-<p>A number of words or sentences that is not a non-negative integer raises <code>ParameterError</code>.</p>
 <p>The index is fitted on English and stays outside <code>get_stats</code>; for Spanish it is the input of the <a href="#sol_grade">SOL grade</a>. <code>ReadabilityStats</code> passes the number of words of three or more syllables.</p>
 <table>
 <thead>

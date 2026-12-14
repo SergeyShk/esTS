@@ -2077,7 +2077,7 @@ ests<span class="w"> </span>report<span class="w"> </span>texto.txt<span class="
 </code></pre></div>
 <p><img alt="El comando ests en una terminal" src="../../img/cli.gif" /></p>
 <h2 id="Command">Comando<a class="headerlink" href="#Command" title="Permanent link">&para;</a></h2>
-<!-- core: cli.md:Command 13fc77a -->
+<!-- core: cli.md:Command 421f308 -->
 <div class="signature highlight"><pre><span></span><code><span class="n">Command</span><span class="p">()</span>
 </code></pre></div>
 <p>La línea de comandos de las estadísticas de una biblioteca de un idioma. Su comando <code>stats</code> lee textos de ficheros, o de la entrada estándar sin ellos o para <code>-</code>, analiza cada texto una vez (<code>parse</code>) e imprime las estadísticas de las clases de <code>stats_classes</code>:</p>
@@ -2098,7 +2098,7 @@ ests<span class="w"> </span>report<span class="w"> </span>texto.txt<span class="
 <tr>
 <td style="text-align: left;"><code>-s</code>, <code>--stats</code></td>
 <td style="text-align: left;">las clases de <code>default_stats</code></td>
-<td style="text-align: left;">Clases de estadísticas, por nombre y separadas por comas; con <code>-p</code>, por defecto las de <code>default_stats</code> que cuentan esas partes</td>
+<td style="text-align: left;">Clases de estadísticas, por nombre y separadas por comas, y la opción repetida añade otras; con <code>-p</code>, por defecto las de <code>default_stats</code> que cuentan esas partes</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>-p</code>, <code>--parts</code></td>
@@ -2108,7 +2108,7 @@ ests<span class="w"> </span>report<span class="w"> </span>texto.txt<span class="
 <tr>
 <td style="text-align: left;"><code>-f</code>, <code>--format</code></td>
 <td style="text-align: left;"><code>table</code></td>
-<td style="text-align: left;"><code>table</code> - la tabla de <code>print_stats</code> de cada clase, o de las partes; <code>json</code> - las estadísticas planas de cada clase por texto, <code>get_stats(flat=True)</code>, o los registros de las partes, con <code>nan</code> y los infinitos como <code>null</code>; <code>csv</code> - una fila por texto, o por parte de un texto, con una columna <code>&lt;clase&gt;.&lt;estadística&gt;</code> para cada estadística y 0 para un recuento de una distribución que falta en un texto (<a href="https://sergeyshk.github.io/anyTS/stats/stats/#stats_dataframe"><code>stats_dataframe</code></a>)</td>
+<td style="text-align: left;"><code>table</code> - la tabla de <code>print_stats</code> de cada clase, o de las partes; <code>json</code> - una lista con un registro por texto, en el orden dado: <code>source</code>, el fichero o <code>-</code>, y <code>stats</code>, las estadísticas planas de cada clase por nombre, <code>get_stats(flat=True)</code>, o los registros de las partes, con <code>nan</code> y los infinitos como <code>null</code>; <code>csv</code> - una fila por texto, o por parte de un texto, con una columna <code>&lt;clase&gt;.&lt;estadística&gt;</code> para cada estadística y 0 para un recuento de una distribución que falta en un texto (<a href="https://sergeyshk.github.io/anyTS/stats/stats/#stats_dataframe"><code>stats_dataframe</code></a>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>-o</code>, <code>--output</code></td>

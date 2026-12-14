@@ -2552,7 +2552,7 @@ Reading time (min)                    |   0.04
 </div>
 </div>
 <h2 id="metricas">Métricas<a class="headerlink" href="#metricas" title="Permanent link">&para;</a></h2>
-<p>Una fórmula se calcula con la función de su tarjeta sobre los recuentos de <code>bs</code>. La facilidad de lectura toma sus coeficientes de <code>coefficients</code>, que fija el preajuste; las fórmulas de Gutiérrez de Polini, Crawford y SOL se calculan con los coeficientes de sus funciones, y <code>coefficients</code> no las afecta. Una fórmula de recuentos da <code>nan</code> cuando el número de palabras o de oraciones por el que divide es cero. Las fórmulas de otros idiomas, con sus propios coeficientes y sin calibración para el español, las calcula la clase <a href="../unadapted_readability_stats/"><code>UnadaptedReadabilityStats</code></a>.</p>
+<p>Una fórmula se calcula con la función de su tarjeta sobre los recuentos de <code>bs</code>. La facilidad de lectura toma sus coeficientes de <code>coefficients</code>, que fija el preajuste; las fórmulas de Gutiérrez de Polini, Crawford y SOL se calculan con los coeficientes de sus funciones, y <code>coefficients</code> no las afecta. Una fórmula de recuentos da <code>nan</code> cuando el número de palabras o de oraciones por el que divide es cero, y un recuento que no es un entero o es negativo lanza <code>ParameterError</code>. Las fórmulas de otros idiomas, con sus propios coeficientes y sin calibración para el español, las calcula la clase <a href="../unadapted_readability_stats/"><code>UnadaptedReadabilityStats</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -3042,10 +3042,6 @@ b + a \cdot S
 </tr>
 </tbody>
 </table>
-<p>Excepciones:</p>
-<ul>
-<li><code>ParameterError</code> - un número de palabras o de oraciones que no es un entero no negativo.</li>
-</ul>
 <div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Código</label><label for="__tabbed_7_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3065,8 +3061,8 @@ b + a \cdot S
 <div class="metric-card">
 <h3 id="lix">Índice de legibilidad LIX<a class="headerlink" href="#lix" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>lix</code> · Björnsson, 1968</p>
-<!-- core: stats/readability_stats.md:calc_lix 4fc8ad4 -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_lix</span><span class="p">(</span><span class="n">n_long_words</span><span class="p">,</span> <span class="n">n_words</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">)</span>
+<!-- core: stats/readability_stats.md:calc_lix e0f164c -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_lix</span><span class="p">(</span><span class="n">n_long_words</span><span class="p">,</span> <span class="n">n_words</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>La longitud media de la oración más el porcentaje de palabras largas, las de más de seis letras; no hay coeficientes que ajustar. Los valores se leen como tipos de texto:</p>
 <table>
@@ -3130,6 +3126,12 @@ b + a \cdot S
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Número de oraciones</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
+</tr>
 </tbody>
 </table>
 <p>Estos niveles, <code>anyts.constants.LIX_LEVELS</code> con etiquetas en inglés, son la escala de <code>describe_level</code> y <code>describe</code>; su último nivel queda abierto por arriba.</p>
@@ -3137,8 +3139,8 @@ b + a \cdot S
 <div class="metric-card">
 <h3 id="rix">Índice de legibilidad RIX<a class="headerlink" href="#rix" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>rix</code> · Anderson, 1983</p>
-<!-- core: stats/readability_stats.md:calc_rix 139557a -->
-<div class="signature highlight"><pre><span></span><code><span class="n">calc_rix</span><span class="p">(</span><span class="n">n_long_words</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">)</span>
+<!-- core: stats/readability_stats.md:calc_rix b720c06 -->
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_rix</span><span class="p">(</span><span class="n">n_long_words</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Las palabras largas, de más de seis letras, por oración; no hay coeficientes que ajustar. Los valores se leen como cursos:</p>
 <table>
@@ -3227,6 +3229,12 @@ b + a \cdot S
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">Número de oraciones</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Mensajes de los errores por clave, en lugar de los de la biblioteca</td>
 </tr>
 </tbody>
 </table>
@@ -3482,12 +3490,11 @@ b + a \cdot S
 <p class="metric-meta"><code>smog_index</code> · McLaughlin, 1969</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">calc_smog_index</span><span class="p">(</span><span class="n">n_complex</span><span class="p">,</span> <span class="n">n_sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">1.043</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">3.1291</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<!-- core: stats/readability_stats.md:calc_smog_index 8eac9a0 -->
+<!-- core: stats/readability_stats.md:calc_smog_index 7f5c58f -->
 <p>Los años de escolaridad necesarios para leer el texto, según las palabras polisílabas por oración. En la fórmula original las palabras polisílabas tienen tres o más sílabas y <code>b</code> lleva su número a una muestra de 30 oraciones.</p>
 <div class="arithmatex">\[
 a \cdot \sqrt{b \cdot \frac{\textrm{Número de palabras polisílabas}}{\textrm{Número de oraciones}}} + c
 \]</div>
-<p>Un número de palabras o de oraciones que no es un entero no negativo lanza <code>ParameterError</code>.</p>
 <p>El índice está ajustado para el inglés y queda fuera de <code>get_stats</code>; para el español es la entrada del <a href="#sol_grade">grado SOL</a>. <code>ReadabilityStats</code> pasa el número de palabras de tres o más sílabas.</p>
 <table>
 <thead>
