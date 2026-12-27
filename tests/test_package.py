@@ -16,6 +16,9 @@ from packaging.version import Version
 import ests
 
 ROOT = Path(__file__).parents[1]
+PYPROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+PROJECT = PYPROJECT["project"]
+VERSION = Version(PROJECT["version"])
 SUBPACKAGES = ("corpus", "datasets", "visualizers")
 RESOURCES = {"connectors.tsv", "google_books_top10000.txt"}
 # Modules of the library and the modules of the core they build on
@@ -220,38 +223,41 @@ def test_wheel_contents(tmp_path):
     assert not any(name.startswith("ests/datasets/data/") for name in names)
 
 
+def test_license_of_the_resources():
+    """The metadata names the licences of the resources and ships the README that states them"""
+    readme = "ests/resources/README.md"
+    assert readme in PROJECT["license-files"]
+    text = (ROOT / readme).read_text(encoding="utf-8")
+    versions = sorted(set(re.findall(r"creativecommons\.org/licenses/by/([\d.]+)/", text)))
+    assert PROJECT["license"] == " AND ".join(["MIT", *(f"CC-BY-{v}" for v in versions)])
+
+
 def test_citation_version():
     """The version of CITATION.cff is that of the package, of a dev version the last release
     before it"""
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
-    version = Version(project["version"])
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     cited = Version(re.search(r"^version: (\S+)$", citation, re.MULTILINE)[1])
-    if version.is_devrelease:
-        assert not cited.is_prerelease and cited < version
+    if VERSION.is_devrelease:
+        assert not cited.is_prerelease and cited < VERSION
     else:
-        assert cited == version
+        assert cited == VERSION
 
 
+@pytest.mark.skipif(VERSION.is_devrelease, reason="a dev version may depend on dev versions")
 def test_release_requirements():
     """A release depends on released versions only and takes nothing from TestPyPI"""
-    pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    project = pyproject["project"]
-    if Version(project["version"]).is_devrelease:
-        pytest.skip("a dev version may depend on dev versions")
-    extras = project["optional-dependencies"].values()
-    requirements = [*project["dependencies"], *(spec for extra in extras for spec in extra)]
+    extras = PROJECT["optional-dependencies"].values()
+    requirements = [*PROJECT["dependencies"], *(spec for extra in extras for spec in extra)]
     assert [spec for spec in requirements if ".dev" in spec] == []
-    assert "sources" not in pyproject["tool"]["uv"]
+    assert "sources" not in PYPROJECT["tool"]["uv"]
 
 
 @pytest.mark.parametrize("page", ["installation.md", "installation.es.md"])
 def test_installation_bounds(page):
     """The installation page states the lower bounds of anyTS, anySeg, esMorph and esSyntax"""
-    requirements = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     bounds = {
         match[1]: match[2]
-        for requirement in requirements["project"]["dependencies"]
+        for requirement in PROJECT["dependencies"]
         if (
             match := re.match(r"(anyts|anyseg|esmorph|essyntax)>=([\d.]+(?:dev\d+)?)", requirement)
         )
@@ -384,6 +390,7 @@ def test_demo_computes_its_examples(monkeypatch, freq_dict):
 
     import ests.datasets
 
+    pytest.importorskip("matplotlib")
     monkeypatch.setitem(sys.modules, "gradio", MagicMock())
     monkeypatch.setattr(ests.datasets, "FreqDict", lambda: freq_dict)
     spec = importlib.util.spec_from_file_location("ests_demo", ROOT / "demo" / "app.py")
@@ -416,14 +423,15 @@ def test_pickle_of_a_parsed_text(name):
         assert repr(clone.get_stats()) == repr(stats.get_stats())
 
 
-def test_version_of_the_notebooks():
-    """The notebooks and their pages ask for the minor version of the package"""
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
-    major, minor = project["version"].split(".")[:2]
+@pytest.mark.skipif(VERSION.is_devrelease, reason="the files name the last release")
+def test_version_of_a_release():
+    """The notebooks and their pages ask for the minor version of the package, and the template
+    of an issue shows the version"""
+    major, minor = VERSION.major, VERSION.minor
     for notebook in sorted((ROOT / "examples").glob("*.ipynb")):
         text = notebook.read_text(encoding="utf-8")
         assert f"< ({major}, {minor}):" in text, notebook.name
-        assert f"pyests>={major}.{minor}" in text, notebook.name
+        assert f"pyests[viz]>={major}.{minor}" in text, notebook.name
         assert f"esTS {major}.{minor} or newer" in text, notebook.name
     for page, phrase in (
         ("examples/README.md", "or newer"),
@@ -431,3 +439,5 @@ def test_version_of_the_notebooks():
         ("docs/examples.es.md", "o posterior"),
     ):
         assert f"esTS {major}.{minor} {phrase}" in (ROOT / page).read_text(encoding="utf-8")
+    template = ROOT / ".github" / "ISSUE_TEMPLATE" / "bug_report.yml"
+    assert f"ests {VERSION} (" in template.read_text(encoding="utf-8")

@@ -26,11 +26,11 @@ Before submitting a pull request, these must pass:
 
 ```bash
 make lint        # ruff check --fix, ruff format (code and Python in Markdown), mypy
-make test        # pytest: tests and docstring examples (doctest)
+make test        # pytest: tests and docstring examples (doctest), without the network
 make docs-build  # mkdocs build --strict, if the documentation changed
 ```
 
-CI runs the same on Python 3.11-3.15 (Linux) and on Windows and macOS for one Python version. Tests marked `network` download data; they can be skipped locally with `uv run pytest -m "not network"`.
+CI runs the same on Python 3.11-3.15 and the free-threaded 3.14t and 3.15t (Linux) and on Windows and macOS for one Python version. Tests marked `network` download data; CI runs them in a job of their own, `uv run pytest -m network` locally.
 
 ## What a pull request is expected to contain
 

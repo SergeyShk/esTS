@@ -54,13 +54,13 @@ jobs:
       - name: Check wheel install
         run: >-
           uv run --isolated --no-project --find-links deps --with dist/*.whl python -P -c
-          "import ests; from ests.lexical_stats import get_rank; get_rank('casa');
-          ests.CohesionStats('El gato duerme. El gato come.').get_stats(); ests.StyleStats('El gato duerme.').get_stats();
-          ests.SyntaxStats('El gato duerme.').get_stats()"
+          "import ests; assert ests.BasicStats('El gato duerme en la ventana.').n_syllables == 10;
+          from ests.lexical_stats import get_rank; assert get_rank('el') == 1;
+          assert ests.parse_document('Los gatos duermen.').words[1].deprel == 'nsubj'"
       - name: Check the command of the wheel
         run: >-
           echo "El gato duerme. El perro ladra." |
-          uv run --isolated --no-project --find-links deps --with dist/*.whl ests stats -s basic,phon,syntax -f csv
+          uv run --isolated --no-project --find-links deps --with dist/*.whl ests stats -s basic,readability,unadapted_readability,diversity,phon,verse,style,morph,syntax,cohesion -f csv
       - name: Publish distribution (test)
         if: github.event_name == 'push'
         run: uv publish --index testpypi --trusted-publishing always

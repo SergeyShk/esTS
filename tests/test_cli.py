@@ -5,6 +5,7 @@ import re
 import runpy
 import sys
 from importlib.metadata import entry_points, version
+from importlib.util import find_spec
 
 import anyts
 import pytest
@@ -85,8 +86,9 @@ def test_report(tmp_path, text_file, dictionary):
     page = output.read_text(encoding="utf-8")
     assert page.startswith('<!DOCTYPE html>\n<html lang="en">')
     assert not re.search(r"<script|<link|<img|(src|href)=\"(https?:)?//", page)
-    for heading in ("Basic statistics", "Sentences", "Highlighted text", "Plots"):
+    for heading in ("Basic statistics", "Sentences", "Highlighted text"):
         assert f">{heading}<" in page
+    assert (">Plots<" in page) is (find_spec("matplotlib") is not None)
     assert "Water content (%)" in page
 
 

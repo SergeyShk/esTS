@@ -20,17 +20,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: esTS version
-      description: "`python -c \"import ests; print(ests.__version__)\"`"
-      placeholder: "1.0.0"
-    validations:
-      required: true
-  - type: input
-    id: dependencies
-    attributes:
-      label: Versions of anyTS, anySeg, esMorph and esSyntax
-      description: "`python -c \"import anyts, anyseg, esmorph, essyntax; print(anyts.__version__, anyseg.__version__, esmorph.__version__, essyntax.__version__)\"`"
-      placeholder: "1.0.0 0.6.0 0.8.0 0.3.0"
+      label: Versions of esTS and its dependencies
+      description: "`ests --version`"
+      placeholder: "ests 1.0.0 (anyTS 1.0.0, anySeg 0.6.0, esMorph 0.8.0, esSyntax 0.3.0)"
     validations:
       required: true
   - type: input

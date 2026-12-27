@@ -152,7 +152,7 @@ READING_SPEED_NORMS: dict[str, tuple[int, int]] = {
 
 # Default directory of the datasets: ESTS_DATA_DIR or ests_data next to the package
 DEFAULT_DATA_DIR = (
-    Path(os.environ["ESTS_DATA_DIR"]).expanduser()
+    Path(os.environ["ESTS_DATA_DIR"]).expanduser().resolve()
     if os.environ.get("ESTS_DATA_DIR")
     else Path(__file__).parent.parent.resolve() / "ests_data"
 )

@@ -32,24 +32,24 @@ lint: ruff mypy ## Run all code checks
 
 ruff: deps ## Check and format the code with ruff
 ifeq ($(MODE), ci)
-	uv run ruff check $(APP_PATH) $(TESTS_PATH) $(DEMO_PATH) $(EXAMPLES_PATH) $(SCRIPTS_PATH)
-	uv run ruff format $(APP_PATH) $(TESTS_PATH) $(DEMO_PATH) $(EXAMPLES_PATH) $(SCRIPTS_PATH) $(MARKDOWN_FILES) --check
+	uv run ruff check $(APP_PATH) $(TESTS_PATH) $(DEMO_PATH) $(EXAMPLES_PATH) $(SCRIPTS_PATH) conftest.py
+	uv run ruff format $(APP_PATH) $(TESTS_PATH) $(DEMO_PATH) $(EXAMPLES_PATH) $(SCRIPTS_PATH) conftest.py $(MARKDOWN_FILES) --check
 else
-	uv run ruff check $(APP_PATH) $(TESTS_PATH) $(DEMO_PATH) $(EXAMPLES_PATH) $(SCRIPTS_PATH) --fix
-	uv run ruff format $(APP_PATH) $(TESTS_PATH) $(DEMO_PATH) $(EXAMPLES_PATH) $(SCRIPTS_PATH) $(MARKDOWN_FILES)
+	uv run ruff check $(APP_PATH) $(TESTS_PATH) $(DEMO_PATH) $(EXAMPLES_PATH) $(SCRIPTS_PATH) conftest.py --fix
+	uv run ruff format $(APP_PATH) $(TESTS_PATH) $(DEMO_PATH) $(EXAMPLES_PATH) $(SCRIPTS_PATH) conftest.py $(MARKDOWN_FILES)
 endif
 
 format: deps ## Format the code
-	uv run ruff format $(APP_PATH) $(TESTS_PATH) $(DEMO_PATH) $(EXAMPLES_PATH) $(SCRIPTS_PATH) $(MARKDOWN_FILES)
+	uv run ruff format $(APP_PATH) $(TESTS_PATH) $(DEMO_PATH) $(EXAMPLES_PATH) $(SCRIPTS_PATH) conftest.py $(MARKDOWN_FILES)
 
 mypy: deps ## Check types with mypy
 	uv run mypy
 
 test: docs-core ## Run the tests
-	uv run pytest
+	uv run pytest -m "not network"
 
 test-cov: docs-core ## Run the tests with a coverage threshold
-	uv run pytest --cov $(APP_PATH)
+	uv run pytest -m "not network" --cov $(APP_PATH)
 
 clean: clean-build clean-pyc clean-test ## Remove all artifacts
 	rm -f .coverage coverage.xml
@@ -88,7 +88,7 @@ docs-serve: docs-core ## Serve the documentation locally
 	uv run mkdocs serve
 
 docs-deploy: docs-core ## Deploy the documentation
-	uv run mkdocs gh-deploy
+	uv run mkdocs gh-deploy --strict
 
 notebooks: uv ## Run the notebooks of examples/ and write their output into the files
 	uv sync --group examples
