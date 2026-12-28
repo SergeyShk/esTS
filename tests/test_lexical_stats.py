@@ -189,6 +189,12 @@ def test_without_the_dictionary(tmp_path):
         ls.get_stats()
 
 
+def test_no_word_in_the_bands(freq_dict):
+    ls = LexicalStats("Sr. J.", freq_dict=freq_dict)
+    assert isnan(ls.p_top1000)
+    assert isnan(ls.p_beyond_top10000)
+
+
 def test_default_dictionary(monkeypatch, freq_dict):
     monkeypatch.setattr(LexicalStats, "freq_dict_class", staticmethod(lambda: freq_dict))
     assert LexicalStats(TEXT).freq_dict is freq_dict

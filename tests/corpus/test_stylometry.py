@@ -6,7 +6,7 @@ from ests import WordsExtractor
 from ests.constants import FUNCTION_UD_POS
 from ests.corpus import function_words_profile
 from ests.exceptions import SourceError, SourceTypeError
-from ests.utils import _SPANISH, get_document
+from ests.utils import _SPANISH, get_document, parse_document
 
 texts = {
     "A": (
@@ -37,12 +37,13 @@ def test_function_words_profile():
     assert function_words_profile(["el", " ", "gato", ""]) == function_words_profile(
         ["el", "gato"]
     )
-    # A Document without parts of speech is tagged as a list of its words
     assert function_words_profile(get_document(" ".join(words))) == profile
-    untagged = get_document(texts["A"])
-    assert function_words_profile(untagged) == function_words_profile(
-        [token.text for token in untagged.tokens]
-    )
+    # A list of words is one sentence, a Document without parts of speech is tagged by its own
+    text = "Hola, Pablito. ¡Qué raro!"
+    untagged = get_document(text)
+    profile = function_words_profile(untagged)
+    assert profile == function_words_profile(parse_document(text))
+    assert profile != function_words_profile([token.text for token in untagged.tokens])
 
 
 def test_function_words_profile_tagged():

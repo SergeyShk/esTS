@@ -34,6 +34,18 @@ def literature(bundled):
     return bundled(SpanishLiterature, ests.datasets.spanish_literature)
 
 
+@pytest.fixture
+def default_dictionary(freq_dict, monkeypatch):
+    """The dictionary of the tests as the one FreqDict() reads"""
+    monkeypatch.setattr(FreqDict, "default_dir", freq_dict.data_dir)
+
+
+@pytest.fixture
+def default_literature(literature, monkeypatch):
+    """The literature of the tests as the one SpanishLiterature() reads"""
+    monkeypatch.setattr(SpanishLiterature, "default_dir", literature.data_dir)
+
+
 class _Counted:
     """An analyzer or a parser that notes every document it annotates"""
 

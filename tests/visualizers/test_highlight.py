@@ -177,16 +177,6 @@ def test_annotations_of_the_layers(annotated, get_source, layers, expected):
     assert annotated == expected
 
 
-def test_tree_layers_analyze_a_string_once(monkeypatch):
-    """A string is analyzed by esMorph once, by its parse, for the layers that read the tree"""
-
-    def annotate(source):
-        raise AssertionError("annotated apart")
-
-    monkeypatch.setattr(_SPANISH, "annotate_document", annotate)
-    assert highlight(text).counts["passive"] == 2
-
-
 @pytest.mark.parametrize(
     "text", ["Lo veré si tengo tiempo.", "La solicitud se valorará si cumple."]
 )

@@ -17,12 +17,11 @@ from anyts.corpus.stylometry import (
     zeta as zeta,
     zeta_segments as zeta_segments,
 )
-from anyts.document import get_tree
 from anyts.utils import check_words, has_words, is_document, is_punctuation
 
 from ..constants import FUNCTION_UD_POS
 from ..exceptions import SourceError
-from ..utils import _SPANISH, get_document
+from ..utils import _SPANISH
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -57,12 +56,8 @@ def function_words_profile(source: Sequence[str] | Document) -> dict[str, float]
         (0.3333333333333333, 0.16666666666666666)
     """
     if is_document(source):
-        tree = get_tree(get_document(source))
-        words = [word for word in tree.words if has_words(word.form)]
-        if any(word.upos for word in words):
-            tags = [word.upos or "" for word in words]
-        else:
-            tags = _tag_words([word.form for word in tree.words])
+        document = _SPANISH.get_document(source, annotations=("upos",))
+        tags = [word.upos or "" for word in document.words if has_words(word.form)]
     else:
         items = cast("Sequence[str]", source)
         check_words(items)

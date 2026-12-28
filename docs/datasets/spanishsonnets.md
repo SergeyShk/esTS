@@ -1,7 +1,7 @@
 # Spanish sonnets
 
 ``` {.python .signature}
-SpanishSonnets(*, data_dir=DEFAULT_DATASET_DIR)
+SpanishSonnets(*, data_dir=None)
 ```
 
 A collection of Spanish sonnets from the [Diachronic Spanish Sonnet Corpus](https://github.com/pruizf/disco) (DISCO 5.0): 4,259 sonnets by 1,167 authors from Spain, Latin America and the Philippines, from the 15th century to the early 20th, 60,209 lines. Every line has its metrical pattern and the label of its rhyme, so the collection suits the study of meter and rhyme and the checking of a scansion against the annotation of the corpus.
@@ -39,7 +39,7 @@ Raises:
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `data_dir` | `str` / `Path` | `DEFAULT_DATASET_DIR` | Path to the dataset directory; `texts` in `DEFAULT_DATA_DIR` by default, the data directory is described in [Installation](../installation.md#datasets) |
+| `data_dir` | `str` / `Path` | `None` | Path to the dataset directory; `DEFAULT_DATASET_DIR`, `texts` in `DEFAULT_DATA_DIR`, by default, the data directory is described in [Installation](../installation.md#datasets) |
 
 ## Attributes
 

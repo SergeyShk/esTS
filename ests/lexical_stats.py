@@ -1,7 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping, Sequence
-from functools import cache
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from types import MappingProxyType
 from typing import TYPE_CHECKING
@@ -16,7 +15,7 @@ from anyts.utils import (
     fold_form,
     has_words,
     is_number,
-    safe_divide,
+    load_once,
     takes_word,
     unchecked,
 )
@@ -252,32 +251,16 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         """Rank of a lemma by the embedded list of FreqDict (get_rank)"""
         return get_rank(lemma)
 
-    def band_coverage(
-        self, *, bands: Iterable[int] = FREQUENCY_BANDS, unique: bool = False
-    ) -> dict[int, float]:
-        """The shares of the core over the words of the bands, without the abbreviations with a
-        period and the single letters out of the list"""
-        shares = super().band_coverage(bands=bands, unique=unique)
-        kept = [
-            (lemma, rank)
-            for word, lemma, rank in zip(self.words, self.lemmas, self.ranks, strict=True)
-            if not _is_out_of_bands(word, rank)
-        ]
-        if unique:
-            ranks = [self.rank(lemma) for lemma in {lemma for lemma, _ in kept}]
-        else:
-            ranks = [rank for _, rank in kept]
-        return {
-            band: safe_divide(sum(1 for rank in ranks if rank and rank <= band), len(ranks))
-            for band in shares
-        }
+    def in_bands(self, word: str, rank: int | None) -> bool:
+        """Not an abbreviation with a period or a single letter out of the list"""
+        return not _is_out_of_bands(word, rank)
 
     def top_size(self) -> int:
         """Size of the embedded list, 10000"""
         return len(load_top_lemmas())
 
 
-@cache
+@load_once
 def load_top_lemmas() -> Mapping[str, int]:
     """
     Loading the embedded list of the most frequent lemmas

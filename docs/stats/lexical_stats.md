@@ -6,7 +6,7 @@ LexicalStats(source, *, freq_dict=None)
 
 --8<-- "stats/lexical_stats.md:LexicalStats"
 
-In esTS the metrics by the dictionary without the dictionary downloaded raise `DatasetNotFoundError`.
+In esTS a source without the parts of speech is annotated and raises no error, and the metrics by the dictionary without the dictionary downloaded raise `DatasetNotFoundError`.
 
 Unlike the [lexical diversity metrics](diversity_stats.md), which compare the words of a text with each other, here the words are compared with the frequencies of the language ([TAALES](https://doi.org/10.3758/s13428-017-0924-4)).
 

@@ -17,7 +17,7 @@ ests report texto.txt -t "Mi texto" -o informe.html
 
 --8<-- "cli.md:Command"
 
-In esTS anySeg splits the text and esMorph analyzes it in the context of its sentences once for all the classes; with `syntax` or `cohesion` among them esSyntax parses it too ([`parse_document`](stats/syntax_stats.md#parse_document)), the longest step of the count, which `-s` without both leaves out. The classes of `-s` are:
+In esTS a text is split into sentences and tokens by anySeg once for all the classes, analyzed by esMorph when `style`, `morph` or `lexical` is among them and parsed by esSyntax when `syntax` or `cohesion` is ([`parse_document`](stats/syntax_stats.md#parse_document)), the longest step of the count; `ests report` always parses it, for the highlighted text. The classes of `-s` are:
 
 | Name | Class |
 | :--- | :---- |
@@ -39,7 +39,7 @@ In esTS anySeg splits the text and esMorph analyzes it in the context of its sen
 
 --8<-- "report.md:Report"
 
-In esTS `Report` is in `ests.report`: its classes are `STATS_CLASSES` of the same module, the classes of the command but `verse`; a string is analyzed as by the command; the columns of the sentences are the characters, the words, the syllables, the Flesch reading ease and the water; the highlighting is [`HighlightedText`](visualizers/highlight.md) with its default layers. The texts of the report are in English, as those of `print_stats`, and the readings keep the names of the bands of their scales (`bastante fácil`).
+In esTS `Report` is in `ests.report`: its classes are `STATS_CLASSES` of the same module, the classes of the command but `verse`; the columns of the sentences are the characters, the words, the syllables, the Flesch reading ease and the water; the highlighting is [`HighlightedText`](visualizers/highlight.md) with its default layers. The texts of the report are in English, as those of `print_stats`, and the readings keep the names of the bands of their scales (`bastante fácil`).
 
 === "Code"
 

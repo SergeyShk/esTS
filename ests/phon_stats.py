@@ -4,7 +4,6 @@ from collections import Counter
 from collections.abc import Sequence
 from functools import lru_cache
 from itertools import pairwise
-from typing import TYPE_CHECKING
 
 import anyts.phon_stats
 from anyts.constants import PHON_WINDOW_LEN
@@ -19,9 +18,6 @@ from .constants import SONORANT_SOUNDS, VOICED_SOUNDS, VOICELESS_SOUNDS, VOWEL_S
 from .exceptions import SourceTypeError
 from .syllables import syllabify
 from .utils import _SPANISH
-
-if TYPE_CHECKING:
-    pass
 
 CONSONANT_SOUNDS = SONORANT_SOUNDS | VOICED_SOUNDS | VOICELESS_SOUNDS
 CACHE_SIZE = 1 << 16

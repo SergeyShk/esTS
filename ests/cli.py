@@ -26,10 +26,11 @@ class Command(anyts.cli.Command):
         ests stats prints the statistics of texts from files or the standard
         input as tables, JSON or CSV, by parts with --parts; ests report writes
         the HTML report of a text (Report); ests download downloads the
-        frequency dictionary. A text is segmented by anySeg and analyzed by
-        esMorph once for all the classes, and parsed by esSyntax when the
-        syntax or the cohesion is among them; without --stats the classes of
-        the report are counted, the verse statistics (verse) only with --stats
+        frequency dictionary. A text is segmented by anySeg, analyzed by esMorph
+        when the style, the morphology or the lexical sophistication is counted
+        and parsed by esSyntax when the syntax or the cohesion is and for a
+        report, once for all the classes. The verse statistics (verse) are
+        counted only with --stats
 
     Methods:
         run: Running the command with arguments, those of the command line by default

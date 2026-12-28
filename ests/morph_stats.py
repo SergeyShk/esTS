@@ -211,10 +211,10 @@ class MorphStats(anyts.morph_stats.MorphStats):
 
     Description:
         Extends the MorphStats of the anyTS core with the Spanish layer: a
-        string gets the analyses of esMorph in the context of its sentences,
-        with the words of a contraction and of a verb with clitics apart (del -
-        de + el, dámelo - da + me + lo); a Document must carry the lemmas next
-        to the parts of speech; get_markers gives the markers of Spanish computed from
+        string and a Document without the parts of speech or the lemmas get the
+        analyses of esMorph in the context of the sentences, with the words of a
+        contraction and of a verb with clitics apart (del - de + el, dámelo - da +
+        me + lo); get_markers gives the markers of Spanish computed from
         the features. The statistics are the parts of speech
         and the features of MORPHOLOGY_FEATURES in the tags of Universal
         Dependencies (NOUN, VERB; Ind, Sub; Pres, Past); a feature with

@@ -33,6 +33,7 @@ def test_translations(page):
     assert PAGES.translation_errors(page, spanish) == []
 
 
+@pytest.mark.usefixtures("default_dictionary", "default_literature")
 @pytest.mark.parametrize("readme", ["README.md", "README.es.md"])
 def test_readme_examples(readme):
-    assert doctest_errors(ROOT / readme) == []
+    assert doctest_errors(ROOT / readme, need_datasets=True) == []

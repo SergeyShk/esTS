@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from collections.abc import Collection, Mapping, Sequence
-from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple, cast
 
@@ -13,7 +12,7 @@ from anyts.cohesion_stats import (
     calc_forward_overlap as calc_forward_overlap,
 )
 from anyts.constants import CONTENT_UD_POS
-from anyts.utils import fold_form, takes_word, unchecked
+from anyts.utils import fold_form, load_once, takes_word, unchecked
 
 from .constants import (
     COHESION_STATS_DESC,
@@ -118,8 +117,8 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
 
     Description:
         Extends the CohesionStats of the anyTS core with the Spanish layer: a
-        string is parsed by esMorph and esSyntax (parse_document), a Document is
-        read as it is and must carry the parts of speech and the lemmas; the
+        string and a Document without the parts of speech or the lemmas are parsed
+        by esMorph and esSyntax (parse_document); the
         temporal cohesion is the repetition of the tense and of the mood, and the
         connectors (porque, sin embargo, es decir) are found in the dictionary of
         load_connectors by SpanishConnectorMatcher; a si of an indirect
@@ -287,7 +286,7 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
         return info
 
 
-@cache
+@load_once
 def load_connectors() -> Mapping[str, tuple[str, str]]:
     """
     Loading the dictionary of the connectors

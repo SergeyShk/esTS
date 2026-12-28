@@ -42,12 +42,9 @@ class Report(anyts.report.Report):
         One HTML file without external resources: the statistics of every
         class with their descriptions and readings by the scales (describe),
         the statistics of every sentence, the highlighted text and the plots.
-        A string is segmented by anySeg and analyzed by esMorph in the context
-        of its sentences once, and every class counts its document; with the
-        syntax or the cohesion among the classes the document is parsed by
-        esSyntax too (parse_document), and the syntactic layers of the
-        highlighting read that parse. The verse statistics are counted only
-        when stats_classes names them
+        A string is parsed once (parse_document) for all the classes and the
+        highlighting. The verse statistics are counted only when stats_classes
+        names them
 
     Arguments:
         source (str|Document): Data source

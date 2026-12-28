@@ -112,8 +112,7 @@ class StyleStats(anyts.style_stats.StyleStats):
         SourceTypeError: If the source is neither a string nor a Document, the stopwords,
             the nausea stopwords or the clichés are not a list or a set of strings, or
             the extractor is of another type
-        SourceError: If the source has no words; when the verbal nouns are read, if a
-            Document lacks the parts of speech or the lemmas
+        SourceError: If the source has no words
         ParameterError: If the number of the most frequent words is not an integer or is
             below one
     """
