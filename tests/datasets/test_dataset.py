@@ -15,7 +15,9 @@ ROOT = Path(__file__).parents[2]
 def test_data_directory_of_the_environment(tmp_path):
     """A relative path is that of the directory the package is imported in"""
     code = (
+        "import os;"
         "from ests.datasets import FreqDict, SpanishLiterature;"
+        "os.chdir('..');"
         "print(FreqDict().data_dir);"
         "print(SpanishLiterature().data_dir)"
     )
