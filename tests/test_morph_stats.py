@@ -1,5 +1,4 @@
 from math import isnan
-from typing import ClassVar
 
 import pytest
 from anyts.document import get_tree
@@ -13,7 +12,7 @@ from ests.constants import (
 )
 from ests.exceptions import SourceError, SourceTypeError, UnknownStatError
 from ests.morph_stats import is_auxiliary, is_diminutive
-from ests.utils import _annotate_text, get_document, parse_document
+from ests.utils import _SPANISH, get_document, parse_document
 
 TEXT = (
     "El gato duerme en la ventana mientras los niños juegan. "
@@ -119,11 +118,6 @@ def test_source_without_words(source):
         MorphStats(source)
 
 
-def test_source_without_annotation():
-    with pytest.raises(SourceError, match="parts of speech"):
-        MorphStats(get_document("Los niños juegan"))
-
-
 def test_get_stats_all(ms):
     assert tuple(ms.get_stats()) == tuple(MORPHOLOGY_STATS_DESC)
 
@@ -154,14 +148,6 @@ def test_describe(short):
     assert all(short.describe(column) is None for column in short.to_dataframe())
     with pytest.raises(UnknownStatError):
         short.describe("lemma")
-
-
-def test_messages_of_a_subclass():
-    class Translated(MorphStats):
-        messages: ClassVar = {**MorphStats.messages, "no_pos": "Sin categorías"}
-
-    with pytest.raises(SourceError, match=r"^Sin categorías$"):
-        Translated(get_document("Los niños juegan"))
 
 
 def test_get_stats_unknown():
@@ -307,7 +293,7 @@ def test_markers_passive_auxiliary_is_not_a_copula(text, expected):
 @pytest.mark.parametrize("text", ["Así está\n\nCantando llegó el día", "Ya lo sé, así es"])
 def test_auxiliary_within_its_sentence(text):
     """A copula at the end of a sentence or of the text is no auxiliary of the next verb form"""
-    tree = get_tree(_annotate_text(text))
+    tree = get_tree(_SPANISH.annotate_document(text))
     assert not any(is_auxiliary(word) for word in tree.words)
 
 
@@ -315,16 +301,19 @@ def test_auxiliary_before_an_adverb():
     """Adverbs may stand between the copula and the verb form it makes a passive or a
     progressive with"""
     tree = get_tree(
-        _annotate_text("El proyecto fue ayer aprobado y el niño está siempre cantando.")
+        _SPANISH.annotate_document(
+            "El proyecto fue ayer aprobado y el niño está siempre cantando."
+        )
     )
     assert [word.form for word in tree.words if is_auxiliary(word)] == ["fue", "está"]
 
 
 def test_source_without_lemmas():
-    document = _annotate_text("Los niños juegan")
+    """A Document with only one of the parts of speech and the lemmas is analyzed as a string"""
+    document = _SPANISH.annotate_document("Los niños juegan")
     document.set_columns(lemma=[None] * len(document.words))
-    with pytest.raises(SourceError, match="no lemmas"):
-        MorphStats(document)
+    assert MorphStats(document).lemmas == MorphStats("Los niños juegan").lemmas
+    assert not any(document.column("lemma"))
 
 
 @pytest.mark.parametrize("source", [str, parse_document])
@@ -338,7 +327,9 @@ def test_markers_diminutives(source):
 
 
 def test_is_diminutive():
-    tree = get_tree(_annotate_text("La casita del cigarrillo y el tomillo, un granito de arena."))
+    tree = get_tree(
+        _SPANISH.annotate_document("La casita del cigarrillo y el tomillo, un granito de arena.")
+    )
     assert [word.form for word in tree.words if is_diminutive(word)] == ["casita"]
 
 
@@ -348,7 +339,7 @@ def test_markers_copulas():
 
 def test_markers_ser_without_parse():
     """The auxiliaries are found by the morphology, so a Document without a parse has p_ser"""
-    document = _annotate_text("Ella es alta pero hoy está cansada")
+    document = _SPANISH.annotate_document("Ella es alta pero hoy está cansada")
     assert not any(document.column("head"))
     assert MorphStats(document).get_markers()["p_ser"] == 0.5
 

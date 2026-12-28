@@ -2,11 +2,11 @@
 
 import pytest
 from anyts.document import document_part
+from anyts.style_stats import find_nouns
 
 import ests
 from ests.exceptions import ParameterError
-from ests.style_stats import _doc_nouns
-from ests.utils import _annotate_text, parse_document
+from ests.utils import _SPANISH, parse_document
 
 # A sentence of the verse runs over its lines
 VERSE = (
@@ -48,7 +48,11 @@ CLASSES = [
 
 @pytest.fixture(scope="module")
 def sources():
-    return {"str": TEXT, "Document": _annotate_text(TEXT), "parsed": parse_document(TEXT)}
+    return {
+        "str": TEXT,
+        "Document": _SPANISH.annotate_document(TEXT),
+        "parsed": parse_document(TEXT),
+    }
 
 
 @pytest.fixture(scope="module")
@@ -86,10 +90,10 @@ def test_by_parts(cls, sources, params):
 def test_style_parts_analyzed_as_whole():
     """The nouns of the parts of a string are those of the whole text analyzed by esMorph"""
     document = ests.StyleStats.parts_document(TEXT)
-    whole = _doc_nouns(_annotate_text(TEXT))
+    whole = find_nouns(_SPANISH.annotate_document(TEXT))
     found = []
     for sentence in document.sentences:
-        found += _doc_nouns(document_part(document, sentence.start, sentence.end))
+        found += find_nouns(document_part(document, sentence.start, sentence.end))
     assert found == whole
 
 

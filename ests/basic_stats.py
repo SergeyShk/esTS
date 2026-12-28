@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 import anyts.basic_stats
 from anyts.basic_stats import count_punctuations as count_punctuations
 from anyts.utils import check_integer
@@ -9,10 +7,7 @@ from anyts.utils import check_integer
 from .exceptions import ParameterError
 from .extractors import NUMBER_PATTERN, WordsExtractor
 from .syllables import count_syllables
-from .utils import get_document
-
-if TYPE_CHECKING:
-    from anyseg import Document
+from .utils import _SPANISH
 
 
 class BasicStats(anyts.basic_stats.BasicStats):
@@ -116,11 +111,9 @@ class BasicStats(anyts.basic_stats.BasicStats):
             filter_nums is not a bool
     """
 
-    number_pattern = NUMBER_PATTERN
+    language = _SPANISH
 
-    def parse(self, source: str | Document) -> Document:
-        """The document of anySeg (ests.utils.get_document)"""
-        return get_document(source)
+    number_pattern = NUMBER_PATTERN
 
     def count_syllables(self, word: str) -> int:
         """

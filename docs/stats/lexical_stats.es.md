@@ -12,11 +12,11 @@ Excepciones:
 - `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`, un `parse` que no devuelve un `Document`, un diccionario de otra clase que la de la biblioteca o, sin `freq_dict_class`, uno sin `lookup` e `ipm` o ninguno; un `analyze` que no da objetos `LexicalWord`;
 - `SourceError` - palabras sin categorías gramaticales, una fuente sin palabras.
 
-En esTS las métricas según el diccionario sin el diccionario descargado lanzan `DatasetNotFoundError`.
+En esTS una fuente sin categorías gramaticales se anota y no lanza ninguna excepción, y las métricas según el diccionario sin el diccionario descargado lanzan `DatasetNotFoundError`.
 
 A diferencia de las [métricas de diversidad léxica](diversity_stats.md), que comparan las palabras de un texto entre sí, aquí las palabras se comparan con las frecuencias de la lengua ([TAALES](https://doi.org/10.3758/s13428-017-0924-4)).
 
-La clase extiende el `LexicalStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/lexical_stats/) con la capa del español: el diccionario es el [`FreqDict`](../datasets/freqdict.md) de Google Books Ngram (`freq_dict_class`), y las posiciones de los lemas y el tamaño de la lista (`rank`, `top_size`) salen de la lista integrada de sus 10 000 lemas más frecuentes ([`get_rank`](#bands)). Si una palabra es un nombre propio, y si es una palabra con contenido, sale de la anotación, así que la fuente tiene que estar anotada: una cadena recibe los análisis de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de sus oraciones, y un `Document` debe llevar las categorías gramaticales. Los números (`2020`, `5,5`, `3.º`) no son palabras. Los lemas salen de [`lemma_key`](../datasets/freqdict.md#lemma_key) con la categoría gramatical de la palabra, el lema de esMorph en minúsculas, el lematizador con el que se construye el diccionario, no de la anotación; un nombre propio conserva su forma en minúsculas. La tabla de `print_stats` lleva las descripciones de `LEXICAL_STATS_DESC` de `ests.constants`, con el rango en años de 40.
+La clase extiende el `LexicalStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/lexical_stats/) con la capa del español: el diccionario es el [`FreqDict`](../datasets/freqdict.md) de Google Books Ngram (`freq_dict_class`), y las posiciones de los lemas y el tamaño de la lista (`rank`, `top_size`) salen de la lista integrada de sus 10 000 lemas más frecuentes ([`get_rank`](#bands)). Si una palabra es un nombre propio, y si es una palabra con contenido, sale de la anotación: una fuente sin las categorías gramaticales recibe los análisis de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de sus oraciones. Los números (`2020`, `5,5`, `3.º`) no son palabras. Los lemas salen de [`lemma_key`](../datasets/freqdict.md#lemma_key) con la categoría gramatical de la palabra, el lema de esMorph en minúsculas, el lematizador con el que se construye el diccionario, no de la anotación; un nombre propio conserva su forma en minúsculas. La tabla de `print_stats` lleva las descripciones de `LEXICAL_STATS_DESC` de `ests.constants`, con el rango en años de 40.
 
 === "Código"
 
@@ -92,7 +92,7 @@ En esTS el diccionario es un `FreqDict`, y sus entradas son las tuplas con nombr
 
 ## Métricas
 
-<!-- core: stats/lexical_stats.md:LexicalStats-metrics 72e0b6e -->
+<!-- core: stats/lexical_stats.md:LexicalStats-metrics 36e909b -->
 Cada métrica es un atributo o una propiedad del objeto, y `get_stats` las da todas. Una media se toma sobre las palabras encontradas en el diccionario, y sin ellas es `nan`.
 
 | Métrica | Qué mide | Rango | Un valor mayor indica |
@@ -104,8 +104,8 @@ Cada métrica es un atributo o una propiedad del objeto, y `get_stats` las da to
 | `mean_dispersion` | Dispersión media de las palabras encontradas | La del diccionario | Según la medida del diccionario |
 | [`surprisal`](#surprisal) | Sorpresa media de las palabras según el modelo de unigramas del diccionario, en bits | 0 o más | Palabras más raras |
 | [`perplexity`](#surprisal) | 2 elevado a la sorpresa | 1 o más | Palabras más raras |
-| [`p_top1000`](#bands), [`p_top2000`](#bands), [`p_top5000`](#bands), [`p_top10000`](#bands) | Proporción de las palabras con un lema en el top 1000, 2000, 5000 y 10000 de la lista | 0-1, `nan` para una banda más allá de `top_size` | Palabras más frecuentes |
-| [`p_beyond_top10000`](#bands) | Proporción de las palabras con un lema fuera del top 10000 | 0-1, `nan` para una lista de menos de 10000 | Palabras más raras |
+| [`p_top1000`](#bands), [`p_top2000`](#bands), [`p_top5000`](#bands), [`p_top10000`](#bands) | Proporción de las palabras con un lema en el top 1000, 2000, 5000 y 10000 de la lista | 0-1, `nan` para una banda más allá de `top_size` o sin ninguna palabra que cuente `in_bands` | Palabras más frecuentes |
+| [`p_beyond_top10000`](#bands) | Proporción de las palabras con un lema fuera del top 10000 | 0-1, `nan` para una lista de menos de 10000 o sin ninguna palabra que cuente `in_bands` | Palabras más raras |
 | `lexical_density` | Proporción de las palabras con contenido | 0-1 | Más palabras con contenido |
 | `p_proper_nouns` | Proporción de los nombres propios | 0-1 | Más nombres de personas, lugares y organizaciones |
 | `p_abbreviations` | Proporción de las abreviaturas | 0-1 | Más abreviaturas, como en los textos oficiales y científicos |

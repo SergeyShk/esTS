@@ -8,7 +8,7 @@ StyleStats(source, *, words_extractor=None, stopwords=None, top_n=10, cliches=No
 
 The class extends the `StyleStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/style_stats/) core with the hooks of Spanish, given in the cards of the metrics: the stopwords, the compound prepositions, parenthetical expressions and clichés that the Spanish-language guides to plain language warn about, found with their contractions and the forms of their verbs, and the nouns derived from a verb among the nouns. The words are not lemmatized, so the forms of one word count as different words, as in Advego; to compute by lemmas, pass a [`WordsExtractor`](../extractors/words.md) with `use_lexemes=True` and `lowercase=True`. The `print_stats` table takes the descriptions of `ests.constants.STYLE_STATS_DESC`.
 
-The verbal nouns need the parts of speech and the lemmas: a `Document` gives its own annotation, also when an extractor takes its text, and a string gets those of [esMorph](https://github.com/SergeyShk/esMorph) in the context of its sentences the first time `verbal_nouns` or [`markers()`](#methods) is read - the other metrics of a string need no analysis. Besides the errors above, reading `verbal_nouns` or `markers()` raises `SourceError` for a `Document` without the parts of speech or the lemmas.
+The verbal nouns need the parts of speech and the lemmas: a `Document` with them gives its own annotation, also when an extractor takes its text, and any other source gets those of [esMorph](https://github.com/SergeyShk/esMorph) in the context of its sentences the first time `verbal_nouns` or [`markers()`](#methods) is read - the other metrics need no analysis.
 
 The examples of this page take a notice written in the administrative style:
 

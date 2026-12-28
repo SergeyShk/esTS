@@ -1,6 +1,6 @@
 [project]
 name = "pyests"
-version = "1.1.0.dev1"
+version = "1.1.0.dev2"
 description = "Spanish Texts Statistics"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -42,7 +42,7 @@ classifiers = [
 ]
 dependencies = [
     "anyseg>=0.6,<0.7",
-    "anyts>=1.0,<1.1",
+    "anyts>=1.1.0.dev6,<1.2",
     "esmorph>=0.8,<0.9",
     "essyntax>=0.3,<0.4",
     "numpy>=1.26",
@@ -73,6 +73,9 @@ exclude = ["ests/datasets/data"]
 
 [project.optional-dependencies]
 viz = ["anyts[viz]"]
+
+[tool.uv.sources]
+anyts = { index = "testpypi" }
 
 [[tool.uv.index]]
 name = "testpypi"

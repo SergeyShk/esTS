@@ -10,11 +10,10 @@ from anyts.stats import Stats
 
 from . import __version__
 from .datasets.freq_dict import NAME as FREQ_DICT_NAME, FreqDict
-from .report import STATS_CLASSES, Report, _parse
+from .report import STATS_CLASSES, Report
 from .verse_stats import VerseStats
 
 if TYPE_CHECKING:
-    from anyseg import Document
     from anyts.datasets import Dataset
 
 
@@ -27,10 +26,11 @@ class Command(anyts.cli.Command):
         ests stats prints the statistics of texts from files or the standard
         input as tables, JSON or CSV, by parts with --parts; ests report writes
         the HTML report of a text (Report); ests download downloads the
-        frequency dictionary. A text is segmented by anySeg and analyzed by
-        esMorph once for all the classes, and parsed by esSyntax when the
-        syntax or the cohesion is among them; without --stats the classes of
-        the report are counted, the verse statistics (verse) only with --stats
+        frequency dictionary. A text is segmented by anySeg, analyzed by esMorph
+        when the style, the morphology or the lexical sophistication is counted
+        and parsed by esSyntax when the syntax or the cohesion is and for a
+        report, once for all the classes. The verse statistics (verse) are
+        counted only with --stats
 
     Methods:
         run: Running the command with arguments, those of the command line by default
@@ -56,11 +56,6 @@ class Command(anyts.cli.Command):
     report_class = Report
     version = __version__
     suppliers: ClassVar[Mapping[str, str]] = {"esMorph": "esmorph", "esSyntax": "essyntax"}
-
-    def parse(self, text: str) -> Document:
-        """The document of anySeg with the analyses of esMorph in the context of its sentences;
-        with a class that reads the dependency tree, its parse by esSyntax (parse_document)"""
-        return _parse(text, (self.stats_classes[name] for name in self.names))
 
 
 def main() -> None:

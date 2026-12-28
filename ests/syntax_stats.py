@@ -25,7 +25,15 @@ from anyts.syntax_stats import (
     phrase_len as phrase_len,
     subtree_len as subtree_len,
 )
-from anyts.utils import check_tree_word, fold_form, has_feature, is_punctuation, unchecked
+from anyts.utils import (
+    check_tree_word,
+    fold_form,
+    has_feature,
+    is_punctuation,
+    takes_word,
+    takes_words,
+    unchecked,
+)
 
 from .constants import (
     AGENT_PREPOSITION,
@@ -47,13 +55,7 @@ from .constants import (
     SUBORDINATING_MARKS,
     SYNTAX_STATS_DESC,
 )
-from .utils import (
-    _takes_word,
-    _takes_words,
-    is_verbal_noun,
-    lemmatize,
-    parse_document,
-)
+from .utils import _SPANISH, is_verbal_noun, lemmatize
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -220,6 +222,8 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
             has no parts of speech or no lemmas
     """
 
+    language = _SPANISH
+
     requires_lemmas = True
     negation_words = NEGATION_WORDS
     subordinating_marks = SUBORDINATING_MARKS
@@ -240,10 +244,6 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
         self.mean_gerund_clause_len = fmean(gerund_clauses) if gerund_clauses else nan
         self.se_passives_per_sent = self.n_se_passives / self.n_sents
         self.impersonal_se_per_sent = self.n_impersonal_se / self.n_sents
-
-    def parse(self, source: str | Document) -> Document:
-        """The document of anySeg with the parse of esMorph and esSyntax (parse_document)"""
-        return parse_document(source)
 
     def is_infinitive_periphrasis(self, word: TreeWord) -> bool:
         """Infinitive of one predicate with its verb by the Spanish rules (is_infinitive_periphrasis)"""
@@ -270,7 +270,7 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
         return _find_split_predicates(words)
 
 
-@_takes_word
+@takes_word
 def is_participle(word: TreeWord) -> bool:
     """
     Checking whether a word is a participle
@@ -288,7 +288,7 @@ def is_participle(word: TreeWord) -> bool:
     return _has_feature(word, "VerbForm", "Part")
 
 
-@_takes_word
+@takes_word
 def is_gerund(word: TreeWord) -> bool:
     """
     Checking whether a word is a gerund
@@ -302,7 +302,7 @@ def is_gerund(word: TreeWord) -> bool:
     return _has_feature(word, "VerbForm", "Ger")
 
 
-@_takes_word
+@takes_word
 def is_negation(word: TreeWord) -> bool:
     """
     Checking whether a word is a negation
@@ -322,7 +322,7 @@ def is_negation(word: TreeWord) -> bool:
     return _has_feature(word, "Polarity", "Neg") or fold_form(word.form) in NEGATION_WORDS
 
 
-@_takes_word
+@takes_word
 def is_clause_head(word: TreeWord) -> bool:
     """
     Checking whether a word heads a clause
@@ -353,7 +353,7 @@ def is_clause_head(word: TreeWord) -> bool:
     )
 
 
-@_takes_word
+@takes_word
 def is_subordinate_clause_head(word: TreeWord) -> bool:
     """
     Checking whether a word heads a subordinate clause
@@ -382,7 +382,7 @@ def is_subordinate_clause_head(word: TreeWord) -> bool:
     )
 
 
-@_takes_word
+@takes_word
 def is_infinitive_clause_head(word: TreeWord) -> bool:
     """
     Checking whether a word heads an infinitive clause
@@ -409,7 +409,7 @@ def is_infinitive_clause_head(word: TreeWord) -> bool:
     )
 
 
-@_takes_word
+@takes_word
 def is_subordinating_mark(word: TreeWord) -> bool:
     """
     Checking whether a mark is a subordinating conjunction
@@ -440,7 +440,7 @@ def is_subordinating_mark(word: TreeWord) -> bool:
     )
 
 
-@_takes_word
+@takes_word
 def is_infinitive_clause(word: TreeWord) -> bool:
     """
     Checking whether an infinitive under xcomp heads a clause of its own
@@ -469,7 +469,7 @@ def is_infinitive_clause(word: TreeWord) -> bool:
     )
 
 
-@_takes_word
+@takes_word
 def is_infinitive_periphrasis(word: TreeWord) -> bool:
     """
     Checking whether an infinitive makes one predicate with its head
@@ -546,7 +546,7 @@ def _linking_word(word: TreeWord) -> str:
     return fold_form(word.form).replace("á", "a")
 
 
-@_takes_word
+@takes_word
 def is_de_modifier(word: TreeWord) -> bool:
     """
     Checking whether a word is a complement introduced by de
@@ -568,7 +568,7 @@ def is_de_modifier(word: TreeWord) -> bool:
     )
 
 
-@_takes_words
+@takes_words
 def calc_de_chains(words: Iterable[TreeWord]) -> list[int]:
     """
     Computing the lengths of the chains of de
@@ -587,7 +587,7 @@ def calc_de_chains(words: Iterable[TreeWord]) -> list[int]:
     return _calc_modifier_chains(words, _is_de_modifier)
 
 
-@_takes_word
+@takes_word
 def is_participle_clause(word: TreeWord) -> bool:
     """
     Checking whether a word heads a participial clause
@@ -611,7 +611,7 @@ def is_participle_clause(word: TreeWord) -> bool:
 _core_is_participle_clause = unchecked(anyts.syntax_stats.is_participle_clause)
 
 
-@_takes_word
+@takes_word
 def is_gerund_clause(word: TreeWord) -> bool:
     """
     Checking whether a word heads a gerund clause
@@ -654,7 +654,7 @@ def _valency(word: TreeWord) -> int:
     )
 
 
-@_takes_word
+@takes_word
 def predicate_form(word: TreeWord) -> str:
     """
     Getting the verb form of a predicate
@@ -680,7 +680,7 @@ def predicate_form(word: TreeWord) -> str:
     return _core_predicate_form(word, verb_form=_verb_form)
 
 
-@_takes_word
+@takes_word
 def is_predicate(word: TreeWord) -> bool:
     """
     Checking whether a word can be the predicate of its clause
@@ -701,7 +701,7 @@ def is_predicate(word: TreeWord) -> bool:
 _core_is_predicate = unchecked(anyts.syntax_stats.is_predicate)
 
 
-@_takes_word
+@takes_word
 def verb_form(word: TreeWord) -> str:
     """
     Getting the verb form of a word
@@ -735,7 +735,7 @@ def _auxiliary_form(word: TreeWord) -> str:
     return next((form for form, ending in NONFINITE_ENDINGS if ending.search(text)), "Fin")
 
 
-@_takes_word
+@takes_word
 def has_auxiliary(word: TreeWord) -> bool:
     """
     Checking whether a word carries an auxiliary or a copula
@@ -749,7 +749,7 @@ def has_auxiliary(word: TreeWord) -> bool:
     return any(_base_dep(child) in AUXILIARY_DEPS for child in word.children)
 
 
-@_takes_word
+@takes_word
 def is_passive(word: TreeWord) -> bool:
     """
     Checking whether a word is a passive verb form
@@ -788,7 +788,7 @@ def is_passive(word: TreeWord) -> bool:
     )
 
 
-@_takes_word
+@takes_word
 def is_agentless(word: TreeWord) -> bool:
     """
     Checking whether a word is a passive form with no agent
@@ -808,7 +808,7 @@ def is_agentless(word: TreeWord) -> bool:
     return not any(_is_agent(child) for child in _get_children(word))
 
 
-@_takes_word
+@takes_word
 def is_agent(word: TreeWord) -> bool:
     """
     Checking whether a word is the agent of a passive
@@ -829,7 +829,7 @@ def is_agent(word: TreeWord) -> bool:
     )
 
 
-@_takes_word
+@takes_word
 def is_light_verb(word: TreeWord) -> bool:
     """
     Checking whether a word is a light verb
@@ -846,7 +846,7 @@ def is_light_verb(word: TreeWord) -> bool:
     return word.upos == "VERB" and (word.lemma or "").lower() in LIGHT_VERBS
 
 
-@_takes_word
+@takes_word
 def is_split_predicate_noun(word: TreeWord, *, verb: TreeWord | None = None) -> bool:
     """
     Checking whether a word can be the nominal part of a split predicate
@@ -875,7 +875,7 @@ def is_split_predicate_noun(word: TreeWord, *, verb: TreeWord | None = None) -> 
     return verb is None or (verb.lemma or "").lower() in SPLIT_PREDICATE_NOUNS[lemma]
 
 
-@_takes_words
+@takes_words
 def find_split_predicates(words: Iterable[TreeWord]) -> list[tuple[TreeWord, TreeWord]]:
     """
     Finding the split predicates

@@ -1,7 +1,7 @@
 # Spanish-language literature
 
 ``` {.python .signature}
-SpanishLiterature(*, data_dir=DEFAULT_DATASET_DIR)
+SpanishLiterature(*, data_dir=None)
 ```
 
 A collection of Spanish-language literature in the public domain: 150 works by 33 authors from Spain, Latin America and the Philippines, from Cervantes to the 1920s, 65 million characters (about 11 million words) in four genres:
@@ -202,7 +202,7 @@ Raises:
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `data_dir` | `str` / `Path` | `DEFAULT_DATASET_DIR` | Path to the dataset directory; `texts` in `DEFAULT_DATA_DIR` by default, the data directory is described in [Installation](../installation.md#datasets) |
+| `data_dir` | `str` / `Path` | `None` | Path to the dataset directory; `DEFAULT_DATASET_DIR`, `texts` in `DEFAULT_DATA_DIR`, by default, the data directory is described in [Installation](../installation.md#datasets) |
 
 ## Attributes
 

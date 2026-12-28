@@ -1,10 +1,8 @@
 from __future__ import annotations
 
 from collections.abc import Collection, Mapping, Sequence
-from functools import cache
 from pathlib import Path
-from types import MappingProxyType
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING, NamedTuple, cast
 
 import anyts.cohesion_stats
 from anyts.cohesion_stats import (
@@ -14,7 +12,7 @@ from anyts.cohesion_stats import (
     calc_forward_overlap as calc_forward_overlap,
 )
 from anyts.constants import CONTENT_UD_POS
-from anyts.utils import fold_form, unchecked
+from anyts.utils import fold_form, load_once, takes_word, unchecked
 
 from .constants import (
     COHESION_STATS_DESC,
@@ -33,7 +31,7 @@ from .constants import (
     CONNECTOR_SPLIT_BY_MARKS,
     CONNECTOR_SUBORDINATORS,
 )
-from .utils import _takes_word, get_document, lemmatize, parse_document
+from .utils import _SPANISH, _has_morphology, lemmatize
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -119,8 +117,8 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
 
     Description:
         Extends the CohesionStats of the anyTS core with the Spanish layer: a
-        string is parsed by esMorph and esSyntax (parse_document), a Document is
-        read as it is and must carry the parts of speech and the lemmas; the
+        string and a Document without the parts of speech or the lemmas are parsed
+        by esMorph and esSyntax (parse_document); the
         temporal cohesion is the repetition of the tense and of the mood, and the
         connectors (porque, sin embargo, es decir) are found in the dictionary of
         load_connectors by SpanishConnectorMatcher; a si of an indirect
@@ -233,11 +231,14 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
         SourceTypeError: If the source is neither a string nor a Document, the
             extractor is of another type, or the connectors are not a dictionary of
             phrases and pairs of strings
-        SourceError: If the source has no words, or a Document has no parts of speech
-            or no lemmas
+        SourceError: If the source has no words, or a Document with a dependency parse has
+            no parts of speech or no lemmas
         ParameterError: If the dictionary of connectors has an unknown class or kind,
             or blank_lines is not a bool
     """
+
+    language = _SPANISH
+    annotations = ("deprel", "upos", "lemma", "feats")
 
     connector_matcher_class = SpanishConnectorMatcher
     temporal_features = ("tense", "mood")
@@ -261,11 +262,9 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
         return load_connectors()
 
     def parse(self, source: str | Document) -> Document:
-        """The document of anySeg: a string with the parse of esMorph and esSyntax
-        (parse_document), a Document as it is (get_document)"""
-        if isinstance(source, str):
-            return parse_document(source)
-        return get_document(source)
+        """The document of the core; the tree only helps to tell the connectors, so a Document
+        with the parts of speech and the lemmas is not parsed for it"""
+        return cast("Document", source) if _has_morphology(source) else super().parse(source)
 
     def word_info(self, word: TreeWord) -> CohesionWord:
         """
@@ -287,7 +286,7 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
         return info
 
 
-@cache
+@load_once
 def load_connectors() -> Mapping[str, tuple[str, str]]:
     """
     Loading the dictionary of the connectors
@@ -300,13 +299,7 @@ def load_connectors() -> Mapping[str, tuple[str, str]]:
         Mapping[str, tuple[str, str]]: Class and kind by connector, read-only
             and shared by every caller
     """
-    connectors: dict[str, tuple[str, str]] = {}
-    with CONNECTORS_FILE.open(encoding="utf-8") as file:
-        next(file)
-        for line in file:
-            connector, cls, kind = line.rstrip("\n").split("\t")
-            connectors[connector] = (cls, kind)
-    return MappingProxyType(connectors)
+    return anyts.cohesion_stats.read_connectors(CONNECTORS_FILE)
 
 
 def find_connectors(
@@ -369,7 +362,7 @@ def find_connectors(
     return matcher.find(words, sent_index=sent_index, pos=pos, breaks=breaks, blocked=blocked)
 
 
-@_takes_word
+@takes_word
 def is_connector_blocked(word: TreeWord) -> bool:
     """
     Checking whether no connector starts at a word of the tree by the words before it
@@ -498,7 +491,7 @@ def _without_accent(word: str) -> str:
     return word.translate(UNACCENTED)
 
 
-@_takes_word
+@takes_word
 def token_info(word: TreeWord) -> WordInfo:
     """
     Getting the features of a word by the annotation of Universal Dependencies

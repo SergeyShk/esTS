@@ -17,7 +17,6 @@ from ests.basic_stats import punctuation_profile
 from ests.cohesion_stats import find_connectors
 from ests.corpus import compare_corpora, corpus_features, function_words_profile, kwic
 from ests.corpus.compare import sentence_rhythm, split_windows, text_features
-from ests.datasets import SpanishLiterature
 from ests.exceptions import ParameterError, SourceTypeError
 from ests.lexical_stats import calc_surprisal
 from ests.phon_stats import (
@@ -73,16 +72,10 @@ INTEGERS = {
     "punctuation_profile(n_words)": lambda: punctuation_profile(TEXT, n_words=2.5),
     "punctuation_profile(negative n_words)": lambda: punctuation_profile(TEXT, n_words=-1),
     "find_connectors(pos)": lambda: find_connectors(["pero", "no"], pos=["CCONJ"]),
-    "SpanishLiterature(year_from)": lambda: SpanishLiterature._get_filters(
-        None, None, None, None, 1850.5, None, None, None
-    ),
     "ReadabilityStats(preset)": lambda: ReadabilityStats(TEXT, preset=["general"]),
     "text_features(syntax)": lambda: text_features(TEXT, syntax="x"),
     "flesch_reading_ease_to_grade(preset)": lambda: flesch_reading_ease_to_grade(
         60, preset=["general"]
-    ),
-    "SpanishLiterature(author)": lambda: SpanishLiterature._get_filters(
-        None, 5, None, None, None, None, None, None
     ),
 }
 
@@ -190,10 +183,7 @@ def test_frequency_dictionary(freq_dict):
         next(freq_dict.get_records(pos=["NOUN"]))
 
 
-def test_cohesion_checks_the_connectors_before_parsing(monkeypatch):
-    def parse(source):
-        raise AssertionError("parsed")
-
-    monkeypatch.setattr("ests.cohesion_stats.parse_document", parse)
+def test_cohesion_checks_the_connectors_before_parsing(annotated):
     with pytest.raises(SourceTypeError):
         CohesionStats(TEXT, connectors=["porque"])
+    assert annotated == []

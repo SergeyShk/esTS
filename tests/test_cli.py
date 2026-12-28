@@ -14,7 +14,7 @@ import ests
 from ests.cli import Command
 from ests.datasets import FreqDict
 from ests.report import STATS_CLASSES
-from ests.utils import _annotate_text
+from ests.utils import _SPANISH
 
 TEXT = (
     "El gato duerme en la ventana. El perro ladra en el patio.\n\n"
@@ -53,7 +53,9 @@ def test_json_is_the_flat_statistics(capsys, text_file, dictionary):
     found = by_source(capsys.readouterr().out)[text_file]
     assert list(found) == list(STATS_CLASSES)
     for name, cls in STATS_CLASSES.items():
-        assert found[name] == finite(cls(_annotate_text(TEXT)).get_stats(flat=True)), name
+        assert found[name] == finite(cls(_SPANISH.annotate_document(TEXT)).get_stats(flat=True)), (
+            name
+        )
 
 
 def test_default_classes(capsys):
@@ -102,7 +104,7 @@ def test_report_of_verse(capsys, text_file, dictionary):
 
 def test_missing_dictionary(capsys, text_file, tmp_path, monkeypatch):
     """A class without the downloaded dictionary is left out with the command that downloads it"""
-    monkeypatch.setattr(FreqDict.__init__, "__kwdefaults__", {"data_dir": tmp_path})
+    monkeypatch.setattr(FreqDict, "default_dir", tmp_path)
     assert Command().run(["stats", "-s", "basic,lexical", "-f", "json", text_file]) == 1
     out, err = capsys.readouterr()
     assert list(by_source(out)[text_file]) == ["basic"]

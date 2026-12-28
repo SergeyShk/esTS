@@ -41,7 +41,7 @@ Su comando `report` escribe el [informe HTML](https://sergeyshk.github.io/anyTS/
 
 Lanza `ParameterError` cuando una subclase se define con textos que `check_messages` rechaza frente a `CLI_TEXTS`, o con un `default_stats` que nombra una clase que no está en `stats_classes`.
 
-En esTS anySeg divide el texto y esMorph lo analiza en el contexto de sus oraciones una vez para todas las clases; si entre ellas están `syntax` o `cohesion`, esSyntax además lo analiza sintácticamente ([`parse_document`](stats/syntax_stats.md#parse_document)), el paso más largo del cálculo, que `-s` sin ninguna de las dos se ahorra. Las clases de `-s` son:
+En esTS anySeg divide el texto en oraciones y tokens una vez para todas las clases; esMorph lo analiza si entre ellas están `style`, `morph` o `lexical`, y esSyntax lo analiza sintácticamente si están `syntax` o `cohesion` ([`parse_document`](stats/syntax_stats.md#parse_document)), el paso más largo del cálculo; `ests report` siempre lo hace, para el texto resaltado. Las clases de `-s` son:
 
 | Nombre | Clase |
 | :----- | :---- |
@@ -86,7 +86,7 @@ La página es la misma para el mismo texto, y ningún texto de la fuente o de la
 
 El objeto guarda sus clases por nombre, `classes`, `document`, `title`, las estadísticas de cada clase por nombre, `stats`, y los errores de las clases dejadas fuera, `errors`. `to_html()` devuelve la página, y `save(path)` la escribe en un fichero en UTF-8, la codificación que la página declara. Una fuente que una clase no puede contar lanza el error de la clase, salvo con `skip_errors`; un `skip_errors` que no es un `bool` y unos `stats_classes` que no son un diccionario de clases de estadísticas lanzan `ParameterError`.
 
-En esTS `Report` está en `ests.report`: sus clases son `STATS_CLASSES` del mismo módulo, las clases del comando salvo `verse`; una cadena se analiza como en el comando; las columnas de las oraciones son los caracteres, las palabras, las sílabas, la facilidad de lectura de Flesch y el contenido de agua; el resaltado es [`HighlightedText`](visualizers/highlight.md) con sus capas por defecto. Los textos del informe están en inglés, como los de `print_stats`, y las lecturas conservan los nombres de las bandas de sus escalas (`bastante fácil`).
+En esTS `Report` está en `ests.report`: sus clases son `STATS_CLASSES` del mismo módulo, las clases del comando salvo `verse`; las columnas de las oraciones son los caracteres, las palabras, las sílabas, la facilidad de lectura de Flesch y el contenido de agua; el resaltado es [`HighlightedText`](visualizers/highlight.md) con sus capas por defecto. Los textos del informe están en inglés, como los de `print_stats`, y las lecturas conservan los nombres de las bandas de sus escalas (`bastante fácil`).
 
 === "Código"
 

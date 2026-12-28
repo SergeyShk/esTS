@@ -1,7 +1,7 @@
 # Diccionario de frecuencias
 
 ``` {.python .signature}
-FreqDict(*, data_dir=DEFAULT_DATASET_DIR)
+FreqDict(*, data_dir=None)
 ```
 
 Un diccionario de frecuencias de lemas del español construido a partir de los libros en español de [Google Books Ngram](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) (versión 20200217): 86 091 lemas (106 909 filas de un lema y una categoría gramatical) de los libros de 1980-2019, 63 000 millones de palabras. Cada fila tiene la frecuencia por millón de palabras (ipm), el rango (el número de años, de 40, en que aparece el lema), la D de Juilland por años (0-100) y el número de libros con la forma más extendida del lema. Las categorías gramaticales son las de Google, con los nombres de Universal Dependencies: `NOUN`, `PROPN`, `VERB`, `ADJ`, `ADV`, `PRON`, `DET`, `ADP`, `CONJ` (coordinantes y subordinantes juntas).
@@ -39,7 +39,7 @@ Excepciones:
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `data_dir` | `str` / `Path` | `DEFAULT_DATASET_DIR` | Ruta al directorio del diccionario; por defecto `dicts` en `DEFAULT_DATA_DIR`, el directorio de datos se describe en [Instalación](../installation.md#datasets) |
+| `data_dir` | `str` / `Path` | `None` | Ruta al directorio del diccionario; por defecto `DEFAULT_DATASET_DIR`, `dicts` en `DEFAULT_DATA_DIR`, el directorio de datos se describe en [Instalación](../installation.md#datasets) |
 
 ## Atributos
 

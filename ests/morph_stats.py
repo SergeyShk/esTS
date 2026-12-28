@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, ClassVar
 import anyts.morph_stats
 from anyts.document import get_tree
 from anyts.morph_stats import MorphWord as MorphWord
-from anyts.utils import has_words, safe_divide, unchecked
+from anyts.utils import has_words, safe_divide, takes_word, unchecked
 
 from .constants import (
     COPULA_AUXILIARY_FORMS,
@@ -19,8 +19,7 @@ from .constants import (
     MORPHOLOGY_MARKERS_DESC,
     MORPHOLOGY_STATS_DESC,
 )
-from .exceptions import SourceError
-from .utils import _SEGMENTER, _annotate_text, _get_morph_analyzer, _takes_word, get_document
+from .utils import _SPANISH
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -42,7 +41,7 @@ DIMINUTIVE_POS = ("NOUN", "ADJ", "ADV")
 AUXILIARY_GAP_POS = ("ADV", "PRON", "PART")
 
 
-@_takes_word
+@takes_word
 def is_auxiliary(word: TreeWord) -> bool:
     """
     Checking whether a word of the tree is an auxiliary and not a copula
@@ -86,7 +85,7 @@ def is_auxiliary(word: TreeWord) -> bool:
     return False
 
 
-@_takes_word
+@takes_word
 def has_enclitics(word: TreeWord) -> bool:
     """
     Checking whether a verb form of the tree carries enclitic pronouns
@@ -122,13 +121,13 @@ def has_enclitics(word: TreeWord) -> bool:
 def _verb_with_pronouns(text: str) -> bool:
     """Whether anySeg splits a token into words or its first analysis as a verb in esMorph has
     more than one word"""
-    if len(_SEGMENTER.segment(text).tokens[0].words) > 1:
+    if len(_SPANISH.segmenter.segment(text).tokens[0].words) > 1:
         return True
-    analyses = _get_morph_analyzer().analyze(text)
+    analyses = _SPANISH.analyzer.analyze(text)
     return next((len(a.words) > 1 for a in analyses if a.pos in VERBAL_POS), False)
 
 
-@_takes_word
+@takes_word
 def is_diminutive(word: TreeWord) -> bool:
     """
     Checking whether a word of the tree is a diminutive
@@ -162,14 +161,14 @@ def is_diminutive(word: TreeWord) -> bool:
 def _diminutive_of(form: str, pos: str, lemma: str) -> str | None:
     """The word a form is the diminutive of by its analysis of esMorph with the part of speech,
     that with the lemma first"""
-    analyses = [a for a in _get_morph_analyzer().analyze(form) if a.pos == pos]
+    analyses = [a for a in _SPANISH.analyzer.analyze(form) if a.pos == pos]
     chosen = next(
         (a for a in analyses if a.lemma.lower() == lemma), analyses[0] if analyses else None
     )
     return chosen.diminutive_of if chosen else None
 
 
-@_takes_word
+@takes_word
 def has_proclitics(word: TreeWord) -> bool:
     """
     Checking whether a verb form of the tree comes after proclitic pronouns
@@ -212,10 +211,10 @@ class MorphStats(anyts.morph_stats.MorphStats):
 
     Description:
         Extends the MorphStats of the anyTS core with the Spanish layer: a
-        string gets the analyses of esMorph in the context of its sentences,
-        with the words of a contraction and of a verb with clitics apart (del -
-        de + el, dámelo - da + me + lo); a Document must carry the lemmas next
-        to the parts of speech; get_markers gives the markers of Spanish computed from
+        string and a Document without the parts of speech or the lemmas get the
+        analyses of esMorph in the context of the sentences, with the words of a
+        contraction and of a verb with clitics apart (del - de + el, dámelo - da +
+        me + lo); get_markers gives the markers of Spanish computed from
         the features. The statistics are the parts of speech
         and the features of MORPHOLOGY_FEATURES in the tags of Universal
         Dependencies (NOUN, VERB; Ind, Sub; Pres, Past); a feature with
@@ -273,9 +272,11 @@ class MorphStats(anyts.morph_stats.MorphStats):
 
     Raises:
         SourceTypeError: If the source is neither a string nor a Document
-        SourceError: If the source has no words, no annotation of the parts of
-            speech or no lemmas
+        SourceError: If the source has no words
     """
+
+    language = _SPANISH
+    annotations = ("upos", "lemma", "feats")
 
     feature_names = MORPHOLOGY_FEATURES
     stats_desc: ClassVar[Mapping[str, str]] = {
@@ -294,34 +295,13 @@ class MorphStats(anyts.morph_stats.MorphStats):
             self._found
         )
 
-    def parse(self, source: str | Document) -> Document:
-        """
-        Getting the document of a source
-
-        Description:
-            A string is segmented by anySeg and analyzed by esMorph in the
-            context of its sentences; a Document goes to get_document
-
-        Arguments:
-            source (str|Document): Data source
-
-        Returns:
-            Document: Document of anySeg
-
-        Raises:
-            SourceTypeError: If the source is neither a string nor a Document
-        """
-        if isinstance(source, str):
-            return _annotate_text(source)
-        return get_document(source)
-
     def analyze(self, source: str | Document) -> list[MorphWord]:
         """
         Getting the words of a source with their features
 
         Description:
-            The words of the core; the document must carry the lemmas too, which
-            the markers read with the auxiliaries (is_auxiliary)
+            The words of the core; their lemmas are kept for the markers, with
+            the auxiliaries (is_auxiliary)
 
         Arguments:
             source (str|Document): Data source
@@ -331,15 +311,12 @@ class MorphStats(anyts.morph_stats.MorphStats):
 
         Raises:
             SourceTypeError: If the source is neither a string nor a Document
-            SourceError: If the words have no parts of speech or no lemmas
         """
         document = self.document_of(source)
         # A source without words: the core raises no_words, whatever its annotation
         words = list(super().analyze(document))
         if not words:
             return []
-        if not any(document.column("lemma")):
-            raise SourceError(self.messages["no_lemmas"])
         found = [word for word in get_tree(document).words if has_words(word.form)]
         self._found = (
             tuple(word.lemma or "" for word in found),

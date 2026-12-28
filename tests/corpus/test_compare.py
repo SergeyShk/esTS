@@ -323,6 +323,22 @@ def test_compare_corpora_options():
     assert (single.loc["length", "n_A"], single.loc["length", "n_B"]) == (1, 3)
 
 
+def test_windows_of_spanish():
+    """The windows of the features are those of split_windows, a compound is one word"""
+    windows = []
+
+    def features(window):
+        windows.append(window)
+        return {"chars": len(window)}
+
+    texts, other = ["El político-social gato."], ["La web-app del gato."]
+    compare_corpora(texts, other, window=2, features=features, n_bootstrap=10)
+    assert windows == ["El político-social", "La web-app", "del gato."]
+    windows.clear()
+    corpus_features(texts, window=2, features=features)
+    assert windows == ["El político-social"]
+
+
 def test_windows_are_checked_before_the_features():
     def spy(text):
         raise AssertionError("features computed")

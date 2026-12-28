@@ -2,22 +2,19 @@ import json
 from collections import Counter
 from collections.abc import Iterator
 from itertools import islice
-from pathlib import Path
 from typing import Any
 
 from anyts.datasets import (
-    Dataset,
+    ArchiveDataset,
     Filters,
     check_limit,
-    fetch_archive,
     length_filters,
     name_filter,
     substring_filter,
-    to_path,
 )
 
 from ..constants import DEFAULT_DATA_DIR, USER_AGENT
-from ..exceptions import DataFileError, DatasetNotFoundError, ParameterError
+from ..exceptions import DataFileError, ParameterError
 
 NAME = "spanish_sonnets"
 VERSION = 1
@@ -46,7 +43,7 @@ AUTHOR_FIXES = {"juan Martín del Barrio": "Juan Martín del Barrio"}
 DEFAULT_DATASET_DIR = DEFAULT_DATA_DIR.joinpath("texts")
 
 
-class SpanishSonnets(Dataset):
+class SpanishSonnets(ArchiveDataset):
     """
     Collection of Spanish sonnets of the Diachronic Spanish Sonnet Corpus (DISCO)
 
@@ -96,7 +93,7 @@ class SpanishSonnets(Dataset):
         321
 
     Arguments:
-        data_dir (str|Path): Directory of the dataset
+        data_dir (str|Path): Directory of the dataset; DEFAULT_DATASET_DIR by default
 
     Attributes:
         periods (tuple[str]): Periods of the subcorpora
@@ -112,21 +109,15 @@ class SpanishSonnets(Dataset):
         SourceTypeError: If the directory of the data is not a string or a Path
     """
 
-    def __init__(self, *, data_dir: str | Path = DEFAULT_DATASET_DIR) -> None:
-        super().__init__(NAME, meta=META)
-        self.data_dir = to_path(data_dir).resolve()
-        self.periods = PERIODS
-        self._archive = self.data_dir.joinpath(ARCHIVE)
-        self._filepath = self.data_dir.joinpath(f"{NAME}_v{VERSION}", FILENAME)
-
-    @property
-    def filepath(self) -> str | None:
-        """
-        Path to the file of the dataset
-        """
-        if self._filepath.is_file():
-            return str(self._filepath)
-        return None
+    name = NAME
+    meta = META
+    url = DOWNLOAD_URL
+    archive = ARCHIVE
+    checksum = ARCHIVE_SHA256
+    filename = FILENAME
+    default_dir = DEFAULT_DATASET_DIR
+    user_agent = USER_AGENT
+    periods = PERIODS
 
     @property
     def authors(self) -> Counter[str]:
@@ -134,52 +125,6 @@ class SpanishSonnets(Dataset):
         Number of sonnets by author
         """
         return Counter(record["author"] for record in self)
-
-    def check_data(self) -> bool:
-        """
-        Checking that the file of the dataset is in place
-
-        Returns:
-            bool: Result of the check
-
-        Raises:
-            DatasetNotFoundError: If the dataset is not found
-        """
-        if not self._filepath.is_file():
-            msg = (
-                f"The dataset {NAME} is not found\n"
-                "Download it with the commands:\n"
-                ">>> ss = SpanishSonnets()\n"
-                ">>> ss.download()"
-            )
-            raise DatasetNotFoundError(msg)
-        return True
-
-    def download(self, *, force: bool = False) -> None:
-        """
-        Downloading the dataset from the network and extracting the file
-
-        Description:
-            The archive is verified against its SHA-256 checksum and downloaded
-            again once if it fails, and removed once the file is in place; a
-            missing file is downloaded again
-
-        Arguments:
-            force (bool): Download the dataset even if it is already downloaded
-
-        Raises:
-            DownloadError: If the archive cannot be downloaded or fails the checksum
-        """
-        missing = not self._filepath.is_file()
-        fetch_archive(
-            DOWNLOAD_URL,
-            self._archive,
-            ARCHIVE_SHA256,
-            missing,
-            force=force,
-            user_agent=USER_AGENT,
-        )
-        self.check_data()
 
     def get_texts(
         self,
@@ -289,12 +234,13 @@ class SpanishSonnets(Dataset):
             DataFileError: If a line of the file cannot be read
         """
         self.check_data()
-        with self._filepath.open(encoding="utf-8") as file:
+        filepath = self.dirpath / FILENAME
+        with filepath.open(encoding="utf-8") as file:
             for number, line in enumerate(file, start=1):
                 try:
                     record = json.loads(line)
                 except json.JSONDecodeError as e:
-                    raise DataFileError(f"Line {number} of {self._filepath} cannot be read") from e
+                    raise DataFileError(f"Line {number} of {filepath} cannot be read") from e
                 record["author"] = AUTHOR_FIXES.get(record["author"], record["author"])
                 record["meter"] = tuple(record["meter"])
                 record["rhyme"] = tuple(record["rhyme"])

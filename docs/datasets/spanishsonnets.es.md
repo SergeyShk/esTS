@@ -1,7 +1,7 @@
 # Sonetos en español
 
 ``` {.python .signature}
-SpanishSonnets(*, data_dir=DEFAULT_DATASET_DIR)
+SpanishSonnets(*, data_dir=None)
 ```
 
 Una colección de sonetos en español del [Diachronic Spanish Sonnet Corpus](https://github.com/pruizf/disco) (DISCO 5.0): 4259 sonetos de 1167 autores de España, Hispanoamérica y Filipinas, del siglo XV a principios del XX, 60 209 versos. Cada verso lleva su patrón métrico y la etiqueta de su rima, así que la colección sirve para estudiar la métrica y la rima y para contrastar una escansión con la anotación del corpus.
@@ -39,7 +39,7 @@ Excepciones:
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `data_dir` | `str` / `Path` | `DEFAULT_DATASET_DIR` | Ruta al directorio del conjunto de datos; por defecto `texts` en `DEFAULT_DATA_DIR`, el directorio de datos se describe en [Instalación](../installation.md#datasets) |
+| `data_dir` | `str` / `Path` | `None` | Ruta al directorio del conjunto de datos; por defecto `DEFAULT_DATASET_DIR`, `texts` en `DEFAULT_DATA_DIR`, el directorio de datos se describe en [Instalación](../installation.md#datasets) |
 
 ## Atributos
 

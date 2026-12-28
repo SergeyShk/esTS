@@ -1,83 +1,40 @@
 from __future__ import annotations
 
-import functools
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Iterator
 from functools import lru_cache
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING
 
-import anyts.document
 import esmorph
 import essyntax
 from anyseg import Document, Segmenter
 from anyts.constants import MESSAGES
-from anyts.document import to_document
+from anyts.language import Language
 from anyts.utils import (
-    check_tree_word,
     check_word,
     count_words_by_spans as count_words_by_spans,
     find_phrases as find_phrases,
     fold_form,
-    is_punctuation,
+    is_document,
+    word_cache,
 )
 
 from .constants import VERBAL_NOUN_EXCLUDED, VERBAL_NOUN_LEMMAS, VERBAL_NOUN_SUFFIXES
-from .exceptions import SourceError, SourceTypeError
 
 if TYPE_CHECKING:
     from anyts.document import Tree
 
-# The segmenter of Spanish into tokens and sentences
-_SEGMENTER = Segmenter("es")
-
-F = TypeVar("F", bound=Callable[..., Any])
-
-
-def _takes_word(function: F) -> F:
-    """A function of a word of the tree: a value that is not a TreeWord raises SourceTypeError;
-    the package calls the version without the check (unchecked of the core)"""
-
-    @functools.wraps(function)
-    def checked(word: object, *args: Any, **kwargs: Any) -> Any:
-        check_tree_word(word)
-        return function(word, *args, **kwargs)
-
-    checked.__unchecked__ = function  # type: ignore[attr-defined]
-    return cast(F, checked)
-
-
-def _takes_words(function: F) -> F:
-    """A function of a sequence of words of the tree: every word is checked, an iterator is
-    read once"""
-
-    @functools.wraps(function)
-    def checked(words: Iterable[object], *args: Any, **kwargs: Any) -> Any:
-        words = list(words)
-        for word in words:
-            check_tree_word(word)
-        return function(words, *args, **kwargs)
-
-    checked.__unchecked__ = function  # type: ignore[attr-defined]
-    return cast(F, checked)
-
-
-def _word_cache(maxsize: int) -> Callable[[F], F]:
-    """A cache of a function of a word that checks the word before the cache: a word that is not
-    a string raises SourceTypeError, not the TypeError of hashing; cache_info and cache_clear are
-    those of the cache"""
-
-    def decorate(function: F) -> F:
-        cached = lru_cache(maxsize=maxsize)(function)
-
-        @functools.wraps(function)
-        def checked(word: object, *args: Any, **kwargs: Any) -> Any:
-            check_word(word)
-            return cached(word, *args, **kwargs)
-
-        checked.cache_info = cached.cache_info  # type: ignore[attr-defined]
-        checked.cache_clear = cached.cache_clear  # type: ignore[attr-defined]
-        return cast(F, checked)
-
-    return decorate
+# The input of Spanish: the errors of a tree name the function that parses a document
+_SPANISH = Language(
+    Segmenter("es"),
+    esmorph.Analyzer,
+    essyntax.Parser,
+    messages={
+        "tree_document_type": (
+            "A Document of anySeg is expected, not {type}: make it with parse_document"
+        ),
+        "no_parse": f"{MESSAGES['no_parse']}, for example from parse_document",
+    },
+)
 
 
 def iter_tokens(text: str) -> Iterator[tuple[int, int, str]]:
@@ -109,8 +66,7 @@ def iter_tokens(text: str) -> Iterator[tuple[int, int, str]]:
         >>> [token for *_, token in iter_tokens("--Dámelo --dijo el Sr. García.")]
         ['--', 'Dámelo', '--', 'dijo', 'el', 'Sr.', 'García', '.']
     """
-    _check_text(text)
-    return ((span.start, span.end, span.text) for span in _SEGMENTER.tokenize(text))
+    return _SPANISH.iter_tokens(text)
 
 
 def iter_text_words(text: str) -> Iterator[tuple[int, int, str]]:
@@ -136,7 +92,7 @@ def iter_text_words(text: str) -> Iterator[tuple[int, int, str]]:
         >>> list(iter_text_words("¡Hola, mundo!"))
         [(1, 5, 'Hola'), (7, 12, 'mundo')]
     """
-    return (token for token in iter_tokens(text) if not is_punctuation(token[2]))
+    return _SPANISH.iter_text_words(text)
 
 
 def iter_text_sents(text: str) -> Iterator[tuple[int, int, str]]:
@@ -172,8 +128,7 @@ def iter_text_sents(text: str) -> Iterator[tuple[int, int, str]]:
         >>> [sent for *_, sent in iter_text_sents("--Sí --dijo él--. Vámonos.")]
         ['--Sí --dijo él--.', 'Vámonos.']
     """
-    _check_text(text)
-    return ((span.start, span.end, span.text) for span in _SEGMENTER.sentenize(text))
+    return _SPANISH.iter_text_sents(text)
 
 
 def get_document(source: str | Document) -> Document:
@@ -201,27 +156,12 @@ def get_document(source: str | Document) -> Document:
         >>> [word.form for word in document.tokens[1].words]
         ['de', 'el']
     """
-    if isinstance(source, str):
-        return _SEGMENTER.segment(source)
-    return to_document(source)
+    return _SPANISH.get_document(source)
 
 
-def _annotate_text(text: str) -> Document:
-    """The document of a string (get_document) with the lemmas, the parts of speech and the
-    features of esMorph in the context of its sentences; a token esMorph reads as several
-    words (dámelo) gets them"""
-    return _get_morph_analyzer().annotate(_SEGMENTER.segment(text))
-
-
-@lru_cache(maxsize=1)
-def _get_syntax_parser() -> essyntax.Parser:
-    """
-    Getting the dependency parser esSyntax
-
-    Returns:
-        Parser: Dependency parser
-    """
-    return essyntax.Parser()
+def _has_morphology(source: object) -> bool:
+    """Whether a source is a Document with the parts of speech and the lemmas"""
+    return is_document(source) and any(source.column("upos")) and any(source.column("lemma"))
 
 
 def parse_document(source: str | Document) -> Document:
@@ -252,60 +192,7 @@ def parse_document(source: str | Document) -> Document:
         >>> [(word.form, word.lemma, word.upos, word.head, word.deprel) for word in document.words]
         [('Salió', 'salir', 'VERB', 0, 'root'), ('de', 'de', 'ADP', 4, 'case'), ('el', 'el', 'DET', 4, 'det'), ('cine', 'cine', 'NOUN', 1, 'obl'), ('.', '.', 'PUNCT', 1, 'punct')]
     """
-    global _last_parse
-    document = get_document(source)
-    if isinstance(source, str):
-        return _parsed(document)
-    if any(head is not None for head in document.column("head")):
-        return document
-    last = _last_parse
-    if last is not None and last[0] is document:
-        return last[1]
-    parsed = _parsed(_copy_tokens(document))
-    _last_parse = (document, parsed)
-    return parsed
-
-
-# A document without a dependency parse and its parsed copy from the last call of parse_document
-_last_parse: tuple[Document, Document] | None = None
-
-
-def _parsed(document: Document) -> Document:
-    """The document with the analyses of esMorph and the tree of esSyntax"""
-    document = _get_morph_analyzer().annotate(document)
-    _get_syntax_parser().annotate(document)
-    return document
-
-
-def _copy_tokens(document: Document) -> Document:
-    """A document with the tokens, the sentences and the words of the multiword tokens of
-    document (buscarlas - buscar, las), without the annotation of the words"""
-    tokens = document.tokens
-    starts: list[int] = []
-    sentence = -1
-    for number, token in enumerate(tokens):
-        if token.sentence.index != sentence:
-            starts.append(number)
-            sentence = token.sentence.index
-    return Document.from_tokens(
-        document.text,
-        [token.start for token in tokens],
-        [token.end for token in tokens],
-        sentence_starts=starts,
-        words={
-            number: [word.form for word in token.words]
-            for number, token in enumerate(tokens)
-            if len(token.words) > 1
-        },
-    )
-
-
-# The error of a source that is no Document names the function that parses one
-_TREE_MESSAGES = {
-    "tree_document_type": (
-        "A Document of anySeg is expected, not {type}: make it with parse_document"
-    )
-}
+    return _SPANISH.parse_document(source)
 
 
 def get_tree(document: Document) -> Tree:
@@ -331,30 +218,10 @@ def get_tree(document: Document) -> Tree:
         >>> [(word.form, word.deprel) for word in get_tree(parse_document("El gato duerme.")).words]
         [('El', 'det'), ('gato', 'nsubj'), ('duerme', 'root'), ('.', 'punct')]
     """
-    tree = anyts.document.get_tree(document, messages=_TREE_MESSAGES)
-    if tree.words and not any(document.column("deprel")):
-        raise SourceError(f"{MESSAGES['no_parse']}, for example from parse_document")
-    return tree
+    return _SPANISH.get_tree(document)
 
 
-def _check_text(text: object) -> None:
-    """A text that is not a string"""
-    if not isinstance(text, str):
-        raise SourceTypeError(MESSAGES["text_type"].format(type=type(text).__name__))
-
-
-@lru_cache(maxsize=1)
-def _get_morph_analyzer() -> esmorph.Analyzer:
-    """
-    Getting the morphological analyzer esMorph
-
-    Returns:
-        Analyzer: Morphological analyzer
-    """
-    return esmorph.Analyzer()
-
-
-@_word_cache(maxsize=131072)
+@word_cache(maxsize=131072)
 def lemmatize(word: str, *, pos: str = "") -> str:
     """
     Lemmatizing a word form with esMorph given its part of speech of Universal Dependencies
@@ -380,7 +247,7 @@ def lemmatize(word: str, *, pos: str = "") -> str:
         >>> lemmatize("vino"), lemmatize("vino", pos="VERB")
         ('vino', 'venir')
     """
-    analyses = _get_morph_analyzer().analyze(word)
+    analyses = _SPANISH.analyzer.analyze(word)
     if not analyses:
         return word
     return next((analysis for analysis in analyses if analysis.pos == pos), analyses[0]).lemma
@@ -390,7 +257,7 @@ def lemmatize(word: str, *, pos: str = "") -> str:
 def _verb_lemmas(word: str) -> tuple[str, ...]:
     """Lemmas of the analyses of a word form as a verb or an auxiliary (VERB, AUX) of esMorph,
     in their order: fue - ser, ir"""
-    analyses = _get_morph_analyzer().analyze(word)
+    analyses = _SPANISH.analyzer.analyze(word)
     return tuple(dict.fromkeys(a.lemma for a in analyses if a.pos in ("VERB", "AUX")))
 
 

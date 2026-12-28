@@ -20,7 +20,7 @@ from anyts.utils import fold_form, has_words
 
 from ..datasets.freq_dict import CORPUS_SIZE, WORD_PATTERN, FreqDict, lemma_key
 from ..exceptions import ParameterError
-from ..utils import _annotate_text, _get_morph_analyzer
+from ..utils import _SPANISH
 
 
 def keyness(
@@ -154,7 +154,7 @@ def keyness(
 def _text_words(text: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
     """Words of a text, the tokens of WordsExtractor, with the part of speech of the first word
     of every token by esMorph in the context of its sentence"""
-    tokens = [token for token in _annotate_text(text).tokens if has_words(token.text)]
+    tokens = [token for token in _SPANISH.annotate_document(text).tokens if has_words(token.text)]
     return (
         tuple(token.text for token in tokens),
         tuple(token.words[0].upos or "" for token in tokens),
@@ -173,7 +173,7 @@ def _target_tags(texts: tuple[tuple[str, ...], ...]) -> dict[tuple[str, ...], tu
     """Parts of speech of the words of every text of a target by esMorph in the context of the
     text; the last target is kept, so the positive and the negative keywords of one target
     analyze it once"""
-    analyzer = _get_morph_analyzer()
+    analyzer = _SPANISH.analyzer
     return {
         text: tuple(found[0].pos if found else "" for found in analyzer.analyze_sentence(text))
         for text in texts

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping, Sequence
-from functools import cache
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from types import MappingProxyType
 from typing import TYPE_CHECKING
@@ -11,14 +10,22 @@ import anyts.lexical_stats
 from anyts.constants import FREQUENCY_BANDS as FREQUENCY_BANDS, MESSAGES
 from anyts.document import get_tree
 from anyts.lexical_stats import LexicalWord
-from anyts.utils import check_word, fold_form, has_words, is_number, safe_divide, unchecked
+from anyts.utils import (
+    check_word,
+    fold_form,
+    has_words,
+    is_number,
+    load_once,
+    takes_word,
+    unchecked,
+)
 
 from .cohesion_stats import _token_info
 from .constants import ABBREVIATION_ENDINGS, LEXICAL_STATS_DESC
 from .datasets.freq_dict import FreqDict, lemma_key
-from .exceptions import SourceError, SourceTypeError
+from .exceptions import SourceTypeError
 from .extractors import NUMBER_PATTERN
-from .utils import _annotate_text, _takes_word, get_document
+from .utils import _SPANISH
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -41,7 +48,7 @@ def _is_out_of_bands(word: str, rank: int | None) -> bool:
     return word.endswith(ABBREVIATION_ENDINGS) or (len(word) == 1 and rank is None)
 
 
-@_takes_word
+@takes_word
 def is_abbreviation(word: TreeWord) -> bool:
     """
     Checking whether a word of the tree is an abbreviation
@@ -101,11 +108,12 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         frequency dictionary of Google Books Ngram (FreqDict) with its embedded
         list of the 10000 most frequent lemmas, the lemmas of lemma_key by the
         part of speech of every word and the content words, as in
-        CohesionStats. The source needs the parts of speech: a string gets
-        those of esMorph in the context of its sentences, a Document must carry them. Numbers
-        (2020, 5,5, 3.º) are no words, and the frequency bands leave out the abbreviations
-        with a period and the single letters out of the list (D., Sr., x). The statistics by
-        the dictionary need a downloaded FreqDict, the bands and the lexical density do not
+        CohesionStats. A source without the parts of speech gets
+        those of esMorph in the context of its sentences. Numbers (2020, 5,5,
+        3.º) are no words, and the frequency bands leave out the abbreviations
+        with a period and the single letters out of the list (D., Sr., x). The
+        statistics by the dictionary need a downloaded FreqDict, the bands and
+        the lexical density do not
 
     References:
         https://doi.org/10.3758/s13428-017-0924-4 (Kyle, Crossley, Berger 2018, TAALES)
@@ -172,35 +180,18 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
     Raises:
         SourceTypeError: If the source is neither a string nor a Document, or the
             dictionary is of another type
-        SourceError: If the source has no words or lacks the parts of speech
+        SourceError: If the source has no words
         DatasetNotFoundError: When a statistic by the dictionary is read and the
             dictionary is not downloaded
     """
 
+    language = _SPANISH
+    # The lemmas are those of lemma_key
+    annotations = ("upos",)
+
     freq_dict: FreqDict
     freq_dict_class = FreqDict
     stats_desc = LEXICAL_STATS_DESC
-
-    def parse(self, source: str | Document) -> Document:
-        """
-        Getting the document of a source
-
-        Description:
-            A string is segmented by anySeg and analyzed by esMorph in the
-            context of its sentences; a Document goes to get_document
-
-        Arguments:
-            source (str|Document): Data source
-
-        Returns:
-            Document: Document of anySeg
-
-        Raises:
-            SourceTypeError: If the source is neither a string nor a Document
-        """
-        if isinstance(source, str):
-            return _annotate_text(source)
-        return get_document(source)
 
     def analyze(self, source: str | Document) -> list[LexicalWord]:
         """
@@ -222,15 +213,12 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
 
         Raises:
             SourceTypeError: If the source is neither a string nor a Document
-            SourceError: If the words lack the parts of speech
         """
         words = [
             word
             for word in get_tree(self.document_of(source)).words
             if has_words(word.form) and not is_number(word.form, pattern=NUMBER_PATTERN)
         ]
-        if words and not any(word.upos for word in words):
-            raise SourceError(self.messages["no_pos"])
         return [
             LexicalWord(
                 word.form,
@@ -263,32 +251,16 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         """Rank of a lemma by the embedded list of FreqDict (get_rank)"""
         return get_rank(lemma)
 
-    def band_coverage(
-        self, *, bands: Iterable[int] = FREQUENCY_BANDS, unique: bool = False
-    ) -> dict[int, float]:
-        """The shares of the core over the words of the bands, without the abbreviations with a
-        period and the single letters out of the list"""
-        shares = super().band_coverage(bands=bands, unique=unique)
-        kept = [
-            (lemma, rank)
-            for word, lemma, rank in zip(self.words, self.lemmas, self.ranks, strict=True)
-            if not _is_out_of_bands(word, rank)
-        ]
-        if unique:
-            ranks = [self.rank(lemma) for lemma in {lemma for lemma, _ in kept}]
-        else:
-            ranks = [rank for _, rank in kept]
-        return {
-            band: safe_divide(sum(1 for rank in ranks if rank and rank <= band), len(ranks))
-            for band in shares
-        }
+    def in_bands(self, word: str, rank: int | None) -> bool:
+        """Not an abbreviation with a period or a single letter out of the list"""
+        return not _is_out_of_bands(word, rank)
 
     def top_size(self) -> int:
         """Size of the embedded list, 10000"""
         return len(load_top_lemmas())
 
 
-@cache
+@load_once
 def load_top_lemmas() -> Mapping[str, int]:
     """
     Loading the embedded list of the most frequent lemmas

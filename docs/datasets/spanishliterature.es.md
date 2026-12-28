@@ -1,7 +1,7 @@
 # Literatura en español
 
 ``` {.python .signature}
-SpanishLiterature(*, data_dir=DEFAULT_DATASET_DIR)
+SpanishLiterature(*, data_dir=None)
 ```
 
 Una colección de literatura en español de dominio público: 150 obras de 33 autores de España, Hispanoamérica y Filipinas, de Cervantes a los años veinte, 65 millones de caracteres (unos 11 millones de palabras) en cuatro géneros:
@@ -202,7 +202,7 @@ Excepciones:
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |
-| `data_dir` | `str` / `Path` | `DEFAULT_DATASET_DIR` | Ruta al directorio del conjunto de datos; por defecto `texts` en `DEFAULT_DATA_DIR`, el directorio de datos se describe en [Instalación](../installation.md#datasets) |
+| `data_dir` | `str` / `Path` | `None` | Ruta al directorio del conjunto de datos; por defecto `DEFAULT_DATASET_DIR`, `texts` en `DEFAULT_DATA_DIR`, el directorio de datos se describe en [Instalación](../installation.md#datasets) |
 
 ## Atributos
 

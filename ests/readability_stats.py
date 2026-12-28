@@ -6,7 +6,7 @@ from typing import ClassVar
 
 import anyts
 import anyts.readability_stats
-from anyts.constants import LIX_LEVELS, MESSAGES
+from anyts.constants import LIX_LEVELS
 from anyts.readability_stats import (
     calc_lix as calc_lix,
     calc_mu_index as calc_mu_index,
@@ -14,7 +14,7 @@ from anyts.readability_stats import (
     calc_smog_index as calc_smog_index,
     scale_level as scale_level,
 )
-from anyts.utils import check_integer, safe_divide
+from anyts.utils import check_count_params, safe_divide
 
 from .basic_stats import BasicStats
 from .constants import (
@@ -284,20 +284,12 @@ def calc_gutierrez_polini_index(n_letters: int, n_words: int, n_sents: int) -> f
     Raises:
         ParameterError: If a count is not a non-negative integer
     """
-    _check_counts(n_letters=n_letters, n_words=n_words, n_sents=n_sents)
+    check_count_params(n_letters=n_letters, n_words=n_words, n_sents=n_sents)
     return (
         95.2
         - safe_divide(9.7 * n_letters, n_words, default=nan)
         - safe_divide(0.35 * n_words, n_sents, default=nan)
     )
-
-
-def _check_counts(**counts: int) -> None:
-    """Checking that the counts of a formula are integers, not negative, by their parameters"""
-    for what, count in counts.items():
-        check_integer(count, what, message=MESSAGES["integer_param"])
-        if count < 0:
-            raise ParameterError(MESSAGES["negative_param"].format(param=what))
 
 
 def calc_crawford_grade(n_syllables: int, n_words: int, n_sents: int) -> float:
@@ -325,7 +317,7 @@ def calc_crawford_grade(n_syllables: int, n_words: int, n_sents: int) -> float:
     Raises:
         ParameterError: If a count is not a non-negative integer
     """
-    _check_counts(n_syllables=n_syllables, n_words=n_words, n_sents=n_sents)
+    check_count_params(n_syllables=n_syllables, n_words=n_words, n_sents=n_sents)
     return (
         safe_divide(-0.205 * 100 * n_sents, n_words, default=nan)
         + safe_divide(0.049 * 100 * n_syllables, n_words, default=nan)

@@ -22,7 +22,7 @@ from ests.constants import (
     CONNECTOR_SUBORDINATORS,
 )
 from ests.exceptions import ParameterError, SourceError, SourceTypeError
-from ests.utils import get_document, parse_document
+from ests.utils import _SPANISH, get_document, parse_document
 
 TEXT = (
     "El gato estaba en la ventana. Miraba a los pájaros. "
@@ -215,11 +215,17 @@ def test_source_without_words(source):
         CohesionStats(source)
 
 
-def test_source_without_annotation():
-    with pytest.raises(
-        SourceError, match="no parts of speech: give a document with the column upos"
-    ):
-        CohesionStats(get_document("El gato duerme"))
+def test_document_without_a_parse(annotated):
+    """A Document with the analyses is not parsed, one without them is parsed as a string"""
+    text = "Lo veré si tengo tiempo. El gato duerme, pero él no."
+    document = _SPANISH.annotate_document(text)
+    annotated.clear()
+    # the object that makes the si a condition is seen in a tree alone
+    assert [c.text for c in CohesionStats(document).connector_spans] == ["pero"]
+    assert annotated == []
+    expected = CohesionStats(text)
+    assert [c.text for c in expected.connector_spans] == ["si", "pero"]
+    assert CohesionStats(get_document(text)).get_stats() == expected.get_stats()
 
 
 def test_single_sentence():
