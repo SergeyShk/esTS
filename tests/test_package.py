@@ -1,5 +1,6 @@
 import importlib
 import importlib.metadata
+import inspect
 import re
 import shutil
 import subprocess
@@ -16,6 +17,15 @@ from packaging.version import Version
 import ests
 
 ROOT = Path(__file__).parents[1]
+PYPROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+PROJECT = PYPROJECT["project"]
+VERSION = Version(PROJECT["version"])
+# The last release: the version itself or, for a dev version, the one before it
+RELEASE = Version(
+    re.search(
+        r"^version: (\S+)$", (ROOT / "CITATION.cff").read_text(encoding="utf-8"), re.MULTILINE
+    )[1]
+)
 SUBPACKAGES = ("corpus", "datasets", "visualizers")
 RESOURCES = {"connectors.tsv", "google_books_top10000.txt"}
 # Modules of the library and the modules of the core they build on
@@ -203,7 +213,7 @@ def test_package_data():
 @pytest.mark.skipif(shutil.which("uv") is None, reason="the wheel is built by uv")
 def test_wheel_contents(tmp_path):
     subprocess.run(
-        ["uv", "build", "--wheel", "--out-dir", str(tmp_path), str(ROOT)],
+        ["uv", "build", "--no-build-isolation", "--python", sys.executable, "-o", tmp_path, ROOT],
         capture_output=True,
         check=True,
     )
@@ -220,47 +230,51 @@ def test_wheel_contents(tmp_path):
     assert not any(name.startswith("ests/datasets/data/") for name in names)
 
 
+def test_license_of_the_resources():
+    """The metadata names the licences of the resources and ships the README that states them"""
+    readme = "ests/resources/README.md"
+    assert readme in PROJECT["license-files"]
+    text = (ROOT / readme).read_text(encoding="utf-8")
+    versions = sorted(set(re.findall(r"creativecommons\.org/licenses/by/([\d.]+)/", text)))
+    assert PROJECT["license"] == " AND ".join(["MIT", *(f"CC-BY-{v}" for v in versions)])
+
+
 def test_citation_version():
     """The version of CITATION.cff is that of the package, of a dev version the last release
     before it"""
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
-    version = Version(project["version"])
-    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    cited = Version(re.search(r"^version: (\S+)$", citation, re.MULTILINE)[1])
-    if version.is_devrelease:
-        assert not cited.is_prerelease and cited < version
+    if VERSION.is_devrelease:
+        assert not RELEASE.is_prerelease and RELEASE < VERSION
     else:
-        assert cited == version
+        assert RELEASE == VERSION
 
 
+@pytest.mark.skipif(VERSION.is_devrelease, reason="a dev version may depend on dev versions")
 def test_release_requirements():
     """A release depends on released versions only and takes nothing from TestPyPI"""
-    pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    project = pyproject["project"]
-    if Version(project["version"]).is_devrelease:
-        pytest.skip("a dev version may depend on dev versions")
-    extras = project["optional-dependencies"].values()
-    requirements = [*project["dependencies"], *(spec for extra in extras for spec in extra)]
+    extras = PROJECT["optional-dependencies"].values()
+    requirements = [*PROJECT["dependencies"], *(spec for extra in extras for spec in extra)]
     assert [spec for spec in requirements if ".dev" in spec] == []
-    assert "sources" not in pyproject["tool"]["uv"]
+    assert "sources" not in PYPROJECT["tool"]["uv"]
 
 
-@pytest.mark.parametrize("page", ["installation.md", "installation.es.md"])
-def test_installation_bounds(page):
-    """The installation page states the lower bounds of anyTS, anySeg, esMorph and esSyntax"""
-    requirements = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    bounds = {
-        match[1]: match[2]
-        for requirement in requirements["project"]["dependencies"]
-        if (
-            match := re.match(r"(anyts|anyseg|esmorph|essyntax)>=([\d.]+(?:dev\d+)?)", requirement)
-        )
-    }
+@pytest.mark.parametrize(
+    ("page", "phrase"),
+    [
+        ("installation.md", "{} or newer within"),
+        ("installation.es.md", "{} o superior dentro de"),
+    ],
+)
+def test_installation_bounds(page, phrase):
+    """The installation page states the bounds of the packages of the family"""
     text = (ROOT / "docs" / page).read_text(encoding="utf-8")
-    assert f"(https://sergeyshk.github.io/anyTS/) {bounds['anyts']} " in text
-    assert f"(https://github.com/SergeyShk/anySeg) {bounds['anyseg']} " in text
-    assert f"(https://github.com/SergeyShk/esMorph) {bounds['esmorph']} " in text
-    assert f"(https://github.com/SergeyShk/esSyntax) {bounds['essyntax']} " in text
+    bounds = re.findall(
+        r"(anyts|anyseg|esmorph|essyntax)>=([\w.]+),<(\d+)\.(\d+)",
+        " ".join(PROJECT["dependencies"]),
+    )
+    assert len(bounds) == 4
+    for name, lower, major, minor in bounds:
+        stated = rf"\[`{name}`\]\(\S+\) {phrase.format(lower)} {major}\.{int(minor) - 1},"
+        assert re.search(stated, text), name
 
 
 def _run(code: str) -> str:
@@ -321,7 +335,7 @@ def test_stats_interface(name):
 def test_stats_in_docstring(name):
     """Every statistic of get_stats is described in the Attributes of the docstring of its class"""
     stats_class = getattr(ests, name)
-    attributes = re.search(r"Attributes:\n(.*?)\n\n", stats_class.__doc__, re.DOTALL)
+    attributes = re.search(r"Attributes:\n(.*?)\n\n", inspect.getdoc(stats_class), re.DOTALL)
     assert attributes is not None
     assert [key for key in stats_class.stats_desc if f" {key} (" not in attributes[1]] == []
 
@@ -330,13 +344,14 @@ def test_stats_in_docstring(name):
 def test_docstring_attributes_exist(name, freq_dict):
     """Every name of the Attributes of the docstring of a class is an attribute of its object"""
     stats_class = getattr(ests, name)
-    attributes = re.search(r"Attributes:\n(.*?)\n\n", stats_class.__doc__, re.DOTALL)
+    attributes = re.search(r"Attributes:\n(.*?)\n\n", inspect.getdoc(stats_class), re.DOTALL)
     assert attributes is not None
     names = [
         attribute
-        for line in re.findall(r"^        (\w+(?:, \w+)*) \(", attributes[1], re.MULTILINE)
-        for attribute in line.split(", ")
+        for line in re.findall(r"^    (\w+(?:,\s+\w+)*) \(", attributes[1], re.MULTILINE)
+        for attribute in re.split(r",\s+", line)
     ]
+    assert names
     options = {"LexicalStats": {"freq_dict": freq_dict}, "BasicStats": {"normalize": True}}
     stats = stats_class("El gato duerme en la casa. El perro come.", **options.get(name, {}))
     assert [attribute for attribute in names if not hasattr(stats, attribute)] == []
@@ -384,6 +399,7 @@ def test_demo_computes_its_examples(monkeypatch, freq_dict):
 
     import ests.datasets
 
+    pytest.importorskip("matplotlib")
     monkeypatch.setitem(sys.modules, "gradio", MagicMock())
     monkeypatch.setattr(ests.datasets, "FreqDict", lambda: freq_dict)
     spec = importlib.util.spec_from_file_location("ests_demo", ROOT / "demo" / "app.py")
@@ -416,14 +432,14 @@ def test_pickle_of_a_parsed_text(name):
         assert repr(clone.get_stats()) == repr(stats.get_stats())
 
 
-def test_version_of_the_notebooks():
-    """The notebooks and their pages ask for the minor version of the package"""
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
-    major, minor = project["version"].split(".")[:2]
+def test_version_of_the_files():
+    """The notebooks and their pages ask for the minor version of the last release, and the
+    template of an issue shows it"""
+    major, minor = RELEASE.major, RELEASE.minor
     for notebook in sorted((ROOT / "examples").glob("*.ipynb")):
         text = notebook.read_text(encoding="utf-8")
-        assert f"< ({major}, {minor}):" in text, notebook.name
-        assert f"pyests>={major}.{minor}" in text, notebook.name
+        assert f"< ({major}, {minor})\\n" in text, notebook.name
+        assert f"pyests[viz]>={major}.{minor}" in text, notebook.name
         assert f"esTS {major}.{minor} or newer" in text, notebook.name
     for page, phrase in (
         ("examples/README.md", "or newer"),
@@ -431,3 +447,5 @@ def test_version_of_the_notebooks():
         ("docs/examples.es.md", "o posterior"),
     ):
         assert f"esTS {major}.{minor} {phrase}" in (ROOT / page).read_text(encoding="utf-8")
+    template = ROOT / ".github" / "ISSUE_TEMPLATE" / "bug_report.yml"
+    assert f"ests {RELEASE} (" in template.read_text(encoding="utf-8")

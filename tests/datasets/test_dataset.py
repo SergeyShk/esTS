@@ -1,6 +1,7 @@
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 import anyts.datasets
 import pytest
@@ -8,21 +9,28 @@ import pytest
 from ests.datasets import FreqDict, SpanishLiterature, SpanishSonnets
 from ests.exceptions import DownloadError
 
+ROOT = Path(__file__).parents[2]
+
 
 def test_data_directory_of_the_environment(tmp_path):
+    """A relative path is that of the directory the package is imported in"""
     code = (
+        "import os;"
         "from ests.datasets import FreqDict, SpanishLiterature;"
+        "os.chdir('..');"
         "print(FreqDict().data_dir);"
         "print(SpanishLiterature().data_dir)"
     )
-    environment = {**os.environ, "ESTS_DATA_DIR": str(tmp_path)}
     result = subprocess.run(
-        [sys.executable, "-c", code], capture_output=True, text=True, check=True, env=environment
+        [sys.executable, "-c", code],
+        capture_output=True,
+        text=True,
+        check=True,
+        cwd=tmp_path,
+        env={**os.environ, "ESTS_DATA_DIR": "data", "PYTHONPATH": str(ROOT)},
     )
-    assert result.stdout.splitlines() == [
-        str((tmp_path / "dicts").resolve()),
-        str((tmp_path / "texts").resolve()),
-    ]
+    data = (tmp_path / "data").resolve()
+    assert result.stdout.splitlines() == [str(data / "dicts"), str(data / "texts")]
 
 
 @pytest.mark.parametrize("dataset", [FreqDict, SpanishLiterature, SpanishSonnets])

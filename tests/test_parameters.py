@@ -1,6 +1,5 @@
 """The functions of the library check their counts and lists of words as the core does"""
 
-import matplotlib
 import numpy as np
 import pytest
 
@@ -47,12 +46,7 @@ from ests.style_stats import (
 )
 from ests.syllables import count_syllables, stress_type, syllabify
 from ests.utils import find_phrases
-from ests.visualizers import (
-    highlight,
-    sentence_lengths_plot,
-)
-
-matplotlib.use("Agg")
+from ests.visualizers import highlight
 
 TEXT = "El gato duerme en la ventana. El perro come en el suelo y el gato lo mira."
 WORDS = ["el", "gato", "duerme", "en", "la", "ventana", "el", "perro"]
@@ -74,7 +68,6 @@ INTEGERS = {
     "split_windows(min_words)": lambda: split_windows(TEXT, window=10, min_words=2.0),
     "corpus_features(window)": lambda: corpus_features([TEXT], window=2.5),
     "compare_corpora(n_bootstrap)": lambda: compare_corpora([TEXT], [TEXT], n_bootstrap=1.5),
-    "sentence_lengths_plot(window)": lambda: sentence_lengths_plot(TEXT, window=2.5),
     "highlight(long_sent_word_factor)": lambda: highlight(TEXT, long_sent_word_factor=2.5),
     "highlight(complex_syl_factor)": lambda: highlight(TEXT, complex_syl_factor=True),
     "punctuation_profile(n_words)": lambda: punctuation_profile(TEXT, n_words=2.5),

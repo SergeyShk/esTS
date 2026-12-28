@@ -1,16 +1,11 @@
-import matplotlib
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pytest
-from matplotlib.axes import Axes
 
 from ests import SentsExtractor, WordsExtractor
 from ests.exceptions import ParameterError, SourceError, SourceTypeError
 from ests.utils import get_document, parse_document
 from ests.visualizers import sentence_lengths, sentence_lengths_plot
-
-matplotlib.use("Agg")
 
 text = (
     "El gato estaba en la ventana. Miraba los pájaros, pero los pájaros se fueron. "
@@ -49,6 +44,13 @@ def test_sentence_lengths_by_the_extractors():
 
 
 def test_sentence_lengths_plot():
+    pytest.importorskip("matplotlib")
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.axes import Axes
+
     ax = sentence_lengths_plot(text, window=2)
     assert isinstance(ax, Axes)
     series, average = ax.get_lines()
@@ -69,6 +71,7 @@ def test_sentence_lengths_plot():
     assert sentence_lengths_plot([3, 5, 2], ax=given) is given
     with pytest.raises(SourceError):
         sentence_lengths_plot("")
-    with pytest.raises(ParameterError):
-        sentence_lengths_plot(text, window=0)
+    for window in (0, 2.5):
+        with pytest.raises(ParameterError):
+            sentence_lengths_plot(text, window=window)
     plt.close("all")
