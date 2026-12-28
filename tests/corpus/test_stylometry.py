@@ -6,7 +6,7 @@ from ests import WordsExtractor
 from ests.constants import FUNCTION_UD_POS
 from ests.corpus import function_words_profile
 from ests.exceptions import SourceError, SourceTypeError
-from ests.utils import _get_morph_analyzer, get_document
+from ests.utils import _SPANISH, get_document
 
 texts = {
     "A": (
@@ -46,7 +46,7 @@ def test_function_words_profile():
 
 
 def test_function_words_profile_tagged():
-    document = _get_morph_analyzer().annotate(
+    document = _SPANISH.analyzer.annotate(
         get_document("Él dijo que el gato dormía, pero ¡ay!, nadie lo vio.")
     )
     profile = function_words_profile(document)

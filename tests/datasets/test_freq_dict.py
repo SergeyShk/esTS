@@ -7,20 +7,15 @@ from pathlib import Path
 import pytest
 
 from ests.datasets import FreqDict, freq_dict as module
-from ests.datasets.freq_dict import Entry, lemma_key, load_entries, load_word_ipm
+from ests.datasets.freq_dict import Entry, lemma_key
 from ests.exceptions import DatasetNotFoundError, ParameterError, SourceTypeError
 
 BUNDLED_ARCHIVE = Path(__file__).parents[2] / "ests" / "datasets" / "data" / module.ARCHIVE
 
 
 @pytest.fixture(scope="module")
-def dictionary(tmp_path_factory):
-    path = tmp_path_factory.mktemp("ests_dicts")
-    shutil.copy(BUNDLED_ARCHIVE, path / module.ARCHIVE)
-    dictionary = FreqDict(data_dir=path)
-    # The archive is bundled with the code, the network is not needed
-    dictionary.download()
-    return dictionary
+def dictionary(freq_dict):
+    return freq_dict
 
 
 @pytest.fixture(scope="module")
@@ -50,7 +45,9 @@ def test_not_downloaded_with_another_version(tmp_path):
     old = tmp_path / f"{module.NAME}_v{module.VERSION - 1}"
     old.mkdir()
     (old / "freq_dict.tsv").write_text("lemma\n", encoding="utf-8")
-    message = f"has freq_dict_v{module.VERSION - 1}, but this version of esTS reads freq_dict_v"
+    message = (
+        f"has {old.name}, but this version of the library reads {module.NAME}_v{module.VERSION}\n"
+    )
     with pytest.raises(DatasetNotFoundError, match=message):
         FreqDict(data_dir=tmp_path).check_data()
 
@@ -72,24 +69,20 @@ def test_download(tmp_path):
 
 
 def test_download_extracts_again(tmp_path):
-    shutil.copy(BUNDLED_ARCHIVE, tmp_path / module.ARCHIVE)
     dictionary = FreqDict(data_dir=tmp_path)
-    dictionary.download()
-    assert dictionary.filepath == str(
-        tmp_path / f"{module.NAME}_v{module.VERSION}" / "freq_dict.tsv"
-    )
-    assert dictionary.ipm("gato") == 25.37
-    assert not (tmp_path / module.ARCHIVE).exists()
-    Path(dictionary.filepath).unlink()
-    # The archive is removed after the extraction: the bundled one keeps the test off the network
-    shutil.copy(BUNDLED_ARCHIVE, tmp_path / module.ARCHIVE)
-    dictionary.download()
+    tables = []
+    for _ in range(2):
+        # The bundled archive keeps the test off the network
+        shutil.copy(BUNDLED_ARCHIVE, tmp_path / module.ARCHIVE)
+        dictionary.download()
+        assert dictionary.ipm("gato") == 25.37
+        assert not (tmp_path / module.ARCHIVE).exists()
+        readme = Path(dictionary.filepath).with_name("README.txt").read_text(encoding="utf-8")
+        assert "Creative Commons Attribution 3.0" in readme
+        tables.append((dictionary.entries, dictionary.word_ipm))
+        Path(dictionary.filepath).unlink()
     # A new download reads the dictionary anew
-    assert load_entries.cache_info().currsize == 0
-    assert load_word_ipm.cache_info().currsize == 0
-    assert dictionary.ipm("gato") == 25.37
-    readme = Path(dictionary.filepath).with_name("README.txt").read_text(encoding="utf-8")
-    assert "Creative Commons Attribution 3.0" in readme
+    assert all(old is not new for old, new in zip(*tables, strict=True))
 
 
 def test_lookup(dictionary):

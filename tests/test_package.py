@@ -15,6 +15,7 @@ from packaging.requirements import Requirement
 from packaging.version import Version
 
 import ests
+from ests.utils import get_document
 
 ROOT = Path(__file__).parents[1]
 PYPROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
@@ -122,12 +123,14 @@ SPANISH = {
         "is_subordinating_mark",
         "predicate_form",
     },
-    "ests.corpus": {"keyness", "kwic", "split_windows"},
+    "ests.corpus": {"compare_corpora", "corpus_features", "keyness", "kwic", "split_windows"},
     "ests.corpus.keyness": {"keyness"},
     "ests.corpus.compare": {
         "OPENING_MARKS",
         "REDUNDANT_FEATURES",
         "SYMMETRIC_MARKS",
+        "compare_corpora",
+        "corpus_features",
         "split_windows",
     },
     "ests.corpus.kwic": {"kwic"},
@@ -183,6 +186,7 @@ def test_subpackage_exports(name):
     assert all(hasattr(module, attr) for attr in module.__all__)
 
 
+@pytest.mark.core_sync
 @pytest.mark.parametrize(("library", "core"), CORE_MODULES.items())
 def test_core_names(library, core):
     """A name of the core in the library is the object of the core, not a copy of it"""
@@ -221,7 +225,8 @@ def test_wheel_contents(tmp_path):
     with zipfile.ZipFile(wheel) as archive:
         names = set(archive.namelist())
         metadata = archive.read(f"{wheel.name.split('-py3')[0]}.dist-info/METADATA").decode()
-    assert "ests/py.typed" in names
+    modules = {path.relative_to(ROOT).as_posix() for path in (ROOT / "ests").rglob("*.py")}
+    assert {"ests/py.typed", *modules} <= names
     # The list of the lemmas is under the licence of Google Books Ngram, named in its README
     assert "License-Expression: MIT AND CC-BY-3.0" in metadata
     assert "License-File: ests/resources/README.md" in metadata
@@ -358,8 +363,8 @@ def test_docstring_attributes_exist(name, freq_dict):
 
 
 @pytest.mark.parametrize("name", STATS_CLASSES)
-def test_parsed_document_counts_as_its_string(name, freq_dict):
-    """A class counts the document of parse_document as the string it parses"""
+def test_document_counts_as_its_string(name, freq_dict):
+    """A class counts the document of a string as the string, with the analyses and without"""
     options = {"freq_dict": freq_dict} if name == "LexicalStats" else {}
     stats_class = getattr(ests, name)
     for text in (
@@ -368,10 +373,10 @@ def test_parsed_document_counts_as_its_string(name, freq_dict):
         "Dámelo ya, que no se lo dije. Vino del pueblo al mar, etc. Luego se fue.\n\n"
         "La Sra. García llegó a EE. UU. el 3.º día.",
     ):
-        document = ests.parse_document(text)
-        assert repr(stats_class(document, **options).get_stats(flat=True)) == repr(
-            stats_class(text, **options).get_stats(flat=True)
-        )
+        expected = repr(stats_class(text, **options).get_stats(flat=True))
+        for document in (ests.parse_document(text), get_document(text)):
+            assert repr(stats_class(document, **options).get_stats(flat=True)) == expected
+        assert not any(document.column("upos"))
 
 
 @pytest.mark.parametrize("name", STATS_CLASSES)
@@ -439,6 +444,7 @@ def test_version_of_the_files():
     for notebook in sorted((ROOT / "examples").glob("*.ipynb")):
         text = notebook.read_text(encoding="utf-8")
         assert f"< ({major}, {minor})\\n" in text, notebook.name
+        assert 'find_spec(\\"matplotlib\\") is None' in text, notebook.name
         assert f"pyests[viz]>={major}.{minor}" in text, notebook.name
         assert f"esTS {major}.{minor} or newer" in text, notebook.name
     for page, phrase in (

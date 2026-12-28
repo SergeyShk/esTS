@@ -1,7 +1,6 @@
 import hashlib
 import io
 import re
-import shutil
 import tarfile
 from collections import Counter
 from pathlib import Path
@@ -33,13 +32,8 @@ WORKS = [
 
 
 @pytest.fixture(scope="module")
-def dataset(tmp_path_factory):
-    path = tmp_path_factory.mktemp("ests_data")
-    shutil.copy(BUNDLED_ARCHIVE, path / module.ARCHIVE)
-    dataset = SpanishLiterature(data_dir=path)
-    # The archive is bundled with the code, the network is not needed
-    dataset.download()
-    return dataset
+def dataset(literature):
+    return literature
 
 
 @pytest.fixture(scope="module")
@@ -66,10 +60,10 @@ def _archive() -> bytes:
 def small(tmp_path, monkeypatch):
     """Dataset over the small archive, with the network replaced by a copy of the archive"""
     archive = _archive()
-    monkeypatch.setattr(module, "ARCHIVE_SHA256", hashlib.sha256(archive).hexdigest())
+    monkeypatch.setattr(SpanishLiterature, "checksum", hashlib.sha256(archive).hexdigest())
     calls = []
 
-    def fake_download(url, dirpath, filename=None, force=False, user_agent=None):
+    def fake_download(url, dirpath, filename=None, force=False, **params):
         calls.append(force)
         path = Path(dirpath) / filename
         if path.is_file() and not force:
@@ -105,7 +99,7 @@ def test_not_downloaded(tmp_path):
 def test_download(tmp_path):
     dataset = SpanishLiterature(data_dir=tmp_path)
     dataset.download()
-    assert dataset.filepath == str(dataset._dirpath)
+    assert dataset.filepath == str(dataset.dirpath)
     assert not (tmp_path / module.ARCHIVE).exists()
     assert sum(1 for _ in dataset.get_records(genre="poems")) == 10
 
@@ -115,15 +109,15 @@ def test_download_extracts_existing_archive(small):
     dataset.download()
     assert calls == [False]
     assert dataset.check_data()
-    assert dataset.filepath == str(dataset._dirpath)
-    assert not dataset._filepath.exists()
+    assert dataset.filepath == str(dataset.dirpath)
+    assert not (dataset.data_dir / module.ARCHIVE).exists()
     assert [record["title"] for record in dataset] == ["Uno", "Dos", "Tres", "Cuatro"]
 
 
 def test_download_keeps_extracted_files(small):
     dataset, _, calls = small
     dataset.download()
-    marker = dataset._dirpath / "prose" / "galdos" / "1.txt"
+    marker = dataset.dirpath / "prose" / "galdos" / "1.txt"
     marker.write_text("Texto cambiado.", encoding="utf-8")
     dataset.download()
     assert calls == [False]
@@ -140,9 +134,9 @@ def test_download_force(small):
 def test_download_restores_missing_files(small):
     dataset, _, _ = small
     dataset.download()
-    stray = dataset._dirpath / "prose" / "stray.txt"
+    stray = dataset.dirpath / "prose" / "stray.txt"
     stray.write_text("sobra", encoding="utf-8")
-    (dataset._dirpath / "metadata.tsv").unlink()
+    (dataset.dirpath / "metadata.tsv").unlink()
     dataset.download()
     assert dataset.check_data()
     assert not stray.exists()
@@ -151,7 +145,7 @@ def test_download_restores_missing_files(small):
 def test_download_restores_missing_text(small):
     dataset, _, calls = small
     dataset.download()
-    text = dataset._dirpath / "publicism" / "rodo" / "4.txt"
+    text = dataset.dirpath / "publicism" / "rodo" / "4.txt"
     text.unlink()
     with pytest.raises(DatasetNotFoundError):
         dataset.check_data()
@@ -165,11 +159,11 @@ def test_download_restores_missing_text(small):
 def test_download_interrupted_extraction(small, monkeypatch):
     dataset, _, _ = small
     dataset.download()
-    kept = dataset._dirpath / "prose" / "galdos" / "1.txt"
+    kept = dataset.dirpath / "prose" / "galdos" / "1.txt"
     kept.write_text("Texto anterior.", encoding="utf-8")
-    (dataset._dirpath / "metadata.tsv").unlink()
+    (dataset.dirpath / "metadata.tsv").unlink()
 
-    def broken_extract(archive_file, extract_dir=None):
+    def broken_extract(archive_file, extract_dir=None, **params):
         # The first members are written, then the extraction stops
         folder = Path(extract_dir) / ROOT / "drama"
         folder.mkdir(parents=True)
@@ -191,16 +185,16 @@ def test_download_interrupted_extraction(small, monkeypatch):
 
 def test_download_replaces_broken_archive(small):
     dataset, _, calls = small
-    dataset._filepath.write_bytes(b"\x00" * 40)
+    (dataset.data_dir / module.ARCHIVE).write_bytes(b"\x00" * 40)
     dataset.download()
     assert calls == [False, True]
-    assert not dataset._filepath.exists()
+    assert not (dataset.data_dir / module.ARCHIVE).exists()
     assert dataset.check_data()
 
 
 def test_download_checksum_error(small, monkeypatch):
     dataset, _, calls = small
-    monkeypatch.setattr(module, "ARCHIVE_SHA256", "0" * 64)
+    monkeypatch.setattr(SpanishLiterature, "checksum", "0" * 64)
     with pytest.raises(DownloadError, match="checksum"):
         dataset.download()
     assert calls == [False, True]
@@ -329,6 +323,8 @@ def test_limit(dataset, limit):
     "bad_filter",
     [
         {"genre": "novel"},
+        {"author": 5},
+        {"year_from": 1850.5},
         {"year_from": 1900, "year_to": 1800},
         {"min_len": 0},
         {"max_len": -1},

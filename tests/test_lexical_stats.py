@@ -179,11 +179,6 @@ def test_no_words(source, freq_dict):
         LexicalStats(source, freq_dict=freq_dict)
 
 
-def test_document_without_parts_of_speech(freq_dict):
-    with pytest.raises(SourceError, match="parts of speech"):
-        LexicalStats(get_document(TEXT), freq_dict=freq_dict)
-
-
 def test_without_the_dictionary(tmp_path):
     ls = LexicalStats(TEXT, freq_dict=FreqDict(data_dir=tmp_path))
     assert ls.p_top1000 == pytest.approx(8 / 11)

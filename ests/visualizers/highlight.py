@@ -15,15 +15,16 @@ from anyts.utils import (
     fold_form,
     has_feature,
     has_words,
-    in_order,
     is_number,
     is_punctuation,
+    takes_word,
     unchecked,
 )
 from anyts.visualizers.highlight import (
     Highlight as Highlight,
     Sent as Sent,
     Word as Word,
+    find_chain_highlights,
     find_words,
     group_words_by_sents as group_words_by_sents,
     tokens_span,
@@ -72,15 +73,7 @@ from ..syntax_stats import (
     is_participle_clause,
     is_passive,
 )
-from ..utils import (
-    _annotate_text,
-    _takes_word,
-    get_document,
-    get_tree,
-    is_verbal_noun,
-    lemmatize,
-    parse_document,
-)
+from ..utils import _SPANISH, get_tree, is_verbal_noun, lemmatize
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -137,13 +130,11 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
                 (CohesionStats)
             alliteration - repetitions of a consonant sound in neighbouring words,
                 unlikely by the frequencies of the Spanish sounds (PhonStats)
-        HIGHLIGHT_LAYER_GROUPS groups the layers. A string gets the parts of
-        speech and the lemmas of esMorph in the context of its sentences, and for
-        the syntactic layers (passive to split_predicates and anaphoric_mismo) and
-        the connectors, whose rule of si reads the tree, a string and a Document
-        without a dependency parse are parsed by esMorph and esSyntax
-        (parse_document); a Document must carry the parts of speech and the lemmas
-        for verbal_nouns.
+        HIGHLIGHT_LAYER_GROUPS groups the layers. For the syntactic layers (passive
+        to split_predicates and anaphoric_mismo) and the connectors, whose rule of
+        si reads the tree, a string and a Document without a dependency parse are
+        parsed (parse_document); for rare_words and verbal_nouns those without the
+        parts of speech or the lemmas are analyzed by esMorph.
         By default the layers of HIGHLIGHT_DEFAULT_LAYERS are on (long sentences,
         complex words, passive, chains of de, split predicates, clichés)
         A word is complex from 4 syllables here; complex_syl_factor=3 shows the
@@ -203,6 +194,7 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
     layer_annotations = HIGHLIGHT_LAYER_ANNOTATIONS
     layer_styles = HIGHLIGHT_LAYER_STYLES
     css_prefix = "ests"
+    language = _SPANISH
 
     def __init__(
         self,
@@ -215,39 +207,15 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
         cliches: Collection[str] | None = None,
         alliteration_threshold: float = ALLITERATION_THRESHOLD,
     ):
-        anyts.visualizers.highlight.check_params(
-            long_sent_word_factor,
-            complex_syl_factor,
-            alliteration_threshold,
-            messages=self.messages,
+        super().__init__(
+            source,
+            layers=layers,
+            long_sent_word_factor=long_sent_word_factor,
+            complex_syl_factor=complex_syl_factor,
+            stopwords=stopwords,
+            cliches=cliches,
+            alliteration_threshold=alliteration_threshold,
         )
-        if stopwords is not None:
-            check_words(stopwords, "stopwords", ordered=False)
-            stopwords = in_order(stopwords)
-        if cliches is not None:
-            check_words(cliches, "clichés", ordered=False)
-            cliches = in_order(cliches)
-        self._long_sent_word_factor = long_sent_word_factor
-        self._complex_syl_factor = complex_syl_factor
-        self._stopwords = stopwords
-        self._cliches = cliches
-        self._alliteration_threshold = alliteration_threshold
-        # A generator or a set of layers is read twice: here and in the core
-        chosen = (
-            tuple(layers)
-            if isinstance(layers, Iterable) and not isinstance(layers, str | Sequence)
-            else layers
-        )
-        self._tree = _needs_tree(self.default_layers if chosen is None else chosen)
-        super().__init__(source, layers=chosen)
-
-    def parse(self, source: str | Document) -> Document:
-        """The document of anySeg (ests.utils.get_document), a string with the analyses of
-        esMorph in the context of its sentences; for the layers that read the tree its parse by
-        esMorph and esSyntax (ests.utils.parse_document)"""
-        if self._tree:
-            return parse_document(source)
-        return _annotate_text(source) if isinstance(source, str) else get_document(source)
 
     def find(
         self, layer: str, words: Sequence[Word], sents: Sequence[Sent], doc: Document
@@ -267,32 +235,22 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
         if layer in SYNTAX_FINDERS:
             return SYNTAX_FINDERS[layer](doc)
         finders: dict[str, Callable[[], list[Highlight]]] = {
-            "long_sents": lambda: find_long_sents(sents, self._long_sent_word_factor),
-            "complex_words": lambda: find_complex_words(words, self._complex_syl_factor),
+            "long_sents": lambda: find_long_sents(sents, self.long_sent_word_factor),
+            "complex_words": lambda: find_complex_words(words, self.complex_syl_factor),
             "rare_words": lambda: find_rare_words(words),
-            "stopwords": lambda: find_stopwords(words, stopwords=self._stopwords),
+            "stopwords": lambda: find_stopwords(words, stopwords=self.stopwords),
             "verbal_nouns": lambda: find_verbal_nouns(words),
             "compound_prepositions": lambda: find_compound_prepositions(words),
-            "cliches": lambda: find_cliches(words, cliches=self._cliches, sents=sents),
+            "cliches": lambda: find_cliches(words, cliches=self.cliches, sents=sents),
             "parentheticals": lambda: find_parentheticals(words, sents=sents, text=self.text),
             "connectors": lambda: find_connector_highlights(
                 words, sents, text=self.text, document=doc
             ),
             "alliteration": lambda: find_alliteration(
-                words, threshold=self._alliteration_threshold, sents=sents
+                words, threshold=self.alliteration_threshold, sents=sents
             ),
         }
         return finders[layer]()
-
-
-def _needs_tree(layers: object) -> bool:
-    """Whether the layers read the dependency tree: the syntactic layers and the connectors; the
-    core checks wrong layers"""
-    if isinstance(layers, str):
-        return layers == "all" or layers in TREE_LAYERS
-    return isinstance(layers, Sequence) and any(
-        isinstance(layer, str) and layer in TREE_LAYERS for layer in layers
-    )
 
 
 def highlight(
@@ -897,7 +855,7 @@ def find_split_predicate_highlights(doc: Document) -> list[Highlight]:
     )
 
 
-@_takes_word
+@takes_word
 def is_anaphoric_mismo(word: TreeWord) -> bool:
     """
     Checking whether a word is an anaphoric el mismo
@@ -1044,17 +1002,6 @@ def find_anaphoric_mismo(doc: Document) -> list[Highlight]:
     return highlights
 
 
-def _de_chain(token: TreeWord) -> tuple[list[TreeWord], int]:
-    tokens = [token]
-    depth = 1
-    for child in _get_children(token):
-        if _is_de_modifier(child):
-            child_tokens, child_depth = _de_chain(child)
-            tokens += child_tokens
-            depth = max(depth, child_depth + 1)
-    return tokens, depth
-
-
 def find_de_chains(doc: Document) -> list[Highlight]:
     """
     Finding the chains of de
@@ -1074,20 +1021,12 @@ def find_de_chains(doc: Document) -> list[Highlight]:
         SourceTypeError: If the document is not a Document
         SourceError: If the document has no dependency parse
     """
-    highlights = []
-    for token in _get_words(get_tree(doc).words):
-        if not _is_de_modifier(token):
-            continue
-        head = token.head or token
-        if not _is_root(token) and not is_punctuation(head.form) and _is_de_modifier(head):
-            continue
-        chain, depth = _de_chain(token)
-        if depth < 2:
-            continue
-        start, end = tokens_span([head, *chain])
-        note = f"chain of {plural(depth, 'complement')} with de"
-        highlights.append(Highlight(start, end, "de_chains", note))
-    return highlights
+    return find_chain_highlights(
+        get_tree(doc).words,
+        _is_de_modifier,
+        "de_chains",
+        note=lambda length: f"chain of {plural(length, 'complement')} with de",
+    )
 
 
 # Finders of the layers read from the dependency tree of a document
@@ -1099,8 +1038,6 @@ SYNTAX_FINDERS: dict[str, Callable[[Document], list[Highlight]]] = {
     "split_predicates": find_split_predicate_highlights,
     "anaphoric_mismo": find_anaphoric_mismo,
 }
-# Layers that read the dependency tree: the syntactic ones and the connectors (is_connector_blocked)
-TREE_LAYERS = frozenset({*SYNTAX_FINDERS, "connectors"})
 
 
 # The functions of the module without the check of the word, for the words of its trees

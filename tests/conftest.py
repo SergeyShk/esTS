@@ -3,18 +3,56 @@ from pathlib import Path
 
 import pytest
 
-from ests.datasets import FreqDict, freq_dict as freq_dict_module
+import ests.datasets
+from ests.datasets import FreqDict, SpanishLiterature
+from ests.utils import _SPANISH
 
-FREQ_DICT_ARCHIVE = (
-    Path(__file__).parents[1] / "ests" / "datasets" / "data" / freq_dict_module.ARCHIVE
-)
+DATA = Path(ests.datasets.__file__).parent / "data"
 
 
 @pytest.fixture(scope="session")
-def freq_dict(tmp_path_factory):
-    """Frequency dictionary extracted from the archive in the repository, without the network"""
-    path = tmp_path_factory.mktemp("ests_dicts")
-    shutil.copy(FREQ_DICT_ARCHIVE, path / freq_dict_module.ARCHIVE)
-    dictionary = FreqDict(data_dir=path)
-    dictionary.download()
-    return dictionary
+def bundled(tmp_path_factory):
+    """Dataset extracted from its archive in the repository, without the network"""
+
+    def extract(dataset, module):
+        path = tmp_path_factory.mktemp(module.NAME)
+        shutil.copy(DATA / module.ARCHIVE, path / module.ARCHIVE)
+        extracted = dataset(data_dir=path)
+        extracted.download()
+        return extracted
+
+    return extract
+
+
+@pytest.fixture(scope="session")
+def freq_dict(bundled):
+    return bundled(FreqDict, ests.datasets.freq_dict)
+
+
+@pytest.fixture(scope="session")
+def literature(bundled):
+    return bundled(SpanishLiterature, ests.datasets.spanish_literature)
+
+
+class _Counted:
+    """An analyzer or a parser that notes every document it annotates"""
+
+    def __init__(self, target, name, calls):
+        self._target, self._name, self._calls = target, name, calls
+
+    def __getattr__(self, name):
+        return getattr(self._target, name)
+
+    def annotate(self, document, **params):
+        self._calls.append(self._name)
+        return self._target.annotate(document, **params)
+
+
+@pytest.fixture
+def annotated(monkeypatch):
+    """The documents annotated in a test: "morphology" by esMorph, "tree" by esSyntax"""
+    calls = []
+    for attribute, name in (("analyzer", "morphology"), ("parser", "tree")):
+        target = getattr(_SPANISH, attribute)
+        monkeypatch.setattr(type(_SPANISH), attribute, _Counted(target, name, calls))
+    return calls

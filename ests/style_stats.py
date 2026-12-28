@@ -1,26 +1,24 @@
 from __future__ import annotations
 
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Collection, Sequence
 from math import nan
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 import anyts.style_stats
-from anyts.constants import MESSAGES, NAUSEA_TOP_N
-from anyts.document import get_tree
+from anyts.constants import NAUSEA_TOP_N
 from anyts.style_stats import (
     calc_classic_nausea as calc_classic_nausea,
     calc_keyword_density as calc_keyword_density,
     calc_spam as calc_spam,
     calc_zipf_naturalness as calc_zipf_naturalness,
     check_params as check_params,
+    find_nouns,
 )
 from anyts.utils import (
     check_words,
     fold_form,
     has_words,
     in_order,
-    is_document,
-    is_punctuation,
     safe_divide,
 )
 
@@ -35,15 +33,8 @@ from .constants import (
     STOPWORDS,
     STYLE_STATS_DESC,
 )
-from .exceptions import SourceError, SourceTypeError
-from .utils import (
-    _annotate_text,
-    _get_morph_analyzer,
-    _verb_lemmas,
-    get_document,
-    is_verbal_noun,
-    lemmatize,
-)
+from .exceptions import SourceTypeError
+from .utils import _SPANISH, _verb_lemmas, is_verbal_noun, lemmatize
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -127,43 +118,12 @@ class StyleStats(anyts.style_stats.StyleStats):
             below one
     """
 
+    language = _SPANISH
+
     compound_prepositions_list = COMPOUND_PREPOSITIONS
     parentheticals_list = PARENTHETICALS
     cliches_list = OFFICIALESE_CLICHES
     stats_desc = STYLE_STATS_DESC
-
-    def __init__(
-        self,
-        source: str | Document,
-        *,
-        words_extractor: anyts.WordsExtractor | None = None,
-        stopwords: Collection[str] | None = None,
-        top_n: int = NAUSEA_TOP_N,
-        cliches: Collection[str] | None = None,
-        nausea_stopwords: Collection[str] | None = None,
-    ):
-        super().__init__(
-            source,
-            words_extractor=words_extractor,
-            stopwords=stopwords,
-            top_n=top_n,
-            cliches=cliches,
-            nausea_stopwords=nausea_stopwords,
-        )
-        self._text: str | None = None
-        self._nouns: list[tuple[str, str]] | None = None
-        self._annotation_error = ""
-        if isinstance(source, str):
-            self._text = source
-        else:
-            try:
-                self._nouns = _doc_nouns(source, self.messages)
-            except SourceError as error:
-                self._annotation_error = str(error)
-
-    def parse(self, source: str | Document) -> Document:
-        """The document of anySeg (ests.utils.get_document)"""
-        return get_document(source)
 
     def doc_words(self, document: Document) -> tuple[str, ...]:
         """The words of the core; the numbers of their sentences and the marks between them serve
@@ -187,14 +147,6 @@ class StyleStats(anyts.style_stats.StyleStats):
             return _is_set_off(text, start, end, self._form_sentences, self._form_breaks)
         return is_cliche_in_context(text, phrase, start, end, sentences=self._form_sentences)
 
-    @classmethod
-    def parts_document(cls, source: str | Document, /, **params: Any) -> Document:
-        """The document of parse, a string with the analyses of esMorph in the context of its
-        sentences, so that the nouns of a part are those of the whole text"""
-        if isinstance(source, str):
-            return _annotate_text(source)
-        return super().parts_document(source, **params)
-
     def is_stopword(self, word: str) -> bool:
         """Stopword of STOPWORD_FORMS (is_stopword)"""
         return is_stopword(word)
@@ -207,26 +159,6 @@ class StyleStats(anyts.style_stats.StyleStats):
     def expand_phrases(self, text: Sequence[str], phrases: Collection[str]) -> dict[str, str]:
         """Phrases with their contractions and the forms of their verbs (expand_phrases)"""
         return expand_phrases(text, phrases)
-
-    def nouns(self) -> list[tuple[str, str]]:
-        """
-        Getting the nouns of the text with their lemmas
-
-        Description:
-            The words tagged NOUN of a Document, or of a string analyzed by esMorph
-            in the context of its sentences when they are first read
-
-        Returns:
-            list[tuple[str, str]]: Nouns folded by fold_form with their lemmas
-
-        Raises:
-            SourceError: If a Document lacks the parts of speech or the lemmas
-        """
-        if self._nouns is None:
-            if self._text is None:
-                raise SourceError(self._annotation_error)
-            self._nouns = _doc_nouns(_annotate_text(self._text), self.messages)
-        return self._nouns
 
     def is_verbal_noun(self, lemma: str) -> bool:
         """Noun derived from a verb (ests.utils.is_verbal_noun)"""
@@ -304,7 +236,7 @@ def _same_sentence(
 def _is_infinitive(word: str) -> bool:
     """Whether a word form has an analysis of esMorph as an infinitive"""
     return any(
-        analysis.feats.get("VerbForm") == "Inf" for analysis in _get_morph_analyzer().analyze(word)
+        analysis.feats.get("VerbForm") == "Inf" for analysis in _SPANISH.analyzer.analyze(word)
     )
 
 
@@ -322,20 +254,7 @@ def noun_lemmas(doc: Document) -> list[str]:
         SourceTypeError: If the source is not a Document
         SourceError: If the source lacks the parts of speech or the lemmas
     """
-    if not is_document(doc):
-        raise SourceTypeError(f"A Document is expected, not {type(doc).__name__}")
-    return [lemma for _, lemma in _doc_nouns(doc)]
-
-
-def _doc_nouns(doc: Document, messages: Mapping[str, str] = MESSAGES) -> list[tuple[str, str]]:
-    """The words of a Document tagged NOUN, folded by fold_form, with their lemmas"""
-    document = get_document(doc)
-    words = [word for word in get_tree(document).words if not is_punctuation(word.form)]
-    if not any(word.upos for word in words) and (words or not any(document.column("upos"))):
-        raise SourceError(messages["no_pos"])
-    if not any(document.column("lemma")):
-        raise SourceError(messages["no_lemmas"])
-    return [(fold_form(word.form), word.lemma or "") for word in words if word.upos == "NOUN"]
+    return [lemma for _, lemma in find_nouns(doc)]
 
 
 def is_stopword(word: str) -> bool:

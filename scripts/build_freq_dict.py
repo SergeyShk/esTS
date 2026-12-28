@@ -48,7 +48,7 @@ from pathlib import Path
 import numpy as np
 
 from ests.datasets.freq_dict import FILENAME, NAME, VERSION, WORD_PATTERN, lemma_key
-from ests.utils import _get_morph_analyzer
+from ests.utils import _SPANISH
 
 FIRST_YEAR, LAST_YEAR = 1980, 2019
 N_YEARS = LAST_YEAR - FIRST_YEAR + 1
@@ -243,7 +243,7 @@ def is_vocabulary(lemma: str) -> bool:
     if len(lemma) == 1:
         return lemma in SPANISH_LETTERS
     if len(lemma) == 2 or ROMAN.fullmatch(lemma):
-        return _get_morph_analyzer().is_known(lemma) and not VOWELS.isdisjoint(lemma)
+        return _SPANISH.analyzer.is_known(lemma) and not VOWELS.isdisjoint(lemma)
     return True
 
 

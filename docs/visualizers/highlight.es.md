@@ -4,14 +4,14 @@
 HighlightedText(source, *, layers=None, long_sent_word_factor=30, complex_syl_factor=4, stopwords=None, cliches=None, alliteration_threshold=0.001)
 ```
 
-<!-- core: visualizers/highlight.md:HighlightedText 2615626 -->
+<!-- core: visualizers/highlight.md:HighlightedText c33b2e0 -->
 Resaltado de un texto por capas, a la manera de los correctores de estilo: cada capa marca los fragmentos de un texto que cuenta una estadística - las oraciones largas, las palabras complejas, la pasiva. La fuente de datos es un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg), que se lee a través de su [documento](https://sergeyshk.github.io/anyTS/document/). El resultado se muestra en Jupyter como HTML con estilos y una leyenda; `to_html` devuelve el marcado, y `highlights` guarda los fragmentos para una representación propia. Los fragmentos de capas distintas pueden solaparse.
 
 Excepciones:
 
-- `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`, un `parse` que no devuelve un `Document`;
+- `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`, un `parse` que no devuelve un `Document`, unas palabras vacías o unos clichés que no son una lista ni un conjunto de cadenas;
 - `SourceError` - una fuente sin palabras;
-- `ParameterError` - unas capas que no son un nombre ni una lista de nombres, una capa desconocida o una que necesita una anotación que le falta a la fuente.
+- `ParameterError` - unas capas que no son un nombre ni una lista de nombres, una capa desconocida o una que necesita una anotación que le falta a la fuente, un número de palabras o de sílabas que no es un entero de al menos uno, un umbral fuera del intervalo (0, 1].
 
 ``` {.python .signature}
 highlight(source, *, layers=None, long_sent_word_factor=30, complex_syl_factor=4, stopwords=None, cliches=None, alliteration_threshold=0.001)
@@ -38,7 +38,7 @@ La función `highlight` devuelve un objeto `HighlightedText` de esTS con las cap
 | | `connectors` | Marcadores del discurso, con la clase y el tipo en la nota | [CohesionStats](../stats/cohesion_stats.md) |
 | Fónica | `alliteration` | Repeticiones de un sonido consonántico en palabras vecinas, poco probables por las frecuencias de los sonidos del español; la nota da el sonido y las letras que lo escriben | [PhonStats](../stats/phon_stats.md) |
 
-Los grupos se definen en `ests.constants.HIGHLIGHT_LAYER_GROUPS`. Para las capas del grupo «Sintaxis», `anaphoric_mismo` y `connectors`, una cadena y un `Document` sin análisis de dependencias los analiza [`parse_document`](../stats/syntax_stats.md#parse_document), como para [SyntaxStats](../stats/syntax_stats.md), y solo para ellas: las demás capas leen los análisis de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de las oraciones de una cadena. Un `Document` con análisis se lee tal cual y necesita los lemas para las capas sintácticas, y también las categorías gramaticales para `anaphoric_mismo`; `verbal_nouns` necesita las categorías gramaticales y los lemas. Por defecto se activan las capas de `HIGHLIGHT_DEFAULT_LAYERS` - oraciones largas, palabras complejas, pasiva, cadenas de `de`, predicados escindidos, clichés; `layers="all"` las activa todas. Las capas se solapan (una locución prepositiva está hecha de palabras vacías), así que elija las que necesite.
+Los grupos se definen en `ests.constants.HIGHLIGHT_LAYER_GROUPS`. Para las capas del grupo «Sintaxis», `anaphoric_mismo` y `connectors`, una cadena y un `Document` sin análisis de dependencias los analiza [`parse_document`](../stats/syntax_stats.md#parse_document), como para [SyntaxStats](../stats/syntax_stats.md), y solo para ellas: para `rare_words` y `verbal_nouns` una fuente sin las categorías gramaticales recibe los análisis de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de sus oraciones. Un `Document` con análisis se lee tal cual y necesita los lemas para las capas sintácticas y `verbal_nouns`, y también las categorías gramaticales para `anaphoric_mismo`, `rare_words` y `verbal_nouns`. Por defecto se activan las capas de `HIGHLIGHT_DEFAULT_LAYERS` - oraciones largas, palabras complejas, pasiva, cadenas de `de`, predicados escindidos, clichés; `layers="all"` las activa todas. Las capas se solapan (una locución prepositiva está hecha de palabras vacías), así que elija las que necesite.
 
 Una oración es larga a partir de 30 palabras, el límite de las guías de lenguaje claro en español (la [Comunidad de Madrid](https://www.comunidad.madrid/transparencia/sites/default/files/ckeditor/guia_tramites_claros-comunidad_madrid-noviembre_2021.pdf) y el [Gobierno de la Ciudad de Buenos Aires](https://gcba.github.io/programadelenguajeclaro/Manual%20de%20lenguaje%20claro%202024%20(Final).pdf)), y una palabra es compleja a partir de cuatro sílabas; `complex_syl_factor=3`, el límite de `BasicStats`, muestra las palabras de `n_complex_words`.
 
@@ -149,31 +149,24 @@ Las capas de las palabras solas no analizan sintácticamente una cadena, así qu
 
 ## Parámetros
 
-<!-- core: visualizers/highlight.md:HighlightedText-parameters 5819994 -->
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :------ | :---------- |
 | `source` | `str` / `Document` | - | Fuente de datos |
-| `layers` | `list[str]` / `str` | `None` | Capas del resaltado; si no se dan, las capas por defecto que la fuente permite; `"all"` - todas las permitidas |
-
-Los parámetros de las capas de esTS:
-
-| Parámetro | Tipo | Por defecto | Descripción |
-| :-------- | :--- | :------ | :---------- |
+| `layers` | `list[str]` / `str` | `None` | Capas del resaltado; si no se dan, las de `HIGHLIGHT_DEFAULT_LAYERS`; `"all"` - todas las capas |
 | `long_sent_word_factor` | `int` | `30` | Número mínimo de palabras de una oración larga |
 | `complex_syl_factor` | `int` | `4` | Número mínimo de sílabas de una palabra compleja |
 | `stopwords` | `list[str]` / `set[str]` | `None` | Lista o conjunto de palabras vacías; si no se da, `STOPWORDS` y las expresiones parentéticas de una palabra |
 | `cliches` | `list[str]` / `set[str]` | `None` | Lista o conjunto de clichés; si no se da, `OFFICIALESE_CLICHES` |
 | `alliteration_threshold` | `float` | `0.001` | Probabilidad de una repetición de una consonante con un reparto independiente de los sonidos, por debajo de la cual la repetición es aliteración |
 
-Un número de palabras o de sílabas que no es un entero de al menos uno o un umbral fuera de (0, 1] lanza `ParameterError`, unas palabras vacías o unos clichés que no son una lista o un conjunto de cadenas `SourceTypeError`.
-
 ## Atributos
 
-<!-- core: visualizers/highlight.md:HighlightedText-attributes 78a8c2b -->
+<!-- core: visualizers/highlight.md:HighlightedText-attributes 76d0e8f -->
 | Atributo | Tipo | Descripción |
 | :-------- | :--- | :---------- |
 | `text` | `str` | Texto de la fuente de datos |
 | `layers` | `tuple[str]` | Capas activadas, en el orden de dibujo |
+| `annotations` | `frozenset[str]` | Columnas del documento que necesitan las capas pedidas |
 | `highlights` | `tuple[Highlight]` | Fragmentos resaltados, ordenados por su inicio y luego por su final descendente |
 | `counts` | `dict[str, int]` | Número de fragmentos de cada capa |
 

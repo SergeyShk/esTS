@@ -12,8 +12,7 @@ from ests import BasicStats, CohesionStats, SyntaxStats, parse_document
 from ests.exceptions import SourceError, SourceTypeError
 from ests.lexical_stats import get_rank
 from ests.utils import (
-    _annotate_text,
-    _get_syntax_parser,
+    _SPANISH,
     get_document,
     get_tree,
     is_verbal_noun,
@@ -509,7 +508,7 @@ def test_parse_document_of_a_decomposed_text():
 
 
 def test_get_syntax_parser_cached():
-    assert _get_syntax_parser() is _get_syntax_parser()
+    assert _SPANISH.parser is _SPANISH.parser
 
 
 def test_document_without_a_parse():
@@ -517,7 +516,7 @@ def test_document_without_a_parse():
     text = (
         "El perro come carne. La casa es grande. El gato duerme\n\nEl perro corre. La casa arde."
     )
-    document = _annotate_text(text)
+    document = _SPANISH.annotate_document(text)
     assert BasicStats(document).n_sents == BasicStats(text).n_sents == 5
     assert sentence_lengths(document) == sentence_lengths(text) == [4, 4, 3, 3, 3]
     assert CohesionStats(document).noun_overlap_adjacent == 0.0

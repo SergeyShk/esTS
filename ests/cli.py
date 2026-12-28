@@ -10,11 +10,10 @@ from anyts.stats import Stats
 
 from . import __version__
 from .datasets.freq_dict import NAME as FREQ_DICT_NAME, FreqDict
-from .report import STATS_CLASSES, Report, _parse
+from .report import STATS_CLASSES, Report
 from .verse_stats import VerseStats
 
 if TYPE_CHECKING:
-    from anyseg import Document
     from anyts.datasets import Dataset
 
 
@@ -56,11 +55,6 @@ class Command(anyts.cli.Command):
     report_class = Report
     version = __version__
     suppliers: ClassVar[Mapping[str, str]] = {"esMorph": "esmorph", "esSyntax": "essyntax"}
-
-    def parse(self, text: str) -> Document:
-        """The document of anySeg with the analyses of esMorph in the context of its sentences;
-        with a class that reads the dependency tree, its parse by esSyntax (parse_document)"""
-        return _parse(text, (self.stats_classes[name] for name in self.names))
 
 
 def main() -> None:

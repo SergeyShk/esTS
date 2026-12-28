@@ -1276,9 +1276,9 @@ HIGHLIGHT_DEFAULT_LAYERS = (
     "split_predicates",
     "cliches",
 )
-# Annotations of a Document a layer needs: the syntactic layers read the dependency tree, the
-# verbal nouns the parts of speech; a string gets them all
+# Annotations a layer needs; a source without them is analyzed
 HIGHLIGHT_LAYER_ANNOTATIONS = {
+    "rare_words": ("upos",),
     "passive": ("deprel", "lemma"),
     "participle_clauses": ("deprel", "lemma"),
     "gerund_clauses": ("deprel", "lemma"),
@@ -1286,6 +1286,7 @@ HIGHLIGHT_LAYER_ANNOTATIONS = {
     "split_predicates": ("deprel", "lemma"),
     "verbal_nouns": ("upos", "lemma"),
     "anaphoric_mismo": ("deprel", "upos", "lemma"),
+    "connectors": ("deprel",),
 }
 # CSS declarations of the layers; a later one wins where the backgrounds of layers overlap
 HIGHLIGHT_LAYER_STYLES = {

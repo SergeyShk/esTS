@@ -10,8 +10,9 @@ from itertools import pairwise
 from math import nan
 from typing import TYPE_CHECKING, NamedTuple
 
+from anyts.constants import MESSAGES
 from anyts.stats import Stats
-from anyts.utils import check_bool, is_document, safe_divide, source_type_error
+from anyts.utils import check_bool, check_word, is_document, safe_divide, source_type_error
 
 from .constants import (
     ACCENTED_VOWELS,
@@ -35,7 +36,7 @@ from .constants import (
 )
 from .exceptions import SourceError
 from .syllables import WORD_PARTS, syllabify, word_stresses
-from .utils import _check_text, get_document
+from .utils import _SPANISH
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -230,6 +231,8 @@ class VerseStats(Stats):
         ParameterError: If seseo is not a bool
     """
 
+    language = _SPANISH
+
     stats_desc = VERSE_STATS_DESC
     # The sentences and the lines of a document are not the lines of the verse: a stanza
     # is a paragraph
@@ -341,10 +344,6 @@ class VerseStats(Stats):
         self.p_rhymed = safe_divide(sum(rhymes.values()), len(lines), default=nan)
         self.form = _form(self, labels, kinds)
 
-    def parse(self, source: str | Document) -> Document:
-        """The document of anySeg (ests.utils.get_document)"""
-        return get_document(source)
-
     def accentuate(self) -> str:
         """
         Getting the text with the stresses marked
@@ -383,7 +382,7 @@ def split_stanzas(text: str) -> list[list[str]]:
     Raises:
         SourceTypeError: If the text is not a string
     """
-    _check_text(text)
+    check_word(text, "text", message=MESSAGES["text_type"])
     stanzas = []
     text = unicodedata.normalize("NFC", text)
     for block in re.split(r"\n\s*\n", text.strip()):
@@ -1208,7 +1207,7 @@ def accentuate(text: str) -> str:
     Raises:
         SourceTypeError: If the text is not a string
     """
-    _check_text(text)
+    check_word(text, "text", message=MESSAGES["text_type"])
 
     def mark(match: re.Match[str]) -> str:
         word = match.group()

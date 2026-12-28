@@ -10,13 +10,7 @@ from anyts.corpus.kwic import (
     print_kwic as print_kwic,
 )
 
-from ..utils import (
-    _annotate_text,
-    _get_morph_analyzer,
-    iter_text_sents,
-    iter_text_words,
-    lemmatize,
-)
+from ..utils import _SPANISH, iter_text_sents, iter_text_words, lemmatize
 
 if TYPE_CHECKING:
     from anyseg import Document, Word
@@ -74,8 +68,8 @@ def kwic(
         >>> [line.keyword for line in kwic(text, "gato", by_lemma=True)]
         ['gato', 'gatos']
     """
-    if by_lemma is True and isinstance(source, str):
-        source = _annotate_text(source)
+    if by_lemma is True:
+        source = _SPANISH.get_document(source, annotations=("upos",))
     return anyts.corpus.kwic(
         source,
         keyword,
@@ -97,6 +91,6 @@ def _lemmas(word: str, words: Sequence[Word]) -> str | tuple[str, ...]:
     """
     form = word.removesuffix(".")
     if not words:
-        analyses = _get_morph_analyzer().analyze(form)
+        analyses = _SPANISH.analyzer.analyze(form)
         return tuple(dict.fromkeys(analysis.lemma for analysis in analyses)) or (form,)
     return lemmatize(form, pos=words[0].upos or "")

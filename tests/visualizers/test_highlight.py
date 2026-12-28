@@ -1,4 +1,3 @@
-import importlib
 import unicodedata
 
 import pytest
@@ -14,7 +13,7 @@ from ests.constants import (
     HIGHLIGHT_LAYERS_DESC,
 )
 from ests.exceptions import ParameterError, SourceError, SourceTypeError
-from ests.utils import _get_morph_analyzer, get_document, iter_text_words, parse_document
+from ests.utils import _SPANISH, get_document, iter_text_words, parse_document
 from ests.visualizers import Highlight, HighlightedText, highlight
 from ests.visualizers.highlight import (
     SYNTAX_FINDERS,
@@ -51,7 +50,9 @@ long_sent = (
     + "."
 )
 SYNTAX_LAYERS = sorted(
-    layer for layer, needs in HIGHLIGHT_LAYER_ANNOTATIONS.items() if "deprel" in needs
+    layer
+    for layer, needs in HIGHLIGHT_LAYER_ANNOTATIONS.items()
+    if {"deprel", "lemma"} <= set(needs)
 )
 
 
@@ -159,16 +160,21 @@ def test_layers_unknown():
         highlight(text, layers=5)
 
 
-def test_word_layers_parse_nothing(monkeypatch):
-    """Only a layer that reads the tree parses the text"""
-
-    def parse(source):
-        raise AssertionError("parsed")
-
-    monkeypatch.setattr(
-        importlib.import_module("ests.visualizers.highlight"), "parse_document", parse
-    )
-    assert highlight(text, layers=["long_sents", "cliches"]).layers == ("long_sents", "cliches")
+@pytest.mark.parametrize(
+    ("layers", "expected"),
+    [
+        (["long_sents", "cliches"], []),
+        (["rare_words"], ["morphology"]),
+        (["verbal_nouns"], ["morphology"]),
+        (["connectors"], ["morphology", "tree"]),
+        ("all", ["morphology", "tree"]),
+    ],
+)
+@pytest.mark.parametrize("get_source", [str, get_document])
+def test_annotations_of_the_layers(annotated, get_source, layers, expected):
+    """A text is analyzed and parsed only for the layers that read it"""
+    highlight(get_source(text), layers=layers)
+    assert annotated == expected
 
 
 def test_tree_layers_analyze_a_string_once(monkeypatch):
@@ -177,9 +183,7 @@ def test_tree_layers_analyze_a_string_once(monkeypatch):
     def annotate(source):
         raise AssertionError("annotated apart")
 
-    monkeypatch.setattr(
-        importlib.import_module("ests.visualizers.highlight"), "_annotate_text", annotate
-    )
+    monkeypatch.setattr(_SPANISH, "annotate_document", annotate)
     assert highlight(text).counts["passive"] == 2
 
 
@@ -332,8 +336,8 @@ def test_verbal_nouns(doc):
 
 
 def test_verbal_nouns_without_the_lemmas():
-    with pytest.raises(ParameterError, match="lemmas"):
-        highlight(without_lemmas(parse_document(text)), layers="verbal_nouns")
+    found = highlight(without_lemmas(parse_document(text)), layers="verbal_nouns").highlights
+    assert found == highlight(text, layers="verbal_nouns").highlights != ()
 
 
 def test_compound_prepositions(ht):
@@ -406,7 +410,7 @@ def test_connectors_without_a_parse():
     """A document without a parse blocks a connector by its part of speech, as CohesionStats"""
     text = "¡Si ya te lo dije! No sé si vendrá. Sin embargo, llueve."
     words = [Word(*word) for word in iter_text_words(text)]
-    doc = _get_morph_analyzer().annotate(get_document(text))
+    doc = _SPANISH.analyzer.annotate(get_document(text))
     highlights = find_connector_highlights(words, [Sent(0, len(text), len(words))], document=doc)
     assert [text[h.start : h.end] for h in highlights] == ["Sin embargo"]
 

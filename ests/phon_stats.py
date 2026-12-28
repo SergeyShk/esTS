@@ -18,10 +18,10 @@ from anyts.utils import check_words, shannon_entropy
 from .constants import SONORANT_SOUNDS, VOICED_SOUNDS, VOICELESS_SOUNDS, VOWEL_SOUNDS
 from .exceptions import SourceTypeError
 from .syllables import syllabify
-from .utils import get_document
+from .utils import _SPANISH
 
 if TYPE_CHECKING:
-    from anyseg import Document
+    pass
 
 CONSONANT_SOUNDS = SONORANT_SOUNDS | VOICED_SOUNDS | VOICELESS_SOUNDS
 CACHE_SIZE = 1 << 16
@@ -141,14 +141,12 @@ class PhonStats(anyts.phon_stats.PhonStats):
         ParameterError: If the window is not an integer or is below 2
     """
 
+    language = _SPANISH
+
     vowels = VOWEL_SOUNDS
     sonorants = SONORANT_SOUNDS
     voiced = VOICED_SOUNDS
     voiceless = VOICELESS_SOUNDS
-
-    def parse(self, source: str | Document) -> Document:
-        """The document of anySeg (ests.utils.get_document)"""
-        return get_document(source)
 
     def transcribe(self, word: str) -> tuple[str, ...]:
         """Sounds of a word by the Spanish orthography (transcribe)"""

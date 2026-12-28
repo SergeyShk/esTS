@@ -254,18 +254,16 @@ def test_verbal_nouns(ss):
     assert StyleStats(parse_document(text)).verbal_nouns == ss.verbal_nouns
 
 
-def test_verbal_nouns_without_the_annotation():
+def test_verbal_nouns_without_the_annotation(annotated):
+    """A Document without the analyses gets them when the nouns are read"""
+    expected = StyleStats(text)
     ss = StyleStats(get_document(text))
-    assert ss.water == StyleStats(text).water
-    with pytest.raises(SourceError, match="parts of speech"):
-        _ = ss.verbal_nouns
+    assert ss.water == expected.water and annotated == []
+    assert ss.verbal_nouns == expected.verbal_nouns and annotated == ["morphology"] * 2
     # the parts of speech without the lemmas give every noun an empty lemma
     document = parse_document(text)
     document.set_columns(lemma=[None] * len(document.words))
-    ss = StyleStats(document)
-    assert ss.spam == StyleStats(text).spam
-    with pytest.raises(SourceError, match="no lemmas"):
-        _ = ss.verbal_nouns
+    assert StyleStats(document).verbal_nouns == expected.verbal_nouns
 
 
 @pytest.mark.parametrize(
@@ -442,9 +440,7 @@ def test_markers():
 
 
 def test_markers_without_the_annotation():
-    ss = StyleStats(get_document(officialese))
-    with pytest.raises(SourceError, match="parts of speech"):
-        ss.markers()
+    assert StyleStats(get_document(officialese)).markers() == StyleStats(officialese).markers()
 
 
 def test_get_stats(ss):
