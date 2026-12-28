@@ -1,5 +1,6 @@
 import importlib
 import importlib.metadata
+import inspect
 import re
 import shutil
 import subprocess
@@ -334,7 +335,7 @@ def test_stats_interface(name):
 def test_stats_in_docstring(name):
     """Every statistic of get_stats is described in the Attributes of the docstring of its class"""
     stats_class = getattr(ests, name)
-    attributes = re.search(r"Attributes:\n(.*?)\n\n", stats_class.__doc__, re.DOTALL)
+    attributes = re.search(r"Attributes:\n(.*?)\n\n", inspect.getdoc(stats_class), re.DOTALL)
     assert attributes is not None
     assert [key for key in stats_class.stats_desc if f" {key} (" not in attributes[1]] == []
 
@@ -343,13 +344,14 @@ def test_stats_in_docstring(name):
 def test_docstring_attributes_exist(name, freq_dict):
     """Every name of the Attributes of the docstring of a class is an attribute of its object"""
     stats_class = getattr(ests, name)
-    attributes = re.search(r"Attributes:\n(.*?)\n\n", stats_class.__doc__, re.DOTALL)
+    attributes = re.search(r"Attributes:\n(.*?)\n\n", inspect.getdoc(stats_class), re.DOTALL)
     assert attributes is not None
     names = [
         attribute
-        for line in re.findall(r"^        (\w+(?:,\s+\w+)*) \(", attributes[1], re.MULTILINE)
+        for line in re.findall(r"^    (\w+(?:,\s+\w+)*) \(", attributes[1], re.MULTILINE)
         for attribute in re.split(r",\s+", line)
     ]
+    assert names
     options = {"LexicalStats": {"freq_dict": freq_dict}, "BasicStats": {"normalize": True}}
     stats = stats_class("El gato duerme en la casa. El perro come.", **options.get(name, {}))
     assert [attribute for attribute in names if not hasattr(stats, attribute)] == []
