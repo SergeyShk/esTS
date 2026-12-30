@@ -10,7 +10,7 @@ parse_document(source)
 
 El documento de un texto con las categorías gramaticales, los rasgos y los lemas de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de la oración y el árbol de dependencias de [esSyntax](https://github.com/SergeyShk/esSyntax), con la anotación de [Universal Dependencies](https://universaldependencies.org/). Una contracción y un verbo con sus pronombres enclíticos son un token de varias palabras (`del` - `de`, `el`, `dámelo` - `da`, `me`, `lo`), y cada palabra tiene su propio análisis.
 
-Un `Document` con análisis de dependencias, como el que `anyseg.read_conllu` lee de CoNLL-U, se devuelve tal cual. Uno sin él se analiza como una copia con los mismos tokens y oraciones, cuyos lemas, categorías gramaticales y rasgos son también los de esMorph; la copia del último `Document` así se guarda, de modo que las clases y el resaltado de un mismo documento lo analizan una sola vez.
+Un `Document` con análisis de dependencias en esta anotación, como el que `anyseg.read_conllu` lee de CoNLL-U, se devuelve tal cual. Uno sin él se analiza como una copia con los mismos tokens y oraciones, cuyos lemas, categorías gramaticales y rasgos son también los de esMorph; la copia del último `Document` así se guarda, de modo que las clases y el resaltado de un mismo documento lo analizan una sola vez.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |

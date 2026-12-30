@@ -567,13 +567,10 @@ with gr.Blocks(title="esTS") as demo:
                 for name, group in HIGHLIGHT_LAYER_GROUPS.items()
             ]
             analyze_button = gr.Button("Analyze", variant="primary")
-    gr.Examples(
+    examples = gr.Examples(
         examples=[[text, *DEFAULT_GROUP_LAYERS] for text in EXAMPLES.values()],
         example_labels=list(EXAMPLES),
         inputs=[text_input, *layer_inputs],
-        outputs=outputs,
-        fn=analyze,
-        run_on_click=True,
         cache_examples=False,
         label="Examples",
     )
@@ -617,7 +614,7 @@ with gr.Blocks(title="esTS") as demo:
                     tables["collocations"].render()
     gr.Markdown(FOOTER)
 
-    for event in (analyze_button.click, text_input.submit):
+    for event in (analyze_button.click, text_input.submit, examples.load_input_event.then):
         # Drawn again for the layers switched during the analysis
         event(analyze, inputs=[text_input, *layer_inputs], outputs=outputs).success(
             rerender, inputs=[text_state, *layer_inputs], outputs=[highlight_output]

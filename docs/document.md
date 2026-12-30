@@ -10,7 +10,7 @@ parse_document(source)
 
 The document of a text with the parts of speech, the features and the lemmas of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentence and the dependency tree of [esSyntax](https://github.com/SergeyShk/esSyntax), in the annotation of [Universal Dependencies](https://universaldependencies.org/). A contraction and a verb with its enclitic pronouns are one token of several words (`del` - `de`, `el`, `dámelo` - `da`, `me`, `lo`), and every word has an analysis of its own.
 
-A `Document` with a dependency parse, such as one read from CoNLL-U by `anyseg.read_conllu`, is returned as it is. One without it is parsed as a copy with the same tokens and sentences, whose lemmas, parts of speech and features are those of esMorph too; the copy of the last such `Document` is kept, so that the classes and the highlighting of one document parse it once.
+A `Document` with a dependency parse in this annotation, such as one read from CoNLL-U by `anyseg.read_conllu`, is returned as it is. One without it is parsed as a copy with the same tokens and sentences, whose lemmas, parts of speech and features are those of esMorph too; the copy of the last such `Document` is kept, so that the classes and the highlighting of one document parse it once.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
