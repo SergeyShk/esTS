@@ -6,7 +6,7 @@ MorphStats(source)
 
 --8<-- "stats/morph_stats.md:MorphStats"
 
-The class extends the `MorphStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/morph_stats/) core with the Spanish layer and the [markers of Spanish](#markers); the statistics are computed when the object is created. A string and a `Document` without the parts of speech or the lemmas get the analyses of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentences, the same as [`parse_document`](syntax_stats.md#parse_document) gives, instead of an error. A verb with clitics gives words of its own, as a contraction does (`dámelo` - `da` + `me` + `lo`). The `print_stats` and `print_markers` tables take the descriptions of `MORPHOLOGY_STATS_DESC` and `MORPHOLOGY_MARKERS_DESC` of `ests.constants`.
+The class extends the `MorphStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/morph_stats/) core with the Spanish layer and the [markers of Spanish](#markers); the statistics are computed when the object is created. A string and a `Document` without the parts of speech or the lemmas get the analyses of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentences, the same as [`parse_document`](../document.md#parse_document) gives, instead of an error. A verb with clitics gives words of its own, as a contraction does (`dámelo` - `da` + `me` + `lo`). The `print_stats` and `print_markers` tables take the descriptions of `MORPHOLOGY_STATS_DESC` and `MORPHOLOGY_MARKERS_DESC` of `ests.constants`.
 
 === "Code"
 

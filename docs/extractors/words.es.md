@@ -17,11 +17,11 @@ La clase extiende el `WordsExtractor` del núcleo [anyTS](https://sergeyshk.gith
 | Gancho | Español |
 | :----- | :------ |
 | `tokenize(text)` | los tokens del segmentador [anySeg](https://github.com/SergeyShk/anySeg), `ests.utils.iter_tokens` |
-| `lemmatize(word)` | los lemas de esMorph, `ests.utils.lemmatize` |
+| `lemmatize(word)` | los lemas de esMorph, [`ests.utils.lemmatize`](../document.md#lemmatize) |
 | `number_pattern` | números con signo, rangos, fracciones, fechas, horas, porcentajes y ordinales: `-5`, `+7`, `1990-1995`, `1.500,50`, `12/03/2020`, `3:30`, `10%`, `3.º`, `1.ª`, `2do` |
 
 !!! note "Nota"
-    Los tokens siguen las convenciones de UD para el español (AnCora): los signos de puntuación, incluidos `¿` y `¡`, los números como `1.500,50` y `3.º`, las contracciones `del` y `al` y las abreviaturas como `Sr.` son tokens únicos, las palabras con pronombres enclíticos (`dámelo`) no se separan, y las rayas de un diálogo pegadas a las palabras se separan (`--No`, `sí--dijo`). Un documento de [`parse_document`](../stats/syntax_stats.md#parse_document) tiene los mismos tokens.
+    Los tokens siguen las convenciones de UD para el español (AnCora): los signos de puntuación, incluidos `¿` y `¡`, los números como `1.500,50` y `3.º`, las contracciones `del` y `al` y las abreviaturas como `Sr.` son tokens únicos, las palabras con pronombres enclíticos (`dámelo`) no se separan, y las rayas de un diálogo pegadas a las palabras se separan (`--No`, `sí--dijo`). Un documento de [`parse_document`](../document.md#parse_document) tiene los mismos tokens.
 
 !!! note "Nota"
     El extractor toma cada palabra por separado, sin su oración, y le da el lema de su primer análisis según [esMorph](https://github.com/SergeyShk/esMorph): `Tienes` - `tener`, `NIÑOS` - `niño`, un verbo con clíticos es el verbo (`dámelo` - `dar`), y un nombre propio conserva su forma (`Madrid`).

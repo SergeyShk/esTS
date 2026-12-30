@@ -106,8 +106,12 @@ Frente al diccionario el texto de una comedia de Lope de Vega del [corpus de lit
     from ests.corpus import keyness
     from ests.datasets import FreqDict, SpanishLiterature
 
-    text = next(SpanishLiterature().get_texts(author="lope", genre="drama"))
-    for k in keyness(text, FreqDict(), top_n=5):
+    sl = SpanishLiterature()
+    sl.download()
+    freq_dict = FreqDict()
+    freq_dict.download()
+    text = next(sl.get_texts(author="lope", genre="drama"))
+    for k in keyness(text, freq_dict, top_n=5):
         print(k.word, k.freq_target, round(k.ipm_reference, 2), round(k.g2, 1), round(k.log_ratio, 2))
     ```
 

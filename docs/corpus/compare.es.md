@@ -123,7 +123,7 @@ Se dejan fuera los rasgos de `REDUNDANT_FEATURES` de `ests.corpus.compare`: el t
 
 Las categorías gramaticales y los rasgos de un solo valor - polaridad, cortesía, posesivo, reflexivo - son proporciones de todas las palabras (`morph_polarity_Neg` es la proporción de las negaciones), los demás rasgos, proporciones de las palabras que los llevan (`morph_mood_Sub` es el subjuntivo entre los modos). Un valor que no aparece en una ventana da 0; un rasgo ausente de la ventana por completo (sin verbos no hay tiempo) da `nan`. Un valor de varios valores (`Case=Acc,Nom` de *usted*) se reparte a partes iguales entre sus partes, así que las proporciones de un rasgo siguen sumando uno.
 
-La morfología, la cohesión y la sintaxis leen un mismo análisis del texto, el de [`parse_document`](../stats/syntax_stats.md#parse_document) - los análisis de esMorph en el contexto de las oraciones y el árbol de esSyntax -, cuyas oraciones son las del grupo `sents_`, así que la cohesión y la sintaxis cuentan las mismas oraciones que el ritmo. Con `syntax=False` el texto recibe solo los análisis de esMorph: el grupo `syntax_` se deja fuera y la cohesión no lee ningún árbol, y `functools.partial(text_features, syntax=False)` pasado en `features` compara unas 2,6 veces más rápido. Las palabras de una contracción y de un verbo con clíticos son palabras aparte en `morph_`, como en `MorphStats` de una cadena.
+La morfología, la cohesión y la sintaxis leen un mismo análisis del texto, el de [`parse_document`](../document.md#parse_document) - los análisis de esMorph en el contexto de las oraciones y el árbol de esSyntax -, cuyas oraciones son las del grupo `sents_`, así que la cohesión y la sintaxis cuentan las mismas oraciones que el ritmo. Con `syntax=False` el texto recibe solo los análisis de esMorph: el grupo `syntax_` se deja fuera y la cohesión no lee ningún árbol, y `functools.partial(text_features, syntax=False)` pasado en `features` compara unas 2,6 veces más rápido. Las palabras de una contracción y de un verbo con clíticos son palabras aparte en `morph_`, como en `MorphStats` de una cadena.
 
 Las proporciones de espacios, letras y signos de puntuación (`basic_p_spaces`, `basic_p_letters`, `basic_p_punctuations`) cuentan los caracteres tal cual: las sangrías, los espacios dobles y los de no separación de los archivos reflejan la composición de una edición y no el texto. En un corpus de fuentes distintas conviene colapsarlos antes, por ejemplo, con `re.sub(r"[^\S\n]+", " ", text)`.
 
@@ -170,10 +170,10 @@ Los rasgos sintácticos están entre los rasgos por defecto, con el prefijo `syn
     ```
                                         median_Galdós  median_Unamuno  ci_low  ci_high  cohen_d  cliff_delta    auc  p_holm
     syntax_gerund_clauses_per_sent              0.169           0.057   0.092    0.127    1.489        0.839  0.920     0.0
-    syntax_complex_nominals_per_clause          0.835           0.503   0.250    0.373    1.227        0.723  0.861     0.0
-    syntax_subtrees_per_sent                    6.763           4.552   1.555    2.887    0.930        0.652  0.826     0.0
-    syntax_tree_depth                           3.967           3.000   0.761    1.154    1.021        0.650  0.825     0.0
-    syntax_mean_clause_len                      6.656           5.460   0.818    1.369    1.089        0.646  0.823     0.0
+    syntax_complex_nominals_per_clause          0.835           0.506   0.250    0.373    1.226        0.722  0.861     0.0
+    syntax_subtrees_per_sent                    6.763           4.552   1.555    2.887    0.929        0.652  0.826     0.0
+    syntax_tree_depth                           3.967           3.011   0.761    1.154    1.020        0.650  0.825     0.0
+    syntax_mean_clause_len                      6.654           5.460   0.818    1.369    1.089        0.646  0.823     0.0
     ```
 
 ## Comparación de tablas de rasgos { #compare_features }

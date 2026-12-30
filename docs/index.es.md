@@ -24,6 +24,14 @@ Se puede probar sin instalar en la [demo en Hugging Face Spaces](https://hugging
 
     [:octicons-arrow-right-24: Extracción](extractors/sentences.md)
 
+-   :material-file-tree:{ .lg .middle } __Análisis del documento__
+
+    ---
+
+    Los lemas, las categorías gramaticales y los rasgos de las palabras en el contexto de la oración y el árbol de dependencias, con la anotación de Universal Dependencies
+
+    [:octicons-arrow-right-24: Análisis del documento](document.md)
+
 -   :material-format-letter-case:{ .lg .middle } __Sílabas y acento__
 
     ---

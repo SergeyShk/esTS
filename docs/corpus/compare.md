@@ -123,7 +123,7 @@ Left out are the features of `REDUNDANT_FEATURES` in `ests.corpus.compare`: the 
 
 The parts of speech and the features of a single value - polarity, polite, poss, reflex - are shares of all the words (`morph_polarity_Neg` is the share of the negations), the other features shares of the words that carry them (`morph_mood_Sub` is the subjunctive among the moods). A value that does not occur in a window gives 0, a feature absent from the window altogether (no verbs - no tense) gives `nan`. A value of several values (`Case=Acc,Nom` of *usted*) is shared equally among its parts, so the shares of a feature still sum to one.
 
-The morphology, the cohesion and the syntax read one parse of the text, that of [`parse_document`](../stats/syntax_stats.md#parse_document) - the analyses of esMorph in the context of the sentences and the tree of esSyntax -, whose sentences are those of the group `sents_`, so the cohesion and the syntax count the same sentences as the rhythm. With `syntax=False` the text gets the analyses of esMorph alone: the group `syntax_` is left out and the cohesion reads no tree, and `functools.partial(text_features, syntax=False)` passed in `features` compares about 2.6 times quicker. The words of a contraction and of a verb with clitics are words of their own in `morph_`, as in `MorphStats` on a string.
+The morphology, the cohesion and the syntax read one parse of the text, that of [`parse_document`](../document.md#parse_document) - the analyses of esMorph in the context of the sentences and the tree of esSyntax -, whose sentences are those of the group `sents_`, so the cohesion and the syntax count the same sentences as the rhythm. With `syntax=False` the text gets the analyses of esMorph alone: the group `syntax_` is left out and the cohesion reads no tree, and `functools.partial(text_features, syntax=False)` passed in `features` compares about 2.6 times quicker. The words of a contraction and of a verb with clitics are words of their own in `morph_`, as in `MorphStats` on a string.
 
 The shares of spaces, letters and punctuation marks (`basic_p_spaces`, `basic_p_letters`, `basic_p_punctuations`) count the characters as they are: indents, double and non-breaking spaces of the files reflect the typesetting of an edition and not the text. In a corpus from different sources collapse them beforehand, for instance with `re.sub(r"[^\S\n]+", " ", text)`.
 
@@ -170,10 +170,10 @@ The syntactic features are among the default ones, with the prefix `syntax_`:
     ```
                                         median_Galdós  median_Unamuno  ci_low  ci_high  cohen_d  cliff_delta    auc  p_holm
     syntax_gerund_clauses_per_sent              0.169           0.057   0.092    0.127    1.489        0.839  0.920     0.0
-    syntax_complex_nominals_per_clause          0.835           0.503   0.250    0.373    1.227        0.723  0.861     0.0
-    syntax_subtrees_per_sent                    6.763           4.552   1.555    2.887    0.930        0.652  0.826     0.0
-    syntax_tree_depth                           3.967           3.000   0.761    1.154    1.021        0.650  0.825     0.0
-    syntax_mean_clause_len                      6.656           5.460   0.818    1.369    1.089        0.646  0.823     0.0
+    syntax_complex_nominals_per_clause          0.835           0.506   0.250    0.373    1.226        0.722  0.861     0.0
+    syntax_subtrees_per_sent                    6.763           4.552   1.555    2.887    0.929        0.652  0.826     0.0
+    syntax_tree_depth                           3.967           3.011   0.761    1.154    1.020        0.650  0.825     0.0
+    syntax_mean_clause_len                      6.654           5.460   0.818    1.369    1.089        0.646  0.823     0.0
     ```
 
 ## Comparison of feature tables { #compare_features }

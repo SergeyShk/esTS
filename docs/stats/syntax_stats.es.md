@@ -4,7 +4,7 @@
 SyntaxStats(source)
 ```
 
-Las estadísticas sintácticas de un texto por su árbol de dependencias ([Ivanov, Solnyshkina y Solovyev 2018](https://dialogue-conf.org/media/4302/ivanovvv.pdf)): las medidas del árbol y de las construcciones sintácticas. La fuente de datos es un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg): una cadena y un `Document` sin análisis de dependencias los analiza [`parse_document`](#parse_document) - las categorías gramaticales, los rasgos y los lemas de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de la oración y las relaciones del analizador sintáctico [esSyntax](https://github.com/SergeyShk/esSyntax) -, y un `Document` con análisis se lee tal cual y debe llevar las categorías gramaticales y los lemas. Los signos de puntuación, los símbolos (`%`, `€`, `+`) y los espacios no son nodos del árbol, y las distancias se cuentan en posiciones de palabras.
+Las estadísticas sintácticas de un texto por su árbol de dependencias ([Ivanov, Solnyshkina y Solovyev 2018](https://dialogue-conf.org/media/4302/ivanovvv.pdf)): las medidas del árbol y de las construcciones sintácticas. La fuente de datos es un texto o un `Document` de [anySeg](https://github.com/SergeyShk/anySeg): una cadena y un `Document` sin análisis de dependencias los analiza [`parse_document`](../document.md#parse_document) - las categorías gramaticales, los rasgos y los lemas de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de la oración y las relaciones del analizador sintáctico [esSyntax](https://github.com/SergeyShk/esSyntax) -, y un `Document` con análisis se lee tal cual y debe llevar las categorías gramaticales y los lemas. Los signos de puntuación, los símbolos (`%`, `€`, `+`) y los espacios no son nodos del árbol, y las distancias se cuentan en posiciones de palabras.
 
 Excepciones:
 
@@ -873,38 +873,7 @@ Los métodos `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts),
     (None, None)
     ```
 
-Las funciones trabajan con las palabras del árbol de un documento (`TreeWord` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/document/)): las funciones `calc_*` y `find_*` y `dependency_triples` reciben una lista de ellas, las funciones `is_*`, `has_*` y `count_*` una sola palabra, y `calc_edit_distance` y `calc_multiset_similarity` listas de los elementos de las oraciones; las palabras de una lista son las que tienen una letra o una cifra (`get_words`). Las funciones del árbol de dependencias vienen del núcleo, las de las construcciones del español son propias de esTS. Un valor que no es un `TreeWord`, como una palabra de un `Document`, o una secuencia con uno lanza `SourceTypeError` en todas ellas salvo `calc_edit_distance` y `calc_multiset_similarity`, que reciben elementos cualesquiera, y también en las funciones de una palabra de la morfología (`is_auxiliary`, `has_enclitics`, `has_proclitics`, `is_diminutive`), de la complejidad léxica (`is_abbreviation`), de la cohesión (`is_connector_blocked`, `token_info`) y del resaltado (`is_anaphoric_mismo`). Las palabras del árbol de un texto son `get_tree(parse_document(text)).words`, con `get_tree` de `ests.utils` y [`parse_document`](#parse_document) de `ests`.
-
-## Análisis del documento { #parse_document }
-
-``` {.python .signature}
-parse_document(source)
-```
-
-El análisis que leen `SyntaxStats`, la cohesión de una cadena y las capas sintácticas del [resaltado](../visualizers/highlight.md): el documento de anySeg con las categorías gramaticales, los rasgos y los lemas de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de la oración y el árbol de dependencias de [esSyntax](https://github.com/SergeyShk/esSyntax). Un token que esMorph lee como varias palabras las recibe (`dámelo` - `da`, `me`, `lo`), igual que `del`. Un `Document` con análisis de dependencias se devuelve tal cual, y uno sin él se analiza como una copia con los mismos tokens y oraciones; la copia del último `Document` así se guarda, de modo que las clases y el resaltado de un mismo documento lo analizan una sola vez. Un análisis propio es un `Document` de anySeg leído de CoNLL-U (`anyseg.read_conllu`) con la anotación de Universal Dependencies. Una fuente que no es ni una cadena ni un `Document` lanza `SourceTypeError`.
-
-| Parámetro | Tipo | Por defecto | Descripción |
-| :-------- | :--- | :---------- | :---------- |
-| `source` | `str` / `Document` | - | Fuente de datos |
-
-=== "Código"
-
-    ``` python
-    from ests import parse_document
-
-    document = parse_document("Salió del cine.")
-    [(word.form, word.lemma, word.upos, word.head, word.deprel) for word in document.words]
-    ```
-
-=== "Resultado"
-
-    ```
-    [('Salió', 'salir', 'VERB', 0, 'root'),
-     ('de', 'de', 'ADP', 4, 'case'),
-     ('el', 'el', 'DET', 4, 'det'),
-     ('cine', 'cine', 'NOUN', 1, 'obl'),
-     ('.', '.', 'PUNCT', 1, 'punct')]
-    ```
+Las funciones trabajan con las palabras del árbol de un documento (`TreeWord` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/document/)): las funciones `calc_*` y `find_*` y `dependency_triples` reciben una lista de ellas, las funciones `is_*`, `has_*` y `count_*` una sola palabra, y `calc_edit_distance` y `calc_multiset_similarity` listas de los elementos de las oraciones; las palabras de una lista son las que tienen una letra o una cifra (`get_words`). Las funciones del árbol de dependencias vienen del núcleo, las de las construcciones del español son propias de esTS. Un valor que no es un `TreeWord`, como una palabra de un `Document`, o una secuencia con uno lanza `SourceTypeError` en todas ellas salvo `calc_edit_distance` y `calc_multiset_similarity`, que reciben elementos cualesquiera, y también en las funciones de una palabra de la morfología (`is_auxiliary`, `has_enclitics`, `has_proclitics`, `is_diminutive`), de la complejidad léxica (`is_abbreviation`), de la cohesión (`is_connector_blocked`, `token_info`) y del resaltado (`is_anaphoric_mismo`). Las palabras del árbol de un texto son `get_tree(parse_document(text)).words`, con [`get_tree`](../document.md#get_tree) de `ests.utils` y [`parse_document`](../document.md#parse_document) de `ests`.
 
 ## Palabras de una secuencia { #get_words }
 

@@ -28,6 +28,7 @@ Before submitting a pull request, these must pass:
 make lint        # ruff check --fix, ruff format (code and Python in Markdown), mypy
 make test        # pytest: tests and docstring examples (doctest), without the network
 make docs-build  # mkdocs build --strict, if the documentation changed
+make test-examples  # the examples of the pages, if they or the numbers changed; needs Graphviz
 ```
 
 CI runs the same on Python 3.11-3.15 and the free-threaded 3.14t and 3.15t (Linux) and on Windows and macOS for one Python version. Tests marked `network` download data; CI runs them in a job of their own, `uv run pytest -m network` locally.
@@ -47,7 +48,7 @@ The pull request description answers two questions: what was done and why. If it
 ## Repository layout
 
 - `ests/` - the package: the classes of statistics, the extractors, the command `ests` (`cli.py`) and the HTML report (`report.py`), `corpus/`, `datasets/`, `visualizers/`, `resources/`.
-- `tests/` - tests mirroring the package; `tests/test_docs.py` keeps the two documentation languages in sync.
+- `tests/` - tests mirroring the package; `tests/test_docs.py` keeps the two documentation languages in sync, checks the signatures of the pages and runs their examples.
 - `docs/` - MkDocs (Material) documentation, `mkdocs.yml` - navigation and its Spanish translation.
 - `scripts/` - the builds of the archives of the datasets, the download of the anyTS pages of the documentation, the checks of the outputs of the notebooks and of the scansion on sonnets annotated by hand, the pipeline figure and the comparison with textstat and textacy.
 - `demo/` - the Gradio demo for Hugging Face Spaces (`make demo` runs it locally).

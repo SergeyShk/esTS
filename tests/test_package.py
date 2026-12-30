@@ -1,20 +1,24 @@
 import importlib
 import importlib.metadata
+import importlib.util
 import inspect
 import re
 import shutil
 import subprocess
 import sys
+import time
 import tomllib
 import zipfile
 from pathlib import Path
 from types import ModuleType
+from unittest.mock import MagicMock
 
 import pytest
 from packaging.requirements import Requirement
 from packaging.version import Version
 
 import ests
+import ests.datasets
 from ests.utils import get_document
 
 ROOT = Path(__file__).parents[1]
@@ -395,33 +399,44 @@ def test_demo_gradio_version():
     assert gradio.specifier.contains(sdk_version)
 
 
-def test_demo_computes_its_examples(monkeypatch, freq_dict):
-    """The demo computes every example, a text without Spanish words and a text of long runs of
-    marks, gradio stubbed"""
-    import importlib.util
-    import time
-    from unittest.mock import MagicMock
-
-    import ests.datasets
-
+@pytest.fixture
+def demo(monkeypatch, freq_dict):
+    """The module of the demo with gradio stubbed"""
     pytest.importorskip("matplotlib")
     monkeypatch.setitem(sys.modules, "gradio", MagicMock())
     monkeypatch.setattr(ests.datasets, "FreqDict", lambda: freq_dict)
     spec = importlib.util.spec_from_file_location("ests_demo", ROOT / "demo" / "app.py")
-    assert spec and spec.loader
-    app = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(app)
-    for text in app.EXAMPLES.values():
-        result = app.compute(text, app.DEFAULT_LAYERS)
-        assert result["readable"] and not result["lexical"].empty
-    result = app.compute("Привет, мир!", app.DEFAULT_LAYERS)
-    assert not result["readable"] and result["summary"] == app.NO_WORDS_NOTE
-    # A long run of marks is segmented and parsed at once
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_demo_computes_its_examples(demo):
+    for text in demo.EXAMPLES.values():
+        result = demo.compute(text, demo.DEFAULT_LAYERS)
+        assert result["text"] == text
+        assert result["readable"]
+        assert not result["lexical"].empty and not result["keywords"].empty
+        assert '<span class="ests-hl' in result["highlight"]
+        assert len(demo.analyze(text, demo.DEFAULT_LAYERS)) == len(demo.outputs)
+    sonnet = demo.compute(demo.EXAMPLES["Sonnet"], [])["verse"].set_index("Metric")["Value"]
+    assert (sonnet["Meter"], sonnet["Number of metrical syllables"]) == ("endecasílabo", "11")
+
+
+def test_demo_computes_other_texts(demo):
+    """A text without Spanish words and a text of long runs of marks"""
+    result = demo.compute("Привет, мир!", demo.DEFAULT_LAYERS)
+    assert not result["readable"] and result["summary"] == demo.NO_WORDS_NOTE
     text = "Hola, " + "!?" * 5000 + " " + "_" * 5000 + " mundo."
     start = time.perf_counter()
-    result = app.compute(text, [])
+    result = demo.compute(text, [])
     assert time.perf_counter() - start < 10
     assert result["text"] == text
+    for text in ("", " \n", "12 34"):
+        with pytest.raises(
+            ValueError, match=r"^(Paste a text to analyze|The data source has no words)$"
+        ):
+            demo.compute(text, [])
 
 
 @pytest.mark.parametrize("name", ["CohesionStats", "SyntaxStats"])

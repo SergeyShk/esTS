@@ -12,7 +12,7 @@ Excepciones:
 - `SourceTypeError` - una fuente que no es ni una cadena ni un `Document`, un `parse` que no devuelve un `Document`, un `analyze` que no da objetos `MorphWord`;
 - `SourceError` - palabras sin categorías gramaticales, una fuente sin palabras.
 
-La clase extiende el `MorphStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/morph_stats/) con la capa del español y los [marcadores del español](#markers); las estadísticas se calculan al crear el objeto. Una cadena y un `Document` sin las categorías gramaticales o los lemas reciben los análisis de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de las oraciones, los mismos que da [`parse_document`](syntax_stats.md#parse_document), en lugar de una excepción. Un verbo con clíticos da palabras aparte, como una contracción (`dámelo` - `da` + `me` + `lo`). Las tablas de `print_stats` y `print_markers` toman las descripciones de `MORPHOLOGY_STATS_DESC` y `MORPHOLOGY_MARKERS_DESC` de `ests.constants`.
+La clase extiende el `MorphStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/morph_stats/) con la capa del español y los [marcadores del español](#markers); las estadísticas se calculan al crear el objeto. Una cadena y un `Document` sin las categorías gramaticales o los lemas reciben los análisis de [esMorph](https://github.com/SergeyShk/esMorph) en el contexto de las oraciones, los mismos que da [`parse_document`](../document.md#parse_document), en lugar de una excepción. Un verbo con clíticos da palabras aparte, como una contracción (`dámelo` - `da` + `me` + `lo`). Las tablas de `print_stats` y `print_markers` toman las descripciones de `MORPHOLOGY_STATS_DESC` y `MORPHOLOGY_MARKERS_DESC` de `ests.constants`.
 
 === "Código"
 

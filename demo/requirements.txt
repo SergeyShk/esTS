@@ -1,2 +1,2 @@
-pyests[viz]==1.0.0
+pyests[viz]
 gradio>=6.33.0,<7

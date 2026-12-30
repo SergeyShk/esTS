@@ -45,23 +45,13 @@ The classes are available from `ests` and from `ests.exceptions`. They are the c
 
 The library prints nothing on its own: the anyTS core sends messages about downloading and extracting datasets (the `download()` methods) to the `anyts` logger at the `INFO` level. They are silent by default; to see them, configure logging in your application:
 
-=== "Code"
+``` {.python .fragment}
+import logging
 
-    ``` python
-    import logging
+from ests.datasets import SpanishSonnets
 
-    from ests.datasets import SpanishSonnets
-
-    logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
-    SpanishSonnets(data_dir="/tmp/ests_data").download()
-    ```
-
-=== "Result"
-
-    ```
-    anyts.datasets: Downloading the file https://github.com/SergeyShk/esTS/raw/641a12fe7fe3d518252edfa3b28c24b350f8755d/ests/datasets/data/spanish_sonnets_v1.tar.xz
-    anyts.datasets: The file is downloaded: /tmp/ests_data/spanish_sonnets_v1.tar.xz
-    anyts.datasets: Extracting the archive /tmp/ests_data/spanish_sonnets_v1.tar.xz
-    ```
+logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
+SpanishSonnets(data_dir="/tmp/ests_data").download()
+```
 
 The `print_stats()` methods of the statistics classes, `MorphStats.print_markers()` and `print_kwic()` write to standard output; logging does not affect them.
