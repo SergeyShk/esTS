@@ -6,7 +6,7 @@ compare_corpora(a, b, *, window=1000, features=None, labels=('A', 'B'), n_bootst
 
 Compara dos corpus de textos en español por todos los rasgos de un texto a la vez: qué estadísticas distinguen los corpus y en qué medida. Para palabras sueltas hace lo mismo [`keyness`](keyness.md), para las distancias entre textos, [`delta`](stylometry.md#delta).
 
-Los textos se cortan seguidos en ventanas de exactamente `window` palabras con [`split_windows`](#split_windows), así que las ventanas de todos los textos tienen la misma longitud; el resto incompleto al final de un texto y un texto más corto que una ventana se descartan salvo que `min_words` admita ventanas más cortas. Los rasgos de cada ventana los calcula [`text_features`](#text_features) o una función propia, y las tablas de los dos corpus las compara [`compare_features`](#compare_features) del núcleo [anyTS](https://sergeyshk.github.io/anyTS/corpus/compare/).
+Los textos se cortan seguidos en ventanas de exactamente `window` palabras con [`split_windows`](#split_windows), así que las ventanas de todos los textos tienen la misma longitud; el resto incompleto al final de un texto y un texto más corto que una ventana se descartan salvo que `min_words` admita ventanas más cortas. Con `window=None` o un `min_words` pequeño los textos tienen longitudes distintas, y los rasgos que crecen o bajan con ella - la diversidad léxica, la proporción de palabras dadas, las cadenas más largas - distinguen tanto las longitudes como los corpus. Los rasgos de cada ventana los calcula [`text_features`](#text_features) o una función propia, y las tablas de los dos corpus las compara [`compare_features`](#compare_features) del núcleo [anyTS](https://sergeyshk.github.io/anyTS/corpus/compare/).
 
 Galdós frente a Unamuno, tres novelas de cada uno del [corpus de literatura](../datasets/spanishliterature.md): *Marianela*, *Misericordia* y *Torquemada en la hoguera* frente a *Niebla*, *Abel Sánchez* y *La tía Tula*.
 
@@ -142,7 +142,7 @@ Excepciones:
 corpus_features(texts, *, window=1000, features=text_features, min_words=None)
 ```
 
-Devuelve la matriz de rasgos de las ventanas con el índice (número del texto, número de la ventana), también para clasificadores propios; el nivel `text` del índice es el que remuestrea el bootstrap de `compare_features`. Los textos sin palabras y las ventanas más cortas que `min_words` se omiten. `compare_corpora` es `corpus_features` para cada corpus seguido de `compare_features`, y la división permite calcular una vez los rasgos de varios corpus y compararlos por pares.
+Devuelve la matriz de rasgos de las ventanas con el índice (número del texto, número de la ventana), también para clasificadores propios; el nivel `text` del índice es el que remuestrea el bootstrap de `compare_features`. Los textos sin más palabras que números y las ventanas más cortas que `min_words` se omiten. `compare_corpora` es `corpus_features` para cada corpus seguido de `compare_features`, y la división permite calcular una vez los rasgos de varios corpus y compararlos por pares.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | :-------- | :--- | :---------- | :---------- |

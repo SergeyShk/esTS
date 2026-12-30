@@ -51,6 +51,14 @@ def test_report_without_plots(no_viz):
     assert "<svg" not in page and report.texts["plots"] not in page
 
 
+def test_report_marks_the_complex_words_of_the_tables():
+    text = "La casa era grande. Los animales comían en el patio."
+    report = Report(text, stats_classes={"basic": BasicStats})
+    words = report.stats["basic"].n_complex_words
+    legend = f'Complex words</span><span class="ests-highlight-count">{words}</span>'
+    assert words == 2 and legend in report.to_html()
+
+
 def test_command_without_viz(no_viz, tmp_path):
     source, page = tmp_path / "text.txt", tmp_path / "text.html"
     source.write_text(TEXT, encoding="utf-8")
