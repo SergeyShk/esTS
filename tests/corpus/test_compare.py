@@ -222,8 +222,10 @@ def test_sentence_rhythm():
 
 def test_corpus_features_skip_the_texts_without_words():
     """A text of numbers has words for the windows, but not for the statistics"""
-    table = corpus_features(["El gato duerme.", "!!!", "10/10", "Llovía."], window=None)
-    assert list(table.index) == [(0, 0), (3, 0)]
+    table = corpus_features(
+        ["El gato duerme.", "!!!", "10/10", "1939–1945", "Llovía."], window=None
+    )
+    assert list(table.index) == [(0, 0), (4, 0)]
     with pytest.raises(SourceError, match="no words"):
         corpus_features(["10/10", "5"], window=None)
     compared = compare_corpora(

@@ -227,7 +227,10 @@ def _morph_features(morph: MorphStats) -> dict[str, float]:
 
 def _only_numbers(window: str) -> bool:
     """Numbers are words for the windows, but not for the readability"""
-    return all(is_number(word, pattern=NUMBER_PATTERN) for *_, word in iter_text_words(window))
+    return all(
+        is_number(word, pattern=NUMBER_PATTERN) or not any(map(str.isalpha, word))
+        for *_, word in iter_text_words(window)
+    )
 
 
 def corpus_features(
