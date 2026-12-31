@@ -2247,9 +2247,9 @@
 <li><code>SourceTypeError</code> - una fuente que no es ni una cadena ni un <code>Document</code>, un <code>parse</code> que no devuelve un <code>Document</code>, un diccionario de otra clase que la de la biblioteca o, sin <code>freq_dict_class</code>, uno sin <code>lookup</code> e <code>ipm</code> o ninguno; un <code>analyze</code> que no da objetos <code>LexicalWord</code>;</li>
 <li><code>SourceError</code> - palabras sin categorías gramaticales, una fuente sin palabras.</li>
 </ul>
-<p>En esTS una fuente sin categorías gramaticales se anota y no lanza ninguna excepción, y las métricas según el diccionario sin el diccionario descargado lanzan <code>DatasetNotFoundError</code>.</p>
+<p>En esTS las métricas según el diccionario sin el diccionario descargado lanzan <code>DatasetNotFoundError</code>.</p>
 <p>A diferencia de las <a href="../diversity_stats/">métricas de diversidad léxica</a>, que comparan las palabras de un texto entre sí, aquí las palabras se comparan con las frecuencias de la lengua (<a href="https://doi.org/10.3758/s13428-017-0924-4">TAALES</a>).</p>
-<p>La clase extiende el <code>LexicalStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/lexical_stats/">anyTS</a> con la capa del español: el diccionario es el <a href="../../datasets/freqdict/"><code>FreqDict</code></a> de Google Books Ngram (<code>freq_dict_class</code>), y las posiciones de los lemas y el tamaño de la lista (<code>rank</code>, <code>top_size</code>) salen de la lista integrada de sus 10 000 lemas más frecuentes (<a href="#bands"><code>get_rank</code></a>). Si una palabra es un nombre propio, y si es una palabra con contenido, sale de la anotación: una fuente sin las categorías gramaticales recibe los análisis de <a href="https://github.com/SergeyShk/esMorph">esMorph</a> en el contexto de sus oraciones. Los números (<code>2020</code>, <code>5,5</code>, <code>3.º</code>) no son palabras. Los lemas salen de <a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a> con la categoría gramatical de la palabra, el lema de esMorph en minúsculas, el lematizador con el que se construye el diccionario, no de la anotación; un nombre propio conserva su forma en minúsculas. La tabla de <code>print_stats</code> lleva las descripciones de <code>LEXICAL_STATS_DESC</code> de <code>ests.constants</code>, con el rango en años de 40.</p>
+<p>La clase extiende el <code>LexicalStats</code> del núcleo <a href="https://sergeyshk.github.io/anyTS/stats/lexical_stats/">anyTS</a> con la capa del español: el diccionario es el <a href="../../datasets/freqdict/"><code>FreqDict</code></a> de Google Books Ngram (<code>freq_dict_class</code>), y las posiciones de los lemas y el tamaño de la lista (<code>rank</code>, <code>top_size</code>) salen de la lista integrada de sus 10 000 lemas más frecuentes (<a href="#bands"><code>get_rank</code></a>). Si una palabra es un nombre propio, y si es una palabra con contenido, sale de la anotación, así que la fuente tiene que estar anotada: una cadena recibe los análisis de <a href="https://github.com/SergeyShk/esMorph">esMorph</a> en el contexto de sus oraciones, y un <code>Document</code> debe llevar las categorías gramaticales. Los números (<code>2020</code>, <code>5,5</code>, <code>3.º</code>) no son palabras. Los lemas salen de <a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a> con la categoría gramatical de la palabra, el lema de esMorph en minúsculas, el lematizador con el que se construye el diccionario, no de la anotación; un nombre propio conserva su forma en minúsculas. La tabla de <code>print_stats</code> lleva las descripciones de <code>LEXICAL_STATS_DESC</code> de <code>ests.constants</code>, con el rango en años de 40.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Código</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2375,7 +2375,7 @@ Share of abbreviations                           |   0.00
 </div>
 </div>
 <h2 id="metricas">Métricas<a class="headerlink" href="#metricas" title="Permanent link">&para;</a></h2>
-<!-- core: stats/lexical_stats.md:LexicalStats-metrics 36e909b -->
+<!-- core: stats/lexical_stats.md:LexicalStats-metrics 72e0b6e -->
 <p>Cada métrica es un atributo o una propiedad del objeto, y <code>get_stats</code> las da todas. Una media se toma sobre las palabras encontradas en el diccionario, y sin ellas es <code>nan</code>.</p>
 <table>
 <thead>
@@ -2432,13 +2432,13 @@ Share of abbreviations                           |   0.00
 <tr>
 <td style="text-align: left;"><a href="#bands"><code>p_top1000</code></a>, <a href="#bands"><code>p_top2000</code></a>, <a href="#bands"><code>p_top5000</code></a>, <a href="#bands"><code>p_top10000</code></a></td>
 <td style="text-align: left;">Proporción de las palabras con un lema en el top 1000, 2000, 5000 y 10000 de la lista</td>
-<td style="text-align: left;">0-1, <code>nan</code> para una banda más allá de <code>top_size</code> o sin ninguna palabra que cuente <code>in_bands</code></td>
+<td style="text-align: left;">0-1, <code>nan</code> para una banda más allá de <code>top_size</code></td>
 <td style="text-align: left;">Palabras más frecuentes</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="#bands"><code>p_beyond_top10000</code></a></td>
 <td style="text-align: left;">Proporción de las palabras con un lema fuera del top 10000</td>
-<td style="text-align: left;">0-1, <code>nan</code> para una lista de menos de 10000 o sin ninguna palabra que cuente <code>in_bands</code></td>
+<td style="text-align: left;">0-1, <code>nan</code> para una lista de menos de 10000</td>
 <td style="text-align: left;">Palabras más raras</td>
 </tr>
 <tr>

@@ -2304,13 +2304,13 @@
 <h1 id="resaltado-del-texto">Resaltado del texto<a class="headerlink" href="#resaltado-del-texto" title="Permanent link">&para;</a></h1>
 <div class="signature highlight"><pre><span></span><code><span class="n">HighlightedText</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">layers</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">long_sent_word_factor</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">complex_syl_factor</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cliches</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">alliteration_threshold</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>
 </code></pre></div>
-<!-- core: visualizers/highlight.md:HighlightedText c33b2e0 -->
+<!-- core: visualizers/highlight.md:HighlightedText 2615626 -->
 <p>Resaltado de un texto por capas, a la manera de los correctores de estilo: cada capa marca los fragmentos de un texto que cuenta una estadística - las oraciones largas, las palabras complejas, la pasiva. La fuente de datos es un texto o un <code>Document</code> de <a href="https://github.com/SergeyShk/anySeg">anySeg</a>, que se lee a través de su <a href="https://sergeyshk.github.io/anyTS/document/">documento</a>. El resultado se muestra en Jupyter como HTML con estilos y una leyenda; <code>to_html</code> devuelve el marcado, y <code>highlights</code> guarda los fragmentos para una representación propia. Los fragmentos de capas distintas pueden solaparse.</p>
 <p>Excepciones:</p>
 <ul>
-<li><code>SourceTypeError</code> - una fuente que no es ni una cadena ni un <code>Document</code>, un <code>parse</code> que no devuelve un <code>Document</code>, unas palabras vacías o unos clichés que no son una lista ni un conjunto de cadenas;</li>
+<li><code>SourceTypeError</code> - una fuente que no es ni una cadena ni un <code>Document</code>, un <code>parse</code> que no devuelve un <code>Document</code>;</li>
 <li><code>SourceError</code> - una fuente sin palabras;</li>
-<li><code>ParameterError</code> - unas capas que no son un nombre ni una lista de nombres, una capa desconocida o una que necesita una anotación que le falta a la fuente, un número de palabras o de sílabas que no es un entero de al menos uno, un umbral fuera del intervalo (0, 1].</li>
+<li><code>ParameterError</code> - unas capas que no son un nombre ni una lista de nombres, una capa desconocida o una que necesita una anotación que le falta a la fuente.</li>
 </ul>
 <div class="signature highlight"><pre><span></span><code><span class="n">highlight</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">layers</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">long_sent_word_factor</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">complex_syl_factor</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cliches</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">alliteration_threshold</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>
 </code></pre></div>
@@ -2423,7 +2423,7 @@
 </tr>
 </tbody>
 </table>
-<p>Los grupos se definen en <code>ests.constants.HIGHLIGHT_LAYER_GROUPS</code>. Para las capas del grupo «Sintaxis», <code>anaphoric_mismo</code> y <code>connectors</code>, una cadena y un <code>Document</code> sin análisis de dependencias los analiza <a href="../../stats/syntax_stats/#parse_document"><code>parse_document</code></a>, como para <a href="../../stats/syntax_stats/">SyntaxStats</a>; sin ellas, para <code>rare_words</code> y <code>verbal_nouns</code>, una fuente sin las categorías gramaticales o, para la segunda, los lemas recibe los análisis de <a href="https://github.com/SergeyShk/esMorph">esMorph</a> en el contexto de sus oraciones. Con alguna de ellas un <code>Document</code> con análisis se lee tal cual, y una capa nombrada en <code>layers</code> a la que le faltan sus categorías gramaticales o lemas lanza <code>ParameterError</code>. Por defecto se activan las capas de <code>HIGHLIGHT_DEFAULT_LAYERS</code> - oraciones largas, palabras complejas, pasiva, cadenas de <code>de</code>, predicados escindidos, clichés; <code>layers="all"</code> las activa todas. Las capas se solapan (una locución prepositiva está hecha de palabras vacías), así que elija las que necesite.</p>
+<p>Los grupos se definen en <code>ests.constants.HIGHLIGHT_LAYER_GROUPS</code>. Para las capas del grupo «Sintaxis», <code>anaphoric_mismo</code> y <code>connectors</code>, una cadena y un <code>Document</code> sin análisis de dependencias los analiza <a href="../../stats/syntax_stats/#parse_document"><code>parse_document</code></a>, como para <a href="../../stats/syntax_stats/">SyntaxStats</a>, y solo para ellas: las demás capas leen los análisis de <a href="https://github.com/SergeyShk/esMorph">esMorph</a> en el contexto de las oraciones de una cadena. Un <code>Document</code> con análisis se lee tal cual y necesita los lemas para las capas sintácticas, y también las categorías gramaticales para <code>anaphoric_mismo</code>; <code>verbal_nouns</code> necesita las categorías gramaticales y los lemas. Por defecto se activan las capas de <code>HIGHLIGHT_DEFAULT_LAYERS</code> - oraciones largas, palabras complejas, pasiva, cadenas de <code>de</code>, predicados escindidos, clichés; <code>layers="all"</code> las activa todas. Las capas se solapan (una locución prepositiva está hecha de palabras vacías), así que elija las que necesite.</p>
 <p>Una oración es larga a partir de 30 palabras, el límite de las guías de lenguaje claro en español (la <a href="https://www.comunidad.madrid/transparencia/sites/default/files/ckeditor/guia_tramites_claros-comunidad_madrid-noviembre_2021.pdf">Comunidad de Madrid</a> y el <a href="https://gcba.github.io/programadelenguajeclaro/Manual%20de%20lenguaje%20claro%202024%20(Final).pdf">Gobierno de la Ciudad de Buenos Aires</a>), y una palabra es compleja a partir de cuatro sílabas; <code>complex_syl_factor=3</code>, el límite de <code>BasicStats</code>, muestra las palabras de <code>n_complex_words</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Aliteración</p>
@@ -2529,6 +2529,7 @@
 </div>
 </div>
 <h2 id="parametros">Parámetros<a class="headerlink" href="#parametros" title="Permanent link">&para;</a></h2>
+<!-- core: visualizers/highlight.md:HighlightedText-parameters 5819994 -->
 <table>
 <thead>
 <tr>
@@ -2549,8 +2550,21 @@
 <td style="text-align: left;"><code>layers</code></td>
 <td style="text-align: left;"><code>list[str]</code> / <code>str</code></td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Capas del resaltado; si no se dan, las de <code>HIGHLIGHT_DEFAULT_LAYERS</code> que la fuente permite; <code>"all"</code> - todas las que permite</td>
+<td style="text-align: left;">Capas del resaltado; si no se dan, las capas por defecto que la fuente permite; <code>"all"</code> - todas las permitidas</td>
 </tr>
+</tbody>
+</table>
+<p>Los parámetros de las capas de esTS:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Por defecto</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td style="text-align: left;"><code>long_sent_word_factor</code></td>
 <td style="text-align: left;"><code>int</code></td>
@@ -2583,8 +2597,9 @@
 </tr>
 </tbody>
 </table>
+<p>Un número de palabras o de sílabas que no es un entero de al menos uno o un umbral fuera de (0, 1] lanza <code>ParameterError</code>, unas palabras vacías o unos clichés que no son una lista o un conjunto de cadenas <code>SourceTypeError</code>.</p>
 <h2 id="atributos">Atributos<a class="headerlink" href="#atributos" title="Permanent link">&para;</a></h2>
-<!-- core: visualizers/highlight.md:HighlightedText-attributes 76d0e8f -->
+<!-- core: visualizers/highlight.md:HighlightedText-attributes 78a8c2b -->
 <table>
 <thead>
 <tr>
@@ -2603,11 +2618,6 @@
 <td style="text-align: left;"><code>layers</code></td>
 <td style="text-align: left;"><code>tuple[str]</code></td>
 <td style="text-align: left;">Capas activadas, en el orden de dibujo</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>annotations</code></td>
-<td style="text-align: left;"><code>frozenset[str]</code></td>
-<td style="text-align: left;">Columnas del documento que necesitan las capas pedidas</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>highlights</code></td>
