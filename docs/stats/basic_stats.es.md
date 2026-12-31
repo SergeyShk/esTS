@@ -15,7 +15,7 @@ Excepciones:
 - `SourceError` - una fuente sin palabras;
 - `ParameterError` - un umbral que no es un entero de al menos uno, un `normalize` que no es un `bool`.
 
-La clase extiende el `BasicStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/basic_stats/) con los ganchos del español: las sílabas de una palabra se cuentan con [`count_syllables`](../syllables.md#count_syllables), y una cadena la segmenta anySeg (`ests.utils.get_document`), como en los [`SentsExtractor`](../extractors/sentences.md) y [`WordsExtractor`](../extractors/words.md) del español. Los indicadores ordinales `º` y `ª` son letras (`3.º` es una palabra de una letra). Un documento de [`parse_document`](syntax_stats.md#parse_document) tiene las palabras y las oraciones de su cadena. Las estadísticas se calculan al crear el objeto; la tabla de `print_stats` lleva las descripciones inglesas del núcleo, `anyts.constants.BASIC_STATS_DESC`.
+La clase extiende el `BasicStats` del núcleo [anyTS](https://sergeyshk.github.io/anyTS/stats/basic_stats/) con los ganchos del español: las sílabas de una palabra se cuentan con [`count_syllables`](../syllables.md#count_syllables), y una cadena la segmenta anySeg (`ests.utils.get_document`), como en los [`SentsExtractor`](../extractors/sentences.md) y [`WordsExtractor`](../extractors/words.md) del español. Los indicadores ordinales `º` y `ª` son letras (`3.º` es una palabra de una letra). Un documento de [`parse_document`](../document.md#parse_document) tiene las palabras y las oraciones de su cadena. Las estadísticas se calculan al crear el objeto; la tabla de `print_stats` lleva las descripciones inglesas del núcleo, `anyts.constants.BASIC_STATS_DESC`.
 
 === "Código"
 

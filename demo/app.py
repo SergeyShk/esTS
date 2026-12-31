@@ -17,6 +17,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 import pandas as pd
 from anyseg import Document
+from anyts.constants import COMPLEX_SYL_FACTOR
 from PIL import Image
 
 from ests import (
@@ -57,7 +58,7 @@ matplotlib.use("Agg")
 MAX_CHARS = 20_000
 ZIPF_WORDS = 100
 SENTENCES_MIN = 5
-SENTENCES_WINDOW = 5
+SENTENCES_WINDOW = 3
 ZIPF_MIN_WORDS = 100
 KEYWORDS_TOP_N = 15
 COLLOCATION_WINDOW = 3
@@ -221,13 +222,12 @@ def readability_summary(rs: ReadabilityStats) -> str:
 def lexical_table(ls: LexicalStats) -> pd.DataFrame:
     if freq_dict.filepath:
         return stats_table(ls.get_stats(), LEXICAL_STATS_DESC)
-    bands = {
+    own = {
         key: getattr(ls, key)
         for key in LEXICAL_STATS_DESC
-        if key.startswith(("p_top", "p_beyond"))
+        if key.startswith("p_") or key == "lexical_density"
     }
-    bands["lexical_density"] = ls.lexical_density
-    return stats_table(bands, LEXICAL_STATS_DESC)
+    return stats_table(own, LEXICAL_STATS_DESC)
 
 
 def keywords_table(forms: tuple[str, ...]) -> pd.DataFrame:
@@ -348,8 +348,9 @@ def sentences_image(doc: Document) -> Image.Image:
         return figure_image(fig)
 
 
-def render_highlight(text: str, layers: list[str]) -> str:
-    return highlight(parse(text), layers=layers).to_html()
+def render_highlight(doc: Document, layers: list[str]) -> str:
+    # The complex words of the tables, not those of the highlight by default
+    return highlight(doc, layers=layers, complex_syl_factor=COMPLEX_SYL_FACTOR).to_html()
 
 
 def compute(text: str, layers: list[str]) -> dict:
@@ -375,7 +376,7 @@ def compute(text: str, layers: list[str]) -> dict:
     enough_sents = bs.n_sents >= SENTENCES_MIN
     return {
         "text": text,
-        "highlight": highlight(doc, layers=layers).to_html(),
+        "highlight": render_highlight(doc, layers),
         # Without syllables (another alphabet) the formulas give a grade of empty words
         "summary": readability_summary(rs) if bs.n_syllables else NO_WORDS_NOTE,
         "readability": stats_table(rs.get_stats(), READABILITY_STATS_DESC, rs.describe),
@@ -435,7 +436,7 @@ def analyze(text: str, *groups: list[str]):
 def rerender(text: str | None, *groups: list[str]) -> str:
     if not text:
         return ""
-    return render_highlight(text, [layer for group in groups for layer in group])
+    return render_highlight(parse(text), [layer for group in groups for layer in group])
 
 
 HEADER = """
@@ -546,15 +547,15 @@ with gr.Blocks(title="esTS") as demo:
     ]
 
     with gr.Row(equal_height=True):
-        with gr.Column(scale=3):
+        with gr.Column(scale=1):
             text_input = gr.Textbox(
                 INITIAL["text"],
                 lines=9,
                 max_lines=9,
                 max_length=MAX_CHARS,
-                label="Text",
+                label=f"Text in Spanish, up to {MAX_CHARS:,} characters",
                 elem_id="text-input",
-                placeholder=f"Paste a text in Spanish, up to {MAX_CHARS:,} characters",
+                placeholder="Paste a text",
             )
         with gr.Column(scale=1):
             layer_inputs = [
@@ -566,13 +567,10 @@ with gr.Blocks(title="esTS") as demo:
                 for name, group in HIGHLIGHT_LAYER_GROUPS.items()
             ]
             analyze_button = gr.Button("Analyze", variant="primary")
-    gr.Examples(
+    examples = gr.Examples(
         examples=[[text, *DEFAULT_GROUP_LAYERS] for text in EXAMPLES.values()],
         example_labels=list(EXAMPLES),
         inputs=[text_input, *layer_inputs],
-        outputs=outputs,
-        fn=analyze,
-        run_on_click=True,
         cache_examples=False,
         label="Examples",
     )
@@ -616,8 +614,11 @@ with gr.Blocks(title="esTS") as demo:
                     tables["collocations"].render()
     gr.Markdown(FOOTER)
 
-    analyze_button.click(analyze, inputs=[text_input, *layer_inputs], outputs=outputs)
-    text_input.submit(analyze, inputs=[text_input, *layer_inputs], outputs=outputs)
+    for event in (analyze_button.click, text_input.submit, examples.load_input_event.then):
+        # Drawn again for the layers switched during the analysis
+        event(analyze, inputs=[text_input, *layer_inputs], outputs=outputs).success(
+            rerender, inputs=[text_state, *layer_inputs], outputs=[highlight_output]
+        )
     for layer_input in layer_inputs:
         layer_input.change(
             rerender, inputs=[text_state, *layer_inputs], outputs=[highlight_output]

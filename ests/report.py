@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import ClassVar
+from typing import Any, ClassVar
 
 import anyts.report
-from anyts.constants import STATS_TITLES as STATS_TITLES
+from anyts.constants import COMPLEX_SYL_FACTOR, STATS_TITLES as STATS_TITLES
 from anyts.stats import Stats
 
 from .basic_stats import BasicStats
@@ -81,3 +81,4 @@ class Report(anyts.report.Report):
     stats_classes: ClassVar[Mapping[str, type[Stats]]] = STATS_CLASSES
     language = _SPANISH
     highlight_class = HighlightedText
+    highlight_params: ClassVar[Mapping[str, Any]] = {"complex_syl_factor": COMPLEX_SYL_FACTOR}

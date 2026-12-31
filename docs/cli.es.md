@@ -41,7 +41,7 @@ Su comando `report` escribe el [informe HTML](https://sergeyshk.github.io/anyTS/
 
 Lanza `ParameterError` cuando una subclase se define con textos que `check_messages` rechaza frente a `CLI_TEXTS`, o con un `default_stats` que nombra una clase que no está en `stats_classes`.
 
-En esTS anySeg divide el texto en oraciones y tokens una vez para todas las clases; esMorph lo analiza si entre ellas están `style`, `morph` o `lexical`, y esSyntax lo analiza sintácticamente si están `syntax` o `cohesion` ([`parse_document`](stats/syntax_stats.md#parse_document)), el paso más largo del cálculo; `ests report` siempre lo hace, para el texto resaltado. Las clases de `-s` son:
+En esTS anySeg divide el texto en oraciones y tokens una vez para todas las clases; esMorph lo analiza si entre ellas están `style`, `morph` o `lexical`, y esSyntax lo analiza sintácticamente si están `syntax` o `cohesion` ([`parse_document`](document.md#parse_document)), el paso más largo del cálculo; `ests report` siempre lo hace, para el texto resaltado. Las clases de `-s` son:
 
 | Nombre | Clase |
 | :----- | :---- |

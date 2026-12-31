@@ -21,13 +21,14 @@ from anyts.corpus.compare import (
     sentence_rhythm as sentence_rhythm,
 )
 from anyts.extractors import FixedSentsExtractor, FixedWordsExtractor
-from anyts.utils import check_bool
+from anyts.utils import check_bool, is_number
 
 from ..basic_stats import BasicStats, punctuation_profile
 from ..cohesion_stats import CohesionStats
 from ..constants import MORPHOLOGY_STATS_DESC, OPENING_MARKS, SYMMETRIC_MARKS
 from ..diversity_stats import DiversityStats
 from ..exceptions import SourceTypeError
+from ..extractors import NUMBER_PATTERN
 from ..morph_stats import FINITE_MOODS, MorphStats
 from ..readability_stats import ReadabilityStats
 from ..syntax_stats import SyntaxStats
@@ -224,6 +225,14 @@ def _morph_features(morph: MorphStats) -> dict[str, float]:
     return features
 
 
+def _only_numbers(window: str) -> bool:
+    """Numbers are words for the windows, but not for the readability"""
+    return all(
+        is_number(word, pattern=NUMBER_PATTERN) or not any(map(str.isalpha, word))
+        for *_, word in iter_text_words(window)
+    )
+
+
 def corpus_features(
     texts: Sequence[str],
     *,
@@ -238,7 +247,7 @@ def corpus_features(
         Every text is split into windows (split_windows), and the features are
         computed for every window; rows are the windows indexed by (number of
         the text, number of the window), columns the features. Texts without
-        words or shorter than min_words are skipped
+        words but numbers or shorter than min_words are skipped
 
     Arguments:
         texts (list[str]): Texts of the corpus
@@ -273,6 +282,7 @@ def corpus_features(
         window=window,
         min_words=min_words,
         split=split_windows,
+        skip=_only_numbers,
     )
 
 
@@ -354,4 +364,5 @@ def compare_corpora(
         n_bootstrap=n_bootstrap,
         seed=seed,
         split=split_windows,
+        skip=_only_numbers,
     )

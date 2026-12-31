@@ -45,23 +45,13 @@ Las clases están disponibles desde `ests` y desde `ests.exceptions`. Son las cl
 
 La biblioteca no imprime nada por su cuenta: el núcleo anyTS envía los mensajes sobre la descarga y la extracción de los conjuntos de datos (los métodos `download()`) al logger `anyts` con el nivel `INFO`. Por defecto los mensajes quedan en silencio; para verlos, configure el registro en su aplicación:
 
-=== "Código"
+``` {.python .fragment}
+import logging
 
-    ``` python
-    import logging
+from ests.datasets import SpanishSonnets
 
-    from ests.datasets import SpanishSonnets
-
-    logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
-    SpanishSonnets(data_dir="/tmp/ests_data").download()
-    ```
-
-=== "Resultado"
-
-    ```
-    anyts.datasets: Downloading the file https://github.com/SergeyShk/esTS/raw/641a12fe7fe3d518252edfa3b28c24b350f8755d/ests/datasets/data/spanish_sonnets_v1.tar.xz
-    anyts.datasets: The file is downloaded: /tmp/ests_data/spanish_sonnets_v1.tar.xz
-    anyts.datasets: Extracting the archive /tmp/ests_data/spanish_sonnets_v1.tar.xz
-    ```
+logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
+SpanishSonnets(data_dir="/tmp/ests_data").download()
+```
 
 Los métodos `print_stats()` de las clases de estadísticas, `MorphStats.print_markers()` y `print_kwic()` escriben en la salida estándar; el registro no les afecta.

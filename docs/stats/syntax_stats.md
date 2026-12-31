@@ -4,7 +4,7 @@
 SyntaxStats(source)
 ```
 
-The syntactic statistics of a text by its dependency tree ([Ivanov, Solnyshkina and Solovyev 2018](https://dialogue-conf.org/media/4302/ivanovvv.pdf)): the measures of the tree and of the syntactic constructions. The data source is a text or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg): a string and a `Document` without a dependency parse are parsed by [`parse_document`](#parse_document) - the parts of speech, the features and the lemmas of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentence and the relations of the parser [esSyntax](https://github.com/SergeyShk/esSyntax) -, and a `Document` with a parse is read as it is and must carry the parts of speech and the lemmas. Punctuation marks, symbols (`%`, `€`, `+`) and whitespace are no nodes of the tree, and the distances are counted in positions of words.
+The syntactic statistics of a text by its dependency tree ([Ivanov, Solnyshkina and Solovyev 2018](https://dialogue-conf.org/media/4302/ivanovvv.pdf)): the measures of the tree and of the syntactic constructions. The data source is a text or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg): a string and a `Document` without a dependency parse are parsed by [`parse_document`](../document.md#parse_document) - the parts of speech, the features and the lemmas of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentence and the relations of the parser [esSyntax](https://github.com/SergeyShk/esSyntax) -, and a `Document` with a parse is read as it is and must carry the parts of speech and the lemmas. Punctuation marks, symbols (`%`, `€`, `+`) and whitespace are no nodes of the tree, and the distances are counted in positions of words.
 
 Raises:
 
@@ -792,38 +792,7 @@ The methods `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), 
     (None, None)
     ```
 
-The functions work with the words of the tree of a document (`TreeWord` of the [anyTS](https://sergeyshk.github.io/anyTS/document/) core): the `calc_*` and `find_*` functions and `dependency_triples` take a list of them, the `is_*`, `has_*` and `count_*` functions a single word, and `calc_edit_distance` and `calc_multiset_similarity` lists of the items of sentences; the words of a list are those with a letter or a digit (`get_words`). The functions of the dependency tree come from the core, those of the Spanish constructions are esTS's own. A value that is no `TreeWord`, such as a word of a `Document`, or a sequence with one raises `SourceTypeError` in all of them but `calc_edit_distance` and `calc_multiset_similarity`, which take any items, and so it does in the functions of a word of the morphology (`is_auxiliary`, `has_enclitics`, `has_proclitics`, `is_diminutive`), of the lexical sophistication (`is_abbreviation`), of the cohesion (`is_connector_blocked`, `token_info`) and of the highlighting (`is_anaphoric_mismo`). The words of the tree of a text are `get_tree(parse_document(text)).words`, with `get_tree` from `ests.utils` and [`parse_document`](#parse_document) from `ests`.
-
-## Document parse { #parse_document }
-
-``` {.python .signature}
-parse_document(source)
-```
-
-The parse that `SyntaxStats`, the cohesion of a string and the syntactic layers of the [highlighting](../visualizers/highlight.md) read: the document of anySeg with the parts of speech, the features and the lemmas of [esMorph](https://github.com/SergeyShk/esMorph) in the context of the sentence and the dependency tree of [esSyntax](https://github.com/SergeyShk/esSyntax). A token that esMorph reads as several words gets them (`dámelo` - `da`, `me`, `lo`), as `del` does. A `Document` with a dependency parse is returned as it is, one without it is parsed as a copy with the same tokens and sentences; the copy of the last such `Document` is kept, so that the classes and the highlighting of one document parse it once. A parse of one's own is a `Document` of anySeg read from CoNLL-U (`anyseg.read_conllu`) with the annotation of Universal Dependencies. A source that is neither a string nor a `Document` raises `SourceTypeError`.
-
-| Parameter | Type | Default | Description |
-| :-------- | :--- | :------ | :---------- |
-| `source` | `str` / `Document` | - | Data source |
-
-=== "Code"
-
-    ``` python
-    from ests import parse_document
-
-    document = parse_document("Salió del cine.")
-    [(word.form, word.lemma, word.upos, word.head, word.deprel) for word in document.words]
-    ```
-
-=== "Result"
-
-    ```
-    [('Salió', 'salir', 'VERB', 0, 'root'),
-     ('de', 'de', 'ADP', 4, 'case'),
-     ('el', 'el', 'DET', 4, 'det'),
-     ('cine', 'cine', 'NOUN', 1, 'obl'),
-     ('.', '.', 'PUNCT', 1, 'punct')]
-    ```
+The functions work with the words of the tree of a document (`TreeWord` of the [anyTS](https://sergeyshk.github.io/anyTS/document/) core): the `calc_*` and `find_*` functions and `dependency_triples` take a list of them, the `is_*`, `has_*` and `count_*` functions a single word, and `calc_edit_distance` and `calc_multiset_similarity` lists of the items of sentences; the words of a list are those with a letter or a digit (`get_words`). The functions of the dependency tree come from the core, those of the Spanish constructions are esTS's own. A value that is no `TreeWord`, such as a word of a `Document`, or a sequence with one raises `SourceTypeError` in all of them but `calc_edit_distance` and `calc_multiset_similarity`, which take any items, and so it does in the functions of a word of the morphology (`is_auxiliary`, `has_enclitics`, `has_proclitics`, `is_diminutive`), of the lexical sophistication (`is_abbreviation`), of the cohesion (`is_connector_blocked`, `token_info`) and of the highlighting (`is_anaphoric_mismo`). <a id="parse_document"></a>The words of the tree of a text are `get_tree(parse_document(text)).words`, with [`get_tree`](../document.md#get_tree) from `ests.utils` and [`parse_document`](../document.md#parse_document) from `ests`.
 
 ## Words of a sequence { #get_words }
 

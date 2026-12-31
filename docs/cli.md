@@ -17,7 +17,7 @@ ests report texto.txt -t "Mi texto" -o informe.html
 
 --8<-- "cli.md:Command"
 
-In esTS a text is split into sentences and tokens by anySeg once for all the classes, analyzed by esMorph when `style`, `morph` or `lexical` is among them and parsed by esSyntax when `syntax` or `cohesion` is ([`parse_document`](stats/syntax_stats.md#parse_document)), the longest step of the count; `ests report` always parses it, for the highlighted text. The classes of `-s` are:
+In esTS a text is split into sentences and tokens by anySeg once for all the classes, analyzed by esMorph when `style`, `morph` or `lexical` is among them and parsed by esSyntax when `syntax` or `cohesion` is ([`parse_document`](document.md#parse_document)), the longest step of the count; `ests report` always parses it, for the highlighted text. The classes of `-s` are:
 
 | Name | Class |
 | :--- | :---- |
